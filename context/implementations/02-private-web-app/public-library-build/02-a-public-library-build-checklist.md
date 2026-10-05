@@ -27,18 +27,18 @@ The plan's section 5.
 - [ ] **Q-1** A block from the site (403, 429, 503). Raised only if a download phase hits it.
 - [ ] **Q-2** A large number of songs with no year. Raised in Phase 4 only if the empty count is large.
 
-# [ ] Phase 1: The scripts, the fixtures and the schema
+# [x] Phase 1: The scripts, the fixtures and the schema
 
-## [ ] Story 1.1: The folder
-- [ ] Task 1.1.1 A git worktree in a second folder, on a new branch. No branch checkout in the folder the other agent uses.
-- [ ] Task 1.1.2 `scripts/music-library/` with `README.md`, and the `/.music-library/` block in `.gitignore`. No other shared file.
-- [ ] Task 1.1.3 The fixtures of plan section 7.6, saved from the live pages, committed under `scripts/music-library/fixtures/`.
+## [x] Story 1.1: The folder
+- [x] Task 1.1.1 A git worktree in a second folder, on a new branch. No branch checkout in the folder the other agent uses.
+- [x] Task 1.1.2 `scripts/music-library/` with `README.md`, and the `/.music-library/` block in `.gitignore`. No other shared file.
+- [x] Task 1.1.3 The fixtures of plan section 7.6, saved from the live pages, committed under `scripts/music-library/fixtures/`.
 
-## [ ] Story 1.2: The parser and the schema
-- [ ] Task 1.2.1 `common.py` and the parser: paths, artist links only, lyrics, tracks, full album URLs.
-- [ ] Task 1.2.2 `test_parse.py` passes with no network, covering every fixture case in plan section 7.6.
-- [ ] Task 1.2.3 The tables of plan section 7.2, created by `build_library.py` on an empty raw folder without error.
-- [ ] Task 1.2.4 The popularity unit tests match the examples in plan section 8.
+## [x] Story 1.2: The parser and the schema
+- [x] Task 1.2.1 `common.py` and the parser: paths, artist links only, lyrics, tracks, full album URLs.
+- [x] Task 1.2.2 `test_parse.py` passes with no network, covering every fixture case in plan section 7.6.
+- [x] Task 1.2.3 The tables of plan section 7.2, created by `build_library.py` on an empty raw folder without error.
+- [x] Task 1.2.4 The popularity unit tests match the examples in plan section 8.
 
 # [ ] Phase 2: The week pages
 

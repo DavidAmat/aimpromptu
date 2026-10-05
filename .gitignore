@@ -158,3 +158,6 @@ pocs/**/*.wav
 pocs/**/*.flac
 pocs/**/*.mp4
 pocs/**/*.webm
+
+# The public music library download (02-a). HTML and the SQLite files stay on this machine.
+/.music-library/
