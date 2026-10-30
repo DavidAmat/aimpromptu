@@ -22,6 +22,9 @@
  *   notation) and are one step of undo.
  * - **Marks**: a trill, a mordent or a turn over picked onsets that follow one another (the first one is written,
  *   the others are played inside it); a rolled chord; a fermata. Pressed again, the mark goes away.
+ * - **Move** (the user's request of 2026-10-30): the picked notes a semitone (**ST**) or a tone (**T**) up (+1) or
+ *   down (-1), in the notes and on the sheet; each press is one step of undo and the notes stay picked, so three
+ *   presses of +1 T move them three tones.
  * - 🗑 takes the notes off the page (Delete): they leave the notes, and undo brings them back.
  * - **The keyboard** (the user's request of 2026-10-26, Phase 8A), when the picked notes are in one column: the
  *   column's keys lit in their hand's colour, both hands. A dark key adds a note to the column, in the picked hand
@@ -73,6 +76,14 @@ import {
 } from "./readingTools";
 
 type Hand = SheetNote["hand"];
+
+/** The Move buttons, row by row: +1 then -1, a semitone (ST) then a tone (T). */
+const SHIFTS = [
+  { semitones: 1, label: "+1", title: "A semitone up" },
+  { semitones: 2, label: "+1", title: "A tone up" },
+  { semitones: -1, label: "-1", title: "A semitone down" },
+  { semitones: -2, label: "-1", title: "A tone down" },
+];
 
 /** A row of the toolbox: a short label, then its controls (as the old note toolbox). */
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -204,6 +215,7 @@ export function FramesNoteToolbox({
   onRemove,
   onDuplicate,
   onUnite,
+  onShift,
   onChordKey,
   onSelectFrames,
   onEnhance,
@@ -227,6 +239,8 @@ export function FramesNoteToolbox({
   onDuplicate: (figure: number) => void;
   /** **Unite** the picked chords into one. */
   onUnite: () => void;
+  /** Move the picked notes this many semitones (±1 a semitone, ±2 a tone). */
+  onShift: (semitones: number) => void;
   /** A key of the chord keyboard pressed: add that key to the picked column, or take it off; with `add`, pick it. */
   onChordKey: (midi: number, add: boolean) => void;
   /** Hand the selection to the range toolbox: the frames these notes cover. */
@@ -456,6 +470,36 @@ export function FramesNoteToolbox({
             }}
           />
           {busy ? <CircularProgress size={14} sx={{ ml: 1 }} /> : null}
+        </Row>
+
+        <Row label="Move">
+          <Box
+            data-shift-buttons
+            sx={{ display: "grid", gridTemplateColumns: "repeat(2, 40px)", gap: 0.5, alignItems: "center", justifyItems: "center" }}
+          >
+            <Typography variant="caption" color="text.secondary">
+              ST
+            </Typography>
+            <Typography variant="caption" color="text.secondary">
+              T
+            </Typography>
+            {SHIFTS.map(({ semitones, label, title }) => (
+              <Tooltip key={semitones} title={why ?? title}>
+                <span>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    disabled={off}
+                    onClick={() => onShift(semitones)}
+                    data-shift={semitones}
+                    sx={{ minWidth: 40, px: 0 }}
+                  >
+                    {label}
+                  </Button>
+                </span>
+              </Tooltip>
+            ))}
+          </Box>
         </Row>
 
         <Row label="Beam">

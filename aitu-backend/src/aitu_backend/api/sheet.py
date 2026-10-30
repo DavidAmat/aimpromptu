@@ -14,6 +14,8 @@
 * `POST /sheet/{uuid}/reading?width=N` — one reading edit of the toolboxes (Phase 7, `part_sheet.reading`):
   figures, fingers, beams, the grace note switch, ornaments, and the armadura, clefs and 8va of a stretch.
   `POST /sheet/{uuid}/remove` takes notes off the page. A refused edit answers 400 with the reason.
+* `POST /sheet/{uuid}/shift?width=N` — the picked notes a semitone or a tone up or down (the note toolbox's ST and T
+  buttons); one step of undo; answers the refs of the moved notes.
 * `POST /sheet/{uuid}/paste?width=N` — a copied passage put in at the cursor or over a marked stretch (Phase 8B,
   `part_sheet.edits.paste_passage`): its notes, its sheet and its audio; one step of undo.
 * `GET /sheet/{uuid}/stretch?start=A&end=B` — the armadura in force at a stretch and the one with the fewest signs
@@ -363,6 +365,30 @@ def transpose(
     if preview:
         return {**build.draw(done.text, width), **facts}
     return {**_answer(audio_uuid, width), **facts}
+
+
+class ShiftRequest(BaseModel):
+    #: The picked notes (``"<frame>:<midi>"``).
+    notes: list[str] = Field(min_length=1, max_length=20000)
+    #: +1 or -1 a semitone, +2 or -2 a tone, each press of the note toolbox.
+    semitones: int = Field(ge=-24, le=24)
+
+
+@router.post("/{audio_uuid}/shift")
+def shift(
+    audio_uuid: str,
+    body: ShiftRequest = Body(...),
+    width: float = Query(DEFAULT_WIDTH, ge=build.MIN_WIDTH, le=build.MAX_WIDTH),
+) -> dict[str, Any]:
+    """The picked notes a semitone or a tone up or down (the note toolbox, implementation 04-3): their keys in
+    ``notes.pmn`` and the sheet with them, one step of undo. ``picked``: the refs of the same notes after the move."""
+    _notes_or_404(audio_uuid)
+    _not_running(audio_uuid)
+    try:
+        done = edits.shift_notes(audio_uuid, body.notes, body.semitones)
+    except reading.Refused as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {**_answer(audio_uuid, width), "edited": done.label, "moved": done.moved, "picked": done.refs}
 
 
 class AddNoteRequest(BaseModel):

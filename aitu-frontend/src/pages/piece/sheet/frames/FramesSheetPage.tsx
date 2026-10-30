@@ -761,6 +761,17 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   };
 
   const [pdfOpen, setPdfOpen] = useState(false);
+  /** The picked notes a semitone or a tone up or down (the note toolbox's ST and T); they stay picked. */
+  const shiftPicked = useCallback(
+    (semitones: number) => {
+      if (width === null || picked.length === 0) return;
+      void edit(() => sheetApi.shift(audioUuid, picked, semitones, width)).then((done) => {
+        const moved = (done as { picked?: string[] } | null)?.picked;
+        if (moved && moved.length > 0) setPick({ uuid: audioUuid, refs: moved });
+      });
+    },
+    [width, picked, edit, audioUuid],
+  );
   const removePicked = useCallback(() => {
     if (width === null || picked.length === 0) return;
     void edit(() => sheetApi.remove(audioUuid, picked, width)).then((done) => {
@@ -1424,6 +1435,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           onRemove={removePicked}
           onDuplicate={duplicatePicked}
           onUnite={unitePicked}
+          onShift={shiftPicked}
           onChordKey={pressChordKey}
           onSelectFrames={selectFrames}
           onEnhance={aiHere ? openEnhance : null}

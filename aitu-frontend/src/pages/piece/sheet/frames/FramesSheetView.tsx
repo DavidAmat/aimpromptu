@@ -8,17 +8,18 @@
  *   over it, then the notes, left to right, in about two seconds.
  * - **The cursor** follows the recording (the research viewer's arithmetic, `geometry.ts`): a line between two
  *   columns by their times, the noteheads of the column it is in lit (a decoration note only from its own onset,
- *   implementation 04-3, Phase 2b), and a click on the sheet moves the
- *   recording there. While it plays, the page keeps the line of the cursor in view (in the middle in Play mode).
- *   The cursor is dragged and dropped (implementation 04, Phase 1): the pointer shows `grab` over it, the line
- *   follows the pointer over the columns of any line (the page scrolls near the window's top and bottom edges, and
- *   stops keeping the cursor in view), and the recording moves there when it is let go, playing on if it played. A
- *   press on the cursor that does not move is a click (a notehead under it is picked as before).
+ *   implementation 04-3, Phase 2b), and a **double click** on the sheet moves the recording there. While it plays,
+ *   the page keeps the line of the cursor in view (in the middle in Play mode). The cursor is dragged and dropped
+ *   (implementation 04, Phase 1): the pointer shows `grab` over it, the line follows the pointer over the columns of
+ *   any line (the page scrolls near the window's top and bottom edges, and stops keeping the cursor in view), and the
+ *   recording moves there when it is let go, playing on if it played. A press on the cursor that does not move is a
+ *   click. A press on a notehead is never the cursor's, even on its line, so that the note is picked and a box can
+ *   start there (the user, 2026-10-30: the cursor moves only by playing, by a drag of it, or by a double click).
  *
- * - **Notes can be picked** (Phase 6, when the page gives `onPick`): a click on a notehead picks it (and moves the
- *   recording there), ⌘ or Shift adds it to the notes already picked, and a box dragged across the staves picks
- *   every notehead in it. A click off the notes drops the pick and moves the recording, as before. A head is found
- *   within a few pixels of the click: a notehead is about 8 pixels wide.
+ * - **Notes can be picked** (Phase 6, when the page gives `onPick`): a click on a notehead picks it and opens its
+ *   toolbox (the cursor stays), ⌘ or Shift adds it to the notes already picked, and a box dragged across the staves
+ *   picks every notehead in it. A click off the notes drops the pick. A head is found within a few pixels of the
+ *   click: a notehead is about 8 pixels wide.
  * - **A stretch can be marked** (Phase 7, when the page gives `onRange`), as in the old sheet: in the strip above the
  *   upper staff of a line (it shows faintly under the pointer), a click marks one column, a drag marks every column
  *   it crosses (on to the next lines too), and Shift-click extends the stretch marked. The stretch is a lavender
@@ -94,16 +95,22 @@ function refsOf(element: Element): string[] {
   return (element.getAttribute("data-note") ?? "").split(" ").filter(Boolean);
 }
 
-/** The notehead nearest a point of the screen, within `PICK_PX`. */
+/**
+ * The notehead under a point of the screen: each head is caught in a square around it, its own box and a margin of
+ * `PICK_PX` or half its width, whichever is larger (so a click near the head picks it at every zoom; the user,
+ * 2026-10-30). Where squares overlap (a chord), the head nearest the point wins.
+ */
 function headAt(root: ParentNode, x: number, y: number): Element | null {
   let best: Element | null = null;
-  let distance = PICK_PX;
+  let distance = Infinity;
   for (const element of root.querySelectorAll("[data-note]")) {
     const box = element.getBoundingClientRect();
+    const margin = Math.max(PICK_PX, box.width / 2);
     const dx = Math.max(box.left - x, 0, x - box.right);
     const dy = Math.max(box.top - y, 0, y - box.bottom);
-    const d = Math.hypot(dx, dy);
-    if (d <= distance) {
+    if (dx > margin || dy > margin) continue;
+    const d = Math.hypot(x - (box.left + box.right) / 2, y - (box.top + box.bottom) / 2);
+    if (d < distance) {
       distance = d;
       best = element;
     }
@@ -209,6 +216,8 @@ interface Drag {
   y1: number;
   add: boolean;
   moved: boolean;
+  /** The notehead the press began on: a box that catches no notehead picks it (a click that moved a little). */
+  head: string[] | null;
 }
 
 /** The window over a take (Record in Sheet): the old sheet's blue, and the grip it is dragged by, in staff spaces. */
@@ -422,6 +431,8 @@ export function FramesSheetView({
   /** The cursor being dragged: the time under the pointer, and whether it moved yet (a press alone is a click). */
   const [cursorDrag, setCursorDrag] = useState<{ ms: number; moved: boolean; x0: number; y0: number } | null>(null);
   const [overCursor, setOverCursor] = useState(false);
+  /** The pointer is over a notehead (it shows a hand: one click picks it). */
+  const [overHead, setOverHead] = useState(false);
   const cursorMs = cursorDrag?.moved ? cursorDrag.ms : playheadSeconds === null ? null : playheadSeconds * 1000;
   const place = cursorMs === null ? null : placeAt(columns, sheet.systems, cursorMs);
   const lit = place ? place.column : -1;
@@ -835,21 +846,29 @@ export function FramesSheetView({
     if (lyrics && host.current && lyricAt(host.current, event.clientX, event.clientY) !== null) return;
     const add = event.metaKey || event.ctrlKey || event.shiftKey;
     const head = onPick && host.current ? headAt(host.current, event.clientX, event.clientY) : null;
+    // One click picks the notehead under it and opens its toolbox; anywhere else it lets the notes go. It never moves
+    // the cursor (the user, 2026-10-30): only playing, dragging the cursor, or a double click moves it.
     if (head && onPick) {
       onPick(refsOf(head), add ? "add" : "only");
-      // The recording goes to the note, so that what is heard is what was picked.
-      const frame = Number(refsOf(head)[0]?.split(":")[0]);
-      if (!add && onSeek && Number.isFinite(frame)) onSeek((frame * 40) / 1000);
       return;
     }
     if (onPick && !add) onPick([], "only");
+  };
+  /** A double click moves the cursor (and the recording) to that place of the sheet. */
+  const doubleClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (lyrics && host.current && lyricAt(host.current, event.clientX, event.clientY) !== null) return;
     seekTo(event.clientX, event.clientY);
   };
 
   const press = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
-    // The cursor, unless a lyrics block is under the pointer: a drag moves it; a press alone stays a click.
-    if (onCursor(event.clientX, event.clientY) && !(lyrics && host.current && lyricAt(host.current, event.clientX, event.clientY))) {
+    // The cursor, unless a notehead or a lyrics block is under the pointer: a drag moves it; a press alone stays a
+    // click. A notehead on the cursor's line is picked, and a box can start there.
+    if (
+      onCursor(event.clientX, event.clientY) &&
+      !(host.current && headAt(host.current, event.clientX, event.clientY)) &&
+      !(lyrics && host.current && lyricAt(host.current, event.clientX, event.clientY))
+    ) {
       const ms = msAtScreen(event.clientX, event.clientY);
       if (ms !== null) {
         setCursorDrag({ ms, moved: false, x0: event.clientX, y0: event.clientY });
@@ -912,7 +931,8 @@ export function FramesSheetView({
     const add = event.metaKey || event.ctrlKey || event.shiftKey;
     const { left, top } = event.currentTarget.getBoundingClientRect();
     const [x, y] = [event.clientX, event.clientY];
-    setDrag({ left, top, x0: x, y0: y, x1: x, y1: y, add, moved: false });
+    const under = host.current ? headAt(host.current, x, y) : null;
+    setDrag({ left, top, x0: x, y0: y, x1: x, y1: y, add, moved: false, head: under ? refsOf(under) : null });
   };
   const pull = (event: PointerEvent<HTMLDivElement>) => {
     if (cursorDrag) {
@@ -926,8 +946,16 @@ export function FramesSheetView({
       return;
     }
     // The pointer says the cursor can be dragged.
-    const over = !drag?.moved && !rangeDrag && !lyricDrag && !windowDrag && onCursor(event.clientX, event.clientY);
+    const over =
+      !drag?.moved &&
+      !rangeDrag &&
+      !lyricDrag &&
+      !windowDrag &&
+      onCursor(event.clientX, event.clientY) &&
+      !(host.current && headAt(host.current, event.clientX, event.clientY));
     if (over !== overCursor) setOverCursor(over);
+    const onHead = Boolean(onPick && !drag?.moved && host.current && headAt(host.current, event.clientX, event.clientY));
+    if (onHead !== overHead) setOverHead(onHead);
     if (windowDrag && onWindowMove) {
       const point = toSheet(event.clientX, event.clientY);
       const frame = point ? frameAt(point.x, point.y) : null;
@@ -1024,7 +1052,7 @@ export function FramesSheetView({
       const y = (box.top + box.bottom) / 2;
       if (x >= left && x <= right && y >= top && y <= bottom) refs.push(...refsOf(head));
     }
-    onPick(refs, drag.add ? "add" : "only");
+    onPick(refs.length === 0 && drag.head ? drag.head : refs, drag.add ? "add" : "only");
   };
   const band = drag?.moved
     ? {
@@ -1042,6 +1070,7 @@ export function FramesSheetView({
       data-llm={sheet.llm.state}
       data-working={working.length > 0 ? "" : undefined}
       onClick={click}
+      onDoubleClick={doubleClick}
       onPointerDown={press}
       onPointerMove={pull}
       onPointerUp={release}
@@ -1094,7 +1123,7 @@ export function FramesSheetView({
                   ? "grab"
                   : strip >= 0 || rangeDrag
                   ? "col-resize"
-                  : onSeek || onPick
+                  : overHead
                     ? "pointer"
                     : "default",
         userSelect: "none",

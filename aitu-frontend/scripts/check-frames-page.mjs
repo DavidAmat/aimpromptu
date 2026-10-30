@@ -354,9 +354,9 @@ try {
     // Between the two staves, clear of the noteheads.
     return { x: box.x + c.x * scale, y: box.y + ((s.staff_top + 4 + s.staff_bottom - 4) / 2) * scale, column: c };
   };
-  // A click puts the cursor on the first line.
+  // A double click puts the cursor on the first line.
   const start = at(0, 0.3);
-  await page.mouse.click(start.x, start.y);
+  await page.mouse.dblclick(start.x, start.y);
   await page.waitForTimeout(400);
   const cursor = await page.locator('[data-frames-cursor]').boundingBox();
   const grip = { x: cursor.x + cursor.width / 2, y: start.y };

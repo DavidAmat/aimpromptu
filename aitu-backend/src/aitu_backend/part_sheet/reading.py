@@ -695,13 +695,17 @@ def moved_key(key: int, semitones: int) -> int:
     return k
 
 
-def transpose_sheet(sheet: Sheet, semitones: int) -> None:
+def transpose_sheet(sheet: Sheet, semitones: int, places: set[tuple[int, int]] | None = None) -> None:
     """Every note of a stored sheet ``semitones`` higher, and its armaduras with them (Transpose notes, Phase 8):
     the decisions stay on their notes. The spelling is the rule's (``build.reapply`` writes it again); the clefs are
-    fitted afterwards where a note reads too far from its staff (:func:`far_notes`)."""
-    sheet.key = moved_key(sheet.key or 0, semitones)
-    sheet.key_changes = [(f, moved_key(k, semitones)) for f, k in sheet.key_changes]
+    fitted afterwards where a note reads too far from its staff (:func:`far_notes`). ``places``: only the notes at
+    these drawn columns and keys (the picked notes moved by the note toolbox), and the armaduras stay."""
+    if places is None:
+        sheet.key = moved_key(sheet.key or 0, semitones)
+        sheet.key_changes = [(f, moved_key(k, semitones)) for f, k in sheet.key_changes]
     for n in sheet.notes:
+        if places is not None and (n.frame, n.midi) not in places:
+            continue
         at = sheet.key
         for f, k in sorted(sheet.key_changes):
             if n.frame is not None and f <= n.frame:

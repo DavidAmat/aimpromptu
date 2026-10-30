@@ -103,6 +103,81 @@ try {
   const next = right[right.indexOf(target) + 1];
 
   const page = await open(`/projects/${part}/sheet`);
+  const cursorMs = async () => Number(await page.locator('[data-frames-cursor]').getAttribute('data-ms'));
+  const cursorBefore = await cursorMs();
+  await clickHead(page, target.ref);
+  await toolbox(page).waitFor();
+  check('one click on a notehead leaves the cursor where it is', (await cursorMs()) === cursorBefore, `${cursorBefore} -> ${await cursorMs()}`);
+  // The square around a notehead (the user, 2026-10-30): a click just beside it picks it, and so does a click that
+  // moves a little between press and release; the pointer is a hand over a notehead.
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  const square = await page.locator(`[data-frames-sheet] [data-note~="${target.ref}"]`).first().boundingBox();
+  await page.mouse.click(square.x + square.width + 3, square.y + square.height / 2);
+  await page.waitForTimeout(300);
+  check('a click just beside a notehead picks it', (await page.locator(`[data-selected][data-note~="${target.ref}"]`).count()) >= 1);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  await page.mouse.move(square.x + square.width / 2, square.y + square.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(square.x + square.width / 2 + 8, square.y + square.height / 2 + 3, { steps: 3 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  check('a click that moves a little still picks the notehead', (await page.locator(`[data-selected][data-note~="${target.ref}"]`).count()) >= 1 && (await toolbox(page).count()) === 1);
+  await page.mouse.move(square.x + square.width / 2, square.y + square.height / 2);
+  await page.waitForTimeout(100);
+  check('the pointer is a hand over a notehead', (await page.locator('[data-frames-sheet]').evaluate((el) => getComputedStyle(el).cursor)) === 'pointer');
+  // The user, 2026-10-30: with the cursor on the note's column, one click still picks the note, and a box that starts
+  // on the cursor's line picks notes instead of dragging the cursor.
+  const targetHead = page.locator(`[data-frames-sheet] [data-note~="${target.ref}"]`).first();
+  const headBox = await targetHead.boundingBox();
+  await page.mouse.dblclick(headBox.x + headBox.width / 2, headBox.y + headBox.height / 2);
+  await page.waitForTimeout(400);
+  const onNote = await cursorMs();
+  check('a double click moves the cursor to the note', Math.abs(onNote - Number(target.ref.split(':')[0]) * 40) < 400, `${onNote} ms`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  await clickHead(page, target.ref);
+  await page.waitForTimeout(300);
+  check('a notehead on the cursor line is picked by one click', (await page.locator('[data-selected]').count()) >= 1 && (await toolbox(page).count()) === 1);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  // Just beside the line (a press on the line itself, off the noteheads, drags the cursor, as the user asked).
+  const line = await page.locator('[data-frames-cursor]').boundingBox();
+  await page.mouse.move(line.x + line.width / 2 - 12, line.y + line.height * 0.25);
+  await page.mouse.down();
+  await page.mouse.move(line.x - 200, line.y + line.height - 6, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  check('a box that starts on the cursor line picks notes', (await page.locator('[data-selected]').count()) >= 2, `${await page.locator('[data-selected]').count()} picked`);
+  check('and the cursor stays', (await cursorMs()) === onNote, `${onNote} -> ${await cursorMs()}`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  await clickHead(page, target.ref);
+  await toolbox(page).waitFor();
+  // The Move buttons (the user, 2026-10-30): +1 T three times is three tones up; -1 ST a semitone down; the note
+  // stays picked; each press is one step of undo.
+  const [frame0, midi0] = target.ref.split(':').map(Number);
+  const undoLabel = async () => (await json(`${api}/sheet/${part}?width=130`)).history.undo;
+  for (let k = 0; k < 3; k += 1) {
+    await toolbox(page).locator('[data-shift="2"]').click();
+    await page.waitForFunction(() => !document.querySelector('[data-shift="2"]')?.closest('button')?.disabled, null, { timeout: 10000 });
+    await page.waitForTimeout(300);
+  }
+  const up = (await json(`${api}/sheet/${part}?width=130`)).notes.find((n) => n.ref === `${frame0}:${midi0 + 6}`);
+  check('+1 T three times moves the note three tones up', up !== undefined && up.hand === target.hand, `${await undoLabel()}`);
+  check('and it stays picked', (await page.locator(`[data-selected][data-note~="${frame0}:${midi0 + 6}"]`).count()) >= 1);
+  await toolbox(page).locator('[data-shift="-1"]').click();
+  await page.waitForTimeout(800);
+  check('-1 ST moves it a semitone down', (await json(`${api}/sheet/${part}?width=130`)).notes.some((n) => n.ref === `${frame0}:${midi0 + 5}`), `${await undoLabel()}`);
+  await shot(page, '00-moved');
+  for (let k = 0; k < 4; k += 1) {
+    await page.getByTestId('sheet-undo').click();
+    await page.waitForTimeout(700);
+  }
+  check('undo puts the note back', (await json(`${api}/sheet/${part}?width=130`)).notes.some((n) => n.ref === target.ref));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
   await clickHead(page, target.ref);
   await toolbox(page).waitFor();
   const title = await page.locator('[data-frames-note-toolbox]').locator('xpath=ancestor::*[contains(@class,"MuiPaper")][1]').innerText();
@@ -162,7 +237,7 @@ try {
   // Inside the upper staff: above it is the strip that marks a stretch (Phase 7).
   await page.mouse.move(svg.x + (system.left + 4) * scale, svg.y + (system.staff_top + 0.3) * scale);
   await page.mouse.down();
-  await page.mouse.move(svg.x + (system.left + 30) * scale, svg.y + (system.bottom + 1) * scale, { steps: 6 });
+  await page.mouse.move(svg.x + (system.left + 45) * scale, svg.y + (system.bottom + 1) * scale, { steps: 6 });
   await page.mouse.up();
   await page.waitForTimeout(300);
   const boxed = await page.locator('[data-selected]').count();

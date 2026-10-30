@@ -99,6 +99,7 @@ __all__ = [
     "record_version",
     "redo",
     "remove_notes",
+    "shift_notes",
     "transpose_notes",
     "revert_run",
     "snapshot_before_run",
@@ -841,6 +842,74 @@ def transpose_notes(part_id: str, semitones: int, *, preview: bool = False) -> T
         build.forget(part_id)
         _record(_Step(label, {}, _sheet_change(drawn.text, after), gone, keys), part_id)
         return Transposed(label, moved, len(gone), after)
+
+
+@dataclass(frozen=True)
+class Shifted:
+    label: str
+    moved: int
+    #: The refs of the moved notes after the move (``"<frame>:<midi>"``), so the page keeps them picked.
+    refs: list[str]
+
+
+def _steps_words(semitones: int) -> str:
+    size = abs(semitones)
+    if size % 2 == 0:
+        words = "a tone" if size == 2 else f"{size // 2} tones"
+    else:
+        words = "a semitone" if size == 1 else f"{size} semitones"
+    return f"{words} {'up' if semitones > 0 else 'down'}"
+
+
+def shift_notes(part_id: str, refs: list[str], semitones: int) -> Shifted:
+    """The picked notes ``semitones`` higher (the note toolbox's +1 and -1 of a semitone or a tone, the user's
+    request of 2026-10-30): their keys in ``notes.pmn``, each in its hand, and the stored sheet with them (the
+    decisions stay on their notes, the spelling and the clefs by the rule). No time moves and no other note. Refused
+    when a note would leave the 88 keys. One step; undo puts the keys back."""
+    if not semitones:
+        raise reading.Refused("Choose how far to move the notes.")
+    places = {place for place in (_ref(ref) for ref in refs) if place is not None}
+    if not places:
+        raise reading.Refused("Pick notes first.")
+    with pipeline.piece_lock(part_id):
+        stored = pipeline.load_note_events(part_id)
+        if stored is None:
+            raise FileNotFoundError("This part has no notes.")
+        drawn = build.current(part_id)
+        at = _notes_at(stored.events)
+        ids = {i for place in places for i in at.get(place, [])}
+        if not ids:
+            raise reading.Refused("These notes are not on the sheet any more.")
+        by_id = {event.id: event for event in stored.events if event.id is not None}
+        if any(not LOWEST_MIDI <= by_id[i].midi_note + semitones <= HIGHEST_MIDI for i in ids):
+            raise reading.Refused("A note would leave the 88 keys.")
+        keys: dict[int, tuple[int, int]] = {}
+        for i in ids:
+            keys[i] = (by_id[i].midi_note, by_id[i].midi_note + semitones)
+            by_id[i].midi_note += semitones
+        sheet = f1.read(drawn.text)
+        reading.transpose_sheet(sheet, semitones, places)
+        notes = events_file.notes_from_events(stored.events)
+        settled = build.reapply(sheet, starting(part_id, notes))
+        build.fit_clefs(settled, reading.far_notes(settled))
+        after = f1.write(settled, mode="frames")
+        saved = _write_hands(part_id, stored, before=stored.header, hands=False, notes=True)
+        kept = store.load(part_id)
+        record = (
+            kept.record
+            if kept is not None
+            else store.Record(source="algorithm", quarter_ms=drawn.quarter_ms)
+        )
+        record.edited = True
+        record.hands_revision = saved.header.hands_revision
+        store.save(part_id, after, record)
+        build.forget(part_id)
+        count = len(ids)
+        label = f"Move {'the note' if count == 1 else f'{count} notes'} {_steps_words(semitones)}"
+        _record(_Step(label, {}, _sheet_change(drawn.text, after), {}, keys), part_id)
+        now = _notes_at(stored.events)
+        moved = sorted(f"{frame}:{midi}" for (frame, midi), found in now.items() if ids & set(found))
+        return Shifted(label, count, moved)
 
 
 def starting(part_id: str, notes: Any) -> Any:

@@ -5,7 +5,8 @@
  * is deleted at the end, the library is only read):
  * - the Sheet step draws the new sheet (`[data-frames-sheet]`, a `data-note` on every notehead), and the steps are
  *   Source, Audio, Notes, Sheet (no Hands);
- * - a click on the sheet moves the cursor there (`[data-frames-cursor]`, `data-ms`) and lights its notes
+ * - one click on the sheet leaves the cursor where it is (the user, 2026-10-30); a double click moves the cursor
+ *   there (`[data-frames-cursor]`, `data-ms`) and lights its notes
  *   (`[data-lit]`); Play moves the cursor;
  * - a sheet the AI enhanced has the AI symbol next to its title (tooltip **Enhanced with AI**; implementation 04, Phase 1)
  *   and offers **Enhance it again with AI**; the bar has
@@ -91,10 +92,15 @@ try {
   await shot(page, '01-sheet-step');
 
   const box = await root.boundingBox();
+  const cursorMs = async () => Number(await page.locator('[data-frames-cursor]').getAttribute('data-ms'));
+  const was = await cursorMs();
   await page.mouse.click(box.x + box.width * 0.5, box.y + 300);
+  await page.waitForTimeout(500);
+  check('one click on the sheet leaves the cursor where it is', (await cursorMs()) === was, `${was} -> ${await cursorMs()} ms`);
+  await page.mouse.dblclick(box.x + box.width * 0.5, box.y + 300);
   await page.waitForTimeout(400);
-  const ms = Number(await page.locator('[data-frames-cursor]').getAttribute('data-ms'));
-  check('a click on the sheet moves the cursor there', ms > 5000, `${ms} ms`);
+  const ms = await cursorMs();
+  check('a double click on the sheet moves the cursor there', ms > 5000, `${ms} ms`);
   check('the notes under the cursor are lit', (await page.locator('[data-lit]').count()) > 0);
   await page.keyboard.press('Space');
   await page.waitForTimeout(1500);

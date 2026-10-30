@@ -675,6 +675,14 @@ export const sheetApi = {
     }),
 
   /** Take notes off the page: they leave the notes (one step of undo); the sheet drawn again. */
+  /** The picked notes a semitone (±1) or a tone (±2) up or down; `picked` names the same notes after the move. */
+  shift: (audioUuid: string, notes: readonly string[], semitones: number, width: number) =>
+    request<SheetEdited & { picked: string[] }>(`/sheet/${audioUuid}/shift`, {
+      method: "POST",
+      query: { width: Math.round(width) },
+      body: { notes, semitones },
+    }),
+
   remove: (audioUuid: string, notes: readonly string[], width: number) =>
     request<SheetEdited>(`/sheet/${audioUuid}/remove`, {
       method: "POST",

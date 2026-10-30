@@ -373,9 +373,9 @@ try {
   const head = page.locator(`[data-frames-sheet] [data-note^="${column.frame}:"]`).first();
   await head.scrollIntoViewIfNeeded();
   const headBox = await head.boundingBox();
-  // A click off the notes moves the cursor to that column (a click on a head would pick it).
+  // A double click off the notes moves the cursor to that column (a click on a head would pick it).
   const above = await pointOf(page, sheet, column.frame, -6);
-  await page.mouse.click(headBox.x + headBox.width / 2, above.y);
+  await page.mouse.dblclick(headBox.x + headBox.width / 2, above.y);
   await page.waitForTimeout(400);
   // The panel opens after the cursor moved: it may cover the place clicked.
   await page.getByRole('button', { name: 'More sheet actions' }).first().click();
