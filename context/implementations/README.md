@@ -72,10 +72,17 @@ closed.
 |---|---|---|---|---|
 | 06 | [`06-copy-this-style/`](06-copy-this-style/README.md) | **Copy this style** (the brief [`04-4-prompt.md`](04-app-enhancements/04-4-prompt.md)): the code finds the passages similar to a reference the user edited, the AI checks them and writes each again in the reference's way of writing, the first passage first; a Stop button for a transcription; the first paste. Branch `feat/06-copy-this-style` | 2026-11-03 | **Paused during Phase 4** (2026-11-16): Phases 1 to 3 done; merged into `master` as it was so that 07 could start; resumes after 07 on `feat/06-copy-this-style-resume`. [`06-plan.md`](06-copy-this-style/06-plan.md) is the plan, [`06-checklist.md`](06-copy-this-style/06-checklist.md) the status lookup |
 
+## 07-pdf-sheet-reader: the PDF sheet reader
+
+| # | Folder | What it is | Opened | State |
+|---|---|---|---|---|
+| 07 | [`07-pdf-sheet-reader/`](07-pdf-sheet-reader/README.md) | A piece from the PDF of a printed piano sheet: the user uploads the PDF and chooses the pages, the research's reader (`aitu_backend/omr/`, copied from `poc-aitu-research`) finds the notes, and the piece opens in the Sheet tab; also ten fixes of the drawing for every piece and the F1 marks of trills and of small print in time. Phases 1 and 2 ran in the research. Branch `feat/07-pdf-sheet-reader` | 2026-11-16 | **In progress**: Phases 1 and 2 in the research, Phase 3 done (2026-11-16); Phase 4 next. [`07-plan.md`](07-pdf-sheet-reader/07-plan.md) is the plan, [`07-checklist.md`](07-pdf-sheet-reader/07-checklist.md) the status lookup |
+
 ## How to read this folder
 
-- **"What is being built now?"** → implementation 06, **Copy this style**, is in progress (Phases 1 and 2 done, 2026-11-03):
-  [`06-copy-this-style/06-plan.md`](06-copy-this-style/06-plan.md). Before it, Implementation 04 is done (2026-10-28): read
+- **"What is being built now?"** → implementation 07, **the PDF sheet reader**, is in progress (Phase 3 done, 2026-11-16):
+  [`07-pdf-sheet-reader/07-plan.md`](07-pdf-sheet-reader/07-plan.md). Implementation 06, **Copy this style**, is paused during its Phase 4 and
+  resumes after 07: [`06-copy-this-style/06-plan.md`](06-copy-this-style/06-plan.md). Before it, Implementation 04 is done (2026-10-28): read
   [`04-app-enhancements/04-context.md`](04-app-enhancements/04-context.md) (what it changed, its open points), its
   plan [`04-plan.md`](04-app-enhancements/04-plan.md) and checklist
   [`04-checklist.md`](04-app-enhancements/04-checklist.md). For any work on the sheet, read

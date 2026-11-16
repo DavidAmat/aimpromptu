@@ -1,0 +1,116 @@
+# 07 (research plan 02c): The PDF sheet reader in aimpromptu: checklist
+
+> Copied from the research repository `poc-aitu-research` (`context/implementation-plans/02-reading-pdf-sheets/02c-checklist.md`, commit `c5044bc`) on 2026-11-16 by `copy-docs.sh`. From that day this copy is the status lookup: update it here. Paths such as `src/aitu_omr/`, `experiments/` or `reports/` are paths of the research, at `/home/david/Documents/projects/music/poc-aitu-research`.
+
+The plan is [`07-plan.md`](07-plan.md), the brief [`07-prompt.md`](07-prompt.md). Phases 1, 2 and 11 run in the research (commits on main);
+Phases 3 to 10 in aimpromptu, on the branch `feat/07-pdf-sheet-reader`. Status letters: `[x]` complete, `[p]` in progress, `[b]` blocked, `[c]`
+cancelled, `[ ]` not started.
+
+## Decisions
+
+- [x] The first discussion (user, 2026-11-16): plan section 2. The full feature (one piece per upload, the pages chosen by the user); the drawing fixes
+  for every piece; the research owns the reader, the app owns F1 and the drawing; the networks outside git with fingerprints; aimpromptu after 06 is
+  merged; a research commit first (`47320b9`).
+- [x] The staff size and the beam ink (Phase 1, by the agent, 2026-11-16): one staff size for the whole PDF (`pages.pdf_space`, the measures' size per
+  book; gives exactly the measured readings); the beam ink and the line images make no difference (169 of 169 pages). Report section 4.4.
+- [ ] The library songs after the drawing fixes (Phase 5): the user looks at the gallery.
+- [ ] The reader on the CPU while the GPU is busy (Phase 6), if the CPU time is too long.
+- [ ] A piece with no audio (Phase 7), if the code cannot settle it.
+- [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
+- [ ] The merge into master (Phase 10).
+
+# [x] Phase 1: The package and one reader path (research)
+
+- [x] 1.1 The baseline: `experiments/02b-E06-final/regress.sh` on the code of `47320b9` (all the checks of plan 02b section 5.2), and the full test suite.
+- [x] 1.2 `src/aitu_omr/`: the run-time modules moved from `src/aitu_research/omr/` (and `quick_staff_space` from `scans/systems.py`); the research
+  names point to the same module objects; no research import, no read of `data/` or `dataset/`; `trill_templates.npz` inside.
+- [x] 1.3 The list of every name the package uses from `aitu_app_sheet` and from `aitu_notation.sheet`.
+- [x] 1.4 The checks of 1.1 again: identical.
+- [x] 1.5 One entry point (`read_pdf`, `read_image`); its readings against the measured path on the 48 dev, 32 test and 33 held-out passages and the 136
+  real pages; the staff size (per page or per upload) and the beam ink measured and chosen; `reader.py` replaced.
+- [x] 1.6 `aitu_omr/models.json` (SHA-256 and size of the three networks) and its check when the networks load; the device choice.
+- [x] 1.7 The time per page on the CPU; the CPU readings against the GPU readings (how many notes differ).
+- [x] 1.8 20 to 30 made-up pages (`omr/synth/make.py`) covering plan 02 section 6.4, with their readings (F1 frames text and `notes.pmn`), made on the
+  CPU: the golden files.
+- [x] 1.9 The candidate of Mazurkas p. 143 bar 113: does the reading hold G#4 and the app draw Ab4? (Yes, by the user's spelling rule: not a
+  drawing fault, not added.)
+- [x] 1.10 The full test suite; the package's `README.md`; report `07-implementation-phase-1.md`; commit.
+
+# [x] Phase 2: The port kit (research)
+
+- [x] 2.1 `02c-port/copy_code.py`: `--code`, the package into `aitu-backend/src/aitu_backend/omr/` with the imports rewritten and a `SOURCE` file,
+  the tests and the golden files into `aitu-backend/tests/omr/` (958 tests); `--models DIR`, the networks, checked by `models.json`.
+- [x] 2.2 `02c-port/copy-docs.sh` (`copy_docs.py`): the documents into `context/implementations/07-pdf-sheet-reader/` (renamed, links rewritten, a `README.md`, the line
+  in `context/implementations/README.md`).
+- [x] 2.3 `07-context.md`: the method, the numbers, the limits, the tests that go and the ones that stay, the names the package uses from the sheet
+  package, the drawing fixes with their research references.
+- [x] 2.4 Both scripts run once into a scratch copy of aimpromptu: the package imports there, its tests pass on the CPU (958 of 958, with the
+  draft of Phase 4's trill tags, `02c-port/phase-4-draft/`).
+- [x] 2.5 Report `07-implementation-phase-2.md`; commit; HAND OFF (plan section 8).
+
+# [x] Phase 3: Branch, study, dependencies, networks (aimpromptu)
+
+- [x] 3.1 Implementation 06 merged into master (`9f7388a`); `copy-docs.sh` run by the user; the branch `feat/07-pdf-sheet-reader` from master.
+- [x] 3.2 The study: New project and From source, the job system, how a piece is stored, the drawing code the fixes touch (report section 4).
+- [x] 3.3 `opencv-python-headless==5.0.0.93` and `pymupdf==1.28.2` in a new extra `omr` of `aitu-backend/pyproject.toml`, and `uv.lock`; the
+  image built with `--extra omr`: 3.53 GB before, 3.62 GB after (+90 MB).
+- [x] 3.4 The model folder `/mnt/ssd2/aimpromptu/home/omr` (`/home/app/omr` in the container, `AITU_OMR_MODELS` in `compose.yaml`); the networks
+  placed by `copy_code.py --models`; they load in the container (CPU).
+- [x] 3.5 Screenshots of the screens the plan changes (`gallery/phase-3/`, `http://192.168.0.112:8099/07/phase-3/`); the backend suite on the CPU;
+  report `07-implementation-phase-3.md`.
+
+# [ ] Phase 4: F1, the new marks (aimpromptu)
+
+- [ ] 4.1 The trill tags of plan 02b (`trs`, `tr#` and the other accidentals, `~>`, `Note.trill_end`, `Note.trill_acc`) in `sheet/sheet/f1.py`,
+  `common.py`, `data.py`, from the draft `phase-4-draft/f1-trills.patch`; the frames trill end chosen (context section 5.4).
+- [ ] 4.2 The mark of small print played in time, in the same files.
+- [ ] 4.3 `frames.check` accepts them; `tests/test_f1_trills.py` brought; every old sheet reads and draws the same (the golden files unchanged).
+- [ ] 4.4 `documentation/services/backend/sheet-f1.md`; the backend suite; report `07-implementation-phase-4.md`.
+
+# [ ] Phase 5: The drawing fixes (aimpromptu)
+
+- [ ] 5.1 The study: for fixes 7 and 8, whether the proposal for audio pieces needs them too.
+- [ ] 5.2 Fixes 1 to 10 of plan section 4.3, with their tests.
+- [ ] 5.3 Every changed golden file named with its reason.
+- [ ] 5.4 The gallery of library songs before and after, each drawing checked zoomed in, at `http://192.168.0.112:8099/07/`.
+- [ ] 5.5 `sheet-drawing.md`; the backend suite; report `07-implementation-phase-5.md`; **the user looks at the gallery**.
+
+# [ ] Phase 6: The reader in the backend (aimpromptu)
+
+- [ ] 6.1 The package copied by `copy_code.py --code`; the `SOURCE` file.
+- [ ] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU).
+- [ ] 6.3 The tests and the golden files on the CPU; the readings of the made-up pages equal to the research's.
+- [ ] 6.4 The time per page on the GPU and on the CPU in the container; the GPU memory next to the transcription model.
+- [ ] 6.5 The backend suite; report `07-implementation-phase-6.md`.
+
+# [ ] Phase 7: The PDF piece in the backend (aimpromptu)
+
+- [ ] 7.1 The study: how a piece with no audio can exist (takes on a MIDI piano, the video reader).
+- [ ] 7.2 The upload route; the page count and the small pictures of the pages.
+- [ ] 7.3 The job: the chosen pages read, the progress, `notes.pmn` (negra = 500 ms) and `sheet.f1` written.
+- [ ] 7.4 Tests with small made-up PDFs, from upload to `sheet.f1`; the backend suite; report `07-implementation-phase-7.md`.
+
+# [ ] Phase 8: The screen (aimpromptu)
+
+- [ ] 8.1 **PDF** in New project, From source; the upload; the page choice; the progress; the piece opens in the Sheet tab.
+- [ ] 8.2 The checks of the minimal UI guidelines; `npx tsc -b`; `npm run check:pdf-import` with a made-up PDF.
+- [ ] 8.3 Report `07-implementation-phase-8.md`.
+
+# [ ] Phase 9: The real test (aimpromptu)
+
+- [ ] 9.1 The user imports two or three PDFs of their own (HUMAN INTERVENTION).
+- [ ] 9.2 A gallery: the print beside what the app draws, each checked zoomed in; the errors found sent to the research (plan section 4.5).
+- [ ] 9.3 Report `07-implementation-phase-9.md`; **the user looks at the pieces**.
+
+# [ ] Phase 10: Documentation and closing (aimpromptu)
+
+- [ ] 10.1 `documentation/services/backend/pdf-reader.md`; a page in `context/backend/`; the pages the work made stale; `07-context.md` updated.
+- [ ] 10.2 `check-links.py`, `check-names.py`; the backend suite; the temporary copies deleted at the user's word.
+- [ ] 10.3 The closing report; the merge into master at the user's ok; the message that resumes implementation 06 (plan section 8).
+
+# [ ] Phase 11: The research follows the app (research)
+
+- [ ] 11.1 `src/aitu_app_sheet/` copied again from the merged commit (`copy_app_sheet.py --commit <sha> --force`); its tests and the parity script.
+- [ ] 11.2 The drawing patches of the research that the app now holds removed.
+- [ ] 11.3 Every check of plan 02b section 5.2: the same numbers, or each difference explained.
+- [ ] 11.4 The loop of plan section 4.5 written in the research `README.md`; report `02c-implementation-phase-11.md`; commit.

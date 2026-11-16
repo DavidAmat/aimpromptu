@@ -55,13 +55,14 @@ WORKDIR /work/aimpromptu/aitu-backend
 
 RUN UV_PYTHON_DOWNLOADS=automatic uv python install 3.12
 
-# Every engine and the dev tools (pytest, black, flake8, mypy). Only the two files that decide the
-# environment are needed here, so a code change never rebuilds this layer.
+# Every engine, the PDF sheet reader (implementation 07) and the dev tools (pytest, black, flake8,
+# mypy). Only the two files that decide the environment are needed here, so a code change never
+# rebuilds this layer.
 RUN --mount=type=cache,target=/home/app/.cache/uv,uid=${UID},gid=${GID} \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     uv sync --no-install-project \
-        --extra transcription --extra transkun --extra muscriptor --group dev
+        --extra transcription --extra transkun --extra muscriptor --extra omr --group dev
 
 # The package itself comes from the mounted `src/` (pytest's `pythonpath` does the same for tests).
 ENV PYTHONPATH=/work/aimpromptu/aitu-backend/src \

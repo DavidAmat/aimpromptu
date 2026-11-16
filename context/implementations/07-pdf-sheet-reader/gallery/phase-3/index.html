@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Phase 3 screens</title>
+<style>
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #666; --line: #ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #eee; --muted: #aaa; --line: #333; } }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1480px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  img { width: 100%; height: auto; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Implementation 07, Phase 3: the screens the plan changes, as they are today</h1>
+  <p>Taken on 2026-11-16 from the running app (master user, headless Chromium, 1440 x 900). Nothing was changed.</p>
+  <section>
+    <h2>1. New project menu</h2>
+    <p>"From source" says "An audio, a video or a YouTube link". Phase 8 adds the PDF to From source.</p>
+    <img src="02-new-project-menu.png" alt="The New project menu">
+  </section>
+  <section>
+    <h2>2. From source</h2>
+    <p>The drop zone takes an audio or video file; the YouTube field has Audio and Video. Phase 8 adds PDF here, then the page choice and the progress.</p>
+    <img src="01-from-source.png" alt="The From source screen">
+  </section>
+  <section>
+    <h2>3. The Sheet tab (7 Years, read only)</h2>
+    <p>The drawing that the ten drawing fixes of Phase 5 change for every piece. A PDF piece opens here (Phases 7 and 8).</p>
+    <img src="03-sheet-tab.png" alt="The Sheet tab of 7 Years">
+  </section>
+</main>
+</body>
+</html>
