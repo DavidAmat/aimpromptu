@@ -13,7 +13,7 @@ cancelled, `[ ]` not started.
   merged; a research commit first (`47320b9`).
 - [x] The staff size and the beam ink (Phase 1, by the agent, 2026-11-16): one staff size for the whole PDF (`pages.pdf_space`, the measures' size per
   book; gives exactly the measured readings); the beam ink and the line images make no difference (169 of 169 pages). Report section 4.4.
-- [ ] The library songs after the drawing fixes (Phase 5): the user looks at the gallery.
+- [ ] The library songs after the drawing fixes (Phase 5): the user looks at the gallery (`http://192.168.0.112:8099/07/phase-5/`).
 - [ ] The reader on the CPU while the GPU is busy (Phase 6), if the CPU time is too long.
 - [ ] A piece with no audio (Phase 7), if the code cannot settle it.
 - [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
@@ -70,19 +70,26 @@ cancelled, `[ ]` not started.
 - [x] 4.4 `documentation/services/backend/sheet-f1.md`; the backend suite (1 422 passed, 1 skipped); the reader in a scratch copy (956 of 958:
   the 2 small-print golden pages gain `small`, nothing else); report `07-implementation-phase-4.md`.
 
-# [ ] Phase 5: The drawing fixes (aimpromptu)
+# [p] Phase 5: The drawing fixes (aimpromptu)
 
-- [ ] 5.1 The study: for fixes 7 and 8, whether the proposal for audio pieces needs them too.
-- [ ] 5.2 Fixes 1 to 10 of plan section 4.3, with their tests.
-- [ ] 5.3 Every changed golden file named with its reason.
-- [ ] 5.4 The gallery of library songs before and after, each drawing checked zoomed in, at `http://192.168.0.112:8099/07/`.
-- [ ] 5.5 `sheet-drawing.md`; the backend suite; report `07-implementation-phase-5.md`; **the user looks at the gallery**.
+- [x] 5.1 The study: for fixes 7 and 8, whether the proposal for audio pieces needs them too (no: an audio piece has
+  measured onsets and no tuplets; they stay in the reader). Report section 2.
+- [x] 5.2 Fixes 1 to 10 of plan section 4.3, with their tests (`tests/test_sheet_drawing_fixes.py`, 26; 22 fail on
+  the code before); the drawing equals the research's patches on 41 sheets; the spelling equals the reader's.
+- [x] 5.3 Every changed golden file named with its reason: 8 bars drawings of `test_sheet_core_golden.py` (fixes 1,
+  2); 3 tests of `test_sheet_frames.py` that wrote the old spelling rule. Report section 7.
+- [x] 5.4 The gallery of library songs before and after, each drawing checked zoomed in, at
+  `http://192.168.0.112:8099/07/phase-5/` (60 places of 17 songs, 16 made-up sheets, 7 golden drawings).
+- [p] 5.5 `sheet-drawing.md` (section 5b), `sheet-f1.md`; the backend suite (1 448 passed, 1 skipped); report
+  `07-implementation-phase-5.md`; **the user looks at the gallery** (open).
 
 # [ ] Phase 6: The reader in the backend (aimpromptu)
 
-- [ ] 6.0 (research, before the copy; Phase 4 report section 6) The app's sheet copied again into the research from the Phase 4 commit;
-  the package takes `Note` and F1 from `aitu_app_sheet` only; `trill_frames` sets `Note.trill_end` (two decimals); the golden files made
-  again (only golden-28 and golden-29, `reading.f1` and `frames.f1`, equal to `phase-4-golden/`); the research's checks; commit on main.
+- [ ] 6.0 (research, before the copy; Phase 4 report section 6, Phase 5 report section 9) The research's drawing patches taken out
+  of its app copy (`drawing_rules`; part of 11.2); the app's sheet copied again into the research from the **Phase 5** commit; the
+  package takes `Note` and F1 from `aitu_app_sheet` only; `trill_frames` sets `Note.trill_end` (two decimals); the golden files made
+  again (only golden-28 and golden-29 `reading.f1` and `frames.f1`, equal to `phase-4-golden/`, and golden-08, 12, 13, 14 `frames.f1`,
+  equal to `phase-5-golden/`); `test_natural_sign_is_drawn_and_kept_by_the_app` to the app's names; the research's checks; commit on main.
 - [ ] 6.1 The package copied by `copy_code.py --code`; the `SOURCE` file.
 - [ ] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU).
 - [ ] 6.3 The tests and the golden files on the CPU; the readings of the made-up pages equal to the research's.

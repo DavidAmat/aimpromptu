@@ -77,6 +77,8 @@ OWN_CLEF = {1: "G2", 2: "F4"}
 CLEFS = {"treble": "G2", "bass": "F4"}
 #: The ornaments written over the first onset of a run, the other onsets of the run inside them (``orn``).
 SPANS = ("trill", "mordent", "turn")
+#: The short trill of a printed sheet (implementation 07): the toolbox takes it as a trill.
+PRINTED_TRILLS = ("shorttrill",)
 #: The ornaments of one chord.
 MARKS = ("arpeggio", "fermata")
 OTTAVA_NAMES = {1: "8va", 2: "15ma", -1: "8vb", -2: "15mb"}
@@ -348,31 +350,41 @@ def set_ornament(sheet: Sheet, refs: list[str], kind: str) -> str:
         sheet, staff, [f for _, f in chords], "an ornament is played on onsets one after another"
     )
     head, inside = cols[0][1], [n for _, ns in cols[1:] for n in ns]
-    if kind in head[0].ornaments:
+    if kind in _spans_of(head[0]):
         unwrap_ornament(sheet, refs)
         return f"Print the {kind} as notes"
     unwrap_ornament(sheet, refs)
     for n in head:
         # One held note with the ornament over it: out of its beam group, which the hidden onsets would break.
-        n.ornaments = tuple(sorted({*(o for o in n.ornaments if o not in SPANS), kind}))
+        n.ornaments = tuple(sorted({*(o for o in n.ornaments if o not in _OFF), kind}))
         n.beam = None
     for n in inside:
         n.covered, n.beam, n.grace_rule = True, None, None
-        n.ornaments = tuple(o for o in n.ornaments if o not in SPANS)
+        n.ornaments = tuple(o for o in n.ornaments if o not in _OFF)
     what = {"trill": "a trill", "mordent": "a mordent", "turn": "a turn"}[kind]
     return f"Write {_count(len(cols), 'a note', 'notes')} as {what}"
 
 
+_OFF = SPANS + PRINTED_TRILLS
+
+
+def _spans_of(n: Note) -> set[str]:
+    """The ornaments of ``SPANS`` a note carries, a printed short trill named as a trill."""
+    return {"trill" if o in PRINTED_TRILLS else o for o in n.ornaments if o in _OFF}
+
+
 def unwrap_ornament(sheet: Sheet, refs: list[str]) -> int:
     """Take the trills, mordents and turns off the picked chords; the onsets played inside them are drawn again.
-    Returns how many chords had one."""
+    A trill of a printed sheet loses its accidental above the sign and its wavy line too (``Note.trill_acc``,
+    ``Note.trill_end``). Returns how many chords had one."""
     done = 0
     for (staff, frame), ns in chords_of(sheet, refs).items():
-        if not any(o in SPANS for n in ns for o in n.ornaments):
+        if not any(_spans_of(n) or n.trill_end is not None for n in ns):
             continue
         done += 1
         for n in ns:
-            n.ornaments = tuple(o for o in n.ornaments if o not in SPANS)
+            n.ornaments = tuple(o for o in n.ornaments if o not in _OFF)
+            n.trill_acc = n.trill_end = None
         later = sorted(
             (
                 n

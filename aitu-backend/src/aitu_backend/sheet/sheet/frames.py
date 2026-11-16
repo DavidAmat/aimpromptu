@@ -18,6 +18,7 @@ with the matrix.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from dataclasses import replace
 
 import numpy as np
 
@@ -26,10 +27,11 @@ from aitu_backend.pmn.dense import columns_of
 from aitu_backend.pmn.notes import HAND_LEFT, HAND_RIGHT, Notes
 from aitu_backend.sheet.sheet.data import FRAME_MS, Note, Sheet
 from aitu_backend.sheet.sheet.figures import FIGURES
-from aitu_backend.sheet.sheet.spelling import key_alter, sign, spell
+from aitu_backend.sheet.sheet.spelling import key_alter, name_notes, sign, spell
 
 __all__ = [
     "GROUP_MS",
+    "HOLLOW",
     "MAX_BEAM",
     "cells_of",
     "check",
@@ -38,10 +40,14 @@ __all__ = [
     "key_at",
     "matrix_cells",
     "printed_signs",
+    "rule_names",
+    "stem_figures",
+    "voices_of",
 ]
 
 GROUP_MS = 40.0  # D-04
 MAX_BEAM = 8  # plan section 3.11: a beam group never has more than 8 notes (elements)
+HOLLOW = 2  # the figures up to this one have a hollow head: redonda, blanca
 STAFF_OF = {HAND_RIGHT: 1, HAND_LEFT: 2}
 
 
@@ -154,7 +160,7 @@ def printed_signs(sheet: Sheet) -> dict[int, str]:
     2026-10-23, a courtesy sign): when a note of the armadura got a becuadro, the first time the same note (the same
     name and octave, in the same hand) comes back to its armadura name, it prints its sostenido or bemol again, if it
     is in the same beam group as the becuadro or is the next note of the hand. The sign is redundant on purpose: it
-    says that the becuadro no longer applies."""
+    says that the becuadro no longer applies. Rule 8, the reminder becuadro: :func:`_reminder_naturals`."""
     at = key_at(sheet)
     out: dict[int, str] = {}
     for staff in (1, 2):
@@ -185,7 +191,74 @@ def printed_signs(sheet: Sheet) -> dict[int, str]:
             for n in ns:
                 if out.get(id(n)) == "n":
                     becuadro[(n.step, n.octave)] = (n.beam, ci)
+    _reminder_naturals(sheet, at, out)
     return out
+
+
+def _reminder_naturals(sheet: Sheet, at, out: dict[int, str]) -> None:
+    """Rule 8 (the user, 2026-11-04, from a printed Chopin passage; implementation 07, Phase 5): the reminder
+    becuadro. The sheet prints a note's sign every time and nothing on a natural note, so a plain Mi right after a Mib
+    looks as if the bemol could still apply. When a note has an alteration that is not in the armadura, and the next
+    column of that hand holds the same note (same name and octave, alone or in a chord) with no alteration, that note
+    prints a becuadro. Only the next column counts: a note further ahead prints nothing."""
+    for staff in (1, 2):
+        cols: dict[int, list[Note]] = defaultdict(list)
+        for n in sheet.notes:
+            if n.staff == staff and not n.covered:
+                cols[n.frame].append(n)
+        altered: set[tuple[str, int]] = set()
+        for frame, notes in sorted(cols.items()):
+            for n in notes:
+                if n.alter == 0 and id(n) not in out and (n.step, n.octave) in altered:
+                    out[id(n)] = "n"
+            altered = {
+                (n.step, n.octave)
+                for n in notes
+                if n.alter and n.alter != key_alter(at(frame), n.step)
+            }
+
+
+def voices_of(notes: list[Note]) -> list[list[Note]]:
+    """The notes of one column of one hand, voice by voice, the highest voice first (the user's rule of 2026-11-06,
+    from a printed Chopin etude; implementation 07, Phase 5). The frames sheet needs no field for voices: the notes of
+    a column that do not share their figure and beam group are the voices of that column; notes on one beam group are
+    one voice, with a hollow head among them (:func:`stem_figures`)."""
+    parts: dict[tuple, list[Note]] = {}
+    for n in notes:
+        parts.setdefault((n.beam, n.figure or 4) if n.beam is None else (n.beam, 0), []).append(n)
+    return sorted(parts.values(), key=lambda p: -max(n.midi for n in p))
+
+
+def stem_figures(notes: list[Note]) -> dict[tuple[int, int], int]:
+    """The figure of the stem of every chord where a hollow head (a blanca or a redonda) stands beside black heads or
+    on a beam group, by (hand, column): that of its black heads, else what most black heads of its beam group have,
+    else a corchea (the user, 2026-11-06, from a printed Chopin mazurka: a hollow head keeps its shape, it tells the
+    pianist to hold that note longer; implementation 07, Phase 5)."""
+    cols: dict[tuple[int, int], list[Note]] = defaultdict(list)
+    group: dict[int, Counter] = defaultdict(Counter)
+    for n in notes:
+        if not n.grace and not n.covered and n.figure is not None:
+            cols[(n.staff, n.frame)].append(n)
+            if n.beam is not None and n.figure > HOLLOW:
+                group[n.beam][n.figure] += 1
+    out = {}
+    for k, ns in cols.items():
+        black = [n.figure for n in ns if n.figure > HOLLOW]
+        beam = next((n.beam for n in ns if n.beam is not None), None)
+        if len(black) < len(ns) and (black or beam is not None):
+            out[k] = black[0] if black else (group[beam].most_common(1) or [(8, 0)])[0][0]
+    return out
+
+
+def rule_names(sheet: Sheet) -> dict[int, tuple[str, int, int]]:
+    """``id(note)`` -> the name the spelling rules give it (:func:`spelling.name_notes`), for every note with a column
+    that the user did not spell. The sheet is not changed."""
+    placed = [n for n in sheet.notes if n.frame is not None]
+    copies = [replace(n) for n in placed]
+    name_notes(copies, key_at(sheet))
+    return {
+        id(n): (c.step, c.alter, c.octave) for n, c in zip(placed, copies) if not n.spelled
+    }
 
 
 def check(sheet: Sheet) -> list[str]:
@@ -194,6 +267,7 @@ def check(sheet: Sheet) -> list[str]:
     if sheet.bars:
         problems.append("the new sheet has no compases (bars)")
     key = key_at(sheet)
+    names = rule_names(sheet)
     by_hand: dict[int, list[Note]] = defaultdict(list)
     for n in sheet.notes:
         where = f"f{n.frame}"
@@ -209,8 +283,8 @@ def check(sheet: Sheet) -> list[str]:
             problems.append(f"{where}: puntillo on {n.step}{n.octave}")
         if n.tuplet:
             problems.append(f"{where}: tuplet on {n.step}{n.octave}")
-        if not n.spelled and (n.step, n.alter, n.octave) != spell(n.midi, key(n.frame)):
-            step, alter, octave = spell(n.midi, key(n.frame))
+        if not n.spelled and (n.step, n.alter, n.octave) != names.get(id(n)):
+            step, alter, octave = names[id(n)]
             problems.append(
                 f"{where}: {n.step}{n.alter:+d}{n.octave} is written {step}{alter:+d}{octave} "
                 f"in the armadura {key(n.frame)}"
@@ -255,7 +329,12 @@ def _clef_at(sheet: Sheet, staff: int, frame: int) -> str:
 
 
 def _check_hand(staff: int, notes: list[Note]) -> list[str]:
-    """Beam groups, grace notes and ornament onsets of one hand."""
+    """Beam groups, grace notes and ornament onsets of one hand.
+
+    A column may hold two voices (:func:`voices_of`, implementation 07, Phase 5): notes with another figure and no
+    beam group, or on another beam group, are a voice of their own, so only the black heads of one beam group must
+    share their figure. A hollow head may stand on a beam group (:func:`stem_figures`), and the notes of another voice
+    may stand between the notes of a beam group that shares a column with it."""
     problems = []
     cols: dict[int, list[Note]] = defaultdict(list)
     for n in notes:
@@ -263,9 +342,12 @@ def _check_hand(staff: int, notes: list[Note]) -> list[str]:
     frames = sorted(cols)
     hand = "R" if staff == 1 else "L"
     for f in frames:
-        figs = {n.figure for n in cols[f] if not n.grace and not n.covered}
-        if len(figs) > 1:
-            problems.append(f"f{f} {hand}: one chord, several figures {sorted(figs)}")
+        for voice in voices_of([n for n in cols[f] if not n.grace and not n.covered]):
+            figs = {n.figure for n in voice if n.figure is None or n.figure > HOLLOW}
+            if len(figs) > 1:
+                problems.append(
+                    f"f{f} {hand}: one chord, several figures {sorted(figs, key=lambda x: x or 0)}"
+                )
     # beams: consecutive columns of this hand, no column of the hand inside left out
     members: dict[int, list[int]] = defaultdict(list)
     for i, f in enumerate(frames):
@@ -280,11 +362,15 @@ def _check_hand(staff: int, notes: list[Note]) -> list[str]:
             )
         inside = range(idx[0], idx[-1] + 1)
         gaps = [i for i in inside if i not in idx and any(not n.grace for n in cols[frames[i]])]
-        if gaps:
+        # another voice stands on a column of this group: what stands between its stems is that voice
+        voices = any(
+            n.beam != b and not n.grace and not n.covered for i in idx for n in cols[frames[i]]
+        )
+        if gaps and not voices:
             problems.append(f"f{frames[idx[0]]} {hand}: beam group broken by f{frames[gaps[0]]}")
         for i in idx:
             for n in cols[frames[i]]:
-                if n.beam == b and (n.figure or 0) < 8:
+                if n.beam == b and (n.figure or 0) < 8 and not 0 < (n.figure or 0) <= HOLLOW:
                     problems.append(f"f{frames[i]} {hand}: a {n.figure} in a beam group")
                 if n.beam == b and n.grace:
                     problems.append(f"f{frames[i]} {hand}: a grace note in a beam group")

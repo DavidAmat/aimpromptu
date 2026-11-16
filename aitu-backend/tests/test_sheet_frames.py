@@ -273,22 +273,35 @@ def test_the_spelling_rules_give_one_name_for_every_armadura_and_key() -> None:
 
 
 def test_the_users_spelling_examples() -> None:
-    # rule 4 in Mi mayor (4 sostenidos): the key Fa is Mi#, the key Do is Si#; Sol keeps a becuadro (no Fa##)
-    assert spell(65, 4) == ("E", 1, 4) and spell(60, 4) == ("B", 1, 3)
-    assert spell(67, 4) == ("G", 0, 4) and sign("G", 0, 4) == "n"
+    # rule 5 in Mi mayor (4 sostenidos): a white key is natural, with a becuadro: the key Fa is Fa, not Mi#; the key
+    # Do is Do, not Si# (the user, 2026-11-04; implementation 07, Phase 5)
+    assert spell(65, 4) == ("F", 0, 4) and sign("F", 0, 4) == "n"
+    assert spell(60, 4) == ("C", 0, 4) and spell(67, 4) == ("G", 0, 4) and sign("G", 0, 4) == "n"
     # rule 3: no double sostenido (La## in Mi mayor is Si)
     assert spell(71, 4) == ("B", 0, 4) and sign("B", 0, 4) is None
-    # rule 4 with bemoles: in Fa mayor the key Si is Dob; rule 5: the black keys follow the armadura
-    assert spell(71, -1) == ("C", -1, 5)
-    assert spell(70, 4) == ("A", 1, 4) and spell(61, -1) == ("D", -1, 4)
-    # Do mayor: Do#, Mib, Fa#, Sol#, Sib
+    # rule 5 with bemoles: in Fa mayor the key Si is Si, not Dob; with 4 bemoles the key Mi is Mi, not Fab
+    assert spell(71, -1) == ("B", 0, 4) and spell(64, -4) == ("E", 0, 4)
+    # rule 4: a name of the armadura stays (Dob with 6 bemoles prints no sign)
+    assert spell(59, -6) == ("C", -1, 4) and sign("C", -1, -6) is None
+    # rule 6: a black key takes the sign nearer the armadura (the user, 2026-11-09)
+    assert spell(70, 4) == ("A", 1, 4)  # La#, not Sib
+    assert spell(61, -1) == ("C", 1, 4)  # Do# is the 2nd sostenido, Reb the 3rd bemol
+    assert spell(66, -4) == (
+        "G",
+        -1,
+        4,
+    )  # Solb is the next bemol, Fa# the first sostenido: a tie, the family
+    assert spell(66, -3) == ("F", 1, 4)  # Solb is the 2nd bemol after Si Mi La
+    # rule 7, Do mayor: Do#, Mib, Fa#, Lab, Sib; Sol# when its column says so
     assert [spell(m, 0)[:2] for m in (61, 63, 66, 68, 70)] == [
         ("C", 1),
         ("E", -1),
         ("F", 1),
-        ("G", 1),
+        ("A", -1),
         ("B", -1),
     ]
+    assert spell(68, 0, sharp=True) == ("G", 1, 4)
+    assert check_rules() == []
 
 
 def test_the_armadura_changes_for_a_long_passage() -> None:
@@ -337,7 +350,7 @@ def test_the_frames_text_reads_back_with_every_tag() -> None:
 
     sheet = Sheet(
         notes=[
-            n(1, "E", 1, 5, 10, 8, grace="acc"),
+            n(1, "F", 0, 5, 10, 8, grace="acc"),
             n(1, "F", 1, 5, 12, 8, beam=1),
             n(1, "G", 1, 5, 18, 8, beam=1),
             n(2, "E", 0, 2, 12, 4),
@@ -385,13 +398,13 @@ def test_check_lists_what_breaks_the_rules() -> None:
 
     bad = Sheet(
         notes=[n(i, ("C", 0, 5), 8, beam=1) for i in range(9)]  # 9 notes in one beam group
-        + [n(20, ("F", 0, 5), 4, dots=1)]  # a puntillo; and Fa natural must be Mi# in Mi mayor
+        + [n(20, ("E", 1, 5), 4, dots=1)]  # a puntillo; and Mi# must be Fa natural in Mi mayor
         + [n(30, ("D", 0, 5), 8, grace="acc")]  # a grace note with nothing after it
         + [n(40, ("C", 0, 3), 4, staff=0)],  # no hand
         key=4,
     )
     problems = " | ".join(frames.check(bad))
-    for part in ("at most 8", "puntillo", "is written E+1", "no note after it", "no hand"):
+    for part in ("at most 8", "puntillo", "is written F+0", "no note after it", "no hand"):
         assert part in problems
 
 

@@ -23,14 +23,14 @@ The route then adds each note's end frame.
 
 ## 2. The modules
 
-Paths are under `aitu-backend/src/aitu_backend/sheet/engrave/`. The line counts are from the code of implementation 05.
+Paths are under `aitu-backend/src/aitu_backend/sheet/engrave/`. The line counts are from the code of implementation 07, Phase 5.
 
 | File | Lines | What it does for the new sheet |
 |---|---|---|
-| `frames.py` | 1,072 | The engine of the new sheet: the columns, the spacing, the line breaks, the drawing of each line, the frame marks, the lyrics, the render step (`render_frames`) and the pages (`render_pages`). Its docstring names the rules. |
-| `layout.py` | 2,649 | The drawing rules of the notes, from the bars engine: chords, stems, beams, accidentals, clefs, armaduras, grace notes, ottavas, the brace. `frames.py` calls about thirty of its functions (`L._draw_chord`, `L._draw_beam_group`, `L._draw_key`, ...). Its `STYLES` set the look; `set_style` runs when the module loads, with `"verovio"` as the default. |
+| `frames.py` | 1,174 | The engine of the new sheet: the columns, the spacing, the line breaks, the drawing of each line, the frame marks, the lyrics, the render step (`render_frames`) and the pages (`render_pages`). Its docstring names the rules. |
+| `layout.py` | 2,806 | The drawing rules of the notes, from the bars engine: chords, stems, beams, accidentals, clefs, armaduras, grace notes, ottavas, the brace. `frames.py` calls about thirty of its functions (`L._draw_chord`, `L._draw_beam_group`, `L._draw_key`, ...). Its `STYLES` set the look; `set_style` runs when the module loads, with `"verovio"` as the default. |
 | `vrv.py` | 1,196 | Verovio's drawing rules: beam places and slopes, stem lengths, the ledger lines, the rests, the dots, the accidentals. Used through `layout.py` while the style is `"verovio"` (`_vrv()`). |
-| `glyphs.py` | 277 | The music font as SVG paths: `box(name)` (the metrics of a glyph) and `path_d(name)` (its outline). The font is Leipzig (section 5). |
+| `glyphs.py` | 279 | The music font as SVG paths: `box(name)` (the metrics of a glyph) and `path_d(name)` (its outline). The font is Leipzig (section 5). |
 | `svg.py` | 172 | `to_svg`: the SVG text of an `Engraving`. |
 | `spacing.py` | 72 | `SpacingModel` and `load()`: the measured spacing (section 3). |
 | `lyric_text.py` | 69 | `text_width` and `wrap`: how wide the words of a lyrics block are and where they wrap (section 6). |
@@ -48,9 +48,12 @@ The files the page reads in `frames.py` are `FRAME_MS` (40 ms per frame) and `LY
 
 1. **Columns.** One column for each frame that holds a note. Both hands share the column: what sounds at one frame is
    on one vertical line. A grace note joins the next chord of its hand (one slot per column). A note covered by an
-   ornament is not drawn. A unison is merged into one head when `Options.merge_unisons` is on (the default).
+   ornament is not drawn. A unison is merged into one head when `Options.merge_unisons` is on (the default). A chord
+   of a hand is split into its voices (`_voices`) and a chord with a hollow head takes the figure of its stem
+   (`_hollow_stems`): section 5b.
 2. **Signs.** The printed accidentals come from `sheet/sheet/frames.py` `printed_signs` (the courtesy sign after a
-   becuadro included). `_head` gives each head its sign, and `layout.py` places the signs beside the heads.
+   becuadro and the reminder becuadro included). `_head` gives each head its sign, and `layout.py` places the signs
+   beside the heads; the signs of the voices of one column are placed together (`L._column_accidentals_vrv`).
 3. **Clef and armadura changes.** A clef change is drawn before the first column of its hand at or after the change.
    When grace notes sound before the change, the clef goes between them and their note. Changes where a hand plays
    nothing meet before its next chord: only the last one is drawn, and none when it gives back the clef in force. An
@@ -92,8 +95,9 @@ steps between -10 and 60 staff spaces) so that the line is `Options.width` wide.
 
 1. The **header**: the G and F clefs of both staves (`L._draw_key` for the armadura at the start).
 2. The **columns**: each chord (`L._draw_chord`), its grace notes (`L._draw_graces`), its stems (`L._draw_unbeamed_stem`
-   or the beam groups `L._draw_beam_group` and `L._draw_cross_beam` across the hands), its ornaments, its fingers
-   and the ottavas (`L._ottavas`). Ledger lines and the brace come from `L._vrv_ledgers` and `L._vrv_brace`.
+   or the beam groups `L._draw_beam_group` and `L._draw_cross_beam` across the hands), its ornaments, its fingers,
+   the wavy lines of trills (`_trill_waves`) and the ottavas (`L._ottavas`). Ledger lines and the brace come from
+   `L._vrv_ledgers` and `L._vrv_brace`.
 3. The **armadura and clef changes** inside the line, and `Options.key_line` (a thin double line before an
    armadura change, off by default).
 4. The **frame marks** (`_frame_marks`, section 7).
@@ -114,6 +118,28 @@ or `Options.system_gap` (5.0). The margin of the whole drawing is 3.0 staff spac
   and places it with one `<use>` per glyph.
 - A second style, `"op62"`, exists in `layout.py` (the Leland head, the Leipzig flat, slanting beams). It is not the
   default and nothing in the app selects it. Its engraved heads are off unless its style is chosen (`set_engraved`).
+
+## 5b. The rules of a printed sheet (implementation 07, Phase 5)
+
+The research on printed sheets (the PDF sheet reader, `context/implementations/07-pdf-sheet-reader/`) found what the
+drawing must do to show what a printed sheet holds. These rules apply to every piece. A piece made from audio has one
+figure per chord and none of the marks of a printed sheet, so for it only rules 1 to 4 change the drawing.
+
+| # | Rule | Code |
+|---|---|---|
+| 1 | Left of a note, from the note outwards: the head on the other side of the stem, the signs of the chord (and of the other voices of its column), the chord fingers, the arpeggio, then the grace notes, last one first, each with all its ink (flag and slash on its right, its own signs on its left) | `layout._room_of_note`, `_grace_positions`, `_grace_tail`; `_extents`; `_column_accidentals_vrv` (`Chord.column_room`) |
+| 2 | A clef change inside a beam group is one more box the beam clears: the beam moves away from the notes and the stems grow with it | `layout._clef_boxes`, `_draw_vrv_beam` |
+| 3 | The spelling of the whole sheet (chords by look, single black keys away from their neighbour's height) | `sheet/sheet/spelling.py` ([sheet-f1.md](sheet-f1.md) section 6) |
+| 4 | The reminder becuadro after an altered note | `sheet/sheet/frames.py` `_reminder_naturals` |
+| 5 | Two voices in one hand: the notes of a column with another figure and no beam group, or on another beam group, are a voice; the highest has its stems up, the others down; a second between voices puts the heads side by side | `frames._voices`, `sheet/sheet/frames.py` `voices_of`; `L._voice_shifts`, `L._column_accidentals_vrv` in `plan` |
+| 6 | A hollow head (blanca, redonda) in a chord of black heads or on a beam group keeps its shape on the stem of the chord, whose figure is that of its black heads (or of its beam group) | `frames._hollow_stems`, `sheet/sheet/frames.py` `stem_figures`; `layout._draw_chord` |
+| 9 | Trills: the short trill sign (`shorttrill`) where the letters "tr" would stand, the accidental above either sign (`Note.trill_acc`, 0.65 of its size), and the wavy line (`wiggleTrill`) from the letters, or from the head when there are none, to `Note.trill_end`, a column that may fall between two drawn columns (`_x_of`), on into the next lines. A line that goes on into the next line starts after its header, just above the ink under it. The lines are drawn before the frame numbers and the lyrics, which clear them | `layout._trill_marks` (called by `_ornaments`), `frames._trill_waves`, `_wiggles` |
+| 10 | Small print played in time (`Note.print_small`): the head at the size of a grace note (`GRACE_SCALE`), against its stem; its stem, flags and beams keep their size | `layout._draw_chord` |
+
+Rules 7 and 8 of the research (the times of grace notes and of tuplets of a printed sheet) are part of the reader's
+conversion to notes and frames (`aitu_backend.omr.app`): an audio piece has measured onsets and no tuplets.
+`tests/test_sheet_drawing_fixes.py` tests each rule on made-up sheets; the app's engine draws the reader's 30 made-up
+golden pages exactly as the research drew them with its patches (Phase 5 report).
 
 ## 6. The lyrics
 
@@ -184,7 +210,7 @@ titles, lyrics, `quarterMs`, `spaceMs`, `lineSpace`). `_answer` adds `segments`,
 
 | File | Made by |
 |---|---|
-| `leipzig.json` | `aitu_research.engrave.glyphs.export_bundle` (the research repository, not this one) |
+| `leipzig.json` | `aitu_research.engrave.glyphs.export_bundle` (the research repository, not this one); `ornamentShortTrill` and `wiggleTrill` added in implementation 07, Phase 5, from the research's table of trill glyphs (Leipzig, from Verovio's data) |
 | `spacing_model.json` | `aitu_research.engrave.spacing.fit`: the refit on 31,133 clean gaps (its `source` field says so) |
 | `lyric_fonts.json` | `aitu-frontend/scripts/measure-lyric-fonts.mjs`, measured in the browser with the app's own fonts |
 
@@ -196,6 +222,8 @@ The listing of the frozen files is in [`sheet/README.md`](../../../aitu-backend/
   signs, the grace notes and their clefs, the clef and armadura changes, the empty time, the line breaks (beam groups
   kept whole, the width filled), one segment drawn with the whole song's breaks, the beams across the hands, the
   frame marks and their numbers.
+- `aitu-backend/tests/test_sheet_drawing_fixes.py`: the rules of section 5b, each on made-up sheets (the cases of the
+  research's tests).
 - `aitu-backend/tests/test_sheet_toolbox.py`: the lyrics blocks (the format, the wrapping, the drawing, a piece over a
   line break) and the route of the sheet's settings.
 - `aitu-backend/scripts/draw_frames.py`: draws the parts of the app (or a layer) with the new engine, checks each note

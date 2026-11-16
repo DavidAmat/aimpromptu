@@ -149,19 +149,38 @@ negra up, the boundary between two figures is the middle point of their lengths.
 boundary is `SPLIT = 0.7` of the way from the shorter figure to the longer one. `nominal_ms(figure, quarter_ms)` is
 `quarter_ms * 4 / figure`; `figure_of_ms` gives the figure of a length.
 
-**Spelling** (`sheet/sheet/spelling.py`). One name for each note, given its key and the armadura in force. The rules
-(the user's, plan section 3.4):
+**Spelling** (`sheet/sheet/spelling.py`). The sheet is for a pianist, so a name follows the key of the piano and not
+the harmony. The rules are the user's (implementation 03, plan section 3.4; rules 4 to 7 and the whole-sheet rules
+since implementation 07, Phase 5, from the user's rules of 2026-11-04 and 2026-11-09 in the research on printed
+sheets). **A single note**, from its key and the armadura in force (`spell(midi, key, sharp=False)`):
 
 1. A note outside the armadura prints its sign every time it appears.
 2. A becuadro only cancels a note of the armadura.
 3. No double sharps or double flats.
-4. A white key is written natural, except where its natural name is in the armadura and would need a becuadro. Then
-   its other name with one sign is used, when there is one.
-5. A black key outside the armadura takes a sostenido in an armadura with sostenidos, a bemol in one with bemoles.
+4. A note of the armadura keeps its name and prints no sign (also Dob with 6 bemoles, Mi# with 6 sostenidos).
+5. A white key is a natural note, with a becuadro when the armadura alters that name: never Dob, Fab, Mi# or Si# as a
+   printed sign (Mi mayor: the key Fa is Fa with a becuadro, not Mi#).
+6. A black key outside the armadura takes the sign nearer the armadura (`sign_distance`: a sostenido counts its place
+   in the order of sostenidos after those of the armadura, a bemol its place in the order of bemoles; a tie, the
+   family of the armadura). With Si bemol, Do# (2nd) and not Reb (3rd).
+7. With no armadura, a black key takes the name that ranks higher in the order of sostenidos or bemoles: Do#, Mib,
+   Fa#, Sib. Sol# and Lab tie: Lab, unless the column says Sol# (`sharp_columns`: a chord like Mi Sol# Si in both
+   hands, and no bemol before).
 
-`spell(midi, key)` gives the name; `sign(step, alter, key)` the printed sign or `None`; `printed_signs(sheet)` what the
-engine prints (rule 7 of plan section 3.4: after a becuadro, the first return of the note prints its sign again when it
-is in the same beam group or the next note). `check_rules()` proves the rules on all 15 armaduras.
+**The whole sheet** (`name_notes(notes, key_of)`, run by `proposal.frames.respell`, so by every proposal, every AI run
+and every stored sheet laid again): the single names (with the columns of Sol#); then each chord of one hand and
+column takes the names that look lightest (`spell_chord`, the points of `chord_cost`: signs, a crowded second with a
+sign, two heads on one line, a sostenido with a bemol, the height; Do Re# with 4 sostenidos is Si# Re#); then a single
+black key leaves the height of a neighbour that is another key (`apart_heights`: Si La# Si, not Si Sib Si). A note the
+user spelled (`Note.spelled`, `sp`) keeps its name and its chord names around it. The reader of PDF sheets names its
+notes by the same rules.
+
+`sign(step, alter, key)` gives the printed sign or `None`; `printed_signs(sheet)` what the engine prints: rule 7 of
+plan section 3.4 (after a becuadro, the first return of the note prints its sign again when it is in the same beam
+group or the next note) and the reminder becuadro (07, Phase 5: after a note with an alteration outside the armadura,
+the same note in the next column of the hand with no alteration prints a becuadro). `check_rules()` proves the
+single-note rules on all 15 armaduras; `frames.rule_names(sheet)` gives the names the rules give a sheet, which
+`frames.check` compares with every note the user did not spell.
 
 ## 7. Laying the sheet again: the part-level build
 
@@ -205,6 +224,9 @@ figure) is `build.reading_of`, which reads `sheet.json` through `pipeline.load_r
 - `tests/test_sheet_core_golden.py`: the bars path of the research (the golden files are frozen).
 - `tests/test_sheet_f1_marks.py`: the tags of a printed sheet (trills and small print) in both views, and what
   `frames.check` asks of them (an accidental needs a trill sign; a wavy line ends after its note).
+- `tests/test_sheet_drawing_fixes.py`: the drawing fixes of implementation 07 (the spelling of the whole sheet, the
+  reminder becuadro, two voices and hollow heads in `frames.check` and the engine; see [sheet-drawing.md](sheet-drawing.md)
+  section 5b).
 
 ## Where to look deeper
 

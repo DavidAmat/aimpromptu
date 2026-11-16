@@ -348,3 +348,23 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
   commit.
 - For Phase 5: the toolbox's trill toggle knows only `trill` and leaves `trill_acc` and `trill_end` on a note whose trill it takes off.
   For Phase 7: the AI prompts would show `~>` and `small` of a PDF piece, and an AI run does not keep them (report section 7).
+
+**Phase 5 (2026-11-16, [`07-implementation-phase-5.md`](07-implementation-phase-5.md)).**
+
+- Fixes 7 and 8 stay in the reader: the proposal for audio pieces does not need them (an audio piece has measured
+  onsets and no tuplets). The table of section 4.3 is otherwise done as written; the tests are
+  `tests/test_sheet_drawing_fixes.py` (26), written against the app's engine on made-up sheets.
+- Fix 3 made the user's spelling rules the app's own (`spelling.name_notes`, run by `respell`; `frames.check` compares
+  with `frames.rule_names`). Every stored piece gets it when it is drawn (`build.reapply`), with no migration: 99 of
+  23 278 notes of the library songs renamed.
+- The app's engine draws exactly what the research's patches drew (41 sheets, every primitive). Two choices of its
+  own: a wavy line that goes on into the next line sits above that line's ink, and the wavy lines are drawn before
+  the frame numbers and the lyrics.
+- The bars engine shares the changed functions: 8 of its 120 golden drawings changed (fixes 1 and 2).
+- The toolbox takes a printed short trill as a trill and clears `trill_acc` and `trill_end` with it.
+- **Task 6.0 changes**: the research copies the app's sheet from the Phase 5 commit, not the Phase 4 one, and takes
+  its drawing patches out of its app copy first (they would draw the fixes twice): part of 11.2 moves to 6.0. The
+  golden files that change: 4 `frames.f1` (only `sp` tags; [`phase-5-golden/`](phase-5-golden/)) and the 4 files of
+  `phase-4-golden/`; one reader test (`test_natural_sign_is_drawn_and_kept_by_the_app`).
+- For Phase 7: `build.reapply` writes the rule's figures and drops `trill_end`, `trill_acc`, `print_small`, two voices
+  and hollow heads; a PDF piece must not be laid again that way (report section 10).

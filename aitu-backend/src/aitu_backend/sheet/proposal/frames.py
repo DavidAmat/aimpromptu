@@ -45,7 +45,7 @@ from aitu_backend.sheet.sheet import frames as frames_mod
 from aitu_backend.sheet.sheet.data import Note, Sheet
 from aitu_backend.sheet.sheet.figures import FIGURES, SPLIT, figure_of_ms, steps
 from aitu_backend.sheet.sheet.pitch import STEPS
-from aitu_backend.sheet.sheet.spelling import sign, spell, spell_pc
+from aitu_backend.sheet.sheet.spelling import name_notes, sign, spell_pc
 
 __all__ = [
     "FramesProposal",
@@ -457,11 +457,9 @@ def choose_keys(sheet: Sheet) -> tuple[int, list[tuple[int, int]], dict]:
 
 
 def respell(sheet: Sheet) -> None:
-    """Every note by the spelling rules, in the armadura in force at its column, but a note the user spelled."""
-    at = frames_mod.key_at(sheet)
-    for n in sheet.notes:
-        if not n.spelled:
-            n.step, n.alter, n.octave = spell(n.midi, at(n.frame))
+    """Every note by the spelling rules (single notes, chords, the heights of single black keys:
+    :func:`spelling.name_notes`), in the armadura in force at its column, but a note the user spelled."""
+    name_notes(sheet.notes, frames_mod.key_at(sheet))
 
 
 # ------------------------------------------------------------------ clefs and 8va

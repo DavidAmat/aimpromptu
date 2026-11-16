@@ -1,6 +1,7 @@
 # 07-pdf-sheet-reader
 
-**State: in progress. Phase 3 done (2026-11-16); Phase 4 next.** The user uploads the
+**State: in progress. Phase 5 done (2026-11-16), waiting for the user's look at its gallery; Phase 6 next, after
+the research's task 6.0.** The user uploads the
 PDF of one piano piece, chooses its pages, and the piece opens in the Sheet tab: the backend reads the pages with the PDF sheet reader built by
 the research (plans 02 and 02b of `poc-aitu-research`), which finds the notes, their onsets, figures and hands. The same work brings ten fixes of
 the drawing that the research found, for every piece, and two new marks of F1 (trills, small print played in time). One implementation, so its
@@ -19,4 +20,9 @@ drawing. Phases 1 and 2 ran in the research (commit `c5044bc`); Phases 3 to 10 r
 | [`07-implementation-phase-2.md`](07-implementation-phase-2.md) | Phase 2 (research): the port kit, and its test on a scratch copy |
 | [`07-implementation-phase-3.md`](07-implementation-phase-3.md) | Phase 3: the branch, the study for the later phases, the extra `omr`, the image, the model folder `/home/app/omr` |
 | [`gallery/phase-3/`](gallery/phase-3/index.html) | The screens the plan changes, as they are (served at `http://192.168.0.112:8099/07/phase-3/`) |
+| [`07-implementation-phase-4.md`](07-implementation-phase-4.md) | Phase 4: F1, the new marks (trill tags, small print in time) |
+| [`phase-4-golden/`](phase-4-golden/) | The 4 golden texts of the reader that gain `small` (for the research's task 6.0) |
+| [`07-implementation-phase-5.md`](07-implementation-phase-5.md) | Phase 5: the drawing fixes, for every piece (the engine, the spelling, `frames.check`, the toolbox) |
+| [`phase-5-golden/`](phase-5-golden/) | The 4 golden frames texts of the reader whose `sp` tags change (for the research's task 6.0) |
+| [`gallery/phase-5/`](gallery/phase-5/index.html) | The drawing fixes before and after: library songs, made-up sheets, golden drawings (served at `http://192.168.0.112:8099/07/phase-5/`) |
 | [`phase-4-draft/`](phase-4-draft/README.md) | A draft of Phase 4's trill tags (a patch on `aitu_backend/sheet/sheet/`), tested on a scratch copy in Phase 2 |
