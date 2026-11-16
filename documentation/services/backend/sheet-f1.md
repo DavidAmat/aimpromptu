@@ -59,6 +59,14 @@ f13      L: C2:2 8va
   (finger); `fix` (the figure was set by the user); `asgrace` and `nograce` (the grace note switch the user set);
   `sp` (the spelling was set by the user); `orn` (played inside the ornament of the note before it: kept for the
   matrix, not drawn).
+- **Tags of a printed sheet** (implementation 07, Phase 4; written by the PDF reader, `aitu_backend/omr`): `trs` (the
+  short trill, the sign with no vertical stroke); `tr#`, `trb`, `trn`, `tr##`, `trbb` and the same after `trs` (the
+  accidental printed above the trill sign, `Note.trill_acc`); `~>f<column>` (where the trill's wavy line ends,
+  `Note.trill_end`: a column with at most two decimals, `~>f63` or `~>f61.53`, so that the line ends between the same
+  two onsets as in the print however close their columns are; a line with no sign is allowed); `small` (a note of
+  small print played in time, `Note.print_small`: not a decoration note, its head is drawn small). The bars view of
+  the reader writes the end of a line as a position, `~>2+5/6` in the note's bar or `~>250:1+1/2` in a later bar.
+  Notes of one hand and column with another trill end or size are written as two chords.
 - **Title and lyrics lines** (frames view only, after the clefs line): `title "..."`, `artist "..."`, and
   `lyric f356 f373 "Me ve" size=1.6 lift=0.5`. A block moved by hand has `at=f412 dx=... dy=... width=...` and its font
   look. The words are a JSON string.
@@ -94,7 +102,8 @@ every later change of the notes or the hands. Only a new transcription (new note
 
 - **`Note`**: `time` (`None` in a frames sheet), `staff` (1 right hand, 2 left hand), `step`, `alter`, `octave` (the
   sounding octave), `figure`, `dots`, `tuplet`, `beam`, `grace` (`acc` or `unacc`), `gslot`, `ornaments`, `ottava`,
-  `frame` (the 40 ms column), and the marks `fixed`, `grace_rule`, `spelled`, `finger`. `on_ms` and `len_ms` are measured
+  `frame` (the 40 ms column), the marks `fixed`, `grace_rule`, `spelled`, `finger`, and the marks of a printed sheet
+  `trill_end`, `trill_acc`, `print_small` (section 2). `on_ms` and `len_ms` are measured
   from the notes and are not written in the text. `covered` is the `orn` tag. `midi` is the sounding pitch.
 - **`Sheet`**: `notes`, `clefs` (the first clef of each staff), `clef_changes` (`(frame, staff, clef)`), `key` and
   `key_changes` (`(frame, key)`), `quarter_ms`, `titles`, `lyrics` (`Lyric` pieces), `space_ms`, `line_space`. `bars` is
@@ -194,6 +203,8 @@ figure) is `build.reading_of`, which reads `sheet.json` through `pipeline.load_r
 - `tests/test_sheet_lengths.py`: the sheet through a change of a part's length (core README section 16).
 - `tests/test_sheet_legacy.py`: the old marks (core README section 17).
 - `tests/test_sheet_core_golden.py`: the bars path of the research (the golden files are frozen).
+- `tests/test_sheet_f1_marks.py`: the tags of a printed sheet (trills and small print) in both views, and what
+  `frames.check` asks of them (an accidental needs a trill sign; a wavy line ends after its note).
 
 ## Where to look deeper
 

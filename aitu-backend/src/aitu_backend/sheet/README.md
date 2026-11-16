@@ -239,12 +239,17 @@ F1 frames sheet:  F1 frames frameMs=40 quarterMs=500
 - **F1 additions** (both views; the bars output is unchanged): the header field `quarterMs=` of the frames view, and
   the tag `orn` (an onset played inside the ornament of the note before it: kept for the matrix, not drawn). Phase 7
   adds the user's marks (section 14): `fg3` (finger), `fix` (a figure set by hand), `asgrace` / `nograce` (the grace
-  note switch); they are never in an LLM prompt.
+  note switch); they are never in an LLM prompt. Implementation 07, Phase 4 adds the tags of a printed sheet, written
+  by the PDF reader (`aitu_backend/omr`): `trs` (short trill), `tr#` / `trs#` and the other accidentals above the sign
+  (`Note.trill_acc`), `~>` the end of the wavy line (`Note.trill_end`; frames view: a column with at most two
+  decimals) and `small` (small print played in time, `Note.print_small`); detail in
+  `documentation/services/backend/sheet-f1.md`, section 2.
 - **Data additions**: `Note.covered` (`orn`), `Note.on_ms` and `Note.len_ms` (measured, not written in F1),
-  `Sheet.quarter_ms`.
+  `Sheet.quarter_ms`; `Note.trill_end`, `Note.trill_acc`, `Note.print_small` (07, Phase 4).
 - `frames.check(sheet)` lists what breaks the product rules (no compases, a hand and a plain figure on every note,
   the spelling rule, one figure per chord, beam groups of 2 to 8 consecutive notes, grace notes followed by a note,
-  no 15ma in the bass clef; an 8vb is allowed since Phase 7, an 8va in the bass clef since 04-7). The LLM step of
+  no 15ma in the bass clef; an 8vb is allowed since Phase 7, an 8va in the bass clef since 04-7; an accidental above
+  a trill needs a trill sign and a wavy line ends after its note, since 07 Phase 4). The LLM step of
   Phase 4 uses it as its checker, with its own stricter rules (`llm.frames._structure`: no 15ma in the bass clef,
   and no note written four ledger lines or more above the bass staff, under 8va too).
 - Commands: `scripts/write_sheet.py` (the sheet of parts, checked), `scripts/sheet_gallery.py` (the Phase 2

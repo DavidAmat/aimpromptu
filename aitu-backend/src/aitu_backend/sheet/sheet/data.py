@@ -107,6 +107,17 @@ class Note:
     spelled: bool = (
         False  # the spelling (letter and alteration) was set by the user (``sp``): the spelling rule keeps it
     )
+    # Trills (research plan 02b, phase 5d; implementation 07, Phase 4): where the wavy line of the trill ends
+    # (quarters from the start in a bars sheet; in a frames sheet a column, which may have decimals: the line ends
+    # between the same two onsets as in the print, however close the columns are, the user's rule of 2026-11-15;
+    # None: no line), and the accidental printed above the sign, the accidental of the trill's upper note (1 sharp,
+    # -1 flat, 0 natural, 2, -2; None: none printed).
+    trill_end: Any = None
+    trill_acc: int | None = None
+    # Small print played in time (implementation 07, Phase 4; F1 ``small``): a note of the print in small heads that
+    # is not a decoration note (Chopin's fioriture: a run in the time of the bar). Its head is drawn at the size of a
+    # decoration note; it plays as any other note.
+    print_small: bool = False
 
     @property
     def midi(self) -> int:
@@ -317,7 +328,10 @@ def to_frames_sheet(sheet: Sheet, *, tempo: float, offset: int = 0) -> Sheet:
 
     notes = [
         replace(
-            n, time=None, frame=max(0, n.frame - offset) if n.frame is not None else col(n.time)
+            n,
+            time=None,
+            frame=max(0, n.frame - offset) if n.frame is not None else col(n.time),
+            trill_end=col(n.trill_end) if n.trill_end is not None else None,
         )
         for n in sheet.notes
     ]

@@ -14,7 +14,13 @@ beam carries the number of its group), ``t3`` triplet (``t5:4`` = 5 in the time 
 ABC's ``(3``), ``grace`` /
 ``grace/`` (slashed) grace note, ``arp`` rolled chord, ``tr`` trill, ``trem``, ``ferm``, ``mord``,
 ``turn``, ``8va`` / ``8vb`` (written an octave lower / higher than it sounds), ``orn`` (an onset played inside
-the ornament of the note before it: kept for the matrix, not drawn). The user's marks of the new sheet
+the ornament of the note before it: kept for the matrix, not drawn). What a printed sheet holds (implementation
+07, Phase 4, from the PDF reader of research plan 02b): ``trs`` short trill (the sign with no vertical stroke),
+``tr#`` / ``trs#`` (also ``b``, ``n``, ``##``, ``bb``) the trill with the accidental printed above its sign,
+``~>2+1/2`` the end of the trill's wavy line (bars view: a position in the note's bar, or ``<bar>:<position>`` in a
+later bar; frames view: ``~>f63`` or ``~>f61.53``, a column with at most two decimals, so that the line ends
+between the same two onsets as in the print), ``small`` a note of small print played in time (not a decoration
+note: its head is drawn small). The user's marks of the new sheet
 (implementation 03, Phase 7; never in an LLM prompt): ``fg3`` finger 3, ``fix`` the figure was set by the user,
 ``asgrace`` / ``nograce`` written as a grace note / as a normal note whatever the grace rule says, ``sp`` the
 spelling (Sib4 for La#4) was set by the user (2026-10-30). ``clef=treble`` before the notes of a hand
@@ -84,7 +90,21 @@ def _tuplet_tag(ratio: str) -> str:
     return "t3" if ratio == "3/2" else f"t{ratio.replace('/', ':')}"
 
 
-def _note_text(pitches: list[str], n: Note, beam_no: dict[int, int], tstart: bool = False) -> str:
+_TRILL_ACC = {1: "#", -1: "b", 0: "n", 2: "##", -2: "bb"}
+_TRILL_ACC_CODES = {v: k for k, v in _TRILL_ACC.items()}
+_TRILL_TAG = re.compile(r"(trs|tr)(##|bb|#|b|n)")
+
+
+def _col_text(column) -> str:
+    """A column of a frames sheet as text: ``63``, ``61.53`` (at most two decimals, no trailing zeros)."""
+    return f"{round(float(column), 2):.2f}".rstrip("0").rstrip(".")
+
+
+def _note_text(
+    pitches: list[str], n: Note, beam_no: dict[int, int], tstart: bool = False, end_text=None
+) -> str:
+    """``end_text``: the text of the end of a trill's wavy line (bars view: a position in the note's bar, or
+    ``<bar label>:<position>`` in a later bar); None in the frames view, where the end is a column."""
     head = ",".join(pitches)
     if n.figure is not None:
         head += ":" + _FIG.get(n.figure, str(n.figure)) + "." * n.dots
@@ -95,7 +115,15 @@ def _note_text(pitches: list[str], n: Note, beam_no: dict[int, int], tstart: boo
         tags.append(f"b{beam_no[n.beam]}")
     if n.grace:
         tags.append("grace/" if n.grace == "acc" else "grace")
-    tags += [ORN_NAMES.get(o, o) for o in n.ornaments]
+    if n.print_small:
+        tags.append("small")
+    tags += [
+        ORN_NAMES.get(o, o)
+        + (_TRILL_ACC[n.trill_acc] if o in ("trill", "shorttrill") and n.trill_acc is not None else "")
+        for o in n.ornaments
+    ]
+    if n.trill_end is not None:
+        tags.append("~>" + (end_text(n.trill_end) if end_text else f"f{_col_text(n.trill_end)}"))
     if n.covered:
         tags.append("orn")
     if n.ottava:
@@ -129,6 +157,9 @@ def _attrs(n: Note, starts: set[int]) -> tuple:
         n.grace_rule,
         n.spelled,
         id(n) in starts,
+        n.trill_end,
+        n.trill_acc,
+        n.print_small,
     )
 
 
@@ -150,7 +181,7 @@ def _tuplet_starts(notes: list[Note], anchors: bool = False) -> set[int]:
 
 
 def _hand_text(
-    notes: list[Note], clef: str | None, beam_no: dict[int, int], starts: set[int]
+    notes: list[Note], clef: str | None, beam_no: dict[int, int], starts: set[int], end_text=None
 ) -> str:
     parts = [f"clef={CLEF_NAMES.get(clef, clef)}"] if clef else []
     opened: set[int] = set()
@@ -164,7 +195,11 @@ def _hand_text(
                 opened.add(group[0].tgroup)
             parts.append(
                 _note_text(
-                    [spn(m.step, m.alter, m.octave) for m in group], group[0], beam_no, first
+                    [spn(m.step, m.alter, m.octave) for m in group],
+                    group[0],
+                    beam_no,
+                    first,
+                    end_text,
                 )
             )
             group = []
@@ -194,14 +229,19 @@ def write(sheet: Sheet, *, mode: str = "bars", anchors: bool = False) -> str:
 
 
 def _line(
-    lead: str, by_staff: dict[int, list[Note]], clefs: dict[int, str], beam_no, starts
+    lead: str,
+    by_staff: dict[int, list[Note]],
+    clefs: dict[int, str],
+    beam_no,
+    starts,
+    end_text=None,
 ) -> str:
     hands = []
     for staff in (2, 1, 0):  # left hand first, as in the prompt's example
         if by_staff.get(staff) or clefs.get(staff):
             hands.append(
                 f"{HAND[staff]}: "
-                + _hand_text(by_staff.get(staff, []), clefs.get(staff), beam_no, starts)
+                + _hand_text(by_staff.get(staff, []), clefs.get(staff), beam_no, starts, end_text)
             )
     return f"{lead:<{14 if ' f' in lead else 8}} " + "  ".join(hands)
 
@@ -241,7 +281,19 @@ def _write_bars(sheet: Sheet, anchors: bool = False) -> str:
     bi = -1
     meter = key = None
     ti = 0
+    here: list[Bar] = []
+
+    def end_text(t: Fraction) -> str:
+        """The end of a wavy line: its position in the bar of the note, or ``<label>:<position>`` in another bar."""
+        b = _bar_at(bars, t)
+        return (
+            pos_text(t - b.start, b.meter)
+            if b is here[0]
+            else f"{b.label}:{pos_text(t - b.start, b.meter)}"
+        )
+
     for bi, bar in enumerate(bars):
+        here[:] = [bar]
         head = [f"bar {bar.label}"]
         if bar.meter != meter:
             head.append(f"meter={bar.meter}")
@@ -260,10 +312,18 @@ def _write_bars(sheet: Sheet, anchors: bool = False) -> str:
             if anchors and k[1] is not None and k[1] >= 0:
                 lead += f" f{k[1]}"
             clefs = clef_at.get(t, {}) if clef_line.get(t) == k else {}
-            lines.append(_line(lead, slices.get(k, {}), clefs, beam_no, starts))
+            lines.append(_line(lead, slices.get(k, {}), clefs, beam_no, starts, end_text))
             ti += 1
     del notes
     return "\n".join(lines) + "\n"
+
+
+def _bar_at(bars: list[Bar], t: Fraction) -> Bar:
+    """The bar that holds time ``t``; a time at or past the end of the last bar is in the last bar."""
+    for b in bars:
+        if b.start <= t < b.start + b.dur:
+            return b
+    return bars[-1] if t >= bars[-1].start else bars[0]
 
 
 def _write_frames(sheet: Sheet) -> str:
@@ -377,6 +437,7 @@ def read(text: str) -> Sheet:
     key: int | None = None
     grace_slots: dict[tuple, int] = {}
     starts: dict[int, int] = {}  # id(note) -> token number, for the notes of a "(t3" token
+    ends: list[tuple[Note, Bar]] = []  # bars view: the notes whose trill end is still text, and their bar
     for no, ln in enumerate(lines[1:], start=2):
         s = ln.strip()
         try:
@@ -443,13 +504,38 @@ def read(text: str) -> Sheet:
                 anchor, _, after = rest.strip().partition(" ")
                 if re.fullmatch(r"f\d+", anchor):  # frame anchor (phase 6)
                     frame, rest = int(anchor[1:]), after
-            _read_hands(rest, time, frame, sheet, grace_slots, starts)
+            _read_hands(rest, time, frame, sheet, grace_slots, starts, ends)
         except F1Error as exc:
             raise F1Error(f"line {no}: {exc} :: {ln}") from None
         except (ValueError, KeyError, IndexError) as exc:
             raise F1Error(f"line {no}: {exc} :: {ln}") from None
     _tuplet_groups(sheet.notes, starts)
+    for n, end_bar in ends:  # every bar is known now: an end may be in a later bar
+        try:
+            n.trill_end = _bar_end(n.trill_end, end_bar, sheet.bars)
+        except F1Error as exc:
+            raise F1Error(f"bar {end_bar.label}: {exc}") from None
     return sheet.sort()
+
+
+def _frame_end(text: str) -> int | float:
+    """``f63`` -> 63, ``f61.53`` -> 61.53: the column where a wavy line ends in the frames view."""
+    if not re.fullmatch(r"f\d+(\.\d{1,2})?", text):
+        raise F1Error(f"a frames trill end is ~>f<column> (at most two decimals), not {text!r}")
+    return float(text[1:]) if "." in text else int(text[1:])
+
+
+def _bar_end(text: str, bar: Bar, bars: list[Bar]) -> Fraction:
+    """``2+1/2`` (in the note's bar) or ``<label>:2+1/2`` (in bar ``label``) -> quarters from the start."""
+    label, _, pos = text.rpartition(":")
+    if label:
+        found = [b for b in bars if b.label == label]
+        if not found:
+            raise F1Error(f"trill end in an unknown bar {label!r}")
+        bar = found[0]
+    if not _POS.match(pos):
+        raise F1Error(f"bad trill end {text!r}")
+    return bar.start + parse_pos(pos, bar.meter)
 
 
 _CLEFSET = re.compile(r"^clefset ([LR]) f(\d+) f(\d+) (\w+)$")
@@ -494,7 +580,9 @@ def _read_lyric(line: str) -> Lyric:
     return lyric
 
 
-def _read_hands(rest: str, time, frame, sheet: Sheet, grace_slots: dict, starts: dict) -> None:
+def _read_hands(
+    rest: str, time, frame, sheet: Sheet, grace_slots: dict, starts: dict, ends: list
+) -> None:
     parts = _HAND_SPLIT.split(rest.strip())
     if parts[0].strip():
         raise F1Error(f"text before the first hand: {parts[0].strip()!r}")
@@ -539,6 +627,14 @@ def _read_hands(rest: str, time, frame, sheet: Sheet, grace_slots: dict, starts:
                 number = len(set(starts.values()))
                 for n in current:
                     starts[id(n)] = number
+            if tok.startswith("~>"):  # the end of a trill's wavy line: resolved when every bar is known
+                if not tok[2:]:
+                    raise F1Error("'~>' needs the end of the line")
+                for n in current:
+                    n.trill_end = tok[2:] if time is not None else _frame_end(tok[2:])
+                    if time is not None:
+                        ends.append((n, sheet.bars[-1]))
+                continue
             for n in current:
                 _apply_tag(n, tok)
             if tok in ("grace", "grace/"):
@@ -587,10 +683,16 @@ def _apply_tag(n: Note, tok: str) -> None:
         n.grace = "acc" if tok == "grace/" else "unacc"
     elif tok in ORN_CODES:
         n.ornaments = tuple(sorted(n.ornaments + (ORN_CODES[tok],)))
+    elif _TRILL_TAG.fullmatch(tok):  # tr# trb trn trs# ...: the sign and the accidental printed above it
+        m = _TRILL_TAG.fullmatch(tok)
+        n.ornaments = tuple(sorted(n.ornaments + (ORN_CODES[m.group(1)],)))
+        n.trill_acc = _TRILL_ACC_CODES[m.group(2)]
     elif tok in _OTTAVA_CODES:
         n.ottava = _OTTAVA_CODES[tok]
     elif tok == "orn":
         n.covered = True
+    elif tok == "small":
+        n.print_small = True
     elif re.fullmatch(r"fg[1-5]", tok):
         n.finger = int(tok[2:])
     elif tok == "fix":

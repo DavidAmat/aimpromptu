@@ -220,9 +220,29 @@ def check(sheet: Sheet) -> list[str]:
         # user, 2026-11-03); a 15ma there is not. An 8vb under very low notes is allowed (03, Phase 7).
         if n.ottava > 1 and _clef_at(sheet, n.staff, n.frame) == "F4":
             problems.append(f"{where}: 15ma in the bass clef")
+        problems += _check_trill(n, where)
         by_hand[n.staff].append(n)
     for staff, ns in by_hand.items():
         problems += _check_hand(staff, ns)
+    return problems
+
+
+TRILL_SIGNS = ("trill", "shorttrill")
+TRILL_ACCS = (-2, -1, 0, 1, 2)
+
+
+def _check_trill(n: Note, where: str) -> list[str]:
+    """The marks of a printed trill (implementation 07, Phase 4): the accidental above the sign needs a sign (F1
+    writes it on the sign's tag, ``tr#``), and the wavy line ends after its note. A line with no sign is allowed:
+    the print has lines with no letters."""
+    problems = []
+    if n.trill_acc is not None:
+        if n.trill_acc not in TRILL_ACCS:
+            problems.append(f"{where}: trill accidental {n.trill_acc} on {n.step}{n.octave}")
+        elif not any(o in TRILL_SIGNS for o in n.ornaments):
+            problems.append(f"{where}: an accidental above no trill sign on {n.step}{n.octave}")
+    if n.trill_end is not None and n.trill_end <= n.frame:
+        problems.append(f"{where}: the wavy line of {n.step}{n.octave} ends at f{n.trill_end}, not after its note")
     return problems
 
 

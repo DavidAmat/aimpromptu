@@ -25,6 +25,7 @@ ORN_NAMES = {
     "fermata": "ferm",
     "mordent": "mord",
     "turn": "turn",
+    "shorttrill": "trs",  # the short trill sign, no vertical stroke (research plan 02b, phase 5d)
 }
 ORN_CODES = {v: k for k, v in ORN_NAMES.items()}
 _ACC = {-2: "bb", -1: "b", 0: "", 1: "#", 2: "##"}

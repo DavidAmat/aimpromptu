@@ -332,3 +332,19 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
   step), so the code probably settles it; Phase 7 reads how a scratch piece plays first (report section 4.1).
 - No job can be stopped today; `read_pdf(on_page=...)` stops when its callback raises, so Phase 7 can give the PDF job a stop of its own
   (report section 4.2). No upload has a size limit; Phase 7 sets one for a PDF.
+
+**Phase 4 (2026-11-16, [`07-implementation-phase-4.md`](07-implementation-phase-4.md)).**
+
+- The frames end of a wavy line (open point 1 of `07-context.md` section 5.4) is a column with at most two decimals in F1, `~>f61.53`: a
+  whole column cannot keep the end between two onsets one column apart, and the engine's `frames._x_of` places a decimal column already.
+- Small print in time is `Note.print_small`, F1 tag `small`; the reader needs no change to write it.
+- The draft kept the bars ends in a module list shared by the backend's threads; they are now a list of each `read` call.
+- `frames.check` asks a trill sign under an accidental and a wavy line that ends after its note; nothing else changed for old sheets (347 of
+  347 stored and golden F1 texts equal before and after).
+- The test file is `tests/test_sheet_f1_marks.py` (the app's naming), not `tests/test_f1_trills.py`.
+- **New step before Phase 6, in the research (task 6.0)**: copy the app's sheet again from the Phase 4 commit, take `Note` and F1 from it
+  only, set `Note.trill_end` in `trill_frames`, and make the 4 golden files of the two small-print pages again (they gain `small`, nothing
+  else; the expected texts are in `phase-4-golden/`). Part of Phase 11 moves here; Phase 11 still copies the app's sheet from the merged
+  commit.
+- For Phase 5: the toolbox's trill toggle knows only `trill` and leaves `trill_acc` and `trill_end` on a note whose trill it takes off.
+  For Phase 7: the AI prompts would show `~>` and `small` of a PDF piece, and an AI run does not keep them (report section 7).

@@ -59,13 +59,16 @@ cancelled, `[ ]` not started.
 - [x] 3.5 Screenshots of the screens the plan changes (`gallery/phase-3/`, `http://192.168.0.112:8099/07/phase-3/`); the backend suite on the CPU;
   report `07-implementation-phase-3.md`.
 
-# [ ] Phase 4: F1, the new marks (aimpromptu)
+# [x] Phase 4: F1, the new marks (aimpromptu)
 
-- [ ] 4.1 The trill tags of plan 02b (`trs`, `tr#` and the other accidentals, `~>`, `Note.trill_end`, `Note.trill_acc`) in `sheet/sheet/f1.py`,
-  `common.py`, `data.py`, from the draft `phase-4-draft/f1-trills.patch`; the frames trill end chosen (context section 5.4).
-- [ ] 4.2 The mark of small print played in time, in the same files.
-- [ ] 4.3 `frames.check` accepts them; `tests/test_f1_trills.py` brought; every old sheet reads and draws the same (the golden files unchanged).
-- [ ] 4.4 `documentation/services/backend/sheet-f1.md`; the backend suite; report `07-implementation-phase-4.md`.
+- [x] 4.1 The trill tags of plan 02b (`trs`, `tr#` and the other accidentals, `~>`, `Note.trill_end`, `Note.trill_acc`) in `sheet/sheet/f1.py`,
+  `common.py`, `data.py`, from the draft `phase-4-draft/f1-trills.patch`; the frames trill end chosen (context section 5.4): a column with at most
+  two decimals, `~>f61.53` (report section 2).
+- [x] 4.2 The mark of small print played in time, in the same files: `Note.print_small`, F1 `small`.
+- [x] 4.3 `frames.check` accepts them (and asks a sign under an accidental, a line that ends after its note); the research's trill tests brought
+  as `tests/test_sheet_f1_marks.py` (30 tests); every old sheet reads and writes the same (347 of 347; the golden files unchanged).
+- [x] 4.4 `documentation/services/backend/sheet-f1.md`; the backend suite (1 422 passed, 1 skipped); the reader in a scratch copy (956 of 958:
+  the 2 small-print golden pages gain `small`, nothing else); report `07-implementation-phase-4.md`.
 
 # [ ] Phase 5: The drawing fixes (aimpromptu)
 
@@ -77,6 +80,9 @@ cancelled, `[ ]` not started.
 
 # [ ] Phase 6: The reader in the backend (aimpromptu)
 
+- [ ] 6.0 (research, before the copy; Phase 4 report section 6) The app's sheet copied again into the research from the Phase 4 commit;
+  the package takes `Note` and F1 from `aitu_app_sheet` only; `trill_frames` sets `Note.trill_end` (two decimals); the golden files made
+  again (only golden-28 and golden-29, `reading.f1` and `frames.f1`, equal to `phase-4-golden/`); the research's checks; commit on main.
 - [ ] 6.1 The package copied by `copy_code.py --code`; the `SOURCE` file.
 - [ ] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU).
 - [ ] 6.3 The tests and the golden files on the CPU; the readings of the made-up pages equal to the research's.
