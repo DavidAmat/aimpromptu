@@ -1,7 +1,7 @@
 # 07-pdf-sheet-reader
 
 **State: in progress. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
-done (2026-11-17, research `f6f1c12`); Phase 6 next.** The user uploads the
+done (2026-11-17, research `f6f1c12`); Phase 6 done except decision point 6 (2026-11-17: the reader on the CPU heats the machine), which waits for the user.** The user uploads the
 PDF of one piano piece, chooses its pages, and the piece opens in the Sheet tab: the backend reads the pages with the PDF sheet reader built by
 the research (plans 02 and 02b of `poc-aitu-research`), which finds the notes, their onsets, figures and hands. The same work brings ten fixes of
 the drawing that the research found, for every piece, and two new marks of F1 (trills, small print played in time). One implementation, so its
@@ -25,4 +25,5 @@ drawing. Phases 1 and 2 ran in the research (commit `c5044bc`); Phases 3 to 10 r
 | [`07-implementation-phase-5.md`](07-implementation-phase-5.md) | Phase 5: the drawing fixes, for every piece (the engine, the spelling, `frames.check`, the toolbox) |
 | [`phase-5-golden/`](phase-5-golden/) | The 4 golden frames texts of the reader whose `sp` tags change (for the research's task 6.0) |
 | [`gallery/phase-5/`](gallery/phase-5/index.html) | The drawing fixes before and after: library songs, made-up sheets, golden drawings (served at `http://192.168.0.112:8099/07/phase-5/`) |
+| [`07-implementation-phase-6.md`](07-implementation-phase-6.md) | Phase 6: the reader copied into the backend, the app's side of the networks (`pdf_piece/networks.py`), the time and the GPU memory, the heat of the CPU |
 | [`phase-4-draft/`](phase-4-draft/README.md) | A draft of Phase 4's trill tags (a patch on `aitu_backend/sheet/sheet/`), tested on a scratch copy in Phase 2 |

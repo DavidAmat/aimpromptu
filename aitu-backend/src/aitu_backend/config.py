@@ -26,6 +26,9 @@ ENGINE``                                                   for example ``muscrip
 ``AITU_LLM_MODEL``     :data:`DEFAULT_LLM_MODEL`           The model of the LLM of every AI run when
                                                            the user chooses none (implementation
                                                            04-6; ``llm_models`` has the choices)
+``AITU_OMR_MODELS``    empty (no PDF reader)               The folder of the three networks of the
+                                                           PDF sheet reader (implementation 07;
+                                                           ``/home/app/omr`` in the container)
 =====================  ==================================  =========================================
 
 Read on every call, not once at import: a test sets a variable with ``monkeypatch.setenv`` and the
@@ -128,6 +131,16 @@ DEFAULT_LLM_MODEL = "gpt-6.1-terra"
 def llm_model() -> str:
     """The model of the LLM of every AI run the user starts without choosing one (``AITU_LLM_MODEL``)."""
     return os.environ.get("AITU_LLM_MODEL", "").strip() or DEFAULT_LLM_MODEL
+
+
+def omr_models_dir() -> Path | None:
+    """``AITU_OMR_MODELS`` as a path: the folder of the PDF sheet reader's networks, or ``None``.
+
+    The files are outside git (implementation 07, Phase 3); :mod:`aitu_backend.pdf_piece.networks`
+    checks their fingerprints before it loads them.
+    """
+    value = os.environ.get("AITU_OMR_MODELS", "").strip()
+    return Path(value).expanduser() if value else None
 
 
 def preload_engine() -> str | None:

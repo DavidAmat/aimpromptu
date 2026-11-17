@@ -1,0 +1,23 @@
+poc-aitu-research f6f1c12a43336a8f737bc34e21ab5b617e2d292f
+date 2026-11-17 19:48:35 +0100
+copied 2026-11-17T23:10:12+01:00 by context/implementation-plans/02-reading-pdf-sheets/02c-port/copy_code.py
+The reader is changed only in the research (plan 02c, section 4.5); a local edit makes the next copy refuse.
+path src/aitu_omr
+files (SHA-256 as written here)
+a0977b444801879dd3bd56e860cda90f687b26cf05c61114ed8d9e06793e759c  README.md
+8703f0afc5a0b9c8fe6e9967165bafa47aabc9f5e88d0b1cd4c71cec8e2b0055  __init__.py
+5e1f75f5db2cf29c8710877784077844b3e9bd2a22b3fcea4245c814ab666198  app.py
+7bbad0396cd97759085e8cdb65fd31bd67a1f1a8cf4a4ce9951196f6066dc46f  assembly.py
+eeaf064b6279d4c578708bcc25f1ef9a36213788c2c7d68093b4085e593b15dd  models.json
+19ab81941b26fcd4f10b0a2160f4410f40b106207f109f3d07a1845aedbf7be0  models.py
+9ddd8ea0889422c6510f21daa985d839116ee449c35740f9a26afc1fd75ee78b  pages.py
+c97be2a3b885dc948ea4659e4c056030ba0308bfe598e5eda679fd8386540b0f  reader.py
+bd3e7c95fb0a56900e284a9b854c85b1a94be887c2b37fb9a5650f8667a4d556  reading.py
+367a5a8ff2a18bcd2e3c1aa42c6309880d5dca190f2a0cd47248255951809ab0  rhythm.py
+29bd2a23916d0e005fa5d47be77f00f3a20ebefb21f6b12b5ae4598a7fd2a879  staff_space.py
+f692e2d5d6873440bb9059eeb3a4d796201855e2c6321720fb6b40978a424b1c  staffs.py
+3a655ad89383fc9931047e79a6f6d48fe813602ca752f28cfccc42b61e8ac6f4  symbols.py
+4b4981c17516bab45a7fde99702ab3964df73a10daefc6c6ea3090702926bb7c  symnet.py
+077ee9724308a797daac2d52f98ce563c60d81b83c4cf3016be15bd34024b196  textboxes.py
+6d721566df406fc40da380cba6f5b44f28dcfeaaaf35178f1a93841689142c8d  trill_templates.npz
+56bc1960c31114dff619d99fc8e39a0fe3e9eee050d2ce441eb5fe44cab4a227  trills.py

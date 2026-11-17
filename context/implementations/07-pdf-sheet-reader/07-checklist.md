@@ -14,7 +14,8 @@ cancelled, `[ ]` not started.
 - [x] The staff size and the beam ink (Phase 1, by the agent, 2026-11-16): one staff size for the whole PDF (`pages.pdf_space`, the measures' size per
   book; gives exactly the measured readings); the beam ink and the line images make no difference (169 of 169 pages). Report section 4.4.
 - [x] The library songs after the drawing fixes (Phase 5, user, 2026-11-17): the gallery accepted as it is, the spelling places included.
-- [ ] The reader on the CPU while the GPU is busy (Phase 6), if the CPU time is too long.
+- [ ] The reader on the CPU while the GPU is busy (Phase 6), if the CPU time is too long. Raised 2026-11-17: 45 s per page and the CPU
+  heats past 85 °C (Phase 6 report section 6); waits for the user.
 - [ ] A piece with no audio (Phase 7), if the code cannot settle it.
 - [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
 - [ ] The merge into master (Phase 10).
@@ -83,7 +84,7 @@ cancelled, `[ ]` not started.
 - [x] 5.5 `sheet-drawing.md` (section 5b), `sheet-f1.md`; the backend suite (1 448 passed, 1 skipped); report
   `07-implementation-phase-5.md`; **the user looked at the gallery** (accepted, 2026-11-17).
 
-# [ ] Phase 6: The reader in the backend (aimpromptu)
+# [p] Phase 6: The reader in the backend (aimpromptu)
 
 - [x] 6.0 (research, before the copy; Phase 4 report section 6, Phase 5 report section 9) The research's drawing patches taken out
   of its app copy (`drawing_rules`; part of 11.2); the app's sheet copied again into the research from the **Phase 5** commit; the
@@ -92,11 +93,13 @@ cancelled, `[ ]` not started.
   equal to `phase-5-golden/`); `test_natural_sign_is_drawn_and_kept_by_the_app` to the app's names; the research's checks; commit on main. Done 2026-11-17, research
   `f6f1c12` (`experiments/02c-E03-app-sheet/`): the 8 golden files equal to the two folders; tests 1 689 passed, 1 known failure (P038);
   the checks of plan 02b section 5.2 equal before and after.
-- [ ] 6.1 The package copied by `copy_code.py --code`; the `SOURCE` file.
-- [ ] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU).
-- [ ] 6.3 The tests and the golden files on the CPU; the readings of the made-up pages equal to the research's.
-- [ ] 6.4 The time per page on the GPU and on the CPU in the container; the GPU memory next to the transcription model.
-- [ ] 6.5 The backend suite; report `07-implementation-phase-6.md`.
+- [x] 6.1 The package copied by `copy_code.py --code` from research `f6f1c12` (17 package files, 184 test files); the `SOURCE` files.
+- [x] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU): in the package; the app's side
+  `config.omr_models_dir()` and `pdf_piece/networks.py` (load once per device, `release`), 6 tests.
+- [x] 6.3 The tests and the golden files on the CPU (958 passed); the readings of the made-up pages equal to the research's.
+- [x] 6.4 The time per page: GPU 1.33 s (20 of 20 pages give the research's `notes.pmn`); CPU about 45 s at 4 threads on cores 16-31,
+  and every CPU run passes 85 °C (report section 5.3). GPU memory 4.84 GB at most; the card 16 971 of 24 564 MiB with MuScriptor loaded.
+- [p] 6.5 The backend suite (2 412 passed, 1 skipped); report `07-implementation-phase-6.md`; **decision point 6 open** (report section 6).
 
 # [ ] Phase 7: The PDF piece in the backend (aimpromptu)
 
