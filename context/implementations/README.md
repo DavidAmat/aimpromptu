@@ -76,11 +76,11 @@ closed.
 
 | # | Folder | What it is | Opened | State |
 |---|---|---|---|---|
-| 07 | [`07-pdf-sheet-reader/`](07-pdf-sheet-reader/README.md) | A piece from the PDF of a printed piano sheet: the user uploads the PDF and chooses the pages, the research's reader (`aitu_backend/omr/`, copied from `poc-aitu-research`) finds the notes, and the piece opens in the Sheet tab; also ten fixes of the drawing for every piece and the F1 marks of trills and of small print in time. Phases 1 and 2 ran in the research. Branch `feat/07-pdf-sheet-reader` | 2026-11-16 | **In progress**: Phases 1 and 2 in the research, Phases 3 to 5 done (2026-11-16; Phase 5 waits for the user's look at its gallery); Phase 6 next, after the research's task 6.0. [`07-plan.md`](07-pdf-sheet-reader/07-plan.md) is the plan, [`07-checklist.md`](07-pdf-sheet-reader/07-checklist.md) the status lookup |
+| 07 | [`07-pdf-sheet-reader/`](07-pdf-sheet-reader/README.md) | A piece from the PDF of a printed piano sheet: the user uploads the PDF and chooses the pages, the research's reader (`aitu_backend/omr/`, copied from `poc-aitu-research`) finds the notes, and the piece opens in the Sheet tab; also ten fixes of the drawing for every piece and the F1 marks of trills and of small print in time. Phases 1 and 2 ran in the research. Branch `feat/07-pdf-sheet-reader` | 2026-11-16 | **In progress**: Phases 1 and 2 in the research, Phases 3 to 5 done (2026-11-16; the Phase 5 gallery accepted, 2026-11-17); Phase 6 next, after the research's task 6.0. [`07-plan.md`](07-pdf-sheet-reader/07-plan.md) is the plan, [`07-checklist.md`](07-pdf-sheet-reader/07-checklist.md) the status lookup |
 
 ## How to read this folder
 
-- **"What is being built now?"** → implementation 07, **the PDF sheet reader**, is in progress (Phase 5 done, 2026-11-16):
+- **"What is being built now?"** → implementation 07, **the PDF sheet reader**, is in progress (Phase 5 done and accepted, 2026-11-17):
   [`07-pdf-sheet-reader/07-plan.md`](07-pdf-sheet-reader/07-plan.md). Implementation 06, **Copy this style**, is paused during its Phase 4 and
   resumes after 07: [`06-copy-this-style/06-plan.md`](06-copy-this-style/06-plan.md). Before it, Implementation 04 is done (2026-10-28): read
   [`04-app-enhancements/04-context.md`](04-app-enhancements/04-context.md) (what it changed, its open points), its

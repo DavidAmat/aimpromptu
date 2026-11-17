@@ -13,7 +13,7 @@ cancelled, `[ ]` not started.
   merged; a research commit first (`47320b9`).
 - [x] The staff size and the beam ink (Phase 1, by the agent, 2026-11-16): one staff size for the whole PDF (`pages.pdf_space`, the measures' size per
   book; gives exactly the measured readings); the beam ink and the line images make no difference (169 of 169 pages). Report section 4.4.
-- [ ] The library songs after the drawing fixes (Phase 5): the user looks at the gallery (`http://192.168.0.112:8099/07/phase-5/`).
+- [x] The library songs after the drawing fixes (Phase 5, user, 2026-11-17): the gallery accepted as it is, the spelling places included.
 - [ ] The reader on the CPU while the GPU is busy (Phase 6), if the CPU time is too long.
 - [ ] A piece with no audio (Phase 7), if the code cannot settle it.
 - [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
@@ -70,7 +70,7 @@ cancelled, `[ ]` not started.
 - [x] 4.4 `documentation/services/backend/sheet-f1.md`; the backend suite (1 422 passed, 1 skipped); the reader in a scratch copy (956 of 958:
   the 2 small-print golden pages gain `small`, nothing else); report `07-implementation-phase-4.md`.
 
-# [p] Phase 5: The drawing fixes (aimpromptu)
+# [x] Phase 5: The drawing fixes (aimpromptu)
 
 - [x] 5.1 The study: for fixes 7 and 8, whether the proposal for audio pieces needs them too (no: an audio piece has
   measured onsets and no tuplets; they stay in the reader). Report section 2.
@@ -80,8 +80,8 @@ cancelled, `[ ]` not started.
   2); 3 tests of `test_sheet_frames.py` that wrote the old spelling rule. Report section 7.
 - [x] 5.4 The gallery of library songs before and after, each drawing checked zoomed in, at
   `http://192.168.0.112:8099/07/phase-5/` (60 places of 17 songs, 16 made-up sheets, 7 golden drawings).
-- [p] 5.5 `sheet-drawing.md` (section 5b), `sheet-f1.md`; the backend suite (1 448 passed, 1 skipped); report
-  `07-implementation-phase-5.md`; **the user looks at the gallery** (open).
+- [x] 5.5 `sheet-drawing.md` (section 5b), `sheet-f1.md`; the backend suite (1 448 passed, 1 skipped); report
+  `07-implementation-phase-5.md`; **the user looked at the gallery** (accepted, 2026-11-17).
 
 # [ ] Phase 6: The reader in the backend (aimpromptu)
 

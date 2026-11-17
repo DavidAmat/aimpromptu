@@ -1,7 +1,7 @@
 # 07, Phase 5: The drawing fixes
 
 Date: 2026-11-16. Audience: the agents of Phases 6 to 10 and of the research step before Phase 6 (technical). Status:
-**done, waiting for the user's look at the gallery** (decision point of plan section 7).
+**complete**: the user looked at the gallery and accepted it as it is, spelling included (2026-11-17).
 Plan: [`07-plan.md`](07-plan.md) sections 4.3 and 5; checklist: [`07-checklist.md`](07-checklist.md), Phase 5. Branch
 `feat/07-pdf-sheet-reader`. The phase before: [`07-implementation-phase-4.md`](07-implementation-phase-4.md).
 
@@ -26,7 +26,7 @@ Plan: [`07-plan.md`](07-plan.md) sections 4.3 and 5; checklist: [`07-checklist.m
   7). Three tests of `test_sheet_frames.py` that wrote the old spelling rule are rewritten to the new rules.
 - **Tests**: `tests/test_sheet_drawing_fixes.py`, 26 tests on made-up sheets (the cases of the research's tests); 22
   fail on the code before this phase, 4 check what must not change. The backend suite: **1 448 passed, 1 skipped**.
-- **The gallery** (task 5.4): `http://192.168.0.112:8099/07/phase-5/` (section 8). **The user looks at it.**
+- **The gallery** (task 5.4): `http://192.168.0.112:8099/07/phase-5/` (section 8). **The user accepted it** (2026-11-17).
 - **The reader against this sheet** (scratch copy, as Phase 4): 951 of 958 pass; the 7 that fail change only `sp`
   and `small` marks (section 9). **Task 6.0 changes**: the research copies the app's sheet from the Phase 5 commit,
   not the Phase 4 one, and takes out its drawing patches first (they would draw the fixes twice).

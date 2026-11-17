@@ -366,5 +366,6 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
   its drawing patches out of its app copy first (they would draw the fixes twice): part of 11.2 moves to 6.0. The
   golden files that change: 4 `frames.f1` (only `sp` tags; [`phase-5-golden/`](phase-5-golden/)) and the 4 files of
   `phase-4-golden/`; one reader test (`test_natural_sign_is_drawn_and_kept_by_the_app`).
+- The user accepted the gallery as it is, the spelling places included (2026-11-17).
 - For Phase 7: `build.reapply` writes the rule's figures and drops `trill_end`, `trill_acc`, `print_small`, two voices
   and hollow heads; a PDF piece must not be laid again that way (report section 10).
