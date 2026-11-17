@@ -369,3 +369,16 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
 - The user accepted the gallery as it is, the spelling places included (2026-11-17).
 - For Phase 7: `build.reapply` writes the rule's figures and drops `trill_end`, `trill_acc`, `print_small`, two voices
   and hollow heads; a PDF piece must not be laid again that way (report section 10).
+
+**Task 6.0 (2026-11-17, in the research: commit `f6f1c12` on main, `experiments/02c-E03-app-sheet/` with its `README.md` and `log.md`).**
+
+- `src/aitu_app_sheet/` copied from `96fde74` (the commit that closed Phase 5; its sheet code equals `393e9ef`). The package takes `Note`,
+  `Sheet`, `Bar` and F1 from it only (no `aitu_notation` left); `trill_frames` sets `Note.trill_end` with two decimals (`trill_end_frame` is
+  gone). The research's patches of the app's engine are removed; `drawing_rules` patches only the research's core engine.
+- The golden files made again: exactly the 8 files of the Phase 5 report section 9, byte-equal to `phase-4-golden/` and `phase-5-golden/`.
+  `test_natural_sign_is_drawn_and_kept_by_the_app` asserts the app's own names (no `sp`).
+- Beyond the task: the research's converters and synthetic samples built `aitu_notation` notes, which the app's F1 writer cannot write; they now
+  give the app's classes (research code only, `omr.convert.app_sheet`), and the samples' texts keep no fingering (the app's F1 writes `fg`).
+  `copy_app_sheet.py --force` deleted the research's own README of the copy; fixed.
+- Checks: tests 1 689 passed, 1 known failure (P038); every check of plan 02b section 5.2 gives equal outputs before and after (13 of 13);
+  the copy and the app draw 8 of 8 pop songs the same; `copy_code.py --code --dry-run` accepts `f6f1c12`. Phase 6 copies from that commit.

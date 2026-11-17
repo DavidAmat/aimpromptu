@@ -85,11 +85,13 @@ cancelled, `[ ]` not started.
 
 # [ ] Phase 6: The reader in the backend (aimpromptu)
 
-- [ ] 6.0 (research, before the copy; Phase 4 report section 6, Phase 5 report section 9) The research's drawing patches taken out
+- [x] 6.0 (research, before the copy; Phase 4 report section 6, Phase 5 report section 9) The research's drawing patches taken out
   of its app copy (`drawing_rules`; part of 11.2); the app's sheet copied again into the research from the **Phase 5** commit; the
   package takes `Note` and F1 from `aitu_app_sheet` only; `trill_frames` sets `Note.trill_end` (two decimals); the golden files made
   again (only golden-28 and golden-29 `reading.f1` and `frames.f1`, equal to `phase-4-golden/`, and golden-08, 12, 13, 14 `frames.f1`,
-  equal to `phase-5-golden/`); `test_natural_sign_is_drawn_and_kept_by_the_app` to the app's names; the research's checks; commit on main.
+  equal to `phase-5-golden/`); `test_natural_sign_is_drawn_and_kept_by_the_app` to the app's names; the research's checks; commit on main. Done 2026-11-17, research
+  `f6f1c12` (`experiments/02c-E03-app-sheet/`): the 8 golden files equal to the two folders; tests 1 689 passed, 1 known failure (P038);
+  the checks of plan 02b section 5.2 equal before and after.
 - [ ] 6.1 The package copied by `copy_code.py --code`; the `SOURCE` file.
 - [ ] 6.2 The fingerprint check of the networks; the device choice (GPU when free, else CPU).
 - [ ] 6.3 The tests and the golden files on the CPU; the readings of the made-up pages equal to the research's.

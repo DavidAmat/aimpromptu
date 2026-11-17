@@ -1,7 +1,7 @@
 # 07-pdf-sheet-reader
 
-**State: in progress. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); Phase 6 next, after
-the research's task 6.0.** The user uploads the
+**State: in progress. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
+done (2026-11-17, research `f6f1c12`); Phase 6 next.** The user uploads the
 PDF of one piano piece, chooses its pages, and the piece opens in the Sheet tab: the backend reads the pages with the PDF sheet reader built by
 the research (plans 02 and 02b of `poc-aitu-research`), which finds the notes, their onsets, figures and hands. The same work brings ten fixes of
 the drawing that the research found, for every piece, and two new marks of F1 (trills, small print played in time). One implementation, so its
