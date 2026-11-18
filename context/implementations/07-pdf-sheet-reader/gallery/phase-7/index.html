@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Phase 7: the PDF piece's piano sound</title>
+<style>
+  :root { --bg: #fafaf8; --fg: #1d1d1b; --muted: #66645e; --line: #dddbd4; --card: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1b1a; --fg: #ecebe7; --muted: #a8a69f; --line: #3a3936; --card: #242423; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 960px; padding: 24px 16px 64px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; } p.lead { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 0 0 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; } audio { width: 100%; margin: 8px 0; }
+  img { max-width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+  .note { color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<h1>The piano sound of a PDF piece</h1>
+<p class="lead">Implementation 07, Phase 7. A piece read from a PDF has no recording, so the backend makes this simple synthesized piano from its notes (no sound font). Made-up music only: the golden pages of the reader's tests.</p>
+<section>
+  <h2>Across the keyboard</h2>
+  <audio controls preload="auto" src="keyboard.wav"></audio>
+  <p class="note">Every third key from A0 to C8, then four held chords (C2, C3, C4, C5), then a fast run of sixteen notes.</p>
+</section>
+<section>
+  <h2>Decoration notes (golden page 09)</h2>
+  <audio controls preload="auto" src="golden-09-graces-bars.wav"></audio>
+  <img src="golden-09-graces-bars.png" alt="The made-up page with decoration notes">
+</section>
+<section>
+  <h2>Tuplets (golden page 19)</h2>
+  <audio controls preload="auto" src="golden-19-tuplets-bars.wav"></audio>
+  <img src="golden-19-tuplets-bars.png" alt="The made-up page with tuplets">
+</section>
+<section>
+  <h2>Small print in time, fast runs (golden page 28)</h2>
+  <audio controls preload="auto" src="golden-28-beams-bars-small.wav"></audio>
+  <img src="golden-28-beams-bars-small.png" alt="The made-up page with small print">
+</section>
+</body>
+</html>

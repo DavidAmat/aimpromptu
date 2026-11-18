@@ -39,6 +39,8 @@ __all__ = [
     "from_notes",
     "key_at",
     "matrix_cells",
+    "note_columns",
+    "printed_columns",
     "printed_signs",
     "rule_names",
     "stem_figures",
@@ -63,6 +65,35 @@ def drawn_columns(on_ms: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
             g, first = g + 1, float(on_ms[i])
         group[i], start[i] = g, first
     return group, start
+
+
+def printed_columns(on_ms: np.ndarray) -> np.ndarray:
+    """The column of each onset in a sheet read from a print (implementation 07, Phase 7; ``Sheet.printed``): the
+    rule of the PDF reader's ``to_frames``. Every distinct onset has a column of its own, in time order: its own
+    40 ms cell, or the column after the onset before it when that cell is taken (a fast run of the print is
+    spread over more columns, and plays at its own times). Equal onsets share a column; no grouping (D-04 is
+    for played notes)."""
+    on = np.round(np.asarray(on_ms, dtype=float), 6)
+    out = np.empty(len(on), dtype=np.int64)
+    prev = -1
+    for value in np.unique(on):
+        column = int(np.floor(round(float(value) / FRAME_MS, 9) + 0.5))
+        if column <= prev:
+            column = prev + 1
+        out[on == value] = column
+        prev = column
+    return out
+
+
+def note_columns(on_ms: np.ndarray, *, printed: bool = False) -> np.ndarray:
+    """The drawn column of each onset: the group's (D-04, :func:`drawn_columns`), or the print's
+    (:func:`printed_columns`) for a sheet read from a print. What a notehead's ``"<frame>:<midi>"`` names."""
+    if printed:
+        return printed_columns(on_ms)
+    if len(on_ms) == 0:
+        return np.empty(0, dtype=np.int64)
+    _, start = drawn_columns(on_ms)
+    return np.floor(np.round(start / FRAME_MS, 9) + 0.5).astype(np.int64)
 
 
 def from_notes(notes: Notes, *, key: int = 0) -> Sheet:

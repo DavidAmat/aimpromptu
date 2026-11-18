@@ -73,7 +73,7 @@ from aitu_backend.sheet.sheet import f1, frames
 from aitu_backend.sheet.sheet.data import FRAME_MS, Sheet
 from aitu_backend.sheet.sheet.figures import FIGURES, NAMES, nominal_ms
 from aitu_backend.transcription.engine import NoteEvent
-from aitu_backend.sheet.sheet.frames import drawn_columns
+from aitu_backend.sheet.sheet.frames import note_columns
 from aitu_backend.storage import locate, paths
 from aitu_backend.transcription import pipeline, saved_hands
 
@@ -266,25 +266,25 @@ def _sheet_change(before: str, after: str) -> dict[str, Any] | None:
 # ------------------------------------------------------------------ the edits
 
 
-def _notes_at(events: list) -> dict[tuple[int, int], list[int]]:
+def _notes_at(events: list, *, printed: bool = False) -> dict[tuple[int, int], list[int]]:
     """The live note ids at each drawn column and sounding key: what a notehead's ``data-note="<frame>:<midi>"``
-    names (the column of its group of onsets, D-04, as ``build.hands_of_sheet`` reads it)."""
+    names (the column of its group of onsets, D-04, as ``build.hands_of_sheet`` reads it; the print's column in a
+    sheet read from a print, implementation 07, Phase 7)."""
     live = events_file.notes_from_events(events).live()
     if len(live) == 0:
         return {}
-    _, start = drawn_columns(live.on_ms)
-    column = np.floor(np.round(start / FRAME_MS, 9) + 0.5).astype(np.int64)
+    column = note_columns(live.on_ms, printed=printed)
     at: dict[tuple[int, int], list[int]] = {}
     for i in range(len(live)):
         at.setdefault((int(column[i]), int(live.key[i]) + LOWEST_MIDI), []).append(int(live.id[i]))
     return at
 
 
-def note_ends(events: list) -> dict[str, int]:
+def note_ends(events: list, *, printed: bool = False) -> dict[str, int]:
     """The frame each drawn note stops sounding at, by its notehead's ref ``"<frame>:<midi>"`` (the keyboard panel of
     Phase 8 lights the keys still held under the cursor); two notes of one key and column: the longer.
     """
-    at = _notes_at(events)
+    at = _notes_at(events, printed=printed)
     by_id = {event.id: event for event in events if event.id is not None}
     return {
         f"{frame}:{midi}": int(round(max(by_id[i].end for i in ids) * 1000 / FRAME_MS))
@@ -324,9 +324,9 @@ def _record(step: _Step, part_id: str) -> None:
     _save(part_id, log)
 
 
-def _ids_of(events: list, refs: list[str]) -> tuple[set[int], int]:
+def _ids_of(events: list, refs: list[str], *, printed: bool = False) -> tuple[set[int], int]:
     """The live note ids that ``refs`` name, and how many refs named none."""
-    at = _notes_at(events)
+    at = _notes_at(events, printed=printed)
     wanted: set[int] = set()
     unmatched = 0
     for ref in refs:
@@ -348,7 +348,7 @@ def move_hands(part_id: str, refs: list[str], hand: str) -> Moved:
         if stored is None:
             raise FileNotFoundError("This part has no notes.")
         drawn = build.current(part_id)
-        wanted, unmatched = _ids_of(stored.events, refs)
+        wanted, unmatched = _ids_of(stored.events, refs, printed=build.is_printed(drawn.text))
 
         by_id = {event.id: event for event in stored.events if event.id is not None}
         was = {i: (e.hand, e.hand_guessed) for i, e in by_id.items()}
@@ -402,7 +402,7 @@ def remove_notes(part_id: str, refs: list[str]) -> Moved:
         if stored is None:
             raise FileNotFoundError("This part has no notes.")
         drawn = build.current(part_id)
-        wanted, unmatched = _ids_of(stored.events, refs)
+        wanted, unmatched = _ids_of(stored.events, refs, printed=build.is_printed(drawn.text))
         by_id = {event.id: event for event in stored.events if event.id is not None}
         gone = {i: (False, True) for i in wanted if not by_id[i].removed}
         if not gone:
@@ -867,7 +867,7 @@ def add_note(part_id: str, frame: int, midi: int, hand: str, length_ms: float | 
         if stored is None:
             raise FileNotFoundError("This part has no notes.")
         drawn = build.current(part_id)
-        at = _notes_at(stored.events)
+        at = _notes_at(stored.events, printed=build.is_printed(drawn.text))
         by_id = {event.id: event for event in stored.events if event.id is not None}
         if at.get((frame, midi)):
             raise reading.Refused("That key is already struck there.")

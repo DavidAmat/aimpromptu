@@ -72,16 +72,23 @@ class PieceStatus:
 def piece_status(audio_uuid: str) -> PieceStatus:
     """The state of every step of a piece. Raises ``AudioNotFound`` for an unknown uuid."""
     metadata = store.read_metadata(audio_uuid)
+    if metadata.source.value == "pdf" and not pipeline.has_events(audio_uuid):
+        return _pdf_unread(audio_uuid, metadata.audio_revision)
     if not bundle.read_timeline(audio_uuid).audio and not pipeline.has_events(audio_uuid):
         return _no_audio(audio_uuid, metadata.audio_revision)
     stored = pipeline.load_note_events(audio_uuid)
     rhythm = pipeline.load_rhythm(audio_uuid)
     video = video_store.exists(audio_uuid)
-    job = jobs.active(f"video-read:{audio_uuid}" if video else f"transcribe:{audio_uuid}")
+    job = jobs.active(
+        f"video-read:{audio_uuid}" if video else f"transcribe:{audio_uuid}"
+    ) or jobs.active(f"pdf-read:{audio_uuid}")
     header = stored.header if stored is not None else None
 
-    # Made from scratch (or composed) and with no audio yet: only its sheet is shown.
-    scratch = metadata.source.value == "composed" and not bundle.read_timeline(audio_uuid).audio
+    # Made from scratch (or composed) and with no audio yet: only its sheet is shown. So is a piece read from a PDF
+    # (implementation 07, Phase 7): it has no recorded audio, and its sheet is all there is.
+    scratch = (
+        metadata.source.value in ("composed", "pdf") and not bundle.read_timeline(audio_uuid).audio
+    )
     source = StepStatus("source", "missing" if scratch else "ready")
     audio = StepStatus(
         "audio",
@@ -97,7 +104,11 @@ def piece_status(audio_uuid: str) -> PieceStatus:
         notes = StepStatus(
             "notes",
             "running",
-            reason="The video is being read." if video else "The transcription is running.",
+            reason=(
+                "The PDF is being read."
+                if job.key == f"pdf-read:{audio_uuid}"
+                else "The video is being read." if video else "The transcription is running."
+            ),
             details={"jobId": job.id, "jobStatus": job.status, "video": video},
         )
     elif stored is None:
@@ -174,6 +185,44 @@ def _first_notes(notes: StepStatus, video: bool = False) -> str:
     if notes.state == "stale":
         return "Transcribe again first: the selected region changed."
     return "Read the notes of the video first." if video else "Transcribe first."
+
+
+def _pdf_unread(audio_uuid: str, audio_revision: int) -> PieceStatus:
+    """A piece made from a PDF whose pages were not read yet (implementation 07, Phase 7): its Source step (the
+    pages to read), and its Notes step running while the reader reads them."""
+    job = jobs.active(f"pdf-read:{audio_uuid}")
+    closed = "Read the pages of the PDF first."
+    notes = (
+        StepStatus(
+            "notes",
+            "running",
+            reason="The PDF is being read.",
+            details={"jobId": job.id, "jobStatus": job.status, "video": False},
+        )
+        if job is not None
+        else StepStatus("notes", "missing", enabled=False, reason=closed)
+    )
+    steps = [
+        StepStatus("source", "ready"),
+        StepStatus(
+            "audio", "missing", enabled=False, reason="A piece read from a PDF has no recording."
+        ),
+        notes,
+        StepStatus("sheet", "missing", enabled=False, reason=closed),
+    ]
+    return PieceStatus(
+        audio_uuid=audio_uuid,
+        steps=steps,
+        resume="source",
+        scratch=True,
+        revisions={
+            "audio": audio_revision,
+            "notes": None,
+            "notesAudio": None,
+            "hands": None,
+            "handsNotes": None,
+        },
+    )
 
 
 def _no_audio(audio_uuid: str, audio_revision: int) -> PieceStatus:

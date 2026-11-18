@@ -198,7 +198,10 @@ def _running(part_ids: list[str]) -> str | None:
     for part_id in part_ids:
         if jobs.active(f"transcribe:{part_id}") is not None:
             return "transcribing"
-        if jobs.active(f"video-read:{part_id}") is not None:
+        if (
+            jobs.active(f"video-read:{part_id}") is not None
+            or jobs.active(f"pdf-read:{part_id}") is not None
+        ):
             return "reading"
     for part_id in part_ids:
         if sheet_job.job_of(part_id) is not None:

@@ -37,7 +37,6 @@ from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-import numpy as np
 
 from aitu_backend.matrix.keys import LOWEST_MIDI
 from aitu_backend.pmn import events_file
@@ -55,12 +54,12 @@ from aitu_backend.sheet.proposal.frames import (
 from aitu_backend.sheet.sheet import f1
 from aitu_backend.sheet.sheet.common import spn
 from aitu_backend.sheet.sheet.data import CLEF_NAMES, FRAME_MS, Sheet, carry_extras
-from aitu_backend.sheet.sheet.frames import STAFF_OF, check, drawn_columns
+from aitu_backend.sheet.sheet.frames import STAFF_OF, check, note_columns
 from aitu_backend.sheet.sheet.pmn import KEYS
 from aitu_backend.storage import locate, paths
 from aitu_backend.transcription import pipeline
 
-from . import legacy, store
+from . import legacy, printed, store
 
 __all__ = [
     "Drawn",
@@ -71,6 +70,7 @@ __all__ = [
     "drawn_notes",
     "fit_clefs",
     "hands_of_sheet",
+    "is_printed",
     "mark_settled",
     "reading_of",
     "reading_summary",
@@ -254,7 +254,13 @@ def reapply(stored: Sheet, notes: Notes) -> Sheet:
     on another staff than in the stored sheet, or new to it, gets the clefs and 8va of the rule around it
     (:func:`fit_clefs`). Then the shortest stretch of a clef (``short_clefs``, implementation 04-7): on every stored
     sheet when it is drawn, the AI's included, a stretch of a hand's other clef shorter than ``CLEF_MIN`` columns
-    goes back to the hand's own clef, unless the user set that clef by hand (``Sheet.user_clefs``, kept here)."""
+    goes back to the hand's own clef, unless the user set that clef by hand (``Sheet.user_clefs``, kept here).
+
+    A sheet read from a print (``Sheet.printed``, implementation 07, Phase 7) is laid again by
+    :func:`.printed.reapply` instead: every note it can match is kept whole, and only the notes an edit brings take
+    the rules."""
+    if stored.printed:
+        return printed.reapply(stored, notes)
     algo = propose_frames(
         notes,
         key=stored.key or 0,
@@ -379,14 +385,14 @@ def with_marks(parts: list[Part], marks: dict[tuple[int, int], Any]) -> list[Par
 
 
 def hands_of_sheet(sheet: Sheet, notes: Notes) -> dict[int, str]:
-    """The hand of each live note in a frames sheet, by note id: its staff at its drawn column. Two notes of one key
-    and column are one note of the sheet; a note the sheet does not hold is left out (it keeps its hand).
+    """The hand of each live note in a frames sheet, by note id: its staff at its drawn column (the print's column
+    in a sheet read from a print, ``Sheet.printed``). Two notes of one key and column are one note of the sheet; a
+    note the sheet does not hold is left out (it keeps its hand).
     """
     live = notes.live()
     if len(live) == 0:
         return {}
-    _, start = drawn_columns(live.on_ms)
-    column = np.floor(np.round(start / FRAME_MS, 9) + 0.5).astype(np.int64)
+    column = note_columns(live.on_ms, printed=sheet.printed)
     at: dict[tuple[int, int], set[int]] = defaultdict(set)
     for n in sheet.notes:
         if n.staff in (1, 2):
@@ -473,7 +479,10 @@ def _compute(part_id: str) -> Drawn:
         )
         with _cache_lock:
             settled = _digest(part_id, stored.text) in _settled
-        if current and settled:
+        printed_sheet = current and not settled and f1.read(stored.text).printed
+        if (current and settled) or printed_sheet:
+            # A sheet read from a print and current is drawn as stored (implementation 07, Phase 7): it is the
+            # reader's, and laying it again on the same notes gives it back.
             sheet = f1.read(stored.text)
             return Drawn(
                 stored.text,
@@ -510,6 +519,16 @@ def _algorithm_sheet(
         return algo.sheet, algo.quarter_ms
     sheet, _ = with_legacy(algo.sheet, notes, rhythm, ai=False)
     return sheet, algo.quarter_ms
+
+
+def is_printed(text: str) -> bool:
+    """Whether a frames text is a sheet read from a print (``printed=1`` in its F1 header), without reading it."""
+    for line in text.splitlines():
+        if line.startswith("F1"):
+            return " printed=1" in f" {line} "
+        if line.strip() and not line.lstrip().startswith("#"):
+            return False
+    return False
 
 
 def forget(part_id: str) -> None:

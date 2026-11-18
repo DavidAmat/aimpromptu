@@ -28,7 +28,8 @@ changes the clef of that hand at this time. The frames header may carry the refe
 ``F1 frames frameMs=40 quarterMs=500`` (one negra lasts 500 ms; implementation 03, Phase 2). Implementation 03, Phase 8
 adds what the user writes about the whole new sheet (frames view only; never in an LLM prompt): ``spaceMs=`` (the
 reference figure of the spacing, when Transpose figures renamed the figures) and ``lineSpace=`` (the space between
-lines, in staff spaces) in the header, and after the clefs line one line per title field and per lyrics piece::
+lines, in staff spaces) in the header; implementation 07, Phase 7 adds ``printed=1``, a sheet read from a printed
+sheet (``Sheet.printed``: kept as printed). After the clefs line one line per title field and per lyrics piece::
 
     title "Superestrella"
     artist "Aitana"
@@ -344,6 +345,8 @@ def _write_frames(sheet: Sheet) -> str:
         head += f" spaceMs={round(sheet.space_ms, 1):g}"
     if sheet.line_space is not None:
         head += f" lineSpace={round(sheet.line_space, 2):g}"
+    if sheet.printed:
+        head += " printed=1"
     lines = [
         head,
         f"key={key_text(sheet.key or 0)} clefs: R={CLEF_NAMES.get(sheet.clefs.get(1), sheet.clefs.get(1))} "
@@ -432,6 +435,8 @@ def read(text: str) -> Sheet:
             sheet.space_ms = float(value)
         elif name == "lineSpace":
             sheet.line_space = float(value)
+        elif name == "printed":
+            sheet.printed = value == "1"
     bar: Bar | None = None
     meter: str | None = None
     key: int | None = None

@@ -16,7 +16,10 @@ cancelled, `[ ]` not started.
 - [x] The library songs after the drawing fixes (Phase 5, user, 2026-11-17): the gallery accepted as it is, the spelling places included.
 - [x] The reader on the CPU while the GPU is busy (Phase 6, user, 2026-11-18): on the CPU only on the efficiency cores 16-31, 4 threads,
   in a child process (43 s per page, 88 °C at most); the fast cores reach 100 °C in seconds. Report section 6.
-- [ ] A piece with no audio (Phase 7), if the code cannot settle it.
+- [x] A piece with no audio (Phase 7, the code and the user, 2026-11-18): stored like From scratch (no recorded audio, opens on the
+  Sheet step) with its own source kind `pdf`. The user chose: the sheet **kept as printed** (drawn as stored; an edit changes only what it
+  changes; no Enhance with AI or Copy this style on a PDF piece for now) and a **synthesized piano sound** made from the notes (a change of
+  the project's rule "only recorded audio plays"). Report section 2.
 - [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
 - [ ] The merge into master (Phase 10).
 
@@ -103,12 +106,19 @@ cancelled, `[ ]` not started.
   MuScriptor loaded.
 - [x] 6.5 The backend suite (2 419 passed, 1 skipped); report `07-implementation-phase-6.md`; decision point 6 taken (report section 6).
 
-# [ ] Phase 7: The PDF piece in the backend (aimpromptu)
+# [x] Phase 7: The PDF piece in the backend (aimpromptu)
 
-- [ ] 7.1 The study: how a piece with no audio can exist (takes on a MIDI piano, the video reader).
-- [ ] 7.2 The upload route; the page count and the small pictures of the pages.
-- [ ] 7.3 The job: the chosen pages read, the progress, `notes.pmn` (negra = 500 ms) and `sheet.f1` written.
-- [ ] 7.4 Tests with small made-up PDFs, from upload to `sheet.f1`; the backend suite; report `07-implementation-phase-7.md`.
+- [x] 7.1 The study: how a piece with no audio can exist (takes on a MIDI piano, the video reader); what the re-layout of the app does to a
+  reader's sheet (19 of 30 golden pages changed); decision point 7 taken with the user. Report sections 2, 3.
+- [x] 7.1b (from the user's answers) The sheet kept as printed: `printed=1` in F1, `Record.printed`, `part_sheet/printed.py` for every
+  draw and edit, the print columns in the notehead lookups; the AI refused on a printed sheet (409, 7 routes); the synthesized piano
+  (`pdf_piece/sound.py`, served by `GET /audio/{uuid}/file`). Checked on the 169 real pages of the research (0 notes moved).
+- [x] 7.2 The upload route (`POST /pdf/upload`, 300 MB at most, a project of kind `pdf`); the page count and the small pictures of the
+  pages (`GET /pdf/{uuid}`, `GET /pdf/{uuid}/pages/{n}.png`).
+- [x] 7.3 The job `pdf-read:<uuid>` (`POST /pdf/{uuid}/read`, the GPU queue when on the GPU, a stop): the chosen pages read, the
+  progress (`measure`, `read`, `write`), `notes.pmn` (negra = 500 ms, the hands saved) and `sheet.f1` (printed) written, the sound.
+- [x] 7.4 Tests with small made-up PDFs, from upload to `sheet.f1` (`tests/test_pdf_piece.py`, 30; one with the real networks on the
+  CPU); the backend suite (2 449 passed, 1 skipped); report `07-implementation-phase-7.md`.
 
 # [ ] Phase 8: The screen (aimpromptu)
 

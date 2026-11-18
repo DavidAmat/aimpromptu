@@ -396,3 +396,20 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
 - The risk of section 9 "the GPU is shared": the 3.5 GB there is 11.1 GB (Phase 3); the reader still fits next to it.
 - For Phase 7: the job calls `pdf_piece.reading.read_pdf`; a GPU reading goes through the GPU queue of `transcription/jobs.py` (report
   section 7).
+
+**Phase 7 (2026-11-18, [`07-implementation-phase-7.md`](07-implementation-phase-7.md)).**
+
+- Decision point 7 (section 7), the code and the user: a PDF piece is stored like From scratch (no recorded audio, only the Sheet step)
+  with its own source kind `pdf`; the PDF is a temporary file of the part (`tmp/<uid>/<part>/pdf/`), as a video is.
+- **Section 4.4 changes (the user, 2026-11-18)**: the app's re-layout (`build.reapply`, on every draw and edit) changed 19 of the 30
+  golden reader sheets (figures of tuplets, decoration notes, small heads, 85 notes at another column), so a PDF piece's sheet is
+  **kept as printed**: F1 `printed=1`, `Record.printed`, `part_sheet/printed.py` (every note it can match kept whole; only the notes an
+  edit brings take the rules). **The AI does not write a printed sheet** (no Enhance with AI, no Copy this style, no levels for now).
+- **A synthesized piano** plays a PDF piece (the user, 2026-11-18): a change of the project's rule "only recorded audio plays"
+  (`context/01-project.md`), for PDF pieces only (`pdf_piece/sound.py`).
+- The routes are `/pdf/...` (report section 1); the job is `pdf-read:<uuid>`, on the GPU queue when the reader will use the GPU, with a
+  stop of its own (`piece.arm`, `piece.stop`; 06 Phase 5 can reuse it).
+- For the research (section 4.5): on 3 of its 169 real pages `frames.check` finds a decoration note with no main note at the end of
+  the page (report section 3).
+- For Phase 8: report section 6 (`printed` in the sheet answer, the status of an unread PDF piece, the progress, the sound to load
+  again after a notes edit).

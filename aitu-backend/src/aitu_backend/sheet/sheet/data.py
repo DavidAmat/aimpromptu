@@ -202,6 +202,11 @@ class Sheet:
     # ``(start, end, staff, clef)``, frames ``[start, end)``, where the user chose the other clef of a hand in the
     # range toolbox. The shortest-stretch rule (``proposal.frames.short_clefs``) never takes such a clef away.
     user_clefs: list[tuple[int, int, int, str]] = field(default_factory=list)
+    # A sheet read from a printed sheet (implementation 07, Phase 7; F1 frames header ``printed=1``): what the print
+    # says (figures, decoration notes, trills, small heads, the columns of its onsets) is kept as it is. A sheet
+    # laid again on the notes keeps every note it can match whole; only the notes an edit brings take the rules
+    # (``part_sheet.printed``). The AI does not write it.
+    printed: bool = False
 
     def sort(self) -> "Sheet":
         self.notes.sort(key=note_order)
@@ -210,12 +215,13 @@ class Sheet:
 
 def carry_extras(source: Sheet, target: Sheet) -> Sheet:
     """``target`` with what the user wrote about the whole of ``source`` (its titles, lyrics, the reference figure
-    of the spacing and the space between lines): a sheet laid again on the notes, or written again by the AI,
-    keeps them."""
+    of the spacing and the space between lines) and whether it was read from a print: a sheet laid again on the
+    notes, or written again by the AI, keeps them."""
     target.titles = dict(source.titles)
     target.lyrics = [replace(lyric) for lyric in source.lyrics]
     target.space_ms = source.space_ms
     target.line_space = source.line_space
+    target.printed = source.printed
     return target
 
 

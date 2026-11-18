@@ -84,8 +84,22 @@ def _writes(audio_uuid: str) -> bool:
     return access >= rights.Access.WRITE
 
 
+def _printed(drawn: build.Drawn) -> bool:
+    """A sheet read from a print (implementation 07, Phase 7): kept as printed, the AI does not write it."""
+    return (drawn.record is not None and drawn.record.printed) or build.is_printed(drawn.text)
+
+
+def _not_printed(audio_uuid: str) -> None:
+    """409 on a sheet read from a print: the AI does not write it (the user's answer of 2026-11-18)."""
+    if pipeline.has_events(audio_uuid) and _printed(build.current(audio_uuid)):
+        raise HTTPException(
+            status_code=409,
+            detail="This sheet was read from a PDF and keeps what the print says: the AI does not write it.",
+        )
+
+
 def _llm_state(audio_uuid: str, drawn: build.Drawn, running: Any) -> dict[str, Any]:
-    """What the page may do with the AI on this part."""
+    """What the page may do with the AI on this part (nothing on a sheet read from a print)."""
     user = context.current()
     writes = _writes(audio_uuid)
     where = locate.part(audio_uuid)
@@ -93,7 +107,7 @@ def _llm_state(audio_uuid: str, drawn: build.Drawn, running: Any) -> dict[str, A
     via_edit = (
         not writes and user is not None and where.layer == "private" and where.owner_id == user.id
     )
-    available = job.available()
+    available = job.available() and not _printed(drawn)
     return {
         "state": (
             "running" if running is not None else ("done" if drawn.record is not None else "none")
@@ -186,6 +200,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
             "lineSpace": None,
             "segments": [],
             "source": "algorithm",
+            "printed": False,
             "stale": False,
             "llm": {
                 "state": "none",
@@ -221,7 +236,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
         picture = build.draw(text, width)
     except Exception as exc:  # pragma: no cover - a sheet the engine cannot draw is a bug to see
         raise HTTPException(status_code=500, detail=f"The sheet could not be drawn: {exc}") from exc
-    ends = edits.note_ends(stored.events)
+    ends = edits.note_ends(stored.events, printed=build.is_printed(text))
     for note in picture["notes"]:
         note["end"] = ends.get(note["ref"])
     return {
@@ -231,6 +246,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
             for a, b, s in segments
         ],
         "source": drawn.source,
+        "printed": _printed(drawn),
         "stale": drawn.stale,
         "llm": _llm_state(audio_uuid, drawn, running),
         # The notes can be edited by a user who may change the part, when the AI is not writing it (plan 3.7).
@@ -575,6 +591,7 @@ class StretchRequest(RunChoice):
 def run_llm_stretch(audio_uuid: str, body: StretchRequest = Body(...)) -> dict[str, str]:
     """The AI writes the stretch again with the user's words, in the background; the page follows the job."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     if not job.available(body.model):
         raise HTTPException(status_code=409, detail="This AI is not set up on this machine.")
     if body.end <= body.start:
@@ -683,6 +700,7 @@ def _start_level(part_id: str, body: LevelRequest, start: int | None, end: int |
 def run_llm_level(audio_uuid: str, body: LevelRequest = Body(...)) -> dict[str, str]:
     """The AI writes a range of the sheet again at a level, in place, in the background (one step of undo)."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     if not job.level_available(body.model):
         raise HTTPException(status_code=409, detail="This AI is not set up on this machine.")
     if body.start is None or body.end is None or body.end <= body.start:
@@ -707,6 +725,7 @@ def run_llm_level_copy(audio_uuid: str, body: LevelRequest = Body(...)) -> Level
     """A level of the whole sheet (plan section 5.8): a new project of My projects, a copy of the song named with the
     level ("99 Red Balloons · Easy"), where the AI writes the level in the background. The original does not
     change. The user's own projects and versions of My Library only."""
+    _not_printed(audio_uuid)
     user = context.current()
     where = locate.part(audio_uuid)
     if user is not None and (where.owner_id != user.id or where.layer not in ("vault", "private")):
@@ -766,6 +785,7 @@ def run_llm_style(audio_uuid: str, body: StyleRequest = Body(...)) -> dict[str, 
     step of undo; **Revert**. 409 when a run works on the part, 403 when the sheet cannot be changed here, 400 when no
     passage is ticked or the stretch cannot be a reference."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     if not job.available(body.model):
         raise HTTPException(status_code=409, detail="This AI is not set up on this machine.")
     if not _writes(audio_uuid):
@@ -837,6 +857,7 @@ def run_llm(audio_uuid: str, body: RunChoice | None = Body(None)) -> dict[str, s
     """The AI writes the sheet of the part in the background (the hands and the reading); the page follows it. The
     body may choose the model and the number of batches (Enhance with AI, 2026-10-30)."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     choice = body or RunChoice()
     if not job.available(choice.model):
         raise HTTPException(status_code=409, detail="This AI is not set up on this machine.")
@@ -916,6 +937,7 @@ def continue_llm_run(audio_uuid: str, run_id: str) -> dict[str, str]:
     """**Go on with the other batches** of a level run that waits after its first batch (implementation 04-5): a job,
     followed as any run; one step of undo."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     if not _writes(audio_uuid):
         raise HTTPException(status_code=403, detail="This sheet cannot be changed here.")
     try:
@@ -937,6 +959,7 @@ def run_batch_again(audio_uuid: str, run_id: str, k: int, body: BatchAgainReques
     """**Write this batch again** with the user's answer to the AI (implementation 04-5): batch ``k`` (0 = first) of
     a run of the history; a job, followed as any run; one step of undo."""
     _notes_or_404(audio_uuid)
+    _not_printed(audio_uuid)
     if not _writes(audio_uuid):
         raise HTTPException(status_code=403, detail="This sheet cannot be changed here.")
     try:

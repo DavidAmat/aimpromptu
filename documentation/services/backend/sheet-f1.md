@@ -46,6 +46,9 @@ f13      L: C2:2 8va
 - **Header** (`F1 frames`): `frameMs=40` (the column, `FRAME_MS`); `quarterMs=` (one negra in ms, the reference figure,
   `Sheet.quarter_ms`); `spaceMs=` (the reference figure of the spacing, when Transpose figures renamed the figures);
   `lineSpace=` (the space between lines, in staff spaces). The last two are read only by the frames view.
+  `printed=1` (implementation 07, Phase 7; `Sheet.printed`): a sheet read from a printed sheet by the PDF reader, kept
+  as printed. Its columns follow the print (`frames.printed_columns`: every distinct onset has a column of its own),
+  and a re-layout keeps every note it can match whole (`part_sheet/printed.py`); the AI does not write it.
 - **Second line**: `key=` (the armadura, `key_text`) and `clefs: R=... L=...`. The clef names are `treble`, `bass`,
   `alto`, `tenor` (`CLEF_NAMES`).
 - **One line per drawn column**: `f<column>`, then each hand as `R:` or `L:`, then its notes. Notes of one hand that
