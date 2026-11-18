@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from aitu_backend import config
 from aitu_backend.omr import models as omr_models
 from aitu_backend.pdf_piece import networks
 
@@ -81,6 +82,28 @@ def test_the_device_follows_aitu_device(monkeypatch: pytest.MonkeyPatch) -> None
     assert networks.device() == "cuda"
     monkeypatch.setattr(omr_models, "choose_device", lambda room_gb=5.0: "cpu")
     assert networks.device() == "cpu"  # the GPU has no room: the CPU, not an error
+
+
+def test_the_cpu_threads_setting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AITU_OMR_CPU_THREADS", raising=False)
+    assert config.omr_cpu_threads() == config.DEFAULT_OMR_CPU_THREADS
+    monkeypatch.setenv("AITU_OMR_CPU_THREADS", " 4 ")
+    assert config.omr_cpu_threads() == 4
+    for wrong in ("0", "65", "four"):
+        monkeypatch.setenv("AITU_OMR_CPU_THREADS", wrong)
+        with pytest.raises(ValueError, match="AITU_OMR_CPU_THREADS"):
+            config.omr_cpu_threads()
+
+
+def test_the_cpu_cores_setting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AITU_OMR_CPU_CORES", raising=False)
+    assert config.omr_cpu_cores() == set(range(16, 32))
+    monkeypatch.setenv("AITU_OMR_CPU_CORES", "0, 2,4-6")
+    assert config.omr_cpu_cores() == {0, 2, 4, 5, 6}
+    for wrong in ("a-b", "7-3", "-1", "1,,2"):
+        monkeypatch.setenv("AITU_OMR_CPU_CORES", wrong)
+        with pytest.raises(ValueError, match="AITU_OMR_CPU_CORES"):
+            config.omr_cpu_cores()
 
 
 @needs_files

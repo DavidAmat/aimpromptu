@@ -383,14 +383,16 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
 - Checks: tests 1 689 passed, 1 known failure (P038); every check of plan 02b section 5.2 gives equal outputs before and after (13 of 13);
   the copy and the app draw 8 of 8 pop songs the same; `copy_code.py --code --dry-run` accepts `f6f1c12`. Phase 6 copies from that commit.
 
-**Phase 6 (2026-11-17, [`07-implementation-phase-6.md`](07-implementation-phase-6.md)).**
+**Phase 6 (2026-11-17 and 18, [`07-implementation-phase-6.md`](07-implementation-phase-6.md)).**
 
-- The reader copied from research `f6f1c12`; the 958 tests pass on the CPU in the container. The app's side of the networks is
-  `aitu_backend/pdf_piece/networks.py` (with `config.omr_models_dir()`): the package `aitu_backend/omr/` is replaced whole by each copy, so
-  no app code lives in it. `pdf_piece/` is the package Phase 7 extends.
-- On the GPU a page takes 1.33 s and 4.84 GB at most; with MuScriptor loaded the card has room (16 971 of 24 564 MiB at the peak). 20 of 20
-  real pages give the research's `notes.pmn` in the container.
-- **The CPU fallback of section 4.1 is not safe on this machine**: the networks on the CPU heat the package past 85 °C in seconds (90-94 °C
-  with 8 or 24 threads), and the app has no heat guard; at 4 threads on cores 16-31 a page takes about 45 s. Decision point 6 (section 7) is
-  raised to the user with this (report section 6).
+- The reader copied from research `f6f1c12`; the 958 tests pass on the CPU in the container. The app's side is `aitu_backend/pdf_piece/`
+  (`networks.py`, `reading.py`, `cpu_worker.py`) and `config.omr_models_dir()`, `omr_cpu_threads()`, `omr_cpu_cores()`: the package
+  `aitu_backend/omr/` is replaced whole by each copy, so no app code lives in it. `pdf_piece/` is the package Phase 7 extends.
+- On the GPU a page takes 1.33 s and 4.84 GB at most; with MuScriptor loaded the card has room (16 971 of 24 564 MiB at the peak). Every real
+  page read in the container gives the research's `notes.pmn` (27 of 27, GPU and CPU).
+- **Section 4.1 changes (decision 6, the user, 2026-11-18)**: the CPU fallback does not use torch's own threads. A reading on the CPU runs in
+  a child process tied to the efficiency cores 16-31 with 4 threads (`pdf_piece.reading.read_on_cpu`): 43 s per page, 88 °C at most. On the
+  fast cores even 4 threads reach 100 °C in 8 s (the board allows 253 W with no time limit). Section 7, decision point 6: taken.
 - The risk of section 9 "the GPU is shared": the 3.5 GB there is 11.1 GB (Phase 3); the reader still fits next to it.
+- For Phase 7: the job calls `pdf_piece.reading.read_pdf`; a GPU reading goes through the GPU queue of `transcription/jobs.py` (report
+  section 7).

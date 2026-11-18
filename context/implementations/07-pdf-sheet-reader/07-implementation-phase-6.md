@@ -1,9 +1,9 @@
 # 07, Phase 6: The reader in the backend
 
-Date: 2026-11-17. Audience: the agents of Phases 7 to 10 (technical). Status: **tasks 6.1 to 6.5 done; decision point 6 (plan
-section 7) open**: the reader on the CPU heats this machine past its limit (section 5.3). Plan: [`07-plan.md`](07-plan.md) section 5;
-checklist: [`07-checklist.md`](07-checklist.md), Phase 6. Branch `feat/07-pdf-sheet-reader`. The phase before:
-[`07-implementation-phase-5.md`](07-implementation-phase-5.md); the research's task 6.0: research commit `f6f1c12`.
+Date: 2026-11-17 and 2026-11-18. Audience: the agents of Phases 7 to 10 (technical). Status: **done**; decision point 6 taken by the user
+(2026-11-18, section 6). Plan: [`07-plan.md`](07-plan.md) section 5; checklist: [`07-checklist.md`](07-checklist.md), Phase 6. Branch
+`feat/07-pdf-sheet-reader`. The phase before: [`07-implementation-phase-5.md`](07-implementation-phase-5.md); the research's task 6.0:
+research commit `f6f1c12`.
 
 # 1. Summary
 
@@ -11,21 +11,24 @@ checklist: [`07-checklist.md`](07-checklist.md), Phase 6. Branch `feat/07-pdf-sh
   in `aitu-backend/tests/omr/` (958 tests, 30 golden pages), each folder with its `SOURCE` (the research commit and the SHA-256 of every file).
   No file was edited after the copy; a dry run of the copy again accepts the tree.
 - **The networks and the device (6.2)**: the package already checks the fingerprints (`omr.models.check`, size then SHA-256) and chooses the
-  device (`omr.models.choose_device`, the GPU when it has 5 GB free). The app's side is new: `config.omr_models_dir()` (`AITU_OMR_MODELS`)
-  and `aitu_backend/pdf_piece/networks.py` (the folder, the check with plain-words errors, the device rule with `AITU_DEVICE`, one load per
-  device for the life of the process, `release` of the GPU cache). 6 tests in `tests/test_pdf_piece_networks.py`.
+  device (`omr.models.choose_device`, the GPU when it has 5 GB free). The app's side is new, in `aitu_backend/pdf_piece/`:
+  - `networks.py`: the folder (`config.omr_models_dir()`, `AITU_OMR_MODELS`), the check with plain-words errors, the device rule with
+    `AITU_DEVICE`, one load per device for the life of the process, `release` of the GPU cache;
+  - `reading.py` and `cpu_worker.py` (**the user's decision 6**): `read_pdf` reads on the GPU inside the backend when the GPU has room, and
+    otherwise in a **child process tied to the efficiency cores 16-31 with 4 torch threads** (`AITU_OMR_CPU_CORES`, `AITU_OMR_CPU_THREADS`),
+    with the progress page by page and a stop that kills the child.
+  - 13 tests (`tests/test_pdf_piece_networks.py` 8, `tests/test_pdf_piece_reading.py` 5).
 - **The tests (6.3)**: the 958 reader tests pass on the CPU in the backend container, the 30 golden pages included. The golden files are the
   research's own (`f6f1c12`), so the readings of the made-up pages equal the research's.
-- **Time and memory (6.4)**, in a throwaway container of `aimpromptu-backend:dev`, on 20 real pages (the research's Chopin PDFs, mounted
+- **Time and memory (6.4)**, in a throwaway container of `aimpromptu-backend:dev`, on real pages (the research's Chopin PDFs, mounted
   read-only, nothing written in aimpromptu):
   - **GPU: 1.33 s per page** (1.12 to 1.68), the drawing from the PDF included; **20 of 20 pages give exactly the research's `notes.pmn`**.
-  - **GPU memory: 4.84 GB at most** (torch reserved, per page); the whole card peaked at **16 971 MiB of 24 564** with MuScriptor `large`
-    loaded in the backend (11 106 MiB). Room is left.
-  - **CPU: about 45 s per page** with 4 threads on cores 16-31 (40 to 47 s of work, 43 to 54 s with the heat pauses); 3 of 3 pages give the
-    research's `notes.pmn`. **The CPU heats past the limit**: with 8 or 24 threads on all cores the package reached 90-91 °C in seconds, and
-    8 threads on cores 16-31 reached 94 °C within one second (the guard killed it). The backend as it is would run the networks with 24
-    threads on all cores.
-- **The backend suite** on the CPU: **2 412 passed, 1 skipped** (1 448 before + 958 + 6).
+  - **GPU memory: 4.84 GB at most** per page; the whole card peaked at **16 971 MiB of 24 564** with MuScriptor `large` loaded (11 106 MiB).
+  - **CPU, cores 16-31, 4 threads (the setting chosen): 43 s per page** (39 to 47.5), 4 of 4 pages equal to the research's; the package at
+    61 °C half of the time, under 80 °C nine tenths of it, **88 °C at most**, with no pause.
+  - **The fast cores are not usable**: on all cores, 4 threads reach **100 °C** (the chip's limit) in 8 s, 8 threads in 26 s, 24 threads (the
+    backend's default) at once.
+- **The backend suite** on the CPU: **2 419 passed, 1 skipped** (1 448 before + 958 + 13).
 
 # 2. The copy (task 6.1)
 
@@ -40,31 +43,55 @@ python3 /home/david/Documents/projects/music/poc-aitu-research/context/implement
 - Sizes: the package 652 KB (8 350 lines, `models.json`, `trill_templates.npz`, `README.md`), the tests 1.7 MB.
 - The backend reloaded on the new folder with no error (nothing imports the package at start).
 
-# 3. The networks and the device (task 6.2)
+# 3. The networks, the device and the CPU reading (task 6.2)
 
 **What the package does** (`aitu_backend/omr/models.py`, not changed): `check(folder)` compares each file's size and SHA-256 with
 `models.json` and raises `ModelError`; `load(folder, device)` checks, loads the pair of image networks on the device and makes the text
 detector the process's one (`textboxes.use`); `choose_device()` gives `cuda` when `torch.cuda.mem_get_info()` says 5 GB free (`GPU_ROOM_GB`),
 else `cpu`.
 
-**What the app adds** (the copy script replaces `aitu_backend/omr/` whole, so the app's code lives beside it):
+**What the app adds** (the copy script replaces `aitu_backend/omr/` whole, so the app's code lives beside it, in `aitu_backend/pdf_piece/`):
 
 | where | what |
 |---|---|
-| `config.omr_models_dir()` | `AITU_OMR_MODELS` as a path, or `None` (no reader). In the docstring table of `config.py`. `compose.yaml` sets `/home/app/omr` since Phase 3 |
-| `pdf_piece/__init__.py` | the package of the PDF piece (Phase 7 adds the route and the job here) |
-| `pdf_piece/networks.py` | `folder()`, `check()` (the fingerprints, `NetworksError` in plain words: what to set or copy again), `device()`, `load(on=None)` (one `Models` per folder and device, under a lock, logged), `release(nets)` (`torch.cuda.empty_cache()` after a reading on the GPU), `loaded()` |
+| `config.py` | `omr_models_dir()` (`AITU_OMR_MODELS`, `None`: no reader; `compose.yaml` sets `/home/app/omr` since Phase 3); `omr_cpu_threads()` (`AITU_OMR_CPU_THREADS`, 1 to 64, default 4); `omr_cpu_cores()` (`AITU_OMR_CPU_CORES`, `16-31` or `0,2,4-7`, default `16-31`). In the docstring table |
+| `pdf_piece/networks.py` | `folder()`, `check()` (`NetworksError` in plain words: what to set or copy again), `device()`, `load(on=None)` (one `Models` per folder and device, under a lock, logged), `release(nets)` (`torch.cuda.empty_cache()`), `loaded()` |
+| `pdf_piece/reading.py` | `read_pdf(path, pages, space=, on_page=) -> PdfReading` (`reading`, `device`, `seconds`, `cores`, `threads`): `read_on_gpu` or `read_on_cpu` by `networks.device()`; `on_page(page, done, total)` with the page number; `ReadingError` |
+| `pdf_piece/cpu_worker.py` | the child: `python -m aitu_backend.pdf_piece.cpu_worker <job.json>` |
 
 **The device rule** (`networks.device()`): `AITU_DEVICE=cpu` (a laptop, a test) gives `cpu` and never asks the GPU; otherwise
 `omr.models.choose_device()`: the GPU when it has 5 GB free, else the CPU. Unlike the transcription (which fails rather than run on the CPU),
-the reader falls back on purpose: the plan's rule (section 4.1), and the same notes on both (section 5). **Section 5.3 shows this fallback is
-not safe on this machine as it is**: decision point 6.
+the reader falls back on purpose (plan section 4.1): the same notes on both (section 5).
 
-Loading: 0.16 s on the GPU, 0.06 s on the CPU (after the torch import), the SHA-256 of 38 MB included.
+**The reading on the GPU** (`read_on_gpu`) runs in the backend's process with the networks loaded once (0.16 s, the SHA-256 of 38 MB
+included) and `release` after, also after an error. `omr.reader` is imported only there: it loads OpenCV, pymupdf and scipy.
 
-**Tests** (`tests/test_pdf_piece_networks.py`, 6): no `AITU_OMR_MODELS` says what to set; an empty folder is refused; the real files match;
-a copy with one byte changed (same size) is refused by its SHA-256 and nothing is loaded; the device follows `AITU_DEVICE` and falls back to
-the CPU when the GPU has no room; the networks load once per device. The 3 that need the files skip without `AITU_OMR_MODELS`.
+**The reading on the CPU** (`read_on_cpu`, the user's decision 6):
+
+1. `networks.check()` first (a wrong file is said in plain words by the parent); one CPU reading at a time (`_cpu_lock`);
+2. a job file in a temporary folder; a child `python -m aitu_backend.pdf_piece.cpu_worker` with `CUDA_VISIBLE_DEVICES=""`,
+   `OMP_NUM_THREADS` and `MKL_NUM_THREADS` = the threads, `OPENBLAS_NUM_THREADS=1`;
+3. the child ties itself to the asked cores that the machine has (`os.sched_setaffinity`; all its cores when it has none of them: a laptop)
+   **before it imports numpy or torch** (its imports at the top are the standard library; `aitu_backend` and `aitu_backend.pdf_piece`
+   import nothing at load), so every thread it starts stays there; then `torch.set_num_threads`, `models.load(..., "cpu")`, `reader.read_pdf`;
+4. stdout lines `cores <list> threads <n>`, then `page <page> <done> <total>`; the parent calls `on_page`; when `on_page` raises, the
+   parent kills the child and raises again; a non-zero exit raises `ReadingError` with the end of the child's stderr;
+5. the `Reading` comes back as a pickle (written by the child just now; `Reading` pickles as it is).
+
+Why a child process and not `torch.set_num_threads` in the backend: torch's threads are one setting per process (a transcription on the CPU at
+the same time would get it too), the cores can be set only for threads not yet started, and a child can be stopped at once.
+
+Checked: during a reading with the defaults, **all 22 threads of the child** have `Cpus_allowed_list: 16-31` (`/proc/<pid>/task/*/status`,
+read every 0.2 s); 3 golden pages in 20 s, child start included.
+
+**Tests** (13):
+
+| file | tests |
+|---|---|
+| `test_pdf_piece_networks.py` (8) | no `AITU_OMR_MODELS` says what to set; an empty folder refused; the real files match; a copy with one byte changed (same size) refused by its SHA-256, nothing loaded; the device follows `AITU_DEVICE` and falls back to the CPU when the GPU has no room; the threads setting; the cores setting; one load per device |
+| `test_pdf_piece_reading.py` (5) | the cores of the child (a laptop without 16-31); the device chooses the path; **a CPU reading in a child equals the reading in the backend's process** (frames text and `notes.pmn` of two golden pages), on the asked cores and threads, with the progress `(1,1,2), (2,2,2)`; a stopped reading kills the child; a failed child says why |
+
+The tests that need the files skip without `AITU_OMR_MODELS`.
 
 # 4. The tests (task 6.3)
 
@@ -84,10 +111,11 @@ The golden files are the ones the research made in task 6.0 at `f6f1c12` (the 8 
 --rm`, the working tree read-only, the networks of `/mnt/ssd2/aimpromptu/home/omr`, the research's Chopin PDFs and its stored GPU readings
 `experiments/02c-E01-package/out/read-gpu-book.jsonl`, both read-only). For each page: `pages.pdf_space` once per PDF (as the upload will),
 `reader.read_pdf(path, [page], nets, space=...)`, the step times of `PageTimes`, `torch.cuda.max_memory_reserved()`, and the `notes.pmn` body
-against the research's. 20 pages chosen at random among the 169 measured ones (7 283 notes), plus a first page that warms the device and is not
-counted. The machine claimed through kb-compute (22:14 to 22:36 UTC); the backend idle, MuScriptor `large` loaded in it.
+against the research's. Pages chosen at random among the 169 measured ones, plus a first page that warms the device and is not counted. The
+machine claimed through kb-compute for each run; the backend idle, MuScriptor `large` loaded in it. The temperature: `sensors`, "Package id 0",
+every second.
 
-## 5.1 The GPU
+## 5.1 The GPU (20 pages, 7 283 notes)
 
 | | all cores (as the backend) | cores 16-31 |
 |---|---|---|
@@ -99,60 +127,71 @@ counted. The machine claimed through kb-compute (22:14 to 22:36 UTC); the backen
 | notes | 0.15 | 0.35 |
 | same `notes.pmn` as the research | 20 of 20 | 20 of 20 |
 
-The research measured 1.51 s per page without the drawing (lines 0.38, networks 0.28, symbols 0.67, notes 0.18). Cores 16-31 are the
-efficiency cores of the i9-14900KF: every step on the CPU takes about twice as long there.
+The research measured 1.51 s per page without the drawing. Cores 16-31 are the efficiency cores of the i9-14900KF: the steps on the CPU take
+about twice as long there. A reading on the GPU stays in the backend's process, on every core: those steps are short and single-threaded
+mostly, and did not heat the machine (48 °C after the run).
 
-`pages.pdf_space`: 0.13 to 0.23 s per page of the PDF on all cores (0.21 to 0.42 on cores 16-31); for a PDF of 100 pages, 13 to 23 s once per
-upload (Phase 7: compute it in the job, not in the upload request).
+`pages.pdf_space`: 0.13 to 0.23 s per page of the PDF on all cores; for a PDF of 100 pages, 13 to 23 s once per upload (Phase 7: compute it in
+the job, not in the upload request).
 
 ## 5.2 The GPU memory next to the transcription model
 
-- Per page, torch reserved **4.14 to 4.84 GB** (the research: 4.25 GB at most). `release` (`empty_cache`) gives it back after the reading.
+- Per page, torch reserved **4.14 to 4.84 GB** (the research: 4.25 GB at most). `release` gives it back after the reading.
 - The whole card (`nvidia-smi` every 0.5 s): 11 546 MiB before (MuScriptor 11 106, ComfyUI 386), **16 971 MiB at the peak**, of 24 564. The
   reader's process there had its own CUDA context (a few hundred MB); inside the backend it shares MuScriptor's.
-- So with MuScriptor loaded and nothing else, the GPU has room (13 GB free, the rule asks 5). It has no room when the KB's models are on
-  it or MuScriptor transcribes at the same time (its working memory during a transcription was not measured here). The peak 4.84 GB is close
-  to `GPU_ROOM_GB = 5`: the rule leaves little margin in a process without a CUDA context; inside the backend the context exists already.
+- So with MuScriptor loaded and nothing else, the GPU has room (13 GB free, the rule asks 5). It has no room when the KB's models are on it or
+  MuScriptor transcribes at the same time (its working memory during a transcription was not measured here): then the reading goes to the CPU.
+  The peak 4.84 GB is close to `GPU_ROOM_GB = 5`; inside the backend the CUDA context exists already, so the margin is the context's size.
 
 ## 5.3 The CPU, and the heat
 
-| run | result |
-|---|---|
-| 8 threads, all cores | stopped by the guard at 90 °C before the first page ended |
-| 24 threads (the backend's default), all cores | stopped at 91 °C before the first page ended |
-| 6 threads, cores 16-31 | stopped at 86 °C before the first page ended (a guard that stopped at 85 °C) |
-| **4 threads, cores 16-31**, paused at 80 °C, on at 70 °C | **3 pages: 40 to 47 s of work per page, 43 to 54 s with the pauses** (15 pauses, 90 °C at most); networks 41 to 47 s of it; 3 of 3 the research's `notes.pmn` |
-| 8 threads, cores 16-31, the same guard | 94 °C within one second; killed |
+| run | per page | temperature |
+|---|---|---|
+| 24 threads (the backend's default), all cores | not one page | 91 °C in seconds, stopped |
+| 8 threads, all cores (2026-11-17, stopped at 85 °C) | not one page | 90 °C, stopped |
+| 4 threads, all cores (2026-11-18, stopped at 98 °C) | not one page | **100 °C after 8 s** |
+| 8 threads, all cores (2026-11-18, stopped at 98 °C) | not one page | **100 °C after 26 s** |
+| 6 threads, cores 16-31 (stopped at 85 °C) | not one page | 86 °C |
+| 8 threads, cores 16-31 (paused at 80, stopped at 92) | not one page | 94 °C within one second |
+| 4 threads, cores 16-31, paused at 80 °C, on at 70 °C (3 pages) | 40 to 47 s of work, 43 to 54 s with 15 pauses | 90 °C at most |
+| **4 threads, cores 16-31, no pause (4 pages): the setting chosen** | **43.1 s** (39.2 to 47.5); networks 37 to 45 s | median 61 °C, 90 % of the time under 80 °C, **88 °C at most**, never 90 |
 
-The research had the same: 36.9 s at 8 threads and 48.5 s at 4 "with 52 heat pauses" (its Phase 1). The package goes from 45 °C to 90 °C in
-a few seconds of the networks on the CPU; the machine crashed at 100 °C once under 16 workers. **The app has no heat guard**: a reading that
-falls back to the CPU would run the networks with torch's 24 threads on every core, which this test shows is not safe. Hence decision point 6.
+Every CPU run gave the research's `notes.pmn` (7 of 7 pages that ended).
 
-# 6. Decision point 6 (open)
+**Why the fast cores heat so fast.** The board lets the chip draw 253 W with no time limit (`intel-rapl` long and short term both
+253 000 000 µW: Intel's "Extreme" profile), and with a few cores busy the chip runs them at up to 6 GHz with a high voltage. 100 °C is the
+chip's limit (TjMax), where it slows itself; Intel's specification allows it. The danger for this generation (13th and 14th, "Vmin shift")
+is voltage, not heat; the microcode here is `0x133`, after Intel's fixes (`0x12B`, `0x12F`). The machine crashed once at 100 °C under 16
+workers (a note of an earlier session), which points to instability more than to heat: a reason to stay far from the limit.
 
-The plan (section 7): "The reader on the CPU while the transcription model holds the GPU, if the CPU time is too long for a page". The CPU
-time (45 s per page, 7.5 min for 10 pages) is long, and the CPU path as the backend would run it is not safe for the heat. Options, for the
-user:
+# 6. Decision point 6 (taken)
 
-1. **GPU only; wait when it has no room** (recommended): the reading goes through the GPU queue of `transcription/jobs.py` and, when the GPU
-   has less than 5 GB free, waits ("waiting for the GPU") and tries again; the CPU only with `AITU_DEVICE=cpu` (a laptop). Safe; a reading
-   waits while another project holds the GPU.
-2. **CPU fallback, slow and cool**: the networks on the CPU with 2 to 4 torch threads (process-wide in torch: also the transcription's,
-   which runs on the GPU here). About 45 s per page at 4 threads, more at 2; still near 90 °C at 4 threads on this machine without pauses.
-3. **CPU fallback as the plan says, unchanged**: not safe here (section 5.3).
+The plan (section 7): "The reader on the CPU while the transcription model holds the GPU, if the CPU time is too long for a page".
 
-`networks.device()` implements the plan as written (option 3) until the user chooses; nothing calls it yet (Phase 7 does).
+- 2026-11-17, raised: the CPU fallback as the plan says (torch's 24 threads) heats the machine past its limit.
+- 2026-11-18, the user asked whether these temperatures are dangerous (section 5.3: within Intel's limit, the chip slows itself at 100 °C, the
+  real risk of this generation is voltage) and chose **fewer threads on the CPU**; the measure then showed 4 threads on all cores reach
+  100 °C in 8 s.
+- 2026-11-18, the user chose: **a reading on the CPU runs only on the efficiency cores 16-31, with 4 threads, in a separate process**.
+  Measured: 43 s per page, 88 °C at most, no pause. Built in `pdf_piece/reading.py` and `cpu_worker.py` (section 3).
+
+The other options (GPU only and wait; a lower power limit for the whole machine) were not taken. A 10-page piece on the CPU takes about 7 min.
 
 # 7. Notes for Phase 7
 
-- Use `networks.load()` and `networks.release(nets)` around `reader.read_pdf(...)`; compute `pages.pdf_space` once in the job and pass it as
-  `space=`. `read_pdf` keeps the state from page to page: one call for the pages of a piece. `on_page(page, done, total)` gives the progress
-  and stops the reading when it raises (Phase 3 report section 4.2).
-- `models.load` sets the text detector for the whole process (`textboxes.use`); the networks of one device are shared: one reading at a time
-  per device (the GPU queue of `transcription/jobs.py` does that for the GPU, `jobs.submit(gpu=True)`).
-- The decision of section 6 changes `networks.device()` and the job (wait for the GPU, or cap the threads).
-- The reader's readings on the GPU here equal the research's, page for page (sections 5.1, 5.3): a fault found on a user's PDF is the
-  reader's, and goes to the research (plan section 4.5).
+- **The job calls `pdf_piece.reading.read_pdf(path, pages, space=space, on_page=...)`** and builds `notes.pmn` and `sheet.f1` from
+  `read.reading` (`omr.app.to_notes`, `to_frames`). Compute `space = pages.pdf_space(pages.open_pdf(path))` once in the job (13 to 23 s for
+  100 pages) and pass it. One call per piece: the state goes from page to page.
+- **The stop**: `on_page` raising stops both paths (on the CPU the child is killed at once; on the GPU after the page in progress).
+- **The GPU queue**: a reading on the GPU should go through the GPU queue of `transcription/jobs.py` (`jobs.submit(gpu=True)`), one GPU job
+  at a time, as a transcription. A reading on the CPU does not need the GPU queue; `read_on_cpu` lets one CPU reading run at a time. The
+  device is chosen when the reading starts (`networks.device()`), so the job decides it before it enters a queue, or `read_pdf` inside a
+  GPU job falls back to the CPU when another project holds the GPU.
+- `models.load` sets the text detector for the whole process (`textboxes.use`); in the child it is the child's.
+- `AITU_OMR_CPU_CORES` and `AITU_OMR_CPU_THREADS` are not in `compose.yaml` or `.env.example`: the defaults are this machine's choice
+  (Phase 10 documents them in `pdf-reader.md`).
+- The reader's readings here equal the research's, page for page (sections 4, 5): a fault found on a user's PDF is the reader's, and goes
+  to the research (plan section 4.5).
 
 # 8. Checks
 
@@ -160,15 +199,18 @@ user:
 |---|---|
 | `copy_code.py --code` from `f6f1c12`; a dry run again | copied; accepted (no file edited) |
 | `tests/omr` on the CPU, container | **958 passed** |
-| `tests/test_pdf_piece_networks.py`, `tests/test_config.py` | 13 passed |
-| the backend suite on the CPU | **2 412 passed, 1 skipped**, 179 s |
+| `tests/test_pdf_piece_networks.py`, `test_pdf_piece_reading.py`, `test_config.py` | 20 passed |
+| the backend suite on the CPU | **2 419 passed, 1 skipped**, 214 s |
 | GPU, 20 real pages | 1.33 s per page, 20 of 20 `notes.pmn` equal to the research's, 4.84 GB at most |
-| CPU, 3 real pages, 4 threads, cores 16-31 | about 45 s per page, 3 of 3 equal; heat past 85 °C in every CPU run |
+| CPU, 4 real pages, 4 threads, cores 16-31, no pause | 43.1 s per page, 4 of 4 equal, 88 °C at most |
+| the child's threads during a reading | 22 of 22 on cores 16-31 |
 | black (`-l 100`) on the new and changed files | clean |
+| `scripts/docs/check-links.py`, `check-names.py` | 0 broken links; the same findings as before the phase |
 
 # 9. Files
 
 - `aitu-backend/src/aitu_backend/omr/` (the copy, with `SOURCE`), `aitu-backend/tests/omr/` (the copy, with `SOURCE`).
-- `aitu-backend/src/aitu_backend/config.py` (`omr_models_dir`), `aitu-backend/src/aitu_backend/pdf_piece/__init__.py`, `pdf_piece/networks.py`.
-- `aitu-backend/tests/test_pdf_piece_networks.py`.
+- `aitu-backend/src/aitu_backend/config.py` (`omr_models_dir`, `omr_cpu_threads`, `omr_cpu_cores`), `aitu-backend/src/aitu_backend/pdf_piece/`
+  (`__init__.py`, `networks.py`, `reading.py`, `cpu_worker.py`).
+- `aitu-backend/tests/test_pdf_piece_networks.py`, `aitu-backend/tests/test_pdf_piece_reading.py`.
 - `context/implementations/07-pdf-sheet-reader/`: this report, the checklist, the plan (section 10), the README.

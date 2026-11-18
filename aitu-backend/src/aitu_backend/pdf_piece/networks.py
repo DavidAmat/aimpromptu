@@ -5,22 +5,17 @@ The three files (two image networks and a text detector) live outside git, in th
 :func:`aitu_backend.omr.models.check` compares each file's size and SHA-256 with
 ``omr/models.json``: the reader's measured readings hold only for those files.
 
-**The device of a reading.** With ``AITU_DEVICE=cpu`` (a laptop, the tests) the reader runs on the
-CPU. Otherwise it runs on the GPU when the GPU has :data:`~aitu_backend.omr.models.GPU_ROOM_GB` of
-free memory at the start of the reading, and on the CPU when it has not (the transcription model,
-another project). Unlike the transcription, the reader falls back to the CPU on purpose (plan
-section 4.1): it gives the same notes there (Phase 1 of the research: 104 of 106 pages identical),
-only slower.
+**The device of a reading** (:func:`device`). With ``AITU_DEVICE=cpu`` (a laptop, the tests) the
+reader runs on the CPU. Otherwise it runs on the GPU when the GPU has
+:data:`~aitu_backend.omr.models.GPU_ROOM_GB` of free memory at the start of the reading, and on the
+CPU when it has not (the transcription model, another project). It gives the same notes on both
+(Phase 1 of the research: 104 of 106 pages identical), only slower on the CPU. A reading on the CPU
+does not run in the backend's process: :mod:`aitu_backend.pdf_piece.reading` starts a child process
+on a few cores (the user's decision 6).
 
-The loaded networks are kept for the life of the process, one set per device (about 28 MB of
-weights each). The GPU memory a page needs (up to 4.25 GB) is held by torch's cache after the page;
-:func:`release` gives it back, and a reading on the GPU calls it when it ends.
-
-    nets = networks.load()           # device chosen now
-    try:
-        out = reader.read_pdf(path, pages, nets, ...)
-    finally:
-        networks.release(nets)
+The networks loaded here are kept for the life of the process, one set per device (about 28 MB of
+weights each). The GPU memory a page needs (up to 4.84 GB) is held by torch's cache after the page;
+:func:`release` gives it back.
 """
 
 from __future__ import annotations

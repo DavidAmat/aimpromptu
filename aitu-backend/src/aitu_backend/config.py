@@ -29,6 +29,10 @@ ENGINE``                                                   for example ``muscrip
 ``AITU_OMR_MODELS``    empty (no PDF reader)               The folder of the three networks of the
                                                            PDF sheet reader (implementation 07;
                                                            ``/home/app/omr`` in the container)
+``AITU_OMR_CPU_        :data:`DEFAULT_OMR_CPU_THREADS`     The torch threads of a PDF reading on the
+THREADS``                                                  CPU (implementation 07, decision 6)
+``AITU_OMR_CPU_        :data:`DEFAULT_OMR_CPU_CORES`       The cores of a PDF reading on the CPU,
+CORES``                                                    as ``16-31`` or ``0,2,4-7``
 =====================  ==================================  =========================================
 
 Read on every call, not once at import: a test sets a variable with ``monkeypatch.setenv`` and the
@@ -141,6 +145,47 @@ def omr_models_dir() -> Path | None:
     """
     value = os.environ.get("AITU_OMR_MODELS", "").strip()
     return Path(value).expanduser() if value else None
+
+
+#: The torch threads and the cores of a PDF reading on the CPU when ``AITU_OMR_CPU_THREADS`` and
+#: ``AITU_OMR_CPU_CORES`` are unset. The user's choice (implementation 07, decision 6, 2026-11-18): 4 threads
+#: on the efficiency cores 16-31 of this machine's i9-14900KF. Torch's own choice (24 threads on every core),
+#: and even 4 threads on the fast cores, reach 100 °C in seconds (Phase 6 report, section 5.3). On a machine
+#: without these cores the reading uses the cores it has.
+DEFAULT_OMR_CPU_THREADS = 4
+DEFAULT_OMR_CPU_CORES = "16-31"
+
+
+def omr_cpu_threads() -> int:
+    """How many torch threads a PDF reading on the CPU uses (1 to 64)."""
+    value = os.environ.get("AITU_OMR_CPU_THREADS", "").strip()
+    if not value:
+        return DEFAULT_OMR_CPU_THREADS
+    try:
+        threads = int(value)
+    except ValueError:
+        threads = 0
+    if not 1 <= threads <= 64:
+        raise ValueError(f"AITU_OMR_CPU_THREADS must be a whole number from 1 to 64; got {value!r}")
+    return threads
+
+
+def omr_cpu_cores() -> set[int]:
+    """The cores of a PDF reading on the CPU: ``AITU_OMR_CPU_CORES`` (``16-31``, ``0,2,4-7``)."""
+    value = os.environ.get("AITU_OMR_CPU_CORES", "").strip() or DEFAULT_OMR_CPU_CORES
+    cores: set[int] = set()
+    try:
+        for part in value.split(","):
+            first, _, last = part.strip().partition("-")
+            low, high = int(first), int(last or first)
+            if not 0 <= low <= high:
+                raise ValueError
+            cores.update(range(low, high + 1))
+    except ValueError:
+        raise ValueError(
+            f"AITU_OMR_CPU_CORES must be cores and ranges such as 16-31 or 0,2,4-7; got {value!r}"
+        ) from None
+    return cores
 
 
 def preload_engine() -> str | None:
