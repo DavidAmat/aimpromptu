@@ -28,4 +28,5 @@ drawing. Phases 1 and 2 ran in the research (commit `c5044bc`); Phases 3 to 10 r
 | [`gallery/phase-5/`](gallery/phase-5/index.html) | The drawing fixes before and after: library songs, made-up sheets, golden drawings (served at `http://192.168.0.112:8099/07/phase-5/`) |
 | [`07-implementation-phase-6.md`](07-implementation-phase-6.md) | Phase 6: the reader copied into the backend, the app's side of the networks (`pdf_piece/networks.py`), the time and the GPU memory, the heat of the CPU, the CPU reading in a child process on cores 16-31 (decision 6) |
 | [`07-implementation-phase-7.md`](07-implementation-phase-7.md) | Phase 7: the PDF piece in the backend (`/pdf` routes, the job, `notes.pmn` and `sheet.f1`), the sheet kept as printed (`part_sheet/printed.py`), the AI refused on it, the synthesized piano |
+| [`gallery/phase-7/`](gallery/phase-7/index.html) | The synthesized piano on made-up music (served at `http://192.168.0.112:8099/07/phase-7/`) |
 | [`phase-4-draft/`](phase-4-draft/README.md) | A draft of Phase 4's trill tags (a patch on `aitu_backend/sheet/sheet/`), tested on a scratch copy in Phase 2 |

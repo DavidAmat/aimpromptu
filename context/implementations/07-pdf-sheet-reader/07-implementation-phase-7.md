@@ -125,7 +125,8 @@ peak of the whole kept under 0.9. `wav_for(part)` names the file with a hash of 
 `pdf/`), so it is made again after a notes edit and the old one removed. 0.03 s per real page of notes.
 
 `GET /audio/{uuid}/file` serves it for a part of kind `pdf` with no recorded audio (404 before the pages are read).
-Nobody listened to it yet: Phase 8 or 9 should let the user hear one piece.
+A listening page of made-up music (3 golden pages and a keyboard sweep): [`gallery/phase-7/`](gallery/phase-7/index.html),
+served at `http://192.168.0.112:8099/07/phase-7/`. The user hears a real piece in Phase 9.
 
 # 6. Notes for the next phases
 
