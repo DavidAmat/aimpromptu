@@ -120,11 +120,17 @@ cancelled, `[ ]` not started.
 - [x] 7.4 Tests with small made-up PDFs, from upload to `sheet.f1` (`tests/test_pdf_piece.py`, 30; one with the real networks on the
   CPU); the backend suite (2 449 passed, 1 skipped); report `07-implementation-phase-7.md`.
 
-# [ ] Phase 8: The screen (aimpromptu)
+# [x] Phase 8: The screen (aimpromptu)
 
-- [ ] 8.1 **PDF** in New project, From source; the upload; the page choice; the progress; the piece opens in the Sheet tab.
-- [ ] 8.2 The checks of the minimal UI guidelines; `npx tsc -b`; `npm run check:pdf-import` with a made-up PDF.
-- [ ] 8.3 Report `07-implementation-phase-8.md`.
+- [x] 8.1 **PDF** in New project, From source (the same drop zone); the upload; the page choice on the piece's
+  Source step (`PdfSource.tsx`: pictures with boxes, the field **Pages**, a page seen large); the progress (the
+  page, the time left) and **Stop**; the piece opens in the Sheet tab; **Read other pages** in the `⋯` (a confirm);
+  the player loads the sound again after a notes edit (`soundKey`). A page the reader fails on (a page with no
+  staves: a fault of the reader, report section 5) is named in plain words (`PageNotRead`).
+- [x] 8.2 The checks of the minimal UI guidelines; `npx tsc -b` and ESLint clean; `npm run check:pdf-import` with a
+  made-up PDF (34 of 34); `check:projects`, `check:paste`; the backend suite (2 451 passed, 1 skipped); the
+  screens at `http://192.168.0.112:8099/07/phase-8/`.
+- [x] 8.3 Report `07-implementation-phase-8.md`.
 
 # [ ] Phase 9: The real test (aimpromptu)
 

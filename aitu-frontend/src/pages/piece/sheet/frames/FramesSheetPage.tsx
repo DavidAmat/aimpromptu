@@ -226,14 +226,15 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const width = useMemo(() => (size.width <= 0 ? null : widthFor(size.width, zoom)), [size.width, zoom]);
 
   // A paste, and its undo or redo, change the audio too (Phase 8B): the player loads it again under a new address,
-  // and the cursor goes back where it was asked to be (the start of the passage), or where it was.
-  const [audioLoads, setAudioLoads] = useState<{ revision: number | null; loads: number }>({ revision: null, loads: 0 });
+  // and the cursor goes back where it was asked to be (the start of the passage), or where it was. A piece read
+  // from a PDF plays a sound made from its notes (implementation 07): a change of its notes changes it the same way.
+  const [audioLoads, setAudioLoads] = useState<{ revision: string | null; loads: number }>({ revision: null, loads: 0 });
   const seekAfterLoad = useRef<number | null>(null);
   const { sheet, error, run, starting, edit, editing, editError, enhanceStretch, level, copyStyle, checking, notice, lastRun, stopRun, revertRun, reloadSheet } =
     useFramesSheet(audioUuid, width, {
     onChanged: step.onChanged,
   });
-  const audioRevision = sheet?.audioRevision ?? null;
+  const audioRevision = sheet ? `${sheet.audioRevision}:${sheet.soundKey ?? ""}` : null;
   if (audioRevision !== null && audioRevision !== audioLoads.revision) {
     // Set while drawing (React's pattern for state that follows a value): the first answer only notes the revision.
     setAudioLoads((now) => ({ revision: audioRevision, loads: now.revision === null ? now.loads : now.loads + 1 }));

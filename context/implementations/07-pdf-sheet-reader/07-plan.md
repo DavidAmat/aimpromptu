@@ -413,3 +413,14 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
   the page (report section 3).
 - For Phase 8: report section 6 (`printed` in the sheet answer, the status of an unread PDF piece, the progress, the sound to load
   again after a notes edit).
+
+**Phase 8 (2026-11-19, [`07-implementation-phase-8.md`](07-implementation-phase-8.md)).**
+
+- The PDF enters through the same drop zone of From source (no new control); the page choice is the Source step of
+  the new piece, which a reload or a link opens again; a piece already read comes back to it from **Read other
+  pages** in the project's `⋯`. Every page is ticked at first (up to 60).
+- The sheet answer gains `soundKey` (the hash of the notes that names the piano sound): the Sheet tab loads the
+  sound again after a notes edit, as after a paste.
+- **For the research (section 4.5)**: the reader fails on a page with no staves (a title page): `symnet.detect`
+  gets no image from `staffs`, and the whole reading stops (report section 5). The app names the page in plain
+  words (`piece.PageNotRead`); an empty reading for such a page is the research's fix.

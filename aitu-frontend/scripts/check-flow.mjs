@@ -96,7 +96,7 @@ try {
   await page.getByRole('button', { name: 'New project' }).click();
   await page.getByRole('menuitem', { name: /From source/ }).click();
   await page.waitForURL('**/projects/new');
-  await page.waitForSelector('text=Drop an audio or video file');
+  await page.waitForSelector('text=Drop an audio, video or PDF file');
   await page.waitForTimeout(600);
   await shot('01-new');
   const disabled = await page.locator('[role=tab][aria-disabled=true]').count();

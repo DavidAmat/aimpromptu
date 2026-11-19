@@ -380,6 +380,26 @@ def test_a_stopped_reading_writes_nothing(
     assert client.post(f"/pdf/{part}/read/stop").json() == {"stopped": False}
 
 
+def test_a_page_the_reader_fails_on_is_named_in_plain_words(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Phase 8: the reader fails on a page with no staves (a fault of the reader, for the research); the job says
+    which page, in the user's words, and writes nothing."""
+
+    def read_pdf(path, pages, *, space=None, on_page=None):
+        on_page(pages[0], 1, len(pages))
+        raise TypeError("can't convert np.ndarray of type numpy.object_")
+
+    monkeypatch.setattr(pdf_reading, "read_pdf", read_pdf)
+    monkeypatch.setattr(networks, "check", lambda: {})
+    monkeypatch.setattr(networks, "device", lambda: "cpu")
+    part = upload(client)["partId"]
+    done = settle(client.post(f"/pdf/{part}/read", json={"pages": "2-3"}).json()["jobId"])
+    assert done.status == "error"
+    assert done.error.startswith("Page 3 could not be read.") and "numpy" not in done.error
+    assert not pipeline.has_events(part) and sheet_store.load(part) is None
+
+
 def test_a_reading_with_no_networks_says_what_to_do(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -602,6 +622,35 @@ def test_a_pdf_piece_plays_its_piano_sound(client: TestClient) -> None:
     assert client.get(f"/audio/{part}/file").status_code == 200
     now = sorted(paths.pdf_dir(part).glob("sound-*.wav"))
     assert len(now) == 1 and now != first
+
+
+def test_the_sheet_answer_names_the_sound_of_the_notes(client: TestClient) -> None:
+    """Phase 8: ``soundKey`` changes with the notes (the Sheet tab loads the sound again), not with a figure
+    edit; it names the WAV served; a piece not read yet, or one with a recording, has none."""
+    part = written(client, "golden-19-tuplets-bars")
+    before = drawn(client, part)
+    assert before["soundKey"] == sound.key(part) and before["soundKey"]
+    one = before["notes"][0]
+    response = client.post(
+        f"/sheet/{part}/reading",
+        params={"width": 120},
+        json={"action": "figure", "notes": [one["ref"]], "value": 2 if one["figure"] != 2 else 4},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["soundKey"] == before["soundKey"]
+    response = client.post(
+        f"/sheet/{part}/remove", params={"width": 120}, json={"notes": [one["ref"]]}
+    )
+    assert response.status_code == 200, response.text
+    after = response.json()
+    assert after["soundKey"] and after["soundKey"] != before["soundKey"]
+    assert client.get(f"/audio/{part}/file").status_code == 200
+    assert [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")] == [
+        f"sound-{after['soundKey']}.wav"
+    ]
+    assert sound.key(upload(client)["partId"]) is None
+    song = audio_store.create("Song", audio_store.AudioSource.UPLOAD, "wav").uuid
+    assert not sound.plays(song) and sound.key(song) is None
 
 
 # ------------------------------------------------------------------ with the networks

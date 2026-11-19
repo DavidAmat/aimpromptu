@@ -36,6 +36,7 @@ import EditIcon from "@mui/icons-material/EditOutlined";
 import LibraryAddIcon from "@mui/icons-material/LibraryAddOutlined";
 import Tooltip from "@mui/material/Tooltip";
 import PlayIcon from "@mui/icons-material/PlayCircleOutlined";
+import PdfIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import {
   Navigate,
   Outlet,
@@ -48,6 +49,7 @@ import {
 import {
   ApiError,
   audioApi,
+  pdfApi,
   piecesApi,
   PIECE_STEPS,
   projectsApi,
@@ -152,6 +154,20 @@ export function PiecePage() {
       return null;
     }
   }, [uuid]);
+
+  // A piece read from a PDF (implementation 07, Phase 8) offers its pages again from the menu, while it keeps the PDF
+  // (a copy of it does not).
+  const pdfPiece = current.audio?.source === "pdf" ? current.uuid : null;
+  const [pdfKept, setPdfKept] = useState<string | null>(null);
+  useEffect(() => {
+    if (!pdfPiece) return;
+    const controller = new AbortController();
+    pdfApi
+      .get(pdfPiece, controller.signal)
+      .then(() => setPdfKept(pdfPiece))
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, [pdfPiece]);
 
   // ------------------------------------------------------------------ unsaved edits
 
@@ -311,6 +327,15 @@ export function PiecePage() {
           onClick: () => playId && navigate(ROUTES.play(playId)),
           disabled: !canPlay,
         },
+        ...(pdfKept === uuid && !readOnly && step !== "source"
+          ? [
+              {
+                label: "Read other pages",
+                icon: <PdfIcon fontSize="small" />,
+                onClick: () => navigate(ROUTES.project(uuid, "source")),
+              },
+            ]
+          : []),
         {
           label: "Export",
           icon: <DownloadIcon fontSize="small" />,

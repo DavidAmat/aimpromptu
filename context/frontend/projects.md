@@ -39,7 +39,7 @@ tooltip names the version and the song), and its `⋯` adds **Open the song**; i
 
 | Choice | What it does |
 |---|---|
-| **From source** | `/projects/new`: the Source step of a new project |
+| **From source** | `/projects/new`: the Source step of a new project: an audio, a video or a PDF file, or a YouTube link. A PDF of a printed sheet (implementation 07) opens on the choice of its pages; once they are read the piece opens on its sheet, kept as printed, and plays a piano sound made from its notes |
 | **From scratch** | A blank piano sheet, "Untitled project", opened on its Sheet step (Phase 8; section 5 below) |
 | **From other projects** | `/projects/compose`: passages of other projects, saved as a song or an integrated playlist (Phase 10; [playlists.md](playlists.md)) |
 | **Import** | Takes a `.aitu` file and opens the new project it makes |

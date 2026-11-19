@@ -92,11 +92,11 @@ try {
   await shot('01-new-project-menu');
   await fromSource.click();
   await page.waitForURL('**/projects/new');
-  await page.waitForSelector('text=Drop an audio or video file');
+  await page.waitForSelector('text=Drop an audio, video or PDF file');
   check('From source opens the Source step', true);
 
   // 2. From source with an audio file, then Add audio.
-  await page.locator('input[aria-label="Choose an audio or video file"]').setInputFiles(first);
+  await page.locator('input[aria-label="Choose an audio, video or PDF file"]').setInputFiles(first);
   await page.waitForURL('**/audio', { timeout: 60000 });
   const audioId = idFromUrl(page.url());
   made.add(audioId);
@@ -207,7 +207,7 @@ try {
 
   // 6. From source with a video file: the Video step.
   await page.goto(`${base}/projects/new`);
-  await page.locator('input[aria-label="Choose an audio or video file"]').setInputFiles(video);
+  await page.locator('input[aria-label="Choose an audio, video or PDF file"]').setInputFiles(video);
   await page.waitForURL('**/audio', { timeout: 120000 });
   const videoId = idFromUrl(page.url());
   made.add(videoId);

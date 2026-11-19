@@ -23,7 +23,7 @@ from aitu_backend.audio.store import AudioNotFound
 from aitu_backend.db.database import session
 from aitu_backend.db.models import Project
 from aitu_backend.schemas.metadata import AudioMetadata, AudioSource
-from aitu_backend.storage import bundle, locate, paths
+from aitu_backend.storage import locate, paths
 from aitu_backend.transcription import pipeline
 from aitu_backend.video import store as video_store
 
@@ -596,12 +596,9 @@ def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = Fal
     notes (``pdf_piece.sound``), made again when the notes change.
     """
     _found(audio_uuid)
-    if (
-        store.read_metadata(audio_uuid).source == AudioSource.PDF
-        and not bundle.read_timeline(audio_uuid).audio
-    ):
-        from aitu_backend.pdf_piece import sound  # noqa: PLC0415 - scipy, only for these pieces
+    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
 
+    if sound.plays(audio_uuid):
         try:
             path = sound.wav_for(audio_uuid)
         except FileNotFoundError as exc:

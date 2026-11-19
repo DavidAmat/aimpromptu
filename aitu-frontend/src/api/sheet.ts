@@ -481,6 +481,13 @@ export interface FramesSheet {
   lineSpace: number | null;
   /** The audio's revision: a paste, or its undo, changes the audio too, and the player loads it again. */
   audioRevision: number;
+  /**
+   * A sheet read from a PDF (implementation 07): kept as printed, and the AI does not write it (`llm.canRun` is
+   * false).
+   */
+  printed: boolean;
+  /** A piece read from a PDF plays a piano sound made from its notes: this names it, and changes with the notes. */
+  soundKey: string | null;
   timings: Record<string, number>;
 }
 

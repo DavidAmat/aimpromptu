@@ -27,7 +27,7 @@ from aitu_backend.pmn.notes import Notes
 from aitu_backend.storage import paths
 from aitu_backend.transcription import pipeline
 
-__all__ = ["RATE", "RELEASE_S", "synthesize", "tone", "wav_for"]
+__all__ = ["RATE", "RELEASE_S", "key", "plays", "synthesize", "tone", "wav_for"]
 
 RATE = 22_050
 #: The longest tone kept per key: the slow decay has gone far below hearing after it.
@@ -102,6 +102,31 @@ def _digest(notes: Notes) -> str:
 
 
 _lock = threading.Lock()
+
+
+def plays(part_id: str) -> bool:
+    """Whether the part plays this sound: a piece read from a PDF, with no recorded audio."""
+    from aitu_backend.audio import store  # noqa: PLC0415
+    from aitu_backend.schemas.metadata import AudioSource  # noqa: PLC0415
+    from aitu_backend.storage import bundle  # noqa: PLC0415
+
+    return (
+        store.read_metadata(part_id).source == AudioSource.PDF
+        and not bundle.read_timeline(part_id).audio
+    )
+
+
+def key(part_id: str) -> str | None:
+    """The hash of the notes that names the sound now (Phase 8: the Sheet tab loads the sound again when it
+    changes); ``None`` for a part that does not play this sound or has no notes."""
+    if not plays(part_id):
+        return None
+    stored = pipeline.load_note_events(part_id)
+    if stored is None:
+        return None
+    from aitu_backend.pmn import events_file  # noqa: PLC0415
+
+    return _digest(events_file.notes_from_events(stored.events))
 
 
 def wav_for(part_id: str) -> Path:

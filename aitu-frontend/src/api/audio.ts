@@ -8,7 +8,9 @@ export type AudioSource =
   | "youtube"
   | "segment"
   /** Started empty and built passage by passage on the Compose tab (Epic 13). */
-  | "composed";
+  | "composed"
+  /** Read from the PDF of a printed sheet (implementation 07): no recording, a piano sound made from its notes. */
+  | "pdf";
 
 export interface AudioTimeRange {
   startSeconds: number;

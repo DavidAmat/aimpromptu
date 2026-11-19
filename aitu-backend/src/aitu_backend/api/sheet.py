@@ -59,6 +59,7 @@ from aitu_backend.sheet.engrave import frames as frames_engine
 from aitu_backend.sheet.sheet import f1
 from aitu_backend.library import flow
 from aitu_backend.sheet.llm import levels
+from aitu_backend.pdf_piece import sound
 from aitu_backend.storage import bundle, locate
 from aitu_backend.transcription import pipeline
 
@@ -217,6 +218,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
             "editable": job.job_of(audio_uuid) is None and _writes(audio_uuid),
             "history": edits.history(audio_uuid),
             "audioRevision": stored.header.audio_revision if stored is not None else 0,
+            "soundKey": None,
             "timings": {},
         }
     running = job.job_of(audio_uuid)
@@ -254,6 +256,8 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
         "history": edits.history(audio_uuid),
         # A paste and its undo change the audio too: the page's player loads it again when this changes.
         "audioRevision": stored.header.audio_revision,
+        # A piece read from a PDF plays a sound made from its notes (implementation 07): it changes with them.
+        "soundKey": sound.key(audio_uuid),
     }
 
 

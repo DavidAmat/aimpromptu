@@ -11,10 +11,13 @@
  * - A YouTube link as **Audio** downloads as a job with a thin progress bar, then opens the Audio step.
  * - A YouTube link as **Video** downloads the video (its audio comes with it) and opens the Video
  *   step, where the piano is fitted and the notes are read.
+ * - A PDF of a printed sheet (implementation 07, Phase 8) is uploaded as a piece with no audio, and the
+ *   project opens here again, on the choice of its pages (`PdfSource`); once they are read it opens
+ *   on its sheet.
  *
  * On a project that has its audio, the step lists its audio files in the order they play, to
  * rename, reorder, remove, and add more (`SourceFiles`). On a video project it says where the video
- * came from.
+ * came from. A piece made from a PDF shows its pages (`PdfSource`).
  */
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
@@ -29,11 +32,12 @@ import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import UploadFileIcon from "@mui/icons-material/UploadFileOutlined";
 import { useNavigate } from "react-router-dom";
-import { audioApi, matrixApi, SUPPORTED_AUDIO_SUFFIXES, videoApi, youtubeApi } from "../../api";
+import { audioApi, matrixApi, pdfApi, SUPPORTED_AUDIO_SUFFIXES, videoApi, youtubeApi } from "../../api";
 import { formatTimeShort } from "../../audio/time";
 import { useProgress } from "../../hooks/useProgress";
 import { ROUTES } from "../../layout/routes";
 import { IconAction, PillButton, Segmented, ui, useScheme } from "../../ui";
+import { PdfSource } from "./PdfSource";
 import { usePiece } from "./pieceContext";
 import { SourceFiles } from "./SourceFiles";
 
@@ -44,10 +48,14 @@ const VIDEO_SUFFIXES = [".mp4", ".mov", ".m4v", ".mkv"] as const;
 
 const isAudioFile = (file: File) => SUPPORTED_AUDIO_SUFFIXES.some((suffix) => file.name.toLowerCase().endsWith(suffix));
 const isVideoFile = (file: File) => VIDEO_SUFFIXES.some((suffix) => file.name.toLowerCase().endsWith(suffix));
+const isPdfFile = (file: File) => file.name.toLowerCase().endsWith(".pdf");
+/** Every file the drop zone of a new project takes. */
+const NEW_SOURCE_SUFFIXES = [...SUPPORTED_AUDIO_SUFFIXES, ...VIDEO_SUFFIXES, ".pdf"];
 
 export function SourceTab() {
   const { uuid, audio } = usePiece();
   if (!uuid) return <NewSource />;
+  if (audio?.source === "pdf") return <PdfSource />;
   return audio?.hasVideo ? <SourceOfVideo /> : <SourceFiles />;
 }
 
@@ -69,7 +77,7 @@ function SourceOfVideo() {
     ? audio.source === "youtube"
       ? "YouTube video"
       : "Video file"
-    : { upload: "Audio file", youtube: "YouTube", recording: "Recording", segment: "Part of another project", composed: "Composed" }[
+    : { upload: "Audio file", youtube: "YouTube", recording: "Recording", segment: "Part of another project", composed: "Composed", pdf: "PDF" }[
         audio.source
       ];
   return (
@@ -114,16 +122,19 @@ function NewSource() {
   const upload = async (file: File | undefined) => {
     if (!file || busy) return;
     const video = isVideoFile(file);
-    if (!video && !isAudioFile(file)) {
-      setError(
-        `“${file.name}” is not an audio or video file this app reads (${[...SUPPORTED_AUDIO_SUFFIXES, ...VIDEO_SUFFIXES].join(", ")}).`,
-      );
+    const pdf = isPdfFile(file);
+    if (!video && !pdf && !isAudioFile(file)) {
+      setError(`“${file.name}” is not an audio, video or PDF file this app reads (${NEW_SOURCE_SUFFIXES.join(", ")}).`);
       return;
     }
     setError(null);
     setUploading(file.name);
     try {
-      if (video) {
+      if (pdf) {
+        // The pages of the piece are chosen on its Source step.
+        const stored = await pdfApi.upload(file);
+        navigate(ROUTES.project(stored.partId, "source"));
+      } else if (video) {
         const stored = await videoApi.upload(file);
         openAudio(stored.audioUuid);
       } else {
@@ -198,7 +209,7 @@ function NewSource() {
         })}
       >
         <UploadFileIcon sx={{ color: "text.secondary" }} />
-        <Typography color="text.secondary">{uploading ? `Uploading ${uploading}` : "Drop an audio or video file"}</Typography>
+        <Typography color="text.secondary">{uploading ? `Uploading ${uploading}` : "Drop an audio, video or PDF file"}</Typography>
         {uploading ? (
           <LinearProgress sx={{ width: 200 }} />
         ) : (
@@ -210,8 +221,8 @@ function NewSource() {
           ref={fileInput}
           type="file"
           hidden
-          accept={[...SUPPORTED_AUDIO_SUFFIXES, ...VIDEO_SUFFIXES].join(",")}
-          aria-label="Choose an audio or video file"
+          accept={NEW_SOURCE_SUFFIXES.join(",")}
+          aria-label="Choose an audio, video or PDF file"
           onChange={(event) => {
             void upload(event.target.files?.[0]);
             event.target.value = "";

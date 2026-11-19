@@ -81,6 +81,20 @@ class Stopped(RuntimeError):
     """The user stopped the reading."""
 
 
+class PageNotRead(RuntimeError):
+    """The reader failed on a page (Phase 8): the message names the page in the user's words; the reader's own
+    error goes to the log. The reader fails today on a page with no staves (a title page, a page of text): a fault
+    of the reader, for the research (plan section 4.5)."""
+
+    def __init__(self, page: int | None) -> None:
+        self.page = page
+        where = f"Page {page}" if page is not None else "A page"
+        super().__init__(
+            f"{where} could not be read. If it holds no music (a title page, a page of text), "
+            "leave it out and read again."
+        )
+
+
 @dataclass(frozen=True)
 class Ingested:
     project_id: str
@@ -288,7 +302,7 @@ def read_and_write(
 ) -> Written:
     """The job (module, step 3): ``measure`` (the staff size of the PDF), ``read`` (one tick per page), ``write``."""
     from aitu_backend.omr import pages as omr_pages  # noqa: PLC0415 - OpenCV, pymupdf, scipy
-    from aitu_backend.pdf_piece import reading  # noqa: PLC0415
+    from aitu_backend.pdf_piece import networks, reading  # noqa: PLC0415
 
     progress = default_reporter(reporter)
     source = paths.pdf_source_path(part_id)
@@ -307,13 +321,23 @@ def read_and_write(
         if flag.is_set():
             raise Stopped("The reading was stopped.")
         with progress.stage("read", total=len(pages)) as stage:
+            finished: list[int] = []
 
             def on_page(page: int, done: int, total: int) -> None:
+                finished.append(page)
                 stage.advance(1, f"page {page}")
                 if flag.is_set():
                     raise Stopped("The reading was stopped.")
 
-            read = reading.read_pdf(source, pages, space=space, on_page=on_page)
+            try:
+                read = reading.read_pdf(source, pages, space=space, on_page=on_page)
+            except (Stopped, networks.NetworksError):
+                raise
+            except Exception as exc:
+                # The pages are read in order: the one that failed is the first not finished.
+                failed = next((p for p in pages if p not in finished), None)
+                log.exception("The reader failed on page %s of %s", failed, part_id)
+                raise PageNotRead(failed) from exc
         if flag.is_set():
             raise Stopped("The reading was stopped.")
         with progress.stage("write", total=1) as stage:

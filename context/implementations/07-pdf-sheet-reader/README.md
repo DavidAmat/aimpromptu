@@ -2,7 +2,8 @@
 
 **State: in progress. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
 done (2026-11-17, research `f6f1c12`); Phase 6 done (2026-11-18: the reader in the backend; on the CPU only on cores 16-31, the user's decision 6); Phase 7 done
-(2026-11-18: the PDF piece in the backend, its sheet kept as printed, a synthesized piano, decision 7); Phase 8 next.** The user uploads the
+(2026-11-18: the PDF piece in the backend, its sheet kept as printed, a synthesized piano, decision 7); Phase 8 done
+(2026-11-19: the screen, From source to the sheet); Phase 9 next (the user's own PDFs).** The user uploads the
 PDF of one piano piece, chooses its pages, and the piece opens in the Sheet tab: the backend reads the pages with the PDF sheet reader built by
 the research (plans 02 and 02b of `poc-aitu-research`), which finds the notes, their onsets, figures and hands. The same work brings ten fixes of
 the drawing that the research found, for every piece, and two new marks of F1 (trills, small print played in time). One implementation, so its
@@ -29,4 +30,6 @@ drawing. Phases 1 and 2 ran in the research (commit `c5044bc`); Phases 3 to 10 r
 | [`07-implementation-phase-6.md`](07-implementation-phase-6.md) | Phase 6: the reader copied into the backend, the app's side of the networks (`pdf_piece/networks.py`), the time and the GPU memory, the heat of the CPU, the CPU reading in a child process on cores 16-31 (decision 6) |
 | [`07-implementation-phase-7.md`](07-implementation-phase-7.md) | Phase 7: the PDF piece in the backend (`/pdf` routes, the job, `notes.pmn` and `sheet.f1`), the sheet kept as printed (`part_sheet/printed.py`), the AI refused on it, the synthesized piano |
 | [`gallery/phase-7/`](gallery/phase-7/index.html) | The synthesized piano on made-up music (served at `http://192.168.0.112:8099/07/phase-7/`) |
+| [`07-implementation-phase-8.md`](07-implementation-phase-8.md) | Phase 8: the screen (the PDF in From source, the page choice, the progress and Stop, Read other pages), `soundKey`, a failed page in plain words, a fault of the reader for the research, `check:pdf-import` |
+| [`gallery/phase-8/`](gallery/phase-8/index.html) | A PDF piece from New project to its sheet, taken by `check:pdf-import` (served at `http://192.168.0.112:8099/07/phase-8/`) |
 | [`phase-4-draft/`](phase-4-draft/README.md) | A draft of Phase 4's trill tags (a patch on `aitu_backend/sheet/sheet/`), tested on a scratch copy in Phase 2 |

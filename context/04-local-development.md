@@ -147,6 +147,7 @@ Playwright's Chromium, installed once with `npx playwright install chromium`):
 | `npm run check:cuts`, `check:notes` | The Audio tab's cuts; the Notes tab's arrays, edits and operations |
 | `npm run check:flow` | A project walked in a headless Chromium on a temporary upload (about 2 minutes with the transcription) |
 | `npm run check:projects`, `check:library` | The Projects page, New project, export and import; Save to library, a version, Edit, Replace, history |
+| `npm run check:pdf-import` | A piece from a made-up PDF (`scripts/fixtures/check-pdf-import.pdf`): the page choice, the reading (on the GPU when it has room, else on the CPU), the sheet kept as printed and its piano sound, Read other pages, Stop (implementation 07, Phase 8) |
 | `npm run check:paste` | Copy and paste of a passage on the new sheet (the sheet toolbox's Transpose and Lyrics: `check:frames-toolbox`) |
 | `npm run check:passage` | Recording in Sheet: Current and Proposal, a take written and promoted (it transcribes; `-- --played` sends the takes' keys instead and needs no GPU) |
 | `npm run check:compose`, `check:play` | From other projects, the parts, songs playlists; Play mode |
