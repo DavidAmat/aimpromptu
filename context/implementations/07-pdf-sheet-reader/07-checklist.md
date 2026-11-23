@@ -20,8 +20,8 @@ cancelled, `[ ]` not started.
   Sheet step) with its own source kind `pdf`. The user chose: the sheet **kept as printed** (drawn as stored; an edit changes only what it
   changes; no Enhance with AI or Copy this style on a PDF piece for now) and a **synthesized piano sound** made from the notes (a change of
   the project's rule "only recorded audio plays"). Report section 2.
-- [ ] The PDF pieces of the real test (Phase 9): the user looks at them.
-- [ ] The merge into master (Phase 10).
+- [b] The PDF pieces of the real test (Phase 9): the user saw many errors on Op. 2 and paused the plan (2026-11-23).
+- [x] The merge into master, with the PDF choice hidden (the user, 2026-11-23).
 
 # [x] Phase 1: The package and one reader path (research)
 
@@ -132,21 +132,23 @@ cancelled, `[ ]` not started.
   screens at `http://192.168.0.112:8099/07/phase-8/`.
 - [x] 8.3 Report `07-implementation-phase-8.md`.
 
-# [p] Phase 9: The real test (aimpromptu)
+# [b] Phase 9: The real test (aimpromptu) (paused, the user, 2026-11-23: a new plan improves the reader first)
 
-- [p] 9.1 The user imports two or three PDFs of their own (HUMAN INTERVENTION).
+- [x] 9.1 The user imports two or three PDFs of their own (one, Op. 2, 2026-11-20: many errors).
 - [x] 9.1b (the user, 2026-11-23) The **Speed** field of the Sheet tab, any number from 0.25 to 4, for every piece; measured on the
   cursor in `check:frames-page`, kept after a notes edit of a PDF piece in `check:pdf-import` (plan section 10).
-- [ ] 9.2 A gallery: the print beside what the app draws, each checked zoomed in; the errors found sent to the research (plan section 4.5).
-- [ ] 9.3 Report `07-implementation-phase-9.md`; **the user looks at the pieces**.
+- [x] 9.1c (the user, 2026-11-23) The PDF choice hidden (`state/pdfImport.ts`) and the branch merged into master; the starting point of the new
+  plan: [`07-next-plan-starting-point.md`](07-next-plan-starting-point.md).
+- [b] 9.2 A gallery: the print beside what the app draws, each checked zoomed in; the errors found sent to the research (plan section 4.5).
+- [b] 9.3 Report `07-implementation-phase-9.md`; **the user looks at the pieces**.
 
-# [ ] Phase 10: Documentation and closing (aimpromptu)
+# [b] Phase 10: Documentation and closing (aimpromptu)
 
 - [ ] 10.1 `documentation/services/backend/pdf-reader.md`; a page in `context/backend/`; the pages the work made stale; `07-context.md` updated.
 - [ ] 10.2 `check-links.py`, `check-names.py`; the backend suite; the temporary copies deleted at the user's word.
 - [ ] 10.3 The closing report; the merge into master at the user's ok; the message that resumes implementation 06 (plan section 8).
 
-# [ ] Phase 11: The research follows the app (research)
+# [b] Phase 11: The research follows the app (research)
 
 - [ ] 11.1 `src/aitu_app_sheet/` copied again from the merged commit (`copy_app_sheet.py --commit <sha> --force`); its tests and the parity script.
 - [ ] 11.2 The drawing patches of the research that the app now holds removed.

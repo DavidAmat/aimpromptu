@@ -431,3 +431,10 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
   kept; `frames/SpeedField.tsx`, `ScorePlayer` `speed`). It lasts while the sheet is open; Play mode and the page of a passage do not
   have it. Frontend only.
 - The user imports now and unticks a page with no staves; the fix of that fault stays with the research (section 4.5).
+- **Paused (the user, 2026-11-23)**: the user's first PDF (Op. 2, `chopin_op2_variations`) reads with many errors, so a new plan improves the
+  reader first. The research starts it from [`07-next-plan-starting-point.md`](07-next-plan-starting-point.md). No comparison with the
+  print was made. The PDF and its reading are copied to the research, `data/raw/user-pdfs/chopin_op2_variations/` (outside git).
+- The branch merges into `master` with the PDF choice **hidden** (the user): `aitu-frontend/src/state/pdfImport.ts`, opened in one browser
+  by `localStorage["aitu.pdfImport"] = "1"`. The pieces already read open and play, and can be read again. The routes stay.
+- Phases 9 (9.2, 9.3), 10 and 11 wait for the new reader. The message of section 8 that resumes implementation 06 can be used now
+  (section 8 says "When 07 is merged"): what 07 changed is on `master`.

@@ -1,9 +1,10 @@
 # 07-pdf-sheet-reader
 
-**State: in progress. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
+**State: paused in Phase 9 (the user, 2026-11-23): the reader makes many errors on a new print (Op. 2), so a new plan improves it first
+([`07-next-plan-starting-point.md`](07-next-plan-starting-point.md)); merged into `master` with the PDF choice hidden. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
 done (2026-11-17, research `f6f1c12`); Phase 6 done (2026-11-18: the reader in the backend; on the CPU only on cores 16-31, the user's decision 6); Phase 7 done
 (2026-11-18: the PDF piece in the backend, its sheet kept as printed, a synthesized piano, decision 7); Phase 8 done
-(2026-11-19: the screen, From source to the sheet); Phase 9 next (the user's own PDFs).** The user uploads the
+(2026-11-19: the screen, From source to the sheet); Phase 9 started (the Speed field).** The user uploads the
 PDF of one piano piece, chooses its pages, and the piece opens in the Sheet tab: the backend reads the pages with the PDF sheet reader built by
 the research (plans 02 and 02b of `poc-aitu-research`), which finds the notes, their onsets, figures and hands. The same work brings ten fixes of
 the drawing that the research found, for every piece, and two new marks of F1 (trills, small print played in time). One implementation, so its
