@@ -424,3 +424,10 @@ touches Copy this style and that the two copies of Phase 4 still open, then resu
 - **For the research (section 4.5)**: the reader fails on a page with no staves (a title page): `symnet.detect`
   gets no image from `staffs`, and the whole reading stops (report section 5). The app names the page in plain
   words (`piece.PageNotRead`); an empty reading for such a page is the research's fix.
+
+**Phase 9 (in progress, 2026-11-23).**
+
+- Added at the user's word: a **Speed** field beside Play in the Sheet tab, for every piece (any number from 0.25 to 4; the pitch
+  kept; `frames/SpeedField.tsx`, `ScorePlayer` `speed`). It lasts while the sheet is open; Play mode and the page of a passage do not
+  have it. Frontend only.
+- The user imports now and unticks a page with no staves; the fix of that fault stays with the research (section 4.5).

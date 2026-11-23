@@ -121,6 +121,7 @@ import { FramesSheetToolbox, MAX_ZOOM, MIN_ZOOM, type FramesSheetTab } from "./F
 import { msAtPoint, placeAt, steadyColumns } from "./geometry";
 import { frameOf, handForKey, midiOf, oneColumn } from "./readingTools";
 import { runChoiceOf, songRunOf } from "./navigation";
+import { SpeedField } from "./SpeedField";
 import { useFramesLyrics } from "./useFramesLyrics";
 import { useFramesSheet } from "./useFramesSheet";
 
@@ -352,6 +353,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const player = playView?.playerRef ?? passageView?.playerRef ?? ownPlayer;
   const [seconds, setSeconds] = useState<number | null>(0);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const [openedAtRevision] = useState(step.audioRevision);
   const onPlayTime = playView?.onTime;
   const reportTime = useCallback(
@@ -1125,6 +1127,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           placement={placement}
           data-testid={id("sheet-play")}
         />
+        {role ? null : <SpeedField speed={speed} onSpeed={setSpeed} placement={placement} data-testid={id("sheet-speed")} />}
         {role === "proposal" ? passageView?.barActions : null}
         {readOnly || role ? null : (
           <>
@@ -1332,6 +1335,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             stopAt={playView?.toMs != null ? playView.toMs / 1000 : null}
             onEnded={playView?.onEnded}
             preload={playView?.preload ?? "auto"}
+            speed={speed}
           />
         ) : null}
         {/* ⌘ and the wheel scale the drawing from the pointer until it is laid out again (no page scroll sideways). */}

@@ -110,6 +110,9 @@ written at once, as one step of undo kept by the backend.
 
 - The recording plays in `ScorePlayer.tsx` (`compact`: the scrub bar only). The page keeps the player's time and whether
   it plays. The cursor is placed by time, not by column: `geometry.ts` (`placeAt`) reads the column the time falls in.
+- **Speed** (implementation 07, Phase 9), the field beside Play in the header and the floating bar, takes any number from
+  0.25 to 4 (`0.87`, `1,24`); the pitch stays the same and the cursor follows. It lasts while the sheet is open and is
+  1 again when the sheet is opened. It is not in Play mode and not on the page of a passage.
 - A frame is 40 ms. The cursor's line is drawn between two columns of the drawing.
 - While it plays, the notes the cursor reaches are lit: the noteheads of its column, and a decoration note only from
   its own onset (`headsByColumn`, `laterOnsets`). A lyrics piece lights while its frames sound.

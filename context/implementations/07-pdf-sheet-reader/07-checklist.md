@@ -132,9 +132,11 @@ cancelled, `[ ]` not started.
   screens at `http://192.168.0.112:8099/07/phase-8/`.
 - [x] 8.3 Report `07-implementation-phase-8.md`.
 
-# [ ] Phase 9: The real test (aimpromptu)
+# [p] Phase 9: The real test (aimpromptu)
 
-- [ ] 9.1 The user imports two or three PDFs of their own (HUMAN INTERVENTION).
+- [p] 9.1 The user imports two or three PDFs of their own (HUMAN INTERVENTION).
+- [x] 9.1b (the user, 2026-11-23) The **Speed** field of the Sheet tab, any number from 0.25 to 4, for every piece; measured on the
+  cursor in `check:frames-page`, kept after a notes edit of a PDF piece in `check:pdf-import` (plan section 10).
 - [ ] 9.2 A gallery: the print beside what the app draws, each checked zoomed in; the errors found sent to the research (plan section 4.5).
 - [ ] 9.3 Report `07-implementation-phase-9.md`; **the user looks at the pieces**.
 

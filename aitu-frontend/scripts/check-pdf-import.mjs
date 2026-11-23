@@ -186,6 +186,8 @@ try {
   check('the piano sound is served', sound.status === 200 && sound.headers.get('content-type') === 'audio/wav');
   await page.waitForTimeout(800);
   await shot('08-sheet');
+  await page.getByTestId('sheet-speed').fill('0.5');
+  await page.getByTestId('sheet-speed').press('Enter');
   // A note taken off: the sound is made again, and the player asks for it at a new address.
   const asked = soundRequests.length;
   const head = page.locator('[data-frames-sheet] [data-note]').nth(3);
@@ -198,6 +200,17 @@ try {
   const newSound = soundRequests.slice(asked).find((url) => url.includes(id));
   const keyAfter = (await (await fetch(`${api}/sheet/${id}?width=120`)).json()).soundKey;
   check('a note taken off: the player loads the new sound', Boolean(newSound) && keyAfter !== sheet.soundKey, newSound ?? 'no new request');
+  // The new sound plays at the speed set before it (implementation 07, Phase 9).
+  await page.getByTestId('sheet-play').click();
+  await page.waitForTimeout(800);
+  const cursor = () => page.evaluate(() => [performance.now(), Number(document.querySelector('[data-frames-cursor]').getAttribute('data-ms'))]);
+  const [t0, m0] = await cursor();
+  await page.waitForTimeout(3000);
+  const [t1, m1] = await cursor();
+  await page.getByTestId('sheet-play').click();
+  const rate = (m1 - m0) / (t1 - t0);
+  check('the new sound keeps the speed 0.5', Math.abs(rate - 0.5) <= 0.03, `measured ${rate.toFixed(3)}`);
+  await page.evaluate(() => document.activeElement?.blur());
   await page.keyboard.press('Control+z');
   await page.waitForFunction((n) => document.querySelectorAll('[data-frames-sheet] [data-note]').length === n, heads, { timeout: 30000 });
   check('and undo gives the note back', true);

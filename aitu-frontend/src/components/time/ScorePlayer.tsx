@@ -80,6 +80,8 @@ export interface ScorePlayerProps {
    * page and asks only for their length until one plays (a paused element keeps downloading).
    */
   preload?: "auto" | "metadata";
+  /** How fast it plays: 1 is the audio's own speed. The pitch stays the same at any speed. */
+  speed?: number;
 }
 
 export interface ScorePlayerControls {
@@ -103,6 +105,7 @@ export function ScorePlayer({
   stopAt = null,
   onEnded,
   preload = "auto",
+  speed = 1,
 }: ScorePlayerProps) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const report = useRef(onTime);
@@ -118,6 +121,12 @@ export function ScorePlayer({
     loading.current = preload;
     if (audio.current) audio.current.preload = preload;
   }, [preload]);
+  const rate = useRef(speed);
+  // On the element itself too. The line needs nothing: it is read from where the element is.
+  useEffect(() => {
+    rate.current = speed;
+    if (audio.current) audio.current.playbackRate = speed;
+  }, [speed]);
   const [playing, setPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -140,6 +149,10 @@ export function ScorePlayer({
       `${API_BASE}/audio/${audioUuid}/file${version !== undefined ? `?v=${encodeURIComponent(version)}` : ""}`,
     );
     element.preload = loading.current;
+    element.preservesPitch = true;
+    // Both: loading a file puts the speed back to the default one.
+    element.defaultPlaybackRate = rate.current;
+    element.playbackRate = rate.current;
     audio.current = element;
     // Say where the recording is the moment there is one, not only when it moves. The line on the
     // staves is the thing a reader grabs to move the recording, so it has to be on the page before
