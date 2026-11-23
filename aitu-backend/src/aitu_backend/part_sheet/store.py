@@ -38,6 +38,8 @@ The record (:class:`Record`):
 * ``styles``: the Copy this style runs (implementation 06, Phase 2): each the hand, the reference's frames, the
   user's words, the prompt version, the run's id, the passages (``[first frame, end frame, status, why]``: ``ok``,
   ``failed`` or ``dropped`` by the check), the marks the code copied, and the cost; written only when there is one.
+* ``printed``: the PDF reader wrote it (implementation 07, Phase 7): a reading of the print, kept as printed
+  (``Sheet.printed``; :mod:`.printed`), never computed again; the AI does not write it.
 * ``legacy``: what the migration of Phase 9 (``scripts/migrate_sheets.py``) carried from the old ``sheet.json``, by
   kind (``{"lyrics": 2, "figures": 6}``); a sheet that has it is not migrated again.
 """
@@ -99,6 +101,8 @@ class Record:
     levels: list[dict[str, Any]] = field(default_factory=list)
     #: The Copy this style runs (implementation 06, Phase 2).
     styles: list[dict[str, Any]] = field(default_factory=list)
+    #: Read from a printed sheet (implementation 07, Phase 7): the PDF reader wrote it (``Sheet.printed``).
+    printed: bool = False
 
     @property
     def enhanced(self) -> bool:
@@ -110,7 +114,7 @@ class Record:
         """The stored reading holds decisions (the AI's or the user's): laid again on new notes, never computed
         again. A plain ``algorithm`` sheet (an AI run that wrote no window) is only the rule's result.
         """
-        return self.enhanced or self.edited
+        return self.enhanced or self.edited or self.printed
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -135,6 +139,7 @@ class Record:
             **({"simplified": self.simplified} if self.simplified else {}),
             **({"levels": self.levels} if self.levels else {}),
             **({"styles": self.styles} if self.styles else {}),
+            **({"printed": True} if self.printed else {}),
         }
 
     @classmethod
@@ -164,6 +169,7 @@ class Record:
             simplified=list(payload.get("simplified") or []),
             levels=list(payload.get("levels") or []),
             styles=list(payload.get("styles") or []),
+            printed=bool(payload.get("printed")),
         )
 
 

@@ -52,6 +52,7 @@ function facts(file: AxisFile): string {
       recording: "Recording",
       segment: "Part of another project",
       composed: "Composed",
+      pdf: "PDF",
       passage: "Pasted",
       silence: "Silence",
     }[file.kind] ?? "Audio";

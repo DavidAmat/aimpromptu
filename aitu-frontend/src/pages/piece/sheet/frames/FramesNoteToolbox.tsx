@@ -292,7 +292,10 @@ export function FramesNoteToolbox({
 
   const graceNow = heads.length > 0 && heads.every((note) => note.grace);
   const anyGraceRule = known.some((note) => note.graceRule !== null);
-  const hasMark = (kind: string) => heads.length > 0 && heads.every((note) => note.ornaments.includes(kind));
+  // A printed short trill (a sheet read from a PDF) is a trill for the toolbox.
+  const marked = (note: (typeof heads)[number], kind: string) =>
+    note.ornaments.includes(kind) || (kind === "trill" && note.ornaments.includes("shorttrill"));
+  const hasMark = (kind: string) => heads.length > 0 && heads.every((note) => marked(note, kind));
 
   // The keyboard: the picked notes' one column, both hands.
   const columnFrame = oneColumn(known);

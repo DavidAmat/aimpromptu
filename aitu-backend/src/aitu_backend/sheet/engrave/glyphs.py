@@ -199,6 +199,7 @@ G = {
     "ornamentTrill": "E566",
     "ornamentTurn": "E567",
     "ornamentMordent": "E56D",
+    "ornamentShortTrill": "E56C",  # implementation 07, Phase 5: the short trill of a printed sheet
     "ottava": "E510",
     "ottavaAlta": "E511",
     "ottavaBassaVb": "E51C",
@@ -208,6 +209,7 @@ G = {
     "tremolo2": "E221",
     "tremolo3": "E222",
     "wiggleArpeggiatoUp": "EAA9",
+    "wiggleTrill": "EAA4",  # implementation 07, Phase 5: the wavy line of a trill
     "timeSigCommon": "E08A",
     "timeSigCutCommon": "E08B",
 }

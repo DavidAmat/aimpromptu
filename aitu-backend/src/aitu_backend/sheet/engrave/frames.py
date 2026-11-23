@@ -252,7 +252,63 @@ def _chords(sheet: Sheet, signs: dict[int, str], tl) -> list[Chord]:
             c.grace_heads.append([_head(n, _clef_at(tl, staff, g), signs) for n in slot])
             c.grace_frames = getattr(c, "grace_frames", []) + [g]
         out += chords.values()
+    out = [d for c in out for d in _voices(c)]
+    _hollow_stems(sheet, out)
     return out
+
+
+def _voices(c: Chord) -> list[Chord]:
+    """A chord of a hand and column as one chord per voice (``frames.voices_of``, the user's rule of 2026-11-06;
+    implementation 07, Phase 5, fix 5): the highest voice has its stems up, the others down, each follows its own
+    beam group. The grace notes go with the first voice. The voices of a column know each other (``column``), so their
+    signs are placed together."""
+    parts = frames_mod.voices_of(c.notes)
+    if len(parts) == 1:
+        return [c]
+    out = []
+    for v, notes in enumerate(parts):
+        mine = {id(n) for n in notes}
+        out.append(
+            replace(
+                c,
+                voice=v,
+                nvoices=len(parts),
+                figure=notes[0].figure or 4,
+                beam=notes[0].beam,
+                notes=notes,
+                heads=[h for h in c.heads if id(h.note) in mine],
+                ornaments={o for n in notes for o in n.ornaments},
+                ottava=notes[0].ottava or 0,
+                graces=c.graces if not v else [],
+                grace_heads=c.grace_heads if not v else [],
+            )
+        )
+    out[0].grace_frames = getattr(c, "grace_frames", [])
+    for d in out:
+        d.column = out
+    return out
+
+
+def _hollow_stems(sheet: Sheet, chords: list[Chord]) -> None:
+    """A chord where a hollow head stands beside black heads or on a beam group takes its stem, beam and flags from
+    ``frames.stem_figures``; each hollow head keeps its shape on that stem (``layout._draw_chord``; the user's rule of
+    2026-11-06, implementation 07, Phase 5, fix 6)."""
+    figures = frames_mod.stem_figures(sheet.notes)
+    if not figures:
+        return
+    for c in chords:
+        fig = figures.get((c.staff, int(c.time)))
+        own = [n.figure or 4 for n in c.notes if (n.figure or 4) > L.HOLLOW]
+        if own and fig is not None:
+            fig = own[0]
+        if (
+            fig is not None
+            and len(own) < len(c.notes)
+            and (own or any(n.beam is not None for n in c.notes))
+        ):
+            c.figure = fig
+            beam = next((n.beam for n in c.notes if n.beam is not None), None)
+            c.beam = beam if fig >= 8 else None
 
 
 def _graces_before(col: "Column", staff: int, frame: int) -> bool:
@@ -333,8 +389,12 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
     for cs in by_staff.values():
         cs.sort(key=lambda c: c.time)
     beams = L._stems(by_staff)
+    for cs in by_staff.values():
+        L._voice_shifts(cs)  # a second between two voices of a column: the heads stand side by side
     for c in chords:
         L._extents(c)
+    for column in {id(c.column): c.column for c in chords if getattr(c, "column", None)}.values():
+        L._column_accidentals_vrv(column)  # the signs of the voices of a column are placed together
     cols_of: dict[int, list[Chord]] = defaultdict(list)
     for c in chords:
         cols_of[int(c.time)].append(c)
@@ -605,6 +665,7 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
         if not c.cross:
             L._ornaments(pen, c)
             L._fingers(pen, c)
+    _trill_waves(lay, si, cols, end_x, pen, cross=False)
     L._ottavas(pen, sys_chords)
     marks = _frame_marks(lay, si, cols, end_x, pen)
     _lyrics(lay, si, cols, end_x, pen)
@@ -625,6 +686,7 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
         if c.cross:
             L._ornaments(pen, c)
             L._fingers(pen, c)
+    _trill_waves(lay, si, cols, end_x, pen, cross=True)
     for staff in (1, 2):
         for k in range(5):
             pen.l(staff, 0.0, k * 1.0, end_x + L.BAR_W / 2, k * 1.0, L.STAFF_LINE_W)
@@ -654,6 +716,47 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
     sysm.ymin, sysm.ymax = min(ys + [0.0]), max(ys + [bass_bottom])
     rows = [{"system": si, "frame": col.frame, "x": col.x, "ms": col.ms} for col in cols]
     return sysm, rows
+
+
+def _trill_waves(
+    lay: Layout, si: int, cols: list[Column], end_x: float, pen: L.Pen, *, cross: bool
+) -> None:
+    """The wavy lines of the trills that reach this line (implementation 07, Phase 5, fix 9): from the start the
+    chord's ornaments chose (``Chord.trill_wave``: after the letters "tr", or over the head) to ``Note.trill_end``, a
+    column that may fall between two drawn columns (``_x_of``: the cursor's rule), on to the next lines when it goes
+    on. A line that goes on from the line before starts after this line's header, just above the ink under it. The
+    lines are drawn before the frame numbers and the lyrics, which clear them."""
+    i, j, _ = lay.lines[si]
+    for k in range(j):
+        for c in lay.columns[k].chords:
+            if c.cross != cross or c.rest:
+                continue
+            end = next((n.trill_end for n in c.notes if n.trill_end is not None), None)
+            if end is None:
+                continue
+            start, last = _line_of(lay, lay.columns[k].frame), _line_of(lay, end)
+            if not start <= si <= last:
+                continue
+            x1 = _x_of(lay, si, cols, end_x, end) if last == si else end_x
+            if si == start:
+                if c.trill_wave is None:
+                    continue
+                x0, y, _ = c.trill_wave
+            else:
+                x0 = _header(lay, i) + 0.3
+                y = (
+                    L._ink_edge(pen, c.staff, x0, x1, True)
+                    - 0.25
+                    + box("ornamentTrill").bottom
+                    - 0.12
+                )
+            _wiggles(pen, c.staff, x0, x1 - 0.2, y)
+
+
+def _wiggles(pen: L.Pen, staff: int, x0: float, x1: float, y: float) -> None:
+    n = int((x1 - x0) / L.WIGGLE_STEP)
+    for k in range(max(n, 1 if x1 - x0 > 0.4 else 0)):
+        pen.g(staff, "wiggleTrill", x0 + k * L.WIGGLE_STEP, y, cls="ornament trill-line")
 
 
 def _column_xs(lay: Layout, si: int) -> tuple[list[float], float]:

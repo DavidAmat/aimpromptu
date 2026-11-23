@@ -51,6 +51,9 @@ class AudioSource(str, Enum):
     SEGMENT = "segment"
     #: Started empty and built passage by passage on the Compose tab (Epic 13).
     COMPOSED = "composed"
+    #: Read from the PDF of a printed sheet (implementation 07, Phase 7): no recorded audio; it plays a piano
+    #: sound made from its notes (``pdf_piece.sound``).
+    PDF = "pdf"
 
 
 def source_kind(word: str) -> str:

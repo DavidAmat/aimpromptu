@@ -1,0 +1,72 @@
+F1 frames frameMs=40 quarterMs=500
+key=3b clefs: R=treble L=bass
+f0       L: C3,G3:2  R: Bb4:16 b1
+[]x2
+f3       R: C5:16 b1
+[]x2
+f6       R: D5:16 b1
+[]x2
+f9       R: Eb5:16 b1
+[]x3
+f13      R: F5:16 b1
+[]x2
+f16      R: Bb4:16 b2
+f17      R: C5:16 b2
+[]x1
+f19      R: D5:16 b2
+[]x1
+f21      R: Eb5:16 b2
+[]x1
+f23      R: F5:16 b2
+[]x1
+f25      R: G5:16 b2
+f26      R: Ab5:16 b2
+[]x1
+f28      L: C3,Eb3:4  R: D5:16 b3
+[]x2
+f31      R: Eb5:16 b3
+[]x2
+f34      R: F5:16 b3
+[]x3
+f38      R: G5:16 b3
+[]x2
+f41      R: Ab5:16 b3
+[]x2
+f44      L: Eb2,G2:4  R: F5:8
+[]x5
+f50      L: C3,Eb3:2  R: D5:32 b4
+f51      R: Eb5:32 b4
+[]x1
+f53      R: F5:32 b4
+f54      R: G5:32 b4
+f55      R: Ab5:32 b4
+f56      R: Bb5:32 b4
+[]x1
+f58      R: C6:32 b4
+f59      R: D5:32 b5
+f60      R: Eb5:32 b5
+f61      R: F5:32 b5
+[]x1
+f63      R: G5:32 b5
+f64      R: Ab5:32 b5
+f65      R: Bb5:32 b5
+f66      R: C6:32 b5
+[]x1
+f68      R: D5:32 b6
+f69      R: Eb5:32 b6
+f70      R: F5:32 b6
+f71      R: G5:32 b6
+[]x1
+f73      R: Ab5:32 b6
+f74      R: Bb5:32 b6
+f75      L: Ab2,Eb3:2
+[]x12
+f88      R: D5:16 b7
+[]x1
+f90      R: Eb5:16 b7
+[]x2
+f93      R: F5:16 b7
+[]x1
+f95      R: G5:16 b7
+[]x2
+f98      R: Ab5:16 b7

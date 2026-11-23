@@ -14,6 +14,7 @@
     "check:notes": "tsx scripts/check-notes.ts",
     "check:flow": "node scripts/check-flow.mjs",
     "check:projects": "node scripts/check-projects.mjs",
+    "check:pdf-import": "node scripts/check-pdf-import.mjs",
     "check:library": "node scripts/check-library.mjs",
     "check:paste": "node scripts/check-paste.mjs",
     "check:passage": "node scripts/check-passage.mjs",

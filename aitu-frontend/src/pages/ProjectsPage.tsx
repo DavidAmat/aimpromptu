@@ -66,6 +66,7 @@ import { ViewPills } from "../components/folders/ViewPills";
 import { AiMark } from "../components/piece/AiMark";
 import { STEP_LABELS } from "../components/piece/stepLabels";
 import { ROUTES } from "../layout/routes";
+import { pdfImportOpen } from "../state/pdfImport";
 import {
   ConfirmDialog,
   EmptyState,
@@ -83,6 +84,10 @@ const RUNNING_WORDS: Record<NonNullable<ProjectRow["running"]>, string> = {
   reading: "Reading the video",
   writing: "The AI is enhancing the sheet",
 };
+
+/** The spinner's words for a row: a piece read from a PDF is reading its pages, not a video. */
+const runningWords = (row: ProjectRow) =>
+  row.running === "reading" && row.source === "pdf" ? "Reading the PDF" : row.running ? RUNNING_WORDS[row.running] : "";
 
 /** What a row says about the step the project reached. */
 function stepWords(row: ProjectRow): string {
@@ -293,8 +298,8 @@ export function ProjectsPage() {
               could={row.step === "notes" || row.step === "sheet"}
               busy={
                 row.running ? (
-                  <Tooltip title={RUNNING_WORDS[row.running]}>
-                    <CircularProgress size={14} thickness={5} aria-label={RUNNING_WORDS[row.running]} data-running={row.running} />
+                  <Tooltip title={runningWords(row)}>
+                    <CircularProgress size={14} thickness={5} aria-label={runningWords(row)} data-running={row.running} />
                   </Tooltip>
                 ) : undefined
               }
@@ -559,7 +564,7 @@ function NewProjectButton({
           <ListItemIcon>
             <MusicNoteIcon fontSize="small" />
           </ListItemIcon>
-          <ListItemText primary="From source" secondary="An audio, a video or a YouTube link" />
+          <ListItemText primary="From source" secondary={pdfImportOpen() ? "An audio, a video, a PDF or a YouTube link" : "An audio, a video or a YouTube link"} />
         </MenuItem>
         <MenuItem
           onClick={() => {

@@ -4,6 +4,7 @@
  * Without credits, on a temporary copy of a version of My library that the AI enhanced (7 Years by default; the copy
  * is deleted at the end, the library is only read):
  * - the AI symbol next to the title (its tooltip **Enhanced with AI**), no green badge;
+ * - the speed field (implementation 07, Phase 9): any number from 0.25 to 4, the cursor measured at that speed;
  * - the header has the floating toolbox's buttons, and stays at the top of the window while the sheet scrolls;
  * - the floating toolbox hidden leaves a button where its hide button was, which brings it back; the header's own
  *   button hides and shows it too, and a hidden floating toolbox stays hidden after a reload;
@@ -115,6 +116,64 @@ try {
   const played = await cursorNow(page);
   await page.getByTestId('header-sheet-play').click();
   check('the header\'s Play plays', played > 500, `${played} ms`);
+
+  // ------------------------------------------------------------------ the speed
+  const speed = page.getByTestId('header-sheet-speed');
+  const speedIs = async () => [await speed.inputValue(), await page.getByTestId('sheet-speed').inputValue()].join(' ');
+  check('the speed is 1 at first, in the header and the floating toolbox', (await speedIs()) === '1 1', await speedIs());
+  /** The cursor's speed while the sheet plays: its milliseconds over the page's own, after it has started. */
+  const measured = async () => {
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(1000);
+    const read = () => page.evaluate(() => [performance.now(), Number(document.querySelector('[data-frames-cursor]').getAttribute('data-ms'))]);
+    const [t0, m0] = await read();
+    await page.waitForTimeout(4000);
+    const [t1, m1] = await read();
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(200);
+    return (m1 - m0) / (t1 - t0);
+  };
+  for (const [typed, want] of [['0.87', 0.87], ['1,24', 1.24], ['0.5', 0.5], ['1', 1]]) {
+    await speed.fill(typed);
+    await speed.press('Enter');
+    const got = await measured();
+    check(`typed ${typed}, it plays at ${want}`, (await speedIs()) === `${want} ${want}` && Math.abs(got - want) <= 0.03, `${await speedIs()}; measured ${got.toFixed(3)}`);
+  }
+  await page.getByTestId('sheet-speed').fill('1.5');
+  await speed.focus();
+  check('leaving the floating toolbox\'s field sets it too', (await speedIs()) === '1.5 1.5', await speedIs());
+  await speed.fill('3');
+  await speed.press('Escape');
+  check('Escape puts the number back', (await speedIs()) === '1.5 1.5', await speedIs());
+  await speed.fill('fast');
+  await speed.press('Enter');
+  check('a text that is no number is put back', (await speedIs()) === '1.5 1.5', await speedIs());
+  await speed.fill('9');
+  await speed.press('Enter');
+  check('over 4 it is 4', (await speedIs()) === '4 4', await speedIs());
+  // While it plays, the speed changes at once.
+  await page.evaluate(() => document.activeElement?.blur());
+  await speed.fill('1');
+  await speed.press('Enter');
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(500);
+  await speed.fill('2');
+  await speed.press('Enter');
+  await page.waitForTimeout(500);
+  const before = await cursorNow(page);
+  await page.waitForTimeout(2000);
+  const gone = (await cursorNow(page)) - before;
+  check('a speed set while it plays is heard at once', gone > 3500 && gone < 4700, `${gone} ms in about 2000`);
+  await page.keyboard.press('Space');
+  await shot(page, '01b-speed');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(800);
+  check('at 390 px no sideways scroll', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await shot(page, '01c-speed-390');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(800);
+  await speed.fill('1');
+  await speed.press('Enter');
 
   await page.evaluate(() => window.scrollTo(0, 1600));
   await page.waitForTimeout(300);

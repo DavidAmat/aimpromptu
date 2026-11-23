@@ -103,7 +103,11 @@ def sheet_ready(project: ProjectFile) -> bool:
 
 def _check_ready(project: ProjectFile) -> None:
     for entry in project.parts:
-        if jobs.active(f"transcribe:{entry.id}") or jobs.active(f"video-read:{entry.id}"):
+        if (
+            jobs.active(f"transcribe:{entry.id}")
+            or jobs.active(f"video-read:{entry.id}")
+            or jobs.active(f"pdf-read:{entry.id}")
+        ):
             raise Refused("The notes are being written: save to the library when they are done")
     if not sheet_ready(project):
         raise Refused("Save the piano sheet first")

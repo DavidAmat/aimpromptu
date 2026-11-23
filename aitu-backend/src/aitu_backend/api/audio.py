@@ -591,8 +591,19 @@ def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = Fal
     (implementation 03). `?original=true` serves the untouched file instead, for the Audio tab,
     which shows the cuts on the original to restore them.
     The answer is revalidated on each play (`no-cache`), because saving other cuts changes it.
+
+    **A piece read from a PDF** (implementation 07, Phase 7) has no recording: it plays a piano sound made from its
+    notes (``pdf_piece.sound``), made again when the notes change.
     """
     _found(audio_uuid)
+    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+
+    if sound.plays(audio_uuid):
+        try:
+            path = sound.wav_for(audio_uuid)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "no-cache"})
     if not original:
         try:
             piece = piece_audio.ensure(audio_uuid)

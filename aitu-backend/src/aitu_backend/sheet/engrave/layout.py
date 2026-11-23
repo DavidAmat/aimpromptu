@@ -53,6 +53,7 @@ STEM_LEN = 3.5
 ACC_GAP = 0.16
 DOT_GAP = 0.3
 GRACE_SCALE = 0.65
+HOLLOW = 2  # the figures up to this one have a hollow head: redonda, blanca
 FINGER_SCALE = 0.6  # finger digits (the tuplet digits, smaller)
 FINGER_GAP = 0.2  # between the finger column of a chord and its accidentals / noteheads
 FINGER_STEP = 0.95  # minimum distance between two finger digits of one chord (a second apart: 0.5)
@@ -224,6 +225,12 @@ class Chord:
         None  # Verovio style: grace stems and flags (vrv units)
     )
     grace_x: list[float] | None = None  # comparisons only: x of each grace slot (Options.align)
+    column_room: float = (
+        0.0  # the signs of the other voices of its column reach this far left of x (two voices)
+    )
+    trill_wave: tuple | None = (
+        None  # the frames engine: (x, y, end column) of the wavy line of its trill
+    )
     beam_line: tuple | None = None
     dot_locs: set[int] | None = None  # Verovio style: staff steps of the dots
     dot_x: float = (
@@ -861,6 +868,14 @@ def _column_accidentals_vrv(cs: list[Chord], aligned: bool = False) -> None:
         if aligned:
             for c in group:
                 c.shift = 0.0
+    # The grace notes of a voice stand left of the signs of every voice of its column (:func:`_room_of_note`).
+    for voices in by_time.values():
+        edge = max(_sign_room(c) - c.shift for c in voices)
+        for c in voices:
+            extra = edge + c.shift - _sign_room(c)
+            if c.grace_heads and extra > 0:
+                c.column_room = edge + c.shift
+                c.left += extra
 
 
 def _plan_accidentals_vrv(c: Chord) -> float:
@@ -891,6 +906,47 @@ def _plan_accidentals_vrv(c: Chord) -> float:
     return out
 
 
+ARPEGGIO_ROOM = 1.2  # the room for an arpeggio, in staff spaces
+GRACE_GAP = 0.4  # between a grace note and what stands on its right
+GRACE_SIGN_GAP = 0.5  # between a grace note and the signs of the one after it
+
+
+def _sign_room(c: Chord) -> float:
+    return max((h.acc_off for h in c.heads if h.acc is not None), default=0.0)
+
+
+def _room_of_note(c: Chord) -> float:
+    """Distance from the chord x to the left edge of what stands beside the note itself, in the order of the user's
+    rule (2026-11-04, from two printed Chopin passages; implementation 07, Phase 5). Left of a note, from the note
+    outwards, each one starting where the one before ends: the head on the other side of the stem (a second in a
+    chord); the signs of the chord, and of the other voices of its column; the column of chord fingers; the arpeggio.
+    Then come the grace notes (:func:`_grace_positions`), then a clef or armadura change."""
+    room = max(_sign_room(c), c.column_room)
+    if c.stem < 0 and any(h.side for h in c.heads):
+        room = max(room, c.head_w)
+    if c.finger_off is not None:
+        room = max(room, c.finger_off + _finger_w())
+    return room + (ARPEGGIO_ROOM if "arpeggio" in c.ornaments else 0.0)
+
+
+def _grace_tail(c: Chord) -> float:
+    """What a grace note has right of its head: a flag and a slash when it is alone; a beamed one has only its stem."""
+    return box("flag8thUp").width * GRACE_SCALE if len(c.grace_heads) == 1 else 0.0
+
+
+def _grace_positions(c: Chord) -> list[float]:
+    """x of the head of each grace note of a chord, in time order. Each grace note takes all its ink: on its right
+    the stem, the flag and the slash; then the head; on its left its own signs (the engines placed a grace note by
+    its head only, and its flag ran into the sign or the head of its note)."""
+    right = c.x + c.shift - _room_of_note(c) - GRACE_GAP - _grace_tail(c)
+    xs = []
+    for heads in reversed(c.grace_heads):
+        x = right - HEAD_W * GRACE_SCALE
+        xs.append(x)
+        right = x - _plan_accidentals(heads, GRACE_SCALE) - GRACE_SIGN_GAP
+    return xs[::-1]
+
+
 def _extents(c: Chord) -> None:
     """Room the chord needs left and right of its x (the left edge of a normal notehead)."""
     if c.rest:
@@ -916,7 +972,7 @@ def _extents(c: Chord) -> None:
     for slot in c.grace_heads:
         acc = _plan_accidentals(slot, GRACE_SCALE)
         left += HEAD_W * GRACE_SCALE + 0.5 + acc
-    c.left = left
+    c.left = left + _grace_tail(c)
     right = hw + (hw if c.stem > 0 and any(h.side for h in c.heads) else 0)
     if c.dots:
         right += DOT_GAP + 0.4 + 0.5 * (c.dots - 1)
@@ -1348,11 +1404,23 @@ def _draw_chord(pen: Pen, c: Chord, cls: str = "") -> None:
     for h in c.heads:
         hx = x + (hw - STEM_W if c.stem > 0 else -(hw - STEM_W)) * h.side
         rightmost = max(rightmost, hx + hw)
+        name, gx, scale = head, hx, 1.0
+        figure = h.note.figure
+        if figure is not None and figure <= HOLLOW < c.figure:
+            # A hollow head on the stem of a chord or a beam group keeps its shape (fix 6 of implementation 07)
+            name = "noteheadHalf" if figure == HOLLOW else "noteheadWhole"
+            gx += (HEAD_W - box(name).width) / 2
+        if h.note.print_small:
+            # Small print played in time: the head at the size of a grace note, against its stem (fix 10)
+            scale = GRACE_SCALE
+            if (c.stem > 0) != bool(h.side):  # its stem stands on its right
+                gx += (1 - scale) * box(name).width
         pen.g(
             staff,
-            head,
-            hx,
+            name,
+            gx,
             y_of(h.pos),
+            scale,
             cls=f"{cls or 'nh'} {h.note.mark}" if h.note.mark else cls or "nh",
             ref=note_ref(h.note),
         )
@@ -1534,18 +1602,10 @@ def _draw_graces(pen: Pen, c: Chord) -> None:
     s = GRACE_SCALE
     hw = HEAD_W * s
     n = len(c.grace_heads)
-    acc_main = max((h.acc_off for h in c.heads if h.acc is not None), default=0.0)
-    arp = 1.2 if "arpeggio" in c.ornaments else 0.0
-    right = c.x + c.shift - acc_main - arp - 0.4
-    xs = []
-    for heads in reversed(c.grace_heads):
-        acc = _plan_accidentals(heads, s)
-        x = right - hw
-        xs.append((x, heads))
-        right = x - acc - 0.5
-    xs.reverse()
-    if c.grace_x and len(c.grace_x) == len(xs):
-        xs = [(gx, heads) for gx, (_, heads) in zip(c.grace_x, xs)]
+    for heads in c.grace_heads:
+        _plan_accidentals(heads, s)  # the signs' places (acc_off)
+    at = c.grace_x if c.grace_x and len(c.grace_x) == n else _grace_positions(c)
+    xs = list(zip(at, c.grace_heads))
     if _vrv():
         return _draw_graces_vrv(pen, c, xs)
     tips = []
@@ -1715,11 +1775,42 @@ def _beam_obstacles(members: list[Chord], others: list[Chord]) -> list[tuple[int
     return out
 
 
+CLEF_CHANGES = ("gClefChange", "fClefChange")
+
+
+def _clef_boxes(pen: Pen, members: list[Chord]) -> list[tuple[int, int, int, int]]:
+    """The clef changes already drawn between the first and the last stem of a beam group, as boxes the beam must
+    clear (left, right, top, bottom in Verovio units, Y up from the top line of the staff): the beam moves away from
+    the notes until it passes the clef, and the stems grow with it (the user, 2026-11-04, from a printed Chopin
+    passage; implementation 07, Phase 5)."""
+    k = vrv.VU
+    first, last = (c.x + c.shift for c in (members[0], members[-1]))
+    out = []
+    for p in pen.prims:
+        if (
+            p.kind == "g"
+            and p.staff == members[0].staff
+            and p.data[0] in CLEF_CHANGES
+            and first < p.data[1] < last
+        ):
+            name, x, y = p.data[:3]
+            g = box(name)
+            out.append(
+                (
+                    round((x + g.left) * k),
+                    round((x + g.right) * k),
+                    round((g.top - y) * k),
+                    round((g.bottom - y) * k),
+                )
+            )
+    return out
+
+
 def _draw_vrv_beam(
     pen: Pen, members: list[Chord], others: list[Chord] | None = None
 ) -> tuple[float, float]:
     """A one-staff beam group drawn by Verovio's rules (``vrv.beam``); ``others``: chords of the staff that the beam
-    must clear."""
+    must clear; a clef change inside the group is cleared too (:func:`_clef_boxes`)."""
     k = vrv.VU
 
     def coords():
@@ -1730,7 +1821,7 @@ def _draw_vrv_beam(
 
     above = members[0].stem > 0
     b = vrv.beam(coords(), above)
-    obstacles = _beam_obstacles(members, others or [])
+    obstacles = _beam_obstacles(members, others or []) + _clef_boxes(pen, members)
     if obstacles:
         lift = vrv.beam_overlap(b, obstacles)
         if lift:
@@ -2035,8 +2126,78 @@ def _ornaments_vrv(pen: Pen, c: Chord) -> None:
 def _ornaments(pen: Pen, c: Chord) -> None:
     if c.rest:
         return
+    first = len(pen.prims)
     if _vrv():
-        return _ornaments_vrv(pen, c)
+        _ornaments_vrv(pen, c)
+    else:
+        _ornaments_plain(pen, c)
+    _trill_marks(pen, c, first)
+
+
+WIGGLE_STEP = 198 / 250  # the advance of one wiggle of a wavy line, staff spaces (Leipzig)
+SHORT_SCALE = 0.9  # the short trill of the print is about 2.2 staff spaces wide, Leipzig's 2.42
+TRILL_ACC_SCALE = 0.65  # an accidental above a trill sign is printed smaller than one before a note
+TRILL_ACC = {
+    1: "accidentalSharp",
+    -1: "accidentalFlat",
+    0: "accidentalNatural",
+    2: "accidentalDoubleSharp",
+    -2: "accidentalDoubleFlat",
+}
+
+
+def _trill_marks(pen: Pen, c: Chord, first: int) -> None:
+    """Trills as the classical print draws them (implementation 07, Phase 5, fix 9; from the research's plan 02b):
+    the short trill sign (``shorttrill``) where the letters "tr" would stand, the accidental printed above either sign
+    (``Note.trill_acc``), and the start of the wavy line of ``Note.trill_end`` (``Chord.trill_wave``: after the letters,
+    or over the head when the print has no letters), which the frames engine draws to its end column
+    (``frames._trill_waves``). ``first``: the first primitive the chord's ornaments drew."""
+    trill = [
+        n
+        for n in c.notes
+        if "trill" in n.ornaments or "shorttrill" in n.ornaments or n.trill_end is not None
+    ]
+    if not trill:
+        return
+    xc = c.x + c.shift + c.head_w / 2
+    letters = next(
+        (p for p in pen.prims[first:] if p.kind == "g" and p.data[0] == "ornamentTrill"), None
+    )
+    sign = letters
+    if any("shorttrill" in n.ornaments for n in trill):
+        g = box("ornamentShortTrill")
+        w = g.width * SHORT_SCALE
+        y = _ink_edge(pen, c.staff, xc - w / 2, xc + w / 2, True) - 0.25 + g.bottom * SHORT_SCALE
+        pen.g(c.staff, "ornamentShortTrill", xc - w / 2, y, SHORT_SCALE, cls="ornament")
+        sign = pen.prims[-1]
+    acc = next((n.trill_acc for n in trill if n.trill_acc is not None), None)
+    if sign is not None and acc in TRILL_ACC:
+        name, x, y, scale = sign.data[:4]
+        top = y - box(name).top * scale
+        a = box(TRILL_ACC[acc])
+        ax = x + box(name).width * scale / 2 - a.width * TRILL_ACC_SCALE / 2
+        pen.g(
+            c.staff,
+            TRILL_ACC[acc],
+            ax,
+            top - 0.2 + a.bottom * TRILL_ACC_SCALE,
+            TRILL_ACC_SCALE,
+            cls="ornament",
+        )
+    end = next((n.trill_end for n in trill if n.trill_end is not None), None)
+    if end is not None:
+        if letters is not None:
+            name, x, y = letters.data[:3]
+            c.trill_wave = (x + box(name).width + 0.1, y - 0.12, end)
+        else:  # a wavy line with no letters starts over the head, at the height the letters would have
+            y = _ink_edge(pen, c.staff, c.x + c.shift, c.x + c.shift + c.head_w, True) - 0.25
+            c.trill_wave = (c.x + c.shift, y, end)
+    tops = [_prim_yrange(p)[0] for p in pen.prims[first:]]
+    if tops:
+        c.ink_top = min(tops + ([c.ink_top] if c.ink_top is not None else []))
+
+
+def _ornaments_plain(pen: Pen, c: Chord) -> None:
     top = min(
         y_of(max(h.pos for h in c.heads)) - 0.6,
         (c.stem_end if c.stem > 0 and c.stem_end is not None and not c.cross else 99),

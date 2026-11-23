@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Phase 8 screens</title>
+<style>
+  :root { --bg: #fff; --fg: #1a1a1a; --muted: #666; --line: #ddd; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #eee; --muted: #aaa; --line: #333; } }
+  body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1480px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 24px; max-width: 75ch; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 17px; margin: 0 0 4px; }
+  img { width: 100%; height: auto; border: 1px solid var(--line); }
+  img.narrow { width: 390px; max-width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Implementation 07, Phase 8: a PDF piece, from New project to its sheet</h1>
+  <p>Taken on 2026-11-19 by <code>npm run check:pdf-import</code> on the running app (master user, headless Chromium, 1440 x 900).
+    The PDF is made-up: a title page and two pages of made-up music from the reader's tests. The project was deleted at the end.</p>
+
+  <section>
+    <h2>1. New project: From source names the PDF</h2>
+    <img src="01-new-project-menu.png" alt="The New project menu, From source says: an audio, a video, a PDF or a YouTube link">
+  </section>
+  <section>
+    <h2>2. From source: the same drop zone takes a PDF</h2>
+    <img src="02-from-source.png" alt="The From source screen">
+  </section>
+  <section>
+    <h2>3. A file that is not a PDF is refused in plain words</h2>
+    <img src="03-broken-pdf.png" alt="A broken PDF refused">
+  </section>
+  <section>
+    <h2>4. The page choice</h2>
+    <p>Every page is ticked at first (up to 60). A tick or a click on a picture changes the choice; the field Pages holds the same choice as text, for a long PDF.</p>
+    <img src="04-page-choice.png" alt="The pages of the PDF, each with a box to tick">
+  </section>
+  <section>
+    <h2>5. A page seen large (the arrow keys go to the next page)</h2>
+    <img src="05-page-large.png" alt="Page 2 seen large">
+  </section>
+  <section>
+    <h2>6. The page choice on a phone</h2>
+    <img class="narrow" src="06-page-choice-narrow.png" alt="The page choice at 390 px wide">
+  </section>
+  <section>
+    <h2>7. Reading: the page being read, about how long is left, Stop</h2>
+    <p>On the GPU a page takes about 2 s; on the CPU about 45 s, and the time left says so.</p>
+    <img src="07-reading.png" alt="The reading in progress">
+  </section>
+  <section>
+    <h2>8. The piece opens on its sheet</h2>
+    <p>Kept as printed; no Enhance with AI; it plays a piano sound made from its notes.</p>
+    <img src="08-sheet.png" alt="The sheet of the piece">
+  </section>
+  <section>
+    <h2>9. Read other pages (from the menu of the project)</h2>
+    <p>The pages read last time are ticked.</p>
+    <img src="09-read-other-pages.png" alt="The page choice of a piece already read">
+  </section>
+  <section>
+    <h2>10. Reading again asks first</h2>
+    <img src="10-read-again-confirm.png" alt="Read 1 page again?">
+  </section>
+  <section>
+    <h2>11. A page with no music</h2>
+    <p>The reader fails on a page with no staves (here the title page). The page says which page and what to do; the piece stays as it was. The fix belongs to the research.</p>
+    <img src="11-no-music-page.png" alt="Page 1 could not be read">
+  </section>
+  <section>
+    <h2>12. After Stop: back to the choice, nothing changed</h2>
+    <img src="13-stopped.png" alt="The page choice after Stop">
+  </section>
+</main>
+</body>
+</html>

@@ -14,6 +14,8 @@ to it and ``/shares`` and ``/shared`` the shared libraries (Phase 14). ``/folder
 are the folders and the metadata of My projects and My Library (implementation 04-3, Phase 1).
 ``/auth`` signs in and ``/admin`` is the master user's (Phase 4; the review of requests, Phase 14).
 
+``/pdf`` makes a piece from the PDF of a printed sheet (implementation 07, Phase 7).
+
 ``/video`` brings a Synthesia video in, samples its frames and reads the
 falling rectangles off them; ``/frame-examples`` is where a detection rule earns
 its place before it is trusted on one.
@@ -37,6 +39,7 @@ from aitu_backend.api.library import router as library_router
 from aitu_backend.api.matrix import router as matrix_router
 from aitu_backend.api.metadata import router as metadata_router
 from aitu_backend.api.passages import router as passages_router
+from aitu_backend.api.pdf import router as pdf_router
 from aitu_backend.api.pieces import router as pieces_router
 from aitu_backend.api.playlists import router as playlists_router
 from aitu_backend.api.projects import router as projects_router
@@ -57,6 +60,7 @@ USER_ROUTERS = [
     matrix_router,
     metadata_router,
     passages_router,
+    pdf_router,
     pieces_router,
     playlists_router,
     projects_router,

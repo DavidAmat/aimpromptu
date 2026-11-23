@@ -107,6 +107,17 @@ class Note:
     spelled: bool = (
         False  # the spelling (letter and alteration) was set by the user (``sp``): the spelling rule keeps it
     )
+    # Trills (research plan 02b, phase 5d; implementation 07, Phase 4): where the wavy line of the trill ends
+    # (quarters from the start in a bars sheet; in a frames sheet a column, which may have decimals: the line ends
+    # between the same two onsets as in the print, however close the columns are, the user's rule of 2026-11-15;
+    # None: no line), and the accidental printed above the sign, the accidental of the trill's upper note (1 sharp,
+    # -1 flat, 0 natural, 2, -2; None: none printed).
+    trill_end: Any = None
+    trill_acc: int | None = None
+    # Small print played in time (implementation 07, Phase 4; F1 ``small``): a note of the print in small heads that
+    # is not a decoration note (Chopin's fioriture: a run in the time of the bar). Its head is drawn at the size of a
+    # decoration note; it plays as any other note.
+    print_small: bool = False
 
     @property
     def midi(self) -> int:
@@ -191,6 +202,11 @@ class Sheet:
     # ``(start, end, staff, clef)``, frames ``[start, end)``, where the user chose the other clef of a hand in the
     # range toolbox. The shortest-stretch rule (``proposal.frames.short_clefs``) never takes such a clef away.
     user_clefs: list[tuple[int, int, int, str]] = field(default_factory=list)
+    # A sheet read from a printed sheet (implementation 07, Phase 7; F1 frames header ``printed=1``): what the print
+    # says (figures, decoration notes, trills, small heads, the columns of its onsets) is kept as it is. A sheet
+    # laid again on the notes keeps every note it can match whole; only the notes an edit brings take the rules
+    # (``part_sheet.printed``). The AI does not write it.
+    printed: bool = False
 
     def sort(self) -> "Sheet":
         self.notes.sort(key=note_order)
@@ -199,12 +215,13 @@ class Sheet:
 
 def carry_extras(source: Sheet, target: Sheet) -> Sheet:
     """``target`` with what the user wrote about the whole of ``source`` (its titles, lyrics, the reference figure
-    of the spacing and the space between lines): a sheet laid again on the notes, or written again by the AI,
-    keeps them."""
+    of the spacing and the space between lines) and whether it was read from a print: a sheet laid again on the
+    notes, or written again by the AI, keeps them."""
     target.titles = dict(source.titles)
     target.lyrics = [replace(lyric) for lyric in source.lyrics]
     target.space_ms = source.space_ms
     target.line_space = source.line_space
+    target.printed = source.printed
     return target
 
 
@@ -317,7 +334,10 @@ def to_frames_sheet(sheet: Sheet, *, tempo: float, offset: int = 0) -> Sheet:
 
     notes = [
         replace(
-            n, time=None, frame=max(0, n.frame - offset) if n.frame is not None else col(n.time)
+            n,
+            time=None,
+            frame=max(0, n.frame - offset) if n.frame is not None else col(n.time),
+            trill_end=col(n.trill_end) if n.trill_end is not None else None,
         )
         for n in sheet.notes
     ]

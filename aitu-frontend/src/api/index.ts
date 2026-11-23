@@ -200,6 +200,9 @@ export type {
   VideoSummary,
 } from "./video";
 
+export { MAX_PDF_PAGES_READ, PDF_SECONDS_PER_PAGE, pdfApi } from "./pdf";
+export type { PdfInfo, PdfReadHandle, PdfReading, PdfUploaded } from "./pdf";
+
 export { youtubeApi } from "./youtube";
 export type { BatchEntry, VideoInfo, YoutubeDownloadRequest } from "./youtube";
 

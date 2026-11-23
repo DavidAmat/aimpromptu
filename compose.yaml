@@ -37,6 +37,11 @@ services:
       AITU_MASTER_PASSWORD: ${AITU_MASTER_PASSWORD:-}
       HF_TOKEN: ${HF_TOKEN:-}
       HF_HUB_CACHE: /hf/hub
+      # The three networks of the PDF sheet reader (implementation 07): inside the mount of
+      # AITU_CACHE_DIR below, outside git, placed and checked by the research's `copy_code.py --models`;
+      # `aitu_backend.omr.models.load` checks their size and SHA-256 again. The tests of `tests/omr`
+      # read the same variable.
+      AITU_OMR_MODELS: /home/app/omr
       # The model of the LLM when the user chooses none; empty: the default of aitu_backend/config.py.
       AITU_LLM_MODEL: ${AITU_LLM_MODEL:-}
       # The AI: required, the default model of every run is an OpenAI one. Until the container is created

@@ -103,6 +103,19 @@ muscriptor = [
     "librosa>=0.10",
 ]
 
+# The PDF sheet reader (implementation 07, `aitu_backend.omr`, copied from the research repository
+# poc-aitu-research). Its networks are not in git: they live in the model folder (07-plan section 4).
+#   uv sync --extra omr
+#
+# Pinned exactly on purpose (implementation 07, Phase 2): the golden pages of `tests/omr` were read
+# with these two versions, so the tests stay a test of the same code. Change them only with the
+# research, which measures the reader again first. numpy, scipy and pillow come from the base.
+omr = [
+    "opencv-python-headless==5.0.0.93",
+    "pymupdf==1.28.2",
+    "torch>=2.4",
+]
+
 # NOTE: there is deliberately no `basic-pitch` extra.
 #
 # basic-pitch 0.4.0 (the newest) pins `tensorflow(-macos) >=2.4.1,<2.15.1`, and

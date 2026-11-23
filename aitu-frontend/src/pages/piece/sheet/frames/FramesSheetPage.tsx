@@ -121,6 +121,7 @@ import { FramesSheetToolbox, MAX_ZOOM, MIN_ZOOM, type FramesSheetTab } from "./F
 import { msAtPoint, placeAt, steadyColumns } from "./geometry";
 import { frameOf, handForKey, midiOf, oneColumn } from "./readingTools";
 import { runChoiceOf, songRunOf } from "./navigation";
+import { SpeedField } from "./SpeedField";
 import { useFramesLyrics } from "./useFramesLyrics";
 import { useFramesSheet } from "./useFramesSheet";
 
@@ -226,14 +227,15 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const width = useMemo(() => (size.width <= 0 ? null : widthFor(size.width, zoom)), [size.width, zoom]);
 
   // A paste, and its undo or redo, change the audio too (Phase 8B): the player loads it again under a new address,
-  // and the cursor goes back where it was asked to be (the start of the passage), or where it was.
-  const [audioLoads, setAudioLoads] = useState<{ revision: number | null; loads: number }>({ revision: null, loads: 0 });
+  // and the cursor goes back where it was asked to be (the start of the passage), or where it was. A piece read
+  // from a PDF plays a sound made from its notes (implementation 07): a change of its notes changes it the same way.
+  const [audioLoads, setAudioLoads] = useState<{ revision: string | null; loads: number }>({ revision: null, loads: 0 });
   const seekAfterLoad = useRef<number | null>(null);
   const { sheet, error, run, starting, edit, editing, editError, enhanceStretch, level, copyStyle, checking, notice, lastRun, stopRun, revertRun, reloadSheet } =
     useFramesSheet(audioUuid, width, {
     onChanged: step.onChanged,
   });
-  const audioRevision = sheet?.audioRevision ?? null;
+  const audioRevision = sheet ? `${sheet.audioRevision}:${sheet.soundKey ?? ""}` : null;
   if (audioRevision !== null && audioRevision !== audioLoads.revision) {
     // Set while drawing (React's pattern for state that follows a value): the first answer only notes the revision.
     setAudioLoads((now) => ({ revision: audioRevision, loads: now.revision === null ? now.loads : now.loads + 1 }));
@@ -351,6 +353,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const player = playView?.playerRef ?? passageView?.playerRef ?? ownPlayer;
   const [seconds, setSeconds] = useState<number | null>(0);
   const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const [openedAtRevision] = useState(step.audioRevision);
   const onPlayTime = playView?.onTime;
   const reportTime = useCallback(
@@ -1124,6 +1127,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           placement={placement}
           data-testid={id("sheet-play")}
         />
+        {role ? null : <SpeedField speed={speed} onSpeed={setSpeed} placement={placement} data-testid={id("sheet-speed")} />}
         {role === "proposal" ? passageView?.barActions : null}
         {readOnly || role ? null : (
           <>
@@ -1331,6 +1335,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             stopAt={playView?.toMs != null ? playView.toMs / 1000 : null}
             onEnded={playView?.onEnded}
             preload={playView?.preload ?? "auto"}
+            speed={speed}
           />
         ) : null}
         {/* ⌘ and the wheel scale the drawing from the pointer until it is laid out again (no page scroll sideways). */}

@@ -66,7 +66,7 @@ enforce it.
 
 | module | input -> output | public functions |
 |---|---|---|
-| `sheet` | - | `Note`, `Bar`, `Sheet` (`sheet.data`); `f1.read(text) -> Sheet`, `f1.write(sheet, mode="bars"/"frames", anchors=bool) -> str`, `F1Error`; `matrix.sheet_from_matrix(notes, key=) -> Sheet` (frames sheet), `matrix.cells(notes)`; `pmn.notes_from_pmn(body) -> Notes`, `pmn.key_of_sheet_json(sheet_json) -> int`. The new sheet (section 9): `frames.from_notes(notes, key=) -> Sheet`, `frames.check(sheet) -> list[str]`, `frames.cells_of(sheet, notes)`, `frames.matrix_cells(notes)`, `frames.key_at(sheet)`, `frames.printed_signs(sheet)`; `figures.figure_of_ms(ms, quarter_ms, split=0.7)`; `spelling.spell(midi, key)`, `spelling.sign(step, alter, key)`, `spelling.check_rules()` |
+| `sheet` | - | `Note`, `Bar`, `Sheet` (`sheet.data`); `f1.read(text) -> Sheet`, `f1.write(sheet, mode="bars"/"frames", anchors=bool) -> str`, `F1Error`; `matrix.sheet_from_matrix(notes, key=) -> Sheet` (frames sheet), `matrix.cells(notes)`; `pmn.notes_from_pmn(body) -> Notes`, `pmn.key_of_sheet_json(sheet_json) -> int`. The new sheet (section 9): `frames.from_notes(notes, key=) -> Sheet`, `frames.check(sheet) -> list[str]`, `frames.cells_of(sheet, notes)`, `frames.matrix_cells(notes)`, `frames.key_at(sheet)`, `frames.printed_signs(sheet)`, `frames.rule_names(sheet)`, `frames.voices_of(notes)`, `frames.stem_figures(notes)`; `figures.figure_of_ms(ms, quarter_ms, split=0.7)`; `spelling.spell(midi, key, sharp=False)`, `spelling.name_notes(notes, key_of)`, `spelling.spell_chord(midis, key, today, fixed)`, `spelling.sign(step, alter, key)`, `spelling.check_rules()` |
 | `proposal` | `Notes` + hands -> F1 bars sheet | `propose(notes, *, key, key_changes=None, hand_sheet=None, track=False, quarter_ms=None, meter=None, phase_ms=None, beams="classical") -> Proposal` (`.sheet`, `.quarter_ms`, `.meter`, `.phase_ms`); `hand_sheet_of(notes, key=)`. The new sheet: `frames.propose_frames(notes, *, key=None, key_changes=None, quarter_ms=None) -> FramesProposal` (`.sheet`, `.quarter_ms`, `.info`) |
 | `llm` | `Notes` -> F1 bars sheet | `write_song(notes, complete, *, key, sid="song", hand_sheet=None, max_checks=3, guards=True, max_windows=None, on_window=None) -> SongSheet`; `windows.check(answer, target) -> (errors, sheet)`, `windows.answer_text(reply)`, `guards.guard_errors(sheet)`; `prompts.instructions()`, `prompts.window_prompt(...)`, `prompts.feedback(errors)`. The new sheet (section 11): `frames.write_frames(notes, complete, *, sid, key=None, quarter_ms=None, hands=False, max_checks=3, guards=True, max_windows=None, on_window=None) -> FramesSong`; `frames.windows_of(sheet)`, `frames.check_answer(reply, target, *, drop=False, free=None, simplify=False, hand=None)`, `frames.places(notes, quarter_ms)`, `frames.write_stretch(current, notes, complete, *, start, end, instruction="", staff=None)`, `frames.assemble(algo, parts, clefs="llm")`, `frames.gap_peaks(sheet)`, `frames.reference_prompt(...)`, `frames.window_prompt(...)`, `frames.instructions()`, `frames.SkipWindow` |
 | `engrave` | F1 bars sheet -> SVG; F1 frames sheet -> SVG | `engrave(sheet, Options()) -> Engraving`, `to_svg(engraving, px_per_space=10, note_ids=False, id_prefix="")`, `render(sheet)`; `cursor.render_song(text, note_ids=True) -> Rendered`. The new sheet (section 10): `frames.render_frames(text_or_sheet, frames.Options(), segment=None) -> frames.Rendered`, `frames.plan(sheet, opts) -> Layout`, `frames.draw(layout, systems=None) -> Engraving`, `frames.engrave_frames(sheet, opts)` |
@@ -208,10 +208,15 @@ F1 frames sheet:  F1 frames frameMs=40 quarterMs=500
 - **Figures** (`figures`): the nearest plain figure to the note's own length, not past the next onset of its hand;
   middle points from the negra up, 70 % of the way for the corchea and shorter; one figure per chord and per run of
   even gaps. The reference figure is `Sheet.quarter_ms` (the pulse estimate of `proposal.beat` unless given).
-- **Spelling** (`spelling`): one name per key and armadura, by the user's rules 1 to 5; in Do mayor Do#, Mib, Fa#,
-  Sol#, Sib. Every note outside the armadura prints its sign every time (`spelling.sign`), and after a becuadro the
-  first return of that note (same name and octave, same hand) to its armadura name prints its sostenido or bemol
-  again when it is in the same beam group or the next note (rule 7, `frames.printed_signs`: what the engine prints).
+- **Spelling** (`spelling`): a single note by the user's rules 1 to 7 (`spelling.spell`; since 07, Phase 5: a white
+  key is natural, never Dob, Fab, Mi# or Si# alone; a black key takes the sign nearer the armadura; in Do mayor Do#,
+  Mib, Fa#, Lab, Sib, and Sol# when the column says so), then the whole sheet (`spelling.name_notes`: the chords by
+  look, a single black key away from the height of its neighbour; run by `proposal.frames.respell`). Every note
+  outside the armadura prints its sign every time (`spelling.sign`), and after a becuadro the first return of that
+  note (same name and octave, same hand) to its armadura name prints its sostenido or bemol again when it is in the
+  same beam group or the next note (rule 7, `frames.printed_signs`: what the engine prints); after a note altered
+  outside the armadura, the same note in the next column with no alteration prints a becuadro (rule 8, 07 Phase 5).
+  Detail: `documentation/services/backend/sheet-f1.md`, section 6.
 - **The algorithm** (`proposal.frames`) also writes grace notes (one or two fusas or shorter, two figures shorter
   than the next note and sounding just before it; implementation 04, Phase 2), lone short notes written longer
   (`lengthen_lone`: one or two other notes more than two figures shorter than the next note, sounding just before
@@ -239,12 +244,20 @@ F1 frames sheet:  F1 frames frameMs=40 quarterMs=500
 - **F1 additions** (both views; the bars output is unchanged): the header field `quarterMs=` of the frames view, and
   the tag `orn` (an onset played inside the ornament of the note before it: kept for the matrix, not drawn). Phase 7
   adds the user's marks (section 14): `fg3` (finger), `fix` (a figure set by hand), `asgrace` / `nograce` (the grace
-  note switch); they are never in an LLM prompt.
+  note switch); they are never in an LLM prompt. Implementation 07, Phase 4 adds the tags of a printed sheet, written
+  by the PDF reader (`aitu_backend/omr`): `trs` (short trill), `tr#` / `trs#` and the other accidentals above the sign
+  (`Note.trill_acc`), `~>` the end of the wavy line (`Note.trill_end`; frames view: a column with at most two
+  decimals) and `small` (small print played in time, `Note.print_small`); detail in
+  `documentation/services/backend/sheet-f1.md`, section 2.
 - **Data additions**: `Note.covered` (`orn`), `Note.on_ms` and `Note.len_ms` (measured, not written in F1),
-  `Sheet.quarter_ms`.
+  `Sheet.quarter_ms`; `Note.trill_end`, `Note.trill_acc`, `Note.print_small` (07, Phase 4).
 - `frames.check(sheet)` lists what breaks the product rules (no compases, a hand and a plain figure on every note,
-  the spelling rule, one figure per chord, beam groups of 2 to 8 consecutive notes, grace notes followed by a note,
-  no 15ma in the bass clef; an 8vb is allowed since Phase 7, an 8va in the bass clef since 04-7). The LLM step of
+  the spelling rules (`frames.rule_names`), one figure per voice (`frames.voices_of`: the notes of a column with
+  another figure and no beam group, or on another beam group, are a voice of their own; a hollow head may stand on a
+  beam group, `frames.stem_figures`; 07 Phase 5), beam groups of 2 to 8 consecutive notes (another voice may stand
+  between them), grace notes followed by a note,
+  no 15ma in the bass clef; an 8vb is allowed since Phase 7, an 8va in the bass clef since 04-7; an accidental above
+  a trill needs a trill sign and a wavy line ends after its note, since 07 Phase 4). The LLM step of
   Phase 4 uses it as its checker, with its own stricter rules (`llm.frames._structure`: no 15ma in the bass clef,
   and no note written four ledger lines or more above the bass staff, under 8va too).
 - Commands: `scripts/write_sheet.py` (the sheet of parts, checked), `scripts/sheet_gallery.py` (the Phase 2

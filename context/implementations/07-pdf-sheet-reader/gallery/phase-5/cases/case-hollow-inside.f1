@@ -1,0 +1,9 @@
+F1 frames frameMs=40 quarterMs=500
+key=0 clefs: R=treble L=bass
+f0       R: C5:16 b1
+[]x2
+f3       R: D5:2 b1
+[]x2
+f6       R: E5:16 b1
+[]x2
+f9       R: F5:8 b1

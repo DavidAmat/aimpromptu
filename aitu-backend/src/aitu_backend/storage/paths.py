@@ -253,6 +253,24 @@ def saved_version_dir(project_id: str, number: int) -> Path:
     return saved_versions_dir(project_id) / f"v{number}"
 
 
+# ----------------------------------------------------------------------- pdf
+#
+# A piece read from a PDF (implementation 07, Phase 7) keeps the PDF as a temporary file of its owner, as a video
+# is kept (plan section 8.5): `tmp/<userId>/<partId>/pdf/`. The pictures of its pages and the piano sound made from
+# its notes are a cache, written again when they are missing.
+
+
+def pdf_dir(part_id: str) -> Path:
+    """`tmp/<userId>/<partId>/pdf/` — the PDF of this part, its page pictures, its sound, what was read."""
+    where = locate.part(part_id)
+    return tmp_dir() / str(where.owner_id) / part_id / "pdf"
+
+
+def pdf_source_path(part_id: str) -> Path:
+    """`pdf/source.pdf` — the uploaded PDF."""
+    return pdf_dir(part_id) / "source.pdf"
+
+
 # --------------------------------------------------------------------- video
 #
 # A video belongs to the part whose audio came out of it (V-03), and it is a temporary file of its
