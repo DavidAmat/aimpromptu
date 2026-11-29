@@ -231,8 +231,9 @@ def _notes(connection: sqlite3.Connection, lines: list[str]) -> None:
 def _peaks(connection: sqlite3.Connection, raw: Path, lines: list[str]) -> None:
     """The first differences between a printed peak and the best stored position."""
     differences: list[str] = []
-    files = list(raw.glob("singles/*/*/*.html")) if raw.exists() else []
-    files.extend(raw.glob("albums/*/*/*.html") if raw.exists() else [])
+    # singles/{artist}/{song}.html and albums/{artist}/{album}.html
+    files = list(raw.glob("singles/*/*.html")) if raw.exists() else []
+    files.extend(raw.glob("albums/*/*.html") if raw.exists() else [])
     for file_path in sorted(files):
         if len(differences) >= 10:
             break
@@ -254,7 +255,7 @@ def _peaks(connection: sqlite3.Connection, raw: Path, lines: list[str]) -> None:
         lines.append("printed peak differences (sample, not a failure):")
         lines.extend(differences)
     else:
-        lines.append("printed peak differences: none in the first sample")
+        lines.append("printed peak differences: none")
 
 
 def _best_position(connection: sqlite3.Connection, kind: str, path: str) -> int | None:

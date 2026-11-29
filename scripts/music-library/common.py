@@ -6,8 +6,10 @@ These scripts use the Python standard library only. They do not import the app.
 
 from __future__ import annotations
 
+import os
 import re
 import sqlite3
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -18,7 +20,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-LIBRARY = REPO / ".music-library"
+# Outside the repository, so an editor opened on the project does not watch these files.
+LIBRARY = Path(
+    os.environ.get("MUSIC_LIBRARY_DIR", "")
+).expanduser() if os.environ.get("MUSIC_LIBRARY_DIR", "").strip() else REPO.parent / "data" / "music-library"
 RAW = LIBRARY / "raw"
 MANIFEST_PATH = LIBRARY / "manifest.sqlite"
 LIBRARY_DB = LIBRARY / "library.sqlite"
@@ -27,6 +32,7 @@ FIXTURES = HERE / "fixtures"
 BASE = "https://musicchartsarchive.com"
 USER_AGENT = "AImpromptuMusicLibrary/1.0 (personal local archive)"
 DELAY_SECONDS = 10
+WORKERS = 10
 RETRY_STATUSES = frozenset({403, 429, 503})
 RETRY_WAITS = (60, 120, 240)
 
@@ -82,6 +88,21 @@ class WeekRow:
     position: int
     entity_path: str
     artist_paths: tuple[str, ...]
+    title: str = ""
+    artist_names: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ArtistYear:
+    entity_path: str
+    year: int
+
+
+@dataclass(frozen=True)
+class ArtistPage:
+    source_path: str
+    name: str
+    years: tuple[ArtistYear, ...]
 
 
 @dataclass(frozen=True)
@@ -94,6 +115,8 @@ class SongPage:
     history: tuple[HistoryRow, ...]
     printed_peak: int | None
     printed_weeks: int | None
+    artist_names: tuple[str, ...] = ()
+    album_title: str | None = None
 
 
 @dataclass(frozen=True)
@@ -106,6 +129,7 @@ class AlbumPage:
     history: tuple[HistoryRow, ...]
     printed_peak: int | None
     printed_weeks: int | None
+    artist_names: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -219,35 +243,52 @@ def anchor_paths(html: str) -> list[str]:
 
 def parse_song(html: str, path: str) -> SongPage:
     parser = _feed(html)
-    artists = _paths(parser.field_links.get(SONG_ARTIST, []), is_artist)
-    albums = _paths(parser.field_links.get(SONG_ALBUM, []), is_album)
+    artists = _labeled(parser.field_links.get(SONG_ARTIST, []), is_artist)
+    albums = _labeled(parser.field_links.get(SONG_ALBUM, []), is_album)
     peak, weeks = printed_peak(html)
     return SongPage(
         source_path=path,
         title=parser.title,
-        artist_paths=artists,
-        album_path=albums[0] if albums else None,
+        artist_paths=tuple(item[0] for item in artists),
+        album_path=albums[0][0] if albums else None,
         lyrics=parser.lyrics(),
         history=tuple(parser.history),
         printed_peak=peak,
         printed_weeks=weeks,
+        artist_names=tuple(item[1] for item in artists),
+        album_title=albums[0][1] if albums else None,
     )
 
 
 def parse_album(html: str, path: str) -> AlbumPage:
     parser = _feed(html)
-    artists = _paths(parser.field_links.get(ALBUM_ARTIST, []), is_artist)
+    artists = _labeled(parser.field_links.get(ALBUM_ARTIST, []), is_artist)
     peak, weeks = printed_peak(html)
     return AlbumPage(
         source_path=path,
         title=parser.title,
-        artist_paths=artists,
+        artist_paths=tuple(item[0] for item in artists),
         release_date=parser.release_date(),
         tracks=tuple(parser.tracks()),
         history=tuple(parser.history),
         printed_peak=peak,
         printed_weeks=weeks,
+        artist_names=tuple(item[1] for item in artists),
     )
+
+
+def parse_artist(html: str, path: str) -> ArtistPage:
+    """The heading, and the year beside each song or album link."""
+    parser = _feed(html)
+    years: list[ArtistYear] = []
+    seen: set[tuple[str, int]] = set()
+    for entity_path, year in parser.catalog:
+        key = (entity_path, year)
+        if key in seen:
+            continue
+        seen.add(key)
+        years.append(ArtistYear(entity_path, year))
+    return ArtistPage(source_path=path, name=parser.title, years=tuple(years))
 
 
 def parse_week(html: str, path: str) -> WeekPage:
@@ -274,7 +315,9 @@ def read_html(path: Path) -> str:
 
 def connect_manifest(path: Path = MANIFEST_PATH) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path)
+    connection = sqlite3.connect(path, timeout=30, check_same_thread=False)
+    connection.execute("PRAGMA journal_mode=WAL")
+    connection.execute("PRAGMA busy_timeout=30000")
     connection.execute(
         """
         CREATE TABLE IF NOT EXISTS manifest (
@@ -288,70 +331,518 @@ def connect_manifest(path: Path = MANIFEST_PATH) -> sqlite3.Connection:
         )
         """
     )
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS visit_queue (
+            url TEXT PRIMARY KEY,
+            kind TEXT NOT NULL,
+            source_path TEXT NOT NULL,
+            state TEXT NOT NULL,
+            enqueued_at TEXT NOT NULL,
+            claimed_at TEXT
+        )
+        """
+    )
     connection.commit()
     return connection
 
 
-def download_many(items: list[tuple[str, str]], *, refresh: bool = False) -> None:
-    """Download (kind, source path) pairs, one at a time.
+class VisitQueue:
+    """URLs still to fetch. Adding a page means inserting a row here.
 
-    A file already saved with HTTP 200 is skipped, unless refresh is set.
-    On 403, 429 or 503 the URL is tried again after 60, 120 and 240 seconds.
-    If it still fails, SiteBlocked is raised and earlier rows stay in the manifest.
+    state is pending, claimed, or done. A claimed row is put back to pending
+    when a run starts, so a stopped run can continue.
     """
-    connection = connect_manifest()
-    pending: list[tuple[str, str]] = []
-    try:
-        for kind, path in items:
-            if not refresh and _saved(connection, url_for(path)):
-                continue
-            pending.append((kind, path))
-        for index, (kind, path) in enumerate(pending):
-            _download_one(connection, kind, path)
-            if index + 1 < len(pending):
-                time.sleep(DELAY_SECONDS)
-    finally:
-        connection.close()
+
+    def __init__(self, manifest_path: Path = MANIFEST_PATH, root: Path = REPO):
+        self.root = root
+        self.connection = connect_manifest(manifest_path)
+        self.lock = threading.Lock()
+
+    def close(self) -> None:
+        self.connection.close()
+
+    def recover(self) -> None:
+        with self.lock:
+            self.connection.execute(
+                """
+                UPDATE visit_queue
+                SET state = 'pending', claimed_at = NULL
+                WHERE state = 'claimed'
+                """
+            )
+            self.connection.commit()
+
+    def enqueue(self, items: list[tuple[str, str]], *, refresh: bool) -> tuple[int, int]:
+        """Return (pending, already saved). Saved HTTP 200 files stay pending=0."""
+        pending = 0
+        saved = 0
+        now = _stamp()
+        with self.lock:
+            for kind, path in items:
+                url = url_for(path)
+                if not refresh and self._saved_locked(url):
+                    self._upsert_locked(url, kind, path, "done", now)
+                    saved += 1
+                    continue
+                self._upsert_locked(url, kind, path, "pending", now)
+                pending += 1
+            self.connection.commit()
+        return pending, saved
+
+    def claim(self) -> tuple[str, str, str] | None:
+        with self.lock:
+            row = self.connection.execute(
+                """
+                SELECT url, kind, source_path
+                FROM visit_queue
+                WHERE state = 'pending'
+                ORDER BY rowid
+                LIMIT 1
+                """
+            ).fetchone()
+            if row is None:
+                return None
+            self.connection.execute(
+                """
+                UPDATE visit_queue
+                SET state = 'claimed', claimed_at = ?
+                WHERE url = ?
+                """,
+                (_stamp(), row[0]),
+            )
+            self.connection.commit()
+            return row[0], row[1], row[2]
+
+    def saved(self, url: str) -> bool:
+        with self.lock:
+            return self._saved_locked(url)
+
+    def requeue(self, url: str) -> None:
+        with self.lock:
+            self.connection.execute(
+                """
+                UPDATE visit_queue
+                SET state = 'pending', claimed_at = NULL
+                WHERE url = ?
+                """,
+                (url,),
+            )
+            self.connection.commit()
+
+    def mark_done(self, url: str) -> None:
+        """The file is already on disk. Do not write it again."""
+        with self.lock:
+            self.connection.execute(
+                """
+                UPDATE visit_queue
+                SET state = 'done', claimed_at = NULL
+                WHERE url = ?
+                """,
+                (url,),
+            )
+            self.connection.commit()
+
+    def finish(self, url: str, kind: str, path: str, status: int, body: bytes, error: str | None) -> None:
+        file_path = None
+        if status == 200:
+            file_path = _store_html(self.root, path, body)
+            error = None
+        with self.lock:
+            _record(self.connection, url, kind, path, file_path, status, _stamp(), error)
+            self.connection.execute(
+                """
+                UPDATE visit_queue
+                SET state = 'done', claimed_at = NULL
+                WHERE url = ?
+                """,
+                (url,),
+            )
+            self.connection.commit()
+
+    def _saved_locked(self, url: str) -> bool:
+        row = self.connection.execute(
+            "SELECT http_status, file_path FROM manifest WHERE url = ?",
+            (url,),
+        ).fetchone()
+        if row is None or row[0] != 200 or not row[1]:
+            return False
+        return (self.root / row[1]).is_file()
+
+    def _upsert_locked(self, url: str, kind: str, path: str, state: str, now: str) -> None:
+        self.connection.execute(
+            """
+            INSERT INTO visit_queue (url, kind, source_path, state, enqueued_at, claimed_at)
+            VALUES (?, ?, ?, ?, ?, NULL)
+            ON CONFLICT(url) DO UPDATE SET
+                kind = excluded.kind,
+                source_path = excluded.source_path,
+                state = excluded.state,
+                claimed_at = NULL
+            """,
+            (url, kind, path, state, now),
+        )
 
 
-def _saved(connection: sqlite3.Connection, url: str) -> bool:
-    row = connection.execute(
-        "SELECT http_status, file_path FROM manifest WHERE url = ?",
-        (url,),
-    ).fetchone()
-    if row is None or row[0] != 200 or not row[1]:
+class _Gate:
+    """One shared clock for every worker, plus a pause when the site blocks."""
+
+    def __init__(self, interval: float):
+        self.interval = interval
+        self.error: BaseException | None = None
+        self._lock = threading.Lock()
+        self._stop = threading.Event()
+        self._next = 0.0
+        self._pause_until = 0.0
+        self._blocking = False
+
+    def stopped(self) -> bool:
+        return self._stop.is_set()
+
+    def stop(self, error: BaseException) -> None:
+        with self._lock:
+            if self.error is None:
+                self.error = error
+        self._stop.set()
+
+    def begin_block(self) -> bool:
+        with self._lock:
+            if self._blocking or self._stop.is_set():
+                return False
+            self._blocking = True
+            return True
+
+    def end_block(self) -> None:
+        with self._lock:
+            self._blocking = False
+            self._pause_until = 0.0
+
+    def pause(self, seconds: float) -> None:
+        with self._lock:
+            until = time.monotonic() + seconds
+            if until > self._pause_until:
+                self._pause_until = until
+            if self._next < self._pause_until:
+                self._next = self._pause_until
+
+    def wait_turn(self) -> bool:
+        """True when this worker may send one request. False when the run is stopping."""
+        while not self._stop.is_set():
+            with self._lock:
+                now = time.monotonic()
+                earliest = max(self._next, self._pause_until)
+                if now >= earliest:
+                    self._next = now + self.interval
+                    return True
+                delay = earliest - now
+            if self._stop.wait(delay):
+                return False
         return False
-    return (REPO / row[1]).is_file()
+
+    def wait_until_open(self) -> bool:
+        """Wait until the block pause is over. False when the run is stopping."""
+        while not self._stop.is_set():
+            with self._lock:
+                if not self._blocking and time.monotonic() >= self._pause_until:
+                    return True
+                delay = max(0.05, self._pause_until - time.monotonic())
+            if self._stop.wait(min(delay, 0.5)):
+                return False
+        return False
 
 
-def _download_one(connection: sqlite3.Connection, kind: str, path: str) -> None:
-    url = url_for(path)
-    status, body, error = _fetch_with_retry(url)
-    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    relative = Path(".music-library") / "raw" / raw_relative(path)
-    file_path = None
-    if status == 200:
-        dest = REPO / relative
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(body)
-        file_path = relative.as_posix()
-        error = None
-    _record(connection, url, kind, path, file_path, status, fetched_at, error)
-    print(f"{status} {kind} {path}", flush=True)
+class DownloadProgress:
+    """A short status file, rewritten while a download runs.
+
+    ``cat`` this file to see the stage, how many pages are left, and the ETA.
+    It does not depend on the terminal. A stopped run leaves the last picture,
+    including a block from the site, and the command that continues it.
+    """
+
+    def __init__(self, path: Path, *, workers: int, resume_command: str):
+        self.path = path
+        self.workers = workers
+        self.resume_command = resume_command
+        self.started = time.monotonic()
+        self.started_at = _stamp()
+        self.stage = "starting"
+        self.state = "running"
+        self.stage_pending = 0
+        self.stage_saved = 0
+        self.stage_total = 0
+        self.fetched = 0
+        self.last = ""
+        self.note = ""
+        self.counts = {"song": 0, "artist": 0, "album": 0}
+        self._lock = threading.Lock()
+        self._last_write = 0.0
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._write(force=True)
+
+    def set_counts(self, counts: dict[str, int]) -> None:
+        with self._lock:
+            self.counts.update(counts)
+            self._write(force=True)
+
+    def note_line(self, stage: str, note: str) -> None:
+        with self._lock:
+            self.stage = stage
+            self.note = note
+            self._write(force=True)
+
+    def begin_stage(self, name: str, pending: int, saved: int) -> None:
+        with self._lock:
+            self.stage = name
+            self.state = "running"
+            self.stage_pending = pending
+            self.stage_saved = saved
+            self.stage_total = pending + saved
+            self.note = ""
+            self._write(force=True)
+
+    def page_done(self, status: int, kind: str, path: str) -> None:
+        with self._lock:
+            self.fetched += 1
+            self.stage_pending = max(0, self.stage_pending - 1)
+            self.stage_saved += 1
+            if status == 200 and kind in self.counts:
+                self.counts[kind] += 1
+            self.last = f"{status} {kind} {path}"
+            self._write(force=False)
+
+    def page_skipped(self) -> None:
+        with self._lock:
+            self.stage_pending = max(0, self.stage_pending - 1)
+            self.stage_saved += 1
+            self._write(force=False)
+
+    def blocked(self, url: str, status: int) -> None:
+        with self._lock:
+            self.state = "blocked"
+            self.last = f"HTTP {status} {url}"
+            self.note = (
+                "The site blocked the download. Saved pages stay. "
+                "Wait, then run the resume command."
+            )
+            self._write(force=True)
+
+    def finished(self, summary: str) -> None:
+        with self._lock:
+            self.state = "done"
+            self.stage = "done"
+            self.note = summary
+            self._write(force=True)
+
+    def flush(self) -> None:
+        with self._lock:
+            self._write(force=True)
+
+    def failed(self, message: str) -> None:
+        with self._lock:
+            self.state = "stopped"
+            self.note = message
+            self._write(force=True)
+
+    def _write(self, force: bool) -> None:
+        now = time.monotonic()
+        if not force and now - self._last_write < 1:
+            return
+        self._last_write = now
+        elapsed = max(now - self.started, 0.001)
+        if self.fetched:
+            eta_s = self.stage_pending * (elapsed / self.fetched)
+        else:
+            eta_s = self.stage_pending * (DELAY_SECONDS / max(self.workers, 1))
+        lines = [
+            f"state: {self.state}",
+            f"stage: {self.stage}",
+            f"pid: {os.getpid()}",
+            f"workers: {self.workers}",
+            f"started: {self.started_at}",
+            f"updated: {_stamp()}",
+            f"stage_saved: {self.stage_saved}",
+            f"stage_pending: {self.stage_pending}",
+            f"stage_total: {self.stage_total}",
+            f"fetched_this_run: {self.fetched}",
+            f"eta: {_eta(eta_s) if self.state == 'running' and self.stage_pending else '-'}",
+            f"songs_saved: {self.counts['song']}",
+            f"artists_saved: {self.counts['artist']}",
+            f"albums_saved: {self.counts['album']}",
+            f"last: {self.last or '-'}",
+            f"note: {self.note or '-'}",
+            f"resume: {self.resume_command}",
+            "",
+        ]
+        temporary = self.path.with_suffix(self.path.suffix + ".part")
+        temporary.write_text("\n".join(lines), encoding="utf-8")
+        temporary.replace(self.path)
+
+
+def _eta(seconds: float) -> str:
+    whole = max(0, int(seconds))
+    hours, rest = divmod(whole, 3600)
+    minutes, secs = divmod(rest, 60)
+    if hours:
+        return f"{hours}h {minutes}m"
+    if minutes:
+        return f"{minutes}m {secs}s"
+    return f"{secs}s"
+
+
+def download_many(
+    items: list[tuple[str, str]],
+    *,
+    refresh: bool = False,
+    workers: int = WORKERS,
+    interval: float | None = None,
+    manifest_path: Path = MANIFEST_PATH,
+    root: Path = REPO,
+    fetch=None,
+    retry_waits: tuple[float, ...] = RETRY_WAITS,
+    progress: DownloadProgress | None = None,
+    stage: str | None = None,
+) -> None:
+    """Fetch the queued pages with a fixed number of workers.
+
+    A file already saved with HTTP 200 is not requested again, unless refresh
+    is set. The workers share one clock: the gap between requests is
+    DELAY_SECONDS / workers (10 seconds with one worker, 1 second with ten).
+    On 403, 429 or 503 every worker waits, and that URL is tried again after
+    60, 120 and 240 seconds. If it still fails, SiteBlocked is raised.
+    Earlier files stay on disk.
+    """
+    workers = max(1, workers)
+    if interval is None:
+        interval = DELAY_SECONDS / workers
+    fetch_page = fetch or _fetch
+    queue = VisitQueue(manifest_path, root)
+    try:
+        queue.recover()
+        pending, saved = queue.enqueue(items, refresh=refresh)
+        if progress is not None and stage:
+            progress.begin_stage(stage, pending, saved)
+        _log(
+            f"queue: {pending} to fetch, {saved} already saved, "
+            f"{workers} workers, {interval:g}s between requests"
+        )
+        if pending == 0:
+            return
+        gate = _Gate(interval)
+        threads = [
+            threading.Thread(
+                target=_visit_worker,
+                name=f"visit-{index}",
+                args=(queue, gate, refresh, fetch_page, retry_waits, progress),
+            )
+            for index in range(workers)
+        ]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        queue.recover()
+        if progress is not None:
+            progress.flush()
+        if gate.error:
+            raise gate.error
+    finally:
+        queue.close()
+
+
+def _visit_worker(
+    queue: VisitQueue,
+    gate: _Gate,
+    refresh: bool,
+    fetch,
+    retry_waits,
+    progress: DownloadProgress | None,
+) -> None:
+    while not gate.stopped():
+        item = queue.claim()
+        if item is None:
+            return
+        url, kind, path = item
+        try:
+            held = _visit_one(queue, gate, refresh, fetch, retry_waits, url, kind, path, progress)
+        except Exception as exc:
+            queue.requeue(url)
+            gate.stop(exc)
+            return
+        if held == "wait":
+            if not gate.wait_until_open():
+                return
+
+
+def _visit_one(
+    queue: VisitQueue,
+    gate: _Gate,
+    refresh: bool,
+    fetch,
+    retry_waits: tuple[float, ...],
+    url: str,
+    kind: str,
+    path: str,
+    progress: DownloadProgress | None,
+) -> str:
+    """Fetch one claimed URL. Return 'wait' when another worker is handling a block."""
+    if not refresh and queue.saved(url):
+        queue.mark_done(url)
+        if progress is not None:
+            progress.page_skipped()
+        return "next"
+    if not gate.wait_turn():
+        queue.requeue(url)
+        return "next"
+    status, body, error = fetch(url)
     if status in RETRY_STATUSES:
-        raise SiteBlocked(url, status)
+        if not gate.begin_block():
+            queue.requeue(url)
+            return "wait"
+        try:
+            gave_up = True
+            for wait in retry_waits:
+                gate.pause(wait)
+                if not gate.wait_turn():
+                    queue.requeue(url)
+                    return "next"
+                status, body, error = fetch(url)
+                if status not in RETRY_STATUSES:
+                    gave_up = False
+                    break
+            if gave_up:
+                queue.finish(url, kind, path, status, body, error or f"HTTP {status}")
+                queue.requeue(url)
+                gate.stop(SiteBlocked(url, status))
+                return "next"
+        finally:
+            gate.end_block()
+    queue.finish(url, kind, path, status, body, error)
+    _log(f"{status} {kind} {path}")
+    if progress is not None:
+        progress.page_done(status, kind, path)
+    return "next"
 
 
-def _fetch_with_retry(url: str) -> tuple[int, bytes, str | None]:
-    status, body, error = _fetch(url)
-    if status not in RETRY_STATUSES:
-        return status, body, error
-    for wait in RETRY_WAITS:
-        time.sleep(wait)
-        status, body, error = _fetch(url)
-        if status not in RETRY_STATUSES:
-            return status, body, error
-    return status, body, error or f"HTTP {status}"
+def _store_html(root: Path, path: str, body: bytes) -> str:
+    relative = Path(".music-library") / "raw" / raw_relative(path)
+    dest = root / relative
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    temporary = dest.with_suffix(dest.suffix + ".part")
+    temporary.write_bytes(body)
+    temporary.replace(dest)
+    return relative.as_posix()
+
+
+def _stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _log(line: str) -> None:
+    with _PRINT_LOCK:
+        print(line, flush=True)
+
+
+_PRINT_LOCK = threading.Lock()
 
 
 def _fetch(url: str) -> tuple[int, bytes, str | None]:
@@ -408,6 +899,10 @@ def _paths(links: list[tuple[str, str]], keep) -> tuple[str, ...]:
     return tuple(path for path, _text in links if keep(path))
 
 
+def _labeled(links: list[tuple[str, str]], keep) -> tuple[tuple[str, str], ...]:
+    return tuple((path, clean_title(text)) for path, text in links if keep(path))
+
+
 def clean_title(text: str) -> str:
     """The title text, with the site's quotes and the line's extra spaces removed."""
     collapsed = (
@@ -431,6 +926,7 @@ class _PageParser(HTMLParser):
         self.field_links: dict[str, list[tuple[str, str]]] = {}
         self.history: list[HistoryRow] = []
         self.week_rows: list[WeekRow] = []
+        self.catalog: list[tuple[str, int]] = []
         self.release_content: str | None = None
         self._lyrics: list[str] = []
         self._line_parts: list[str] = []
@@ -573,6 +1069,7 @@ class _PageParser(HTMLParser):
             self._finish_history(cells)
         elif self._chart_tables:
             self._finish_week(cells)
+            self._finish_catalog(cells)
 
     def _finish_history(self, cells: list[dict]) -> None:
         chart_path = None
@@ -600,8 +1097,35 @@ class _PageParser(HTMLParser):
         )
         if not entity:
             return
-        artists = tuple(path for path, _text in cells[2]["links"] if is_artist(path))
-        self.week_rows.append(WeekRow(position, entity, artists))
+        title = ""
+        artists: list[str] = []
+        names: list[str] = []
+        for path, text in cells[1]["links"]:
+            if path == entity:
+                title = clean_title(text)
+                break
+        for path, text in cells[2]["links"]:
+            if is_artist(path):
+                artists.append(path)
+                names.append(clean_title(text))
+        self.week_rows.append(WeekRow(position, entity, tuple(artists), title, tuple(names)))
+
+    def _finish_catalog(self, cells: list[dict]) -> None:
+        """A year on an artist page sits in its own cell, beside the song or album link."""
+        year = None
+        entity = None
+        for cell in cells:
+            raw = " ".join("".join(cell["text"]).split())
+            link = next(
+                (path for path, _text in cell["links"] if is_song(path) or is_album(path)),
+                None,
+            )
+            if link is not None and entity is None:
+                entity = link
+            elif link is None and re.fullmatch(r"\d{4}", raw):
+                year = int(raw)
+        if year is not None and entity is not None:
+            self.catalog.append((entity, year))
 
     def _flush_track_line(self) -> None:
         if not self._line_parts and not self._line_links:

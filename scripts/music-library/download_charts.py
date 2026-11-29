@@ -1,6 +1,7 @@
 """Download decade pages, year pages, and dated week pages.
 
-One process, ten seconds between requests. A saved file with HTTP 200 is skipped.
+Workers take URLs from the visit queue. A saved file with HTTP 200 is skipped.
+The 10 second delay is shared, so 10 workers means 1 second between requests.
 This is the Phase 2 command. It does not download song, artist or album pages.
 """
 
@@ -12,6 +13,7 @@ import sys
 from common import (
     DELAY_SECONDS,
     RAW,
+    WORKERS,
     SiteBlocked,
     anchor_paths,
     is_album,
@@ -80,7 +82,7 @@ def print_counts() -> None:
         album_weeks += 1
         _collect_week(file_path, songs, artists, albums)
     pages = len(songs) + len(artists) + len(albums)
-    hours = pages * DELAY_SECONDS / 3600
+    pace = DELAY_SECONDS / WORKERS
     print(f"singles weeks: {singles}")
     print(f"album weeks: {album_weeks}")
     print(f"unique song paths: {len(songs)}")
@@ -88,7 +90,8 @@ def print_counts() -> None:
     print(f"unique album paths: {len(albums)}")
     print(
         f"Phase 3 estimate from week pages: {pages} pages, "
-        f"{hours:.1f} hours at {DELAY_SECONDS} seconds per page"
+        f"{pages * DELAY_SECONDS / 3600:.1f} hours at {DELAY_SECONDS} seconds per page, "
+        f"{pages * pace / 3600:.1f} hours with {WORKERS} workers"
     )
     print(
         "Song and album pages can add album and artist links that are not on a week page. "
@@ -115,13 +118,19 @@ def main() -> None:
         action="store_true",
         help="Download a page again even when a status 200 file is already saved.",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=WORKERS,
+        help="How many pages to fetch at once. The 10 second delay is shared.",
+    )
     args = parser.parse_args()
     try:
-        download_many(decade_items(), refresh=args.refresh)
+        download_many(decade_items(), refresh=args.refresh, workers=args.workers)
         years = collect_years()
-        download_many([("year", path) for path in years], refresh=args.refresh)
+        download_many([("year", path) for path in years], refresh=args.refresh, workers=args.workers)
         weeks = collect_weeks(years)
-        download_many([("week", path) for path in weeks], refresh=args.refresh)
+        download_many([("week", path) for path in weeks], refresh=args.refresh, workers=args.workers)
     except SiteBlocked as blocked:
         print(
             f"Stopped. The site returned HTTP {blocked.status} for {blocked.url}.",

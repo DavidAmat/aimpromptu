@@ -25,7 +25,7 @@ The plan's section 5.
 - [x] **D-7** Entities are the week-page links, plus albums and artists linked from those songs and albums. Decided in the plan, 2026-10-05.
 - [x] **D-8** Decade is a view. All-weeks popularity is stored. Other time ranges are calculated on request. Decided in the plan, 2026-10-05.
 - [ ] **Q-1** A block from the site (403, 429, 503). Raised only if a download phase hits it.
-- [ ] **Q-2** A large number of songs with no year. Raised in Phase 4 only if the empty count is large.
+- [x] **Q-2** A large number of songs with no year. Phase 4 counted 3 songs out of 9,113. Not large. Those years stay empty. 2026-10-06.
 
 # [x] Phase 1: The scripts, the fixtures and the schema
 
@@ -40,28 +40,28 @@ The plan's section 5.
 - [x] Task 1.2.3 The tables of plan section 7.2, created by `build_library.py` on an empty raw folder without error.
 - [x] Task 1.2.4 The popularity unit tests match the examples in plan section 8.
 
-# [ ] Phase 2: The week pages
+# [x] Phase 2: The week pages
 
-## [ ] Story 2.1: The download
-- [ ] Task 2.1.1 Decade pages, year pages, and every dated singles and album week page, in `manifest.sqlite` with status 200.
-- [ ] Task 2.1.2 The count report: weeks per chart, unique song paths, unique artist paths, unique album paths, and the estimated hours for Phase 3.
+## [x] Story 2.1: The download
+- [x] Task 2.1.1 Decade pages, year pages, and every dated singles and album week page, in `manifest.sqlite` with status 200.
+- [x] Task 2.1.2 The count report: weeks per chart, unique song paths, unique artist paths, unique album paths, and the estimated hours for Phase 3.
 
-# [ ] Phase 3: The song, artist and album pages
+# [x] Phase 3: The song, artist and album pages
 
-## [ ] Story 3.1: The download
-- [ ] Task 3.1.1 Every entity of plan decision D-7 saved with status 200.
-- [ ] Task 3.1.2 The report: pages saved, song pages with lyrics, extra album links, extra artist links.
+## [x] Story 3.1: The download
+- [x] Task 3.1.1 Every entity of plan decision D-7 saved with status 200.
+- [x] Task 3.1.2 The report: pages saved, song pages with lyrics, extra album links, extra artist links.
 
-# [ ] Phase 4: The database
+# [x] Phase 4: The database
 
-## [ ] Story 4.1: The build
-- [ ] Task 4.1.1 `build_library.py` fills `library.sqlite` from `raw/`. A second run does not duplicate rows.
-- [ ] Task 4.1.2 `checks.py` matches the examples in plan section 9: Stayin' Alive, Give Me Everything, Folklore, worldwide, no genre table.
-- [ ] Task 4.1.3 `import_note` summarized in the phase report. No invented year and no invented artist.
+## [x] Story 4.1: The build
+- [x] Task 4.1.1 `build_library.py` fills `library.sqlite` from `raw/`. A second run does not duplicate rows.
+- [x] Task 4.1.2 `checks.py` matches the examples in plan section 9: Stayin' Alive, Give Me Everything, Folklore, worldwide, no genre table.
+- [x] Task 4.1.3 `import_note` summarized in the phase report. No invented year and no invented artist.
 
-# [ ] Phase 5: Popularity
+# [x] Phase 5: Popularity
 
-## [ ] Story 5.1: The scores
-- [ ] Task 5.1.1 All-weeks scores written into `popularity` for songs and albums.
-- [ ] Task 5.1.2 Stayin' Alive and Folklore printed for all weeks, and Stayin' Alive printed again for 1977-01-01 to 1979-12-31.
-- [ ] Task 5.1.3 The script README documents the commands. The phase report is the closing summary.
+## [x] Story 5.1: The scores
+- [x] Task 5.1.1 All-weeks scores written into `popularity` for songs and albums.
+- [x] Task 5.1.2 Stayin' Alive and Folklore printed for all weeks, and Stayin' Alive printed again for 1977-01-01 to 1979-12-31.
+- [x] Task 5.1.3 The script README documents the commands. The phase report is the closing summary.

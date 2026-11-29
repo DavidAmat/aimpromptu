@@ -214,7 +214,7 @@ one written here.
 
 | # | Choice | Why |
 |---|---|---|
-| D-1 | Wait 10 seconds between requests. One request at a time. A later run skips files already saved with status 200 | `robots.txt` asks for 10 seconds. About 5,200 week pages then take about 15 hours. Song, artist and album pages are a second, longer run. The real counts are measured in Phase 2, before that second run starts |
+| D-1 | A visit queue in `manifest.sqlite`. Ten workers take pending URLs. One second between requests, shared by the pool. A later run skips files already saved with status 200 | `robots.txt` asks for 10 seconds and one request at a time. Phase 2 changed this while the week download was already partly saved: the same 10 seconds are shared by 10 workers, so the gap is 1 second and the requests do not all start together. `--workers 1` keeps the 10 second gap. On 403, 429 or 503 the whole pool waits (Q-1) |
 | D-2 | Save the HTML under `data/music-library/raw/` next to the repository, in folders that follow the site, with week files split by year | The brief asks for text files and for a hierarchy like the site, so one folder does not hold every week. HTML is kept so a later parse does not download again. The folder is outside the repository so an editor opened on the project does not watch the files (changed 2026-10-06; it was `.music-library/` inside the repository) |
 | D-3 | The relational database is `data/music-library/library.sqlite`. The download log is `data/music-library/manifest.sqlite`. Neither file is the app database | The brief asks for a relational database and for no integration with the app. SQLite is one file, and it is the same kind of database the app plan chose for `.database/`. `MUSIC_LIBRARY_DIR` can point somewhere else |
 | D-4 | A song or an album is unique by its source path, not by its title | The app context: two songs may share a title and stay two songs |
@@ -264,8 +264,7 @@ data/music-library/             next to the repository, not in git
 Week files sit under the year so `singles-chart/` is not one flat folder of thousands of files.
 The path stored in the database is still the site path, `/singles-chart/1978-02-11`.
 
-The download lives in `data/music-library/` beside the repository (the parent of the checkout), or in `MUSIC_LIBRARY_DIR` when that is set. On this machine that is `/home/david/Documents/projects/music/data/music-library`. It is not inside the repository, so it is not committed. `/.music-library/` stays in `.gitignore` so an old folder there is still ignored. The fixtures stay in git. They are small and the
-tests need them with no network.
+The download lives in `data/music-library/` beside the repository (the parent of the checkout), or in `MUSIC_LIBRARY_DIR` when that is set. On this machine that is `/home/david/Documents/projects/music/data/music-library`. It is not inside the repository, so it is not committed. `/.music-library/` stays in `.gitignore` so an old folder there is still ignored. The fixtures stay in git. They are small and the tests need them with no network.
 
 ---
 
@@ -273,14 +272,17 @@ tests need them with no network.
 
 ## 7.1 Download
 
-One process. Ten seconds after each response, including a failure. Identify the client as
+Ten workers. URLs to fetch are rows in `visit_queue` (same file as the manifest). A run inserts
+the pages it wants, then the workers take pending rows. One second between requests, shared by
+the pool, including after a failure. Identify the client as
 `AImpromptuMusicLibrary/1.0 (personal local archive)`.
 
 Do not download images, styles or scripts. Do not request `/search/` or `/singles-chart/current`.
 
-A saved file with HTTP 200 is skipped. `--refresh` downloads it again. On 403, 429 or 503, retry
-that URL three times with a longer wait (60 seconds, then 120, then 240). If it still fails, stop
-the process and leave the manifest as it is. The next command continues with the missing URLs.
+A saved file with HTTP 200 is skipped. `--refresh` downloads it again. On 403, 429 or 503, every
+worker waits and that URL is tried again three times (60 seconds, then 120, then 240). If it still
+fails, stop the pool and leave the saved files as they are. The next command continues with the
+missing URLs. A row left `claimed` by a stopped run is put back to `pending` at the start.
 
 The manifest has one row per URL: the URL, the kind (`decade`, `year`, `week`, `song`, `artist`,
 `album`), the source path, the file path, the HTTP status, the time, and the error text if any.
