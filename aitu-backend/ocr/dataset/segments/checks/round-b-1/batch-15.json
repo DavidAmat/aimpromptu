@@ -1,0 +1,129 @@
+{
+  "batch": "round-b-1/batch-15",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures 325-356 (6+6+7+7+6), every bar line found; 5 sharps in every context zone."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3 compases per línea; dense print with the systems close to the left page edge; mid-measure clef change at the end of L5 stays inside compás 3 (right)."
+    },
+    {
+      "pdf_id": "chopin__preludes__prelude_op28_no7",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 3,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Upbeat + 16 measures (5+6+6); L1 context holds clef, 3 sharps and 3/4; final bar at the end of L3 right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Cadenza (2+3+3+3+3). L5: double bar before a key change to 3 flats in the middle of the línea, found as double. Cue notes under L1 lower staff are not a pentagrama."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas",
+      "page": 55,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures 153-194 (9+11+10+8+5) with 1st/2nd ending in L4 (repeat-end found right); L4 ends with a thin double bar (double, right); 6 flats in every context zone. L5 box starts about 4 pt left of the system line, over the brace (right by the rulings)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 137,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 41,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures 37-75 (7+6+6+6+7+9) with 1st/2nd ending in L1 (repeat-end right). L5 ends with a thin double bar (right). L6 starts with clefs then a printed repeat-start bar (x 74) and an upbeat; the segmenter starts compás 1 at that repeat-start and puts the clef-only zone (x 40-74) in no compás: counted right (the printed compás has the same two ends; a clef-only compás would be an extra compás), but the first compás then does not start at the start of the línea."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke",
+      "page": 151,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures 143-178 (4+6+7+5+4+4+6). The context zone of L1 is right (clef + 1 flat) but its key reads 0 while the print shows 1 flat (the other líneas read -1). Clef changes inside compases (L3 c7, L4 c4, L5 c1/c3, L7 c3/c5) are inside compases, right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 226,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "4 compases per línea, wide empty gaps between the systems; thin+thick final bar at the end of L4 found as final."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 266,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [
+        {"linea": 6, "compas": 1, "error": "missed-bar", "note": "printed bar line at x about 108 pt (after c, quarter rest, half rest in the upper staff; drawn through both staves and the gap) not found: segmenter compás 1 (17-175) holds printed compases 1 and 2"},
+        {"linea": 6, "compas": 1, "error": "missed-bar", "note": "printed compás 2 of L6 (108-175, whole rest in the upper staff, 4 quarters in the lower) is merged into segmenter compás 1 by the same missed bar line"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed compases per línea 6+5+4+4+4+7+6; L6 has 7 printed, the segmenter found 6. L5 box starts about 4 pt left of the system line over the brace (right by the rulings). A URL line printed at the top of the page is not taken as a línea (right)."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 142,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "4+5+5+5+5. L1 ends with a thin double bar followed by courtesy naturals and L4 with a thin double bar followed by a courtesy 4-sharp key: both found as double with no extra compás after them (right). L3 joined_by system-line (brace printed too); its box and L5's start about 6 pt left of the system line, over the brace (right by the rulings)."
+    }
+  ]
+}

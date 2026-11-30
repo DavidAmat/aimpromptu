@@ -1,0 +1,91 @@
+{
+  "batch": "round-c-1/batch-03",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "beethoven__piano-compositions-i", "page": 53, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 27, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "4+4+4+4+5+6 compases, all bar lines found. L5 has two treble clefs (printed so). Footnote text under L6 is in no línea."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes", "page": 8, "has_music": true,
+      "lineas_total": 2, "lineas_wrong": [],
+      "compases_total": 6, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Each system is one piano system on 4 pentagramas (m.d. on two, m.g. on two), one brace and one system line over all four. All four pentagramas are in the línea and upper is above lower, so counted right (as the round-b-1 precedent for 3-staff piano systems), but the roles are odd and differ between líneas: L1 marks the two m.d. staves 'extra other-instrument' and takes the two m.g. staves as upper/lower; L2 takes the two m.d. staves as upper/lower and marks the two m.g. staves 'extra third'. Box starts over the brace (39.3), system line at 47. Measure numbers 45 and 48 agree with 3 compases per línea. L1 ends with a courtesy treble clef before the bar line, inside compás 3 (right)."
+    },
+    {
+      "pdf_id": "liszt__dances_for_piano_i", "page": 51, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 27, "compases_wrong": [],
+      "bar_kind_wrong": [{"linea": 5, "compas": 6, "side": "right", "found": "normal", "printed": "final"}],
+      "context_wrong": [],
+      "notes": "L5 ends with thin + thick (final) bar line at x 613, seen zoomed; found as normal. Everything else right."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes", "page": 20, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "short", "note": "zone ends at x 60.8, right after the bass clefs; the flat of the armadura (x ~62-65) is outside (checked zoomed with a marker). key -1 is right."},
+        {"linea": 5, "error": "clef", "note": "upper clef null; printed bass clef"}
+      ],
+      "notes": "Measure numbers 1, 4, 7, 11, 14 agree with 3+3+4+3+3. L5 ends with repeat-end, found right. L1 time signature 3/4 in the zone."
+    },
+    {
+      "pdf_id": "liszt__early_and_late_works", "page": 49, "has_music": true,
+      "lineas_total": 3, "lineas_wrong": [],
+      "compases_total": 9, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L2 is a 3-staff piano system (system line through all three, brace on the lower two; top staff is the m.d. 8va melody, not another instrument). Top staff marked extra 'other-instrument'; all staves are in the línea and the hands are right, counted right as in the round-b-1 precedent. L1 end bar is a single thin line (zoomed)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3", "page": 17, "has_music": true,
+      "lineas_total": 8, "lineas_wrong": [],
+      "compases_total": 74, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Dense 2/4 page (9+8+7+6+10+10+12+12). Every bar line found; no false bar line at the many clef changes. Lower clefs of L6-L8 are treble (printed), read right."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas", "page": 96, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "clef", "note": "upper clef null; printed bass clef"},
+        {"linea": 3, "error": "clef", "note": "lower clef null; printed bass clef"},
+        {"linea": 4, "error": "clef", "note": "lower clef null; printed bass clef"}
+      ],
+      "notes": "Measure numbers 54, 57, 60, 64, 67, 71 agree with 3+3+4+3+4+3. Key 2 sharps right on all líneas."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32", "page": 257, "has_music": true,
+      "lineas_total": 9, "lineas_wrong": [],
+      "compases_total": 54, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "clef", "note": "lower clef null; printed bass clef"},
+        {"linea": 2, "error": "clef", "note": "upper clef null; printed bass clef"},
+        {"linea": 8, "error": "clef", "note": "lower clef null; printed bass clef"}
+      ],
+      "notes": "Waldstein Rondo, 6 compases on each of 9 líneas, all right. L1 zone holds clefs and 2/4; the bass clef change after it is in compás 1 (right)."
+    },
+    {
+      "pdf_id": "schubert__sonatas", "page": 217, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 27, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Measure numbers 147, 152, 157, 162, 167 agree with 5+5+5+5+7. The fragment stops with a single normal bar line at the end of L5 (zoomed): found normal, right. System line printed at the start."
+    },
+    {
+      "pdf_id": "mozart__sonatas", "page": 154, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 29, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "K. 545 Rondo. L1 compás 1 is the upbeat (one eighth), right. The footnote examples b) and c) at the bottom are small staves in no línea (right). L4 box starts at 8.2, over the brace (system line ~12)."
+    }
+  ]
+}

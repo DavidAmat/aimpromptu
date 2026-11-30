@@ -1,0 +1,86 @@
+{"batch": "round-a-1/batch-17", "checker": "opus-5.5", "pages": [
+  {"pdf_id": "chopin__archive__variations", "page": 16, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 9, "compases_wrong": [
+     {"linea": 4, "compas": 1, "error": "missed-bar", "note": "printed compás 1 of 2 (m. 166): the thin bar line at x ~ 300 pt (strip x ~1510 of 2576), drawn through both hands and the gap, is missed; the segmenter has one compás for the whole línea"},
+     {"linea": 4, "compas": 2, "error": "missed-bar", "note": "printed position 2 (m. 167), no compás of the segmenter: same missed bar line at x ~ 300 pt"}
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Measure numbers 160-168 printed at the left; 2 compases per línea, L5 holds one (m. 168). The dotted 8va end mark of L3 above the staff is not a bar line (correctly ignored)."},
+  {"pdf_id": "rachmaninoff__piano_concerto_no2", "page": 3, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 19, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 1, "error": "short", "note": "context ends at x 45 pt, inside the first flat: the three flats of the armadura are outside (both hands)"},
+     {"linea": 5, "error": "short", "note": "context ends at x 45 pt, inside the first flat: the armadura (3 flats) is outside"}
+   ],
+   "notes": "Measures 24-42 (numbers printed). L5 lower pentagrama x = [32.1, 558.8] is short at the right (a bass-clef change at the end of the lower staff), but the línea box covers 28.2-567.1, so the línea counts right."},
+  {"pdf_id": "chopin__preludes__prelude_op28_no20", "page": 1, "has_music": true,
+   "lineas_total": 3, "lineas_wrong": [],
+   "compases_total": 13, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Whole prelude (13 measures, final bar right). The scan is slightly skewed; L1 upper pentagrama ends at 440.5 pt vs 448.7 for the lower, the línea box covers both."},
+  {"pdf_id": "mozart__piano_concerto_no8", "page": 12, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 28, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Many clef changes and Tutti/Solo text; all bar lines found, none false."},
+  {"pdf_id": "chopin__archive__minor_works", "page": 36, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 19, "compases_wrong": [
+     {"linea": 3, "compas": 1, "error": "missed-bar", "note": "printed compás 1 of L3 ends at a thin bar line at x ~ 175 pt (strip x ~890 of 2576, under the start of the 1st-ending bracket), missed; segmenter compás 1 runs to the repeat-end at 345 pt"},
+     {"linea": 3, "compas": 2, "error": "missed-bar", "note": "printed position 2 of L3 (1st ending, 175-345 pt; not the segmenter's compás 2, which is the 2nd ending and right) has no compás of its own: same missed bar line"}
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L1 starts with a pickup (upbeat) before the repeat-start: segmenter compás 1 = the pickup, right. Repeat-end, repeat-start (thick-thin + dots) and the final double bar (two thin) checked on a zoomed crop: kinds right. Page has the title TROIS ÉCOSSAISES, no false línea."},
+  {"pdf_id": "mozart__klavierstucke", "page": 141, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 21, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Measures 145-165 (numbers printed in circles), counts match."},
+  {"pdf_id": "schumman__piano_works_2", "page": 11, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 25, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 4, "error": "short", "note": "context ends at 75 pt, right after the treble clefs: the armadura (3 sharps) of both hands is outside"},
+     {"linea": 5, "error": "short", "note": "context ends at 75.5 pt, after the clefs: the 3 sharps are outside"}
+   ],
+   "notes": "L4 and L5 have two treble clefs; the context stops after the clef there (L1-L3 with a bass clef below are right)."},
+  {"pdf_id": "beethoven__piano-compositions-ii", "page": 3, "has_music": false,
+   "lineas_total": 0, "lineas_wrong": [],
+   "compases_total": 0, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Blank page with a small publisher stamp and the Google mark; segmenter no-staff: right."},
+  {"pdf_id": "beethoven__piano-compositions-ii", "page": 65, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [
+     {"linea": 4, "error": "box-short", "note": "the box starts at x 86.7 pt (upper) / 162.7 pt (lower pentagrama x0) but the printed system starts at ~54 pt (brace, system line, clefs); the clefs and the first notes' left part are outside; joined_by 'bars' although a brace is printed. The left part of this system is faint in the scan."}
+   ],
+   "compases_total": 16, "compases_wrong": [
+     {"linea": 4, "compas": 1, "error": "other", "note": "left end at 87 pt (kind none) instead of the start of the línea at ~54 pt: the compás does not hold the clefs"}
+   ],
+   "bar_kind_wrong": [
+     {"linea": 4, "compas": 1, "side": "left", "found": "none", "printed": "start"}
+   ],
+   "context_wrong": [
+     {"linea": 4, "error": "missing", "note": "the yellow zone 87-128 pt holds the first notes (f, sixteenths), not the clefs, which lie left of the box"}
+   ],
+   "notes": "L5 box starts at 47.1 pt, about 1 staff space left of the system line (takes in part of the brace): counted right. Footnotes at the bottom are text, no false línea."},
+  {"pdf_id": "schumman__piano_works_4", "page": 215, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 31, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 2, "error": "long", "note": "context runs to 119 pt: takes in the grace notes and the first chord (upper) and the half notes (lower) after the 2 flats (~90 pt)"},
+     {"linea": 3, "error": "missing", "note": "context ends at 45.8 pt, before the clefs (system line only); the box starts at 35 pt, ~1.5 staff space left of the system line"},
+     {"linea": 5, "error": "long", "note": "context runs to 99.5 pt: takes in the first half note (upper, finger 4) and the rest + note of the lower hand"}
+   ],
+   "notes": "L5 ends with a double bar then a courtesy key change (naturals + flat) outside any compás: right. L3 box starts ~7 pt left of the system line, still covers the lines: counted right."}
+]}

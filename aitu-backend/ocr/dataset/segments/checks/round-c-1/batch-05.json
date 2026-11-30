@@ -1,0 +1,217 @@
+{
+  "batch": "round-c-1/batch-05",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__etudes",
+      "page": 36,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "Counts agree with the printed measure numbers (anacrusis + 2 in L1, then 3/5/8/11). All bars and boxes right."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found alto, printed bass"
+        }
+      ],
+      "notes": "All bars and boxes right."
+    },
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 32,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "Counts agree with printed measure numbers 48/55/60/64/69/74. Key -4 right."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 35,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 2,
+          "error": "false-bar",
+          "note": "printed compás x 143.4-198.9 cut at x 152.9 by the wavy arpeggio sign before the sf whole-note chord (seg compases 2+3); checked on a 10x crop"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef found alto, printed bass"
+        }
+      ],
+      "notes": "Segmenter found 33 compases, 32 printed. Similar arpeggio at the start of L5 not taken as a bar."
+    },
+    {
+      "pdf_id": "chopin__archive__etudes",
+      "page": 80,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with printed measure numbers 39/42/45/47/49. All right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found alto, printed bass"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 7,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "Piano part of a concerto (Solo/Tutti), 2 staves per system. All bars and boxes right."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 74,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 4,
+          "compas": 2,
+          "side": "right",
+          "found": "normal",
+          "printed": "double"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key found 6, printed 4 sharps (E major); also time_sig false though C is printed (zone itself holds it)"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "L1 ends with a double bar then a courtesy 3/4 time signature: no extra compás, right. L4 double bar at x 309.6 before the key change to 5 flats (checked on crop). Arpeggios next to bars in L4/L5/L6 checked: all bars real."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 112,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with printed measure numbers 53/59/65/71/78. Final bar at the end found final. Arpeggios not taken as bars."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 5,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Blank page (scan specks, 'Digitized by Google'); segmenter found no línea: right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 37,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with printed measure numbers 363/368/372/377/382. All right."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "batch": "round-b-1/batch-17",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__variations",
+      "page": 7,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "m. 36-55, 4 compases per línea; all bars and contexts right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [
+        {
+          "linea": 4,
+          "error": "merged",
+          "note": "L4 joins two printed systems: A = treble+treble (y 454-528, 5 compases) and B = treble+bass (y 592-663, 5 compases, after 'Allegro molto. Alla breve'); their bar lines do not line up; A's upper staff marked extra other-instrument, B's lower staff marked extra third, roles wrong"
+        },
+        {
+          "linea": 4,
+          "error": "merged",
+          "note": "second wrong línea of the merge: printed system B (treble+bass, y 592-663) has no línea of its own; it is inside L4 with system A"
+        }
+      ],
+      "compases_total": 27,
+      "compases_wrong": [
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "merged",
+          "note": "printed system A (2 treble staves, y 454-528), printed compás 1 of 5; L4 holds both systems in one compás, its bar lines (x ~146, 286, 401, 511 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 2,
+          "error": "merged",
+          "note": "printed system A (2 treble staves, y 454-528), printed compás 2 of 5; L4 holds both systems in one compás, its bar lines (x ~146, 286, 401, 511 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 3,
+          "error": "merged",
+          "note": "printed system A (2 treble staves, y 454-528), printed compás 3 of 5; L4 holds both systems in one compás, its bar lines (x ~146, 286, 401, 511 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 4,
+          "error": "merged",
+          "note": "printed system A (2 treble staves, y 454-528), printed compás 4 of 5; L4 holds both systems in one compás, its bar lines (x ~146, 286, 401, 511 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 5,
+          "error": "merged",
+          "note": "printed system A (2 treble staves, y 454-528), printed compás 5 of 5; L4 holds both systems in one compás, its bar lines (x ~146, 286, 401, 511 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "merged",
+          "note": "printed system B (treble+bass, y 592-663, 'Allegro molto. Alla breve'), printed compás 1 of 5; bar lines (x ~103, 180, 268, 448 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 2,
+          "error": "merged",
+          "note": "printed system B (treble+bass, y 592-663, 'Allegro molto. Alla breve'), printed compás 2 of 5; bar lines (x ~103, 180, 268, 448 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 3,
+          "error": "merged",
+          "note": "printed system B (treble+bass, y 592-663, 'Allegro molto. Alla breve'), printed compás 3 of 5; bar lines (x ~103, 180, 268, 448 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 4,
+          "error": "merged",
+          "note": "printed system B (treble+bass, y 592-663, 'Allegro molto. Alla breve'), printed compás 4 of 5; bar lines (x ~103, 180, 268, 448 pt) not found"
+        },
+        {
+          "linea": 4,
+          "compas": 5,
+          "error": "merged",
+          "note": "printed system B (treble+bass, y 592-663, 'Allegro molto. Alla breve'), printed compás 5 of 5; bar lines (x ~103, 180, 268, 448 pt) not found"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Scan cropped at both page edges: staves run off the left and right edge. L1 has no visible system line (kind none is right); L2, L3, L5 and system B show a gray/black scan edge band at the left taken as start. L3 ends at the page edge with no bar line: c4 has cont_next and L4 c1 cont_prev, counted right by the open-end rule, though the next printed system is a new one. lineas_total 6 = L1, L2, L3, system A, system B, L5."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 54,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "key is 5 flats; zone ends at x 94.4 inside the 5th flat (key found -4)"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone holds only the clefs (ends x 71.8); the 5-flat key signature (to ~x 98) is outside, key found 0"
+        }
+      ],
+      "notes": "m. 184-223; compás counts match the printed measure numbers."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 box starts over the brace (x 9.3), right. L4 ends with a final bar, right."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 170,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Repeat bars all checked zoomed: L2 and L5 repeat-both, L3 c2 and L6 c2 repeat-end, L3/L6 end double, L4 repeat-start after C (L4 c1 starts at the repeat-start bar; no compás before it, the system line at x 34 has no bar of its own: not counted as an error). Courtesy 5-flat key after the L6 double bar correctly not made a compás. First/second endings in L3 and L6 correct."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Long 2/4 compases with dense 16ths in L1-L4 checked for inner bar lines: none. L5 ends with final."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 28,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "m. 31-53, digital engraving, clean."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke",
+      "page": 158,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 repeat-both (x 434) and L5 repeat-end (x 243) checked zoomed; both split a printed measure number in two printed compases. L7 final right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 107,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "m. 187-210, 4 per línea; courtesy treble clef at end of L6 inside the last compás (before the bar), right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_3",
+      "page": 199,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3 compases per línea; L5 zone ends before the natural/sharp of the first chord (checked zoomed)."
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+ "batch": "batch-04",
+ "checker": "opus-5.5",
+ "lineas": [
+  {
+   "crop": "beethoven__piano-compositions-i-p0053-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "beethoven__piano-compositions-i-p0157-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "the end of a tie from the previous línea crosses the line between the staves"
+  },
+  {
+   "crop": "beethoven__piano_compositions_ii-p0021-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "the tail of the f of the dynamic fp touches the line from the left"
+  },
+  {
+   "crop": "beethoven__piano_compositions_ii-p0066-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "beethoven__piano_compositions_ii-p0313-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "the d of the text dim. straddles the line; the staff signs are well placed"
+  },
+  {
+   "crop": "beethoven__sonatas_32-p0109-l01.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "beethoven__sonatas_32-p0257-l03.png",
+   "clefs": [
+    "bass",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in bass clef"
+  },
+  {
+   "crop": "beethoven__sonatas_32-p0375-l05.png",
+   "clefs": [
+    "treble",
+    "treble"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in treble clef"
+  },
+  {
+   "crop": "beethoven__variations-p0028-l07.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 2,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "faint treble clef"
+  },
+  {
+   "crop": "beethoven__variations-p0141-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -2,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "brahms__works_1-p0060-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -6,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "brahms__works_2-p0056-l02.png",
+   "clefs": [
+    "treble",
+    "treble",
+    "treble"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "small ossia staff on top; the sharp right of the line belongs to the first note of the lower staff; a slur starts just left of the line"
+  },
+  {
+   "crop": "chopin__archive__ballades-p0032-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__etudes-p0036-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "a slur in the lower staff starts just left of the line"
+  },
+  {
+   "crop": "chopin__archive__fantasia-berceuse-barcarolle-p0010-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__mazurkas-p0011-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "tight: the last sharp ends a few pixels before the line"
+  },
+  {
+   "crop": "chopin__archive__mazurkas-p0112-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__nocturnes-p0010-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "a slur above the upper staff starts just left of the line"
+  },
+  {
+   "crop": "chopin__archive__piano_concerto_1-p0031-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__piano_concerto_2-pdf-p0034-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__polonaises-p0132-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -6,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "a slur above the staff crosses the line"
+  },
+  {
+   "crop": "chopin__archive__rondeaus-p0025-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -1,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "the first p of the dynamic pp straddles the line (mostly left of it); the staff signs are well placed"
+  },
+  {
+   "crop": "chopin__archive__scherzos-p0007-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": true,
+   "zone": "right",
+   "sure": true,
+   "note": "3/4; a bass-clef change in the upper staff right after the line, before the first note"
+  },
+  {
+   "crop": "chopin__archive__sonatas-p0008-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "slurs from the previous línea cross the line"
+  },
+  {
+   "crop": "chopin__archive__variations-p0024-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "chopin__archive__waltzes-p0108-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "debussy__full_works-p0095-l05.png",
+   "clefs": [
+    "treble",
+    "treble"
+   ],
+   "key": 6,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in treble clef; heavy blotted print, six sharps counted zoomed"
+  },
+  {
+   "crop": "debussy__full_works-p0275-l01.png",
+   "clefs": [
+    "bass",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in bass clef"
+  },
+  {
+   "crop": "liszt__consolations_liebestraum-p0022-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "liszt__early_and_late_works-p0057-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 2,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "tight: the last bass sharp ends just before the line"
+  },
+  {
+   "crop": "liszt__rhapsodies_ii-p0059-l03.png",
+   "clefs": [
+    "treble",
+    "treble"
+   ],
+   "key": 3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in treble clef; sharps printed faint/broken"
+  },
+  {
+   "crop": "mozart__klavierstucke-p0069-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -2,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "mozart__klavierstucke-p0136-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "mozart__piano_concerto_no3-p0017-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "tight: the last bass flat ends just before the line"
+  },
+  {
+   "crop": "mozart__piano_concerto_no7-p0008-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -1,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "mozart__piano_concerto_no7-p0029-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -1,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "a treble-clef change in the lower staff right after the line, before the first note"
+  },
+  {
+   "crop": "mozart__piano_concerto_no8-p0005-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "mozart__sonatas-p0003-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 0,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "mozart__sonatas-p0076-l06.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -1,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "rachmaninoff__nocturnes-p0004-l01.png",
+   "clefs": [
+    "bass",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in bass clef"
+  },
+  {
+   "crop": "rachmaninoff__piano_concerto_no2-p0022-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "rachmaninoff__piano_concerto_no3-p0001-l01.png",
+   "clefs": [
+    "treble",
+    "treble"
+   ],
+   "key": -1,
+   "time_sig": true,
+   "zone": "right",
+   "sure": true,
+   "note": "both pentagramas in treble clef; time signature C; the tempo heading Allegro starts left of the line above the system"
+  },
+  {
+   "crop": "rachmaninoff__piano_concerto_no3-p0019-l01.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -5,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "grey, faint print; no system bar line or brace visible at the left"
+  },
+  {
+   "crop": "rachmaninoff__preludes-p0043-l01.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "rachmaninoff__sonatas-p0145-l01.png",
+   "clefs": [
+    "bass"
+   ],
+   "key": -5,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "single bass staff (example); footnote text below straddles the line"
+  },
+  {
+   "crop": "schubert__dances_for_piano-p0088-l02.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "tight: the last sharp ends just before the line"
+  },
+  {
+   "crop": "schubert__impromptus_moments_musicals-p0091-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schubert__klavierstucke_i-p0127-l01.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -2,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schubert__klavierstucke_ii-p0143-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -4,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schubert__sonatas-p0121-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schubert__sonatas_ii-p0037-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 1,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "the flats right of the line belong to the first notes"
+  },
+  {
+   "crop": "schubert__swan_songs-p0027-l04.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "two slurs around the upper staff start left of the line"
+  },
+  {
+   "crop": "schumman__piano_works_1-p0169-l03.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -3,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schumman__piano_works_3-p0045-l01.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": -5,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": ""
+  },
+  {
+   "crop": "schumman__piano_works_4-p0083-l05.png",
+   "clefs": [
+    "treble",
+    "bass"
+   ],
+   "key": 5,
+   "time_sig": false,
+   "zone": "right",
+   "sure": true,
+   "note": "a tie in the upper staff starts just left of the line"
+  }
+ ]
+}

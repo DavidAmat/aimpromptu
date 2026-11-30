@@ -1,0 +1,152 @@
+{
+  "batch": "round-a-1/batch-02",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "liszt__dances_for_piano_i",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 46,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All 6 líneas and 46 compases right. L3 c4 holds a small-note cadenza (one compás, right). L4 lower pentagrama x ends at 599 while the box reaches 605: the box covers it."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "context ends at x=57, in the middle of the treble/bass clefs; the 4-sharp armadura (to x~82, as in the other líneas) is left out"
+        }
+      ],
+      "notes": "All bars right; L4 c2 and L5 c2 double bars are right in place and kind. L1 lower pentagrama in treble clef (right)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 2,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (Werke für Klavier, Band 4, Klavierstücke I), no pentagrama; segmenter found none: right."
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 44,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right. L4 c6 is a multi-measure rest ('2') between two printed bar lines: one printed compás. L6 c7 final bar right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "long",
+          "note": "context ends at x=27; it takes in the eighth rests of both staves (x~15-18) and part of 'dim.'; the clefs end at x~11"
+        },
+        {
+          "linea": 7,
+          "error": "short",
+          "note": "context ends at x=5; the treble and bass clefs run to x~13-14, so almost the whole clef is left out"
+        }
+      ],
+      "notes": "Cropped scan: the left page edge cuts off the brace/start bar, and at the right L2 and L4 have their staves cut by the page edge with no bar line visible; the segmenter gave them none + cont_next and the next línea cont_prev, as the rules ask (counted right). All bar positions right."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 92,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Two-piano score (I and II): each braced pair is its own línea, 6 líneas right. All bars right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 341,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right; L1 context holds the 2/4 time signature."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 239,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right. L2 ends with a double bar at x=482 followed by a courtesy key change (3 sharps) to x~501 with no notes and no bar line: not a compás; the box reaches 501 (right)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 5,
+          "side": "right",
+          "found": "double",
+          "printed": "final",
+          "note": "printed as two thick strokes (thick-thick), not thin-thin; closest kind is final; unsure"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "All bar positions right. Unsure: the last bar (L5 right, x=834) is printed thick-thick (two heavy strokes, end of the section); recorded as final vs found double."
+    }
+  ]
+}

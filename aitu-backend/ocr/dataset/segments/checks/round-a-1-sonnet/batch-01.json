@@ -1,0 +1,183 @@
+{
+ "batch": "round-a-1/batch-01",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "beethoven__sonatas_32",
+   "page": 205,
+   "has_music": true,
+   "lineas_total": 9,
+   "lineas_wrong": [],
+   "compases_total": 35,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schumman__piano_works_1",
+   "page": 69,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 39,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 2,
+     "side": "left",
+     "found": "final",
+     "printed": "repeat-end"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "L5 bar after compas 1 is a repeat-end (dots on the left only); the word 'final' printed below is only a text label."
+  },
+  {
+   "pdf_id": "schubert__impromptus_moments_musicals",
+   "page": 8,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 22,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__variations",
+   "page": 18,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 14,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no2",
+   "page": 5,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__preludes__prelude_op28_no21",
+   "page": 1,
+   "has_music": true,
+   "lineas_total": 2,
+   "lineas_wrong": [],
+   "compases_total": 8,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "yellow zone stops before the 3/4 time signature"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no8",
+   "page": 17,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 40,
+   "compases_wrong": [
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "thin printed bar line at about 30% of the system width (x~480 on the page overlay, crossing both staves) missed; printed compas 1 of L3"
+    },
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed position 2 of L3 (between the missed bar and the bar at x~780); merged into segmenter compas 1"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Segmenter has 38 compases, print 40."
+  },
+  {
+   "pdf_id": "beethoven__variations",
+   "page": 182,
+   "has_music": true,
+   "lineas_total": 8,
+   "lineas_wrong": [],
+   "compases_total": 44,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "yellow zone stops before the key signature sharp and the 2/4 time signature"
+    },
+    {
+     "linea": 8,
+     "error": "short",
+     "note": "yellow zone stops before the 2/4 time signature (and part of the flats)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+   "page": 25,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 1,
+     "compas": 1,
+     "side": "left",
+     "found": "none",
+     "printed": "start (system start line with brace)"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Only L1 has no start bar line detected; box still starts at the system start. Minor."
+  },
+  {
+   "pdf_id": "debussy__full_works",
+   "page": 412,
+   "has_music": true,
+   "lineas_total": 4,
+   "lineas_wrong": [],
+   "compases_total": 6,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "parenthesized (5/8) time signature lies just after the yellow zone; not sure it counts as time signature"
+    },
+    {
+     "linea": 2,
+     "error": "short",
+     "note": "same, (4/8); not sure"
+    }
+   ],
+   "notes": "Unbarred systems L1, L2 are one compas each; L3 to L4 open end with cont flags is right; third staff is extra."
+  }
+ ]
+}

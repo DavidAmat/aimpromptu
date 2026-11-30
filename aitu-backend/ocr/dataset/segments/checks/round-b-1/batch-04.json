@@ -1,0 +1,95 @@
+{
+  "batch": "round-b-1/batch-04",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__ballades", "page": 19, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with the printed bar numbers (223, 226, 229, 232, 235, 239)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1", "page": 13, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 18, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Boxes of L2, L5 and L6 start about 3 pt left of the system line, over the brace: right by the rulings."
+    },
+    {
+      "pdf_id": "liszt__dances_for_piano_i", "page": 45, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 26, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Scan; both hands treble clef. All bar lines found."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum", "page": 32, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [
+        {"linea": 2, "compas": 1, "error": "false-bar", "note": "an arpeggio wavy line through both staves at x=93.9 is taken as the left bar line (kind normal). The compás starts there instead of at the system line (x=39), so x 39-94 is in no compás and the start bar is missing"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 ends with a thin+thick final bar under a fermata: found as final, right."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations", "page": 7, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 14, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 1, "compas": 1, "side": "right", "found": "final", "printed": "repeat-start"}
+      ],
+      "context_wrong": [],
+      "notes": "L1 c1 is the upbeat (clefs, 2 flats, 2/4, one eighth) before a thick+thin bar with dots. Volta brackets 1./2. over L3 c3 / L4 c1."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies", "page": 30, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 44, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 2, "compas": 1, "side": "left", "found": "normal", "printed": "start"}
+      ],
+      "context_wrong": [
+        {"linea": 6, "error": "short", "note": "zone ends at x=102.9, right after the clefs. The 6 sharps (to about x=125) are left out and key=0"}
+      ],
+      "notes": "The footnote staff 'b) facility' under L6 is in no línea: right. L2 box starts at 77.2, over the brace: right."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus", "page": 109, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with the bar numbers (247, 251, 254, 257, 260)."
+    },
+    {
+      "pdf_id": "schubert__sonatas", "page": 155, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 23, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Double bars at the key changes (L1 c3/c4, L3 c3/c4, L5 c3/c4) are found as double. Counts agree with the bar numbers (60, 65, 70, 74, 78)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii", "page": 46, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 68, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures split by bar lines (L2 c5|c6 at the double bar, L5 c7|c8 at the mid-measure repeat-start) count as two printed compases. L4 c1 is the Trio upbeat. The kinds double, repeat-end and repeat-start are right."
+    },
+    {
+      "pdf_id": "debussy__full_works", "page": 365, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Three-staff piano systems: the bottom bass staff is marked extra 'third', the convention of the spec. Key changes inside L1 and L3 have single bar lines."
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "batch": "round-c-1/batch-08",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts match the printed numbers (pickup + 4, then 5,5,6,5 from m.5/10/15/20). L4 repeat-both bar (:||:) right; its c3 is the short part after the repeat."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 10,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        }
+      ],
+      "notes": "L4 is a cadenza with no bar line at its end (checked zoomed): c1 cont_next and L5 c1 cont_prev are right. The key change in mid-L4 has no bar line. L5 ends with a double bar, then a courtesy 2/4: no compás after it, right."
+    },
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 41,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        },
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        },
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef null; printed bass"
+        }
+      ],
+      "notes": "Counts match the printed numbers 119/122/125/128/131/134 (to 138). Final bar right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 36,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 ends with a double bar after a courtesy bass clef (zoomed), kind right. Footnote staff 'd)' under L6 left out of every línea, right. L6 final thin+thick right."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 87,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts match the printed numbers 216/220/224/227/229."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 4,
+          "compas": 1,
+          "side": "left",
+          "found": "none",
+          "printed": "start"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "Scan cut at the left. Printed system lines only on L1, L4 and L6 (zoomed); L2, L3 and L5 have none, so 'none' is right there. L4 has a thin system line at x~4.5 pt beside the dark scan edge (x 0-2), but its start bar is 'none' and its box starts at 0. L6 c3: a broken vertical stroke at x~505 pt in the upper staff only (bracket before an m.g./m.d. chord) is not a bar line. Every línea ends with a bar line (checked zoomed)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 27,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at 58.5, inside the 4th flat (Db, ~57.5-60 pt)"
+        },
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        }
+      ],
+      "notes": "L5 c2-c4 are short trill bars, each a real single bar line through both hands (zoomed; the second stroke beside bar 205.8 is a stem)."
+    },
+    {
+      "pdf_id": "schumman__piano_works_2",
+      "page": 88,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 7,
+          "error": "other",
+          "note": "extra compás: after the double bar at 656.5 the line holds only the courtesy armadura change (naturals + 3 sharps), no notes; total +1"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "other",
+          "note": "false cont_prev following the extra L2 c7; ends are right"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at 123.3, in the middle of the 2nd sharp (C#)"
+        },
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key 1; 2 sharps printed"
+        }
+      ],
+      "notes": "Skewed scan. 33 printed compases + 1 extra. L1 double bar at 478.5 right. L3 c7 after its double bar holds a key change plus chords, so it is a real compás. L4 repeat-start after a full measure, and L5 repeat-end, are right."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas",
+      "page": 136,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "no armadura printed; the zone (to 81.4) takes in the flats of the first chord and reaches the half note"
+        },
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key -3; no armadura printed (0)"
+        },
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "upper clef null; printed bass"
+        }
+      ],
+      "notes": "Counts match the printed numbers 197/202/206/210/214."
+    },
+    {
+      "pdf_id": "brahms__works_2",
+      "page": 137,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "4 compases per línea, all bar lines clear."
+    }
+  ]
+}

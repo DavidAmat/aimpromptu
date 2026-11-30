@@ -1,0 +1,176 @@
+{
+  "batch": "round-c-1/batch-17",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__variations",
+      "page": 24,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bar counts agree with the printed measure numbers 255-265."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 50,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2, L4, L6 start with a repeat-start right after clefs and armadura: compás 1 starts at it (ruling). L5 key 4 sharps right (new dance in E)."
+    },
+    {
+      "pdf_id": "chopin__archive__variations",
+      "page": 42,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef null; a bass clef is printed"
+        }
+      ],
+      "notes": "Counts agree with measure numbers 117-131."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 74,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "repeat-both at L2 C3/C4 and L5 C3/C4 checked zoomed (:||: thick-thick with dots); pickup compases right."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 56,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "clefs [null, null]; bass and bass printed"
+        },
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef 'alto'; a bass clef is printed"
+        }
+      ],
+      "notes": "L6 last three short compases (Tutti) and the thin+thick final checked zoomed."
+    },
+    {
+      "pdf_id": "chopin__archive__etudes",
+      "page": 106,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key 2; 5 sharps printed (new key after the double bar of L3)"
+        },
+        {
+          "linea": 5,
+          "error": "key",
+          "note": "key 2; 5 sharps printed"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "zone ends at x=55 pt; the 5 sharps reach about x=67 pt (last 2-3 sharps outside)"
+        }
+      ],
+      "notes": "Counts agree with measure numbers 22-38. L3: courtesy key and 3/4 after the double bar are no compás (right). L4 dotted system line found as start; L5 has no printed system line, start 'none' right."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 76,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null; a bass clef is printed"
+        }
+      ],
+      "notes": "Footnote staff 'a)' under L7 is in no línea (right)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 29,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with measure numbers 54-80; L2 C2 is the cadenza measure 59 with no bar inside. L4 lower: bass clef + flat then a treble clef change; 'bass' right."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 81,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef null; a bass clef is printed"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null; a bass clef is printed"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 192,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Blank page (scan, 'Digitized by Google'); no-staff, no línea: right."
+    }
+  ]
+}

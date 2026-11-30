@@ -1,0 +1,165 @@
+{
+ "batch": "round-a-1/batch-03",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "beethoven__piano-compositions-i",
+   "page": 95,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 40,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "yellow stops after the clef and part of the armadura; the 3/4 time signature is outside"
+    },
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "yellow ends before the armadura/C and the bass clef change"
+    }
+   ],
+   "notes": "Footnote example staff at page bottom is not a system and was correctly not found."
+  },
+  {
+   "pdf_id": "rachmaninoff__preludes",
+   "page": 6,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schubert__sonatas",
+   "page": 3,
+   "has_music": false,
+   "lineas_total": 0,
+   "lineas_wrong": [],
+   "compases_total": 0,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Title/imprint page, no staff; no linea found: right."
+  },
+  {
+   "pdf_id": "brahms__works_1",
+   "page": 85,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 21,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L3 right end is a double bar (two thin lines), kind double right."
+  },
+  {
+   "pdf_id": "rachmaninoff__variation_theme_paganini",
+   "page": 3,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 18,
+   "compases_wrong": [
+    {
+     "linea": 4,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "missed printed bar line at x~1207 (overlay px) inside segmenter compas 3; confirmed by zoom"
+    },
+    {
+     "linea": 4,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed position 4 (no segmenter compas of its own), right of the missed bar"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__scherzos",
+   "page": 65,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 38,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Dense chords L5/L6 checked zoomed; no extra or missed bar found."
+  },
+  {
+   "pdf_id": "mozart__sonatas",
+   "page": 139,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 31,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "liszt__rhapsodies_ii",
+   "page": 81,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 20,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L2 and L5 have an ossia extra pentagrama; handled correctly."
+  },
+  {
+   "pdf_id": "debussy__full_works",
+   "page": 379,
+   "has_music": true,
+   "lineas_total": 4,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Three-staff system (third pentagrama as extra) in all 4 lines. L2: thin vertical lines inside compas 4 are long stems, not bars (zoomed)."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no3",
+   "page": 20,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 35,
+   "compases_wrong": [
+    {
+     "linea": 5,
+     "compas": 1,
+     "error": "false-bar",
+     "note": "cadenza with no printed bar lines: the line is one open printed compas; the segmenter cut it in 3 at two stems of a chord (x~2052 and 2105 of the strip); counted once"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 7,
+     "compas": 1,
+     "side": "right",
+     "found": "double",
+     "printed": "final"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Lines 3 (from Cadenza), 4, 5, 6, 7 are free cadenza with no bar lines; open ends with cont_next/cont_prev are right. Segmenter reports 37 compases, 35 printed."
+  }
+ ]
+}

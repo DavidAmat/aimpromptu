@@ -1,0 +1,178 @@
+{
+  "batch": "round-a-1/batch-05",
+  "checker": "haiku-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__etudes",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "long",
+          "note": "first bass note and treble note sit inside the yellow zone (zone ends just after them)"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "last courtesy sharp (key sig) at the start falls outside the zone"
+        }
+      ],
+      "notes": "Five systems, all found; bars match the print. Context L3-L5 ok."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 46,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Six systems, all found; compases 4,5,2,2,2,2 match the print. Mid-line clef changes lie inside compases."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 218,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 63,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "long",
+          "note": "first treble note and an accidental sit inside the yellow zone (zone ends about x388, notes at x320-380)"
+        }
+      ],
+      "notes": "Nine systems, seven compases each, all match. Context on the other lines ok."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 126,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 2,
+          "compas": 3,
+          "side": "left",
+          "found": "repeat-end",
+          "printed": "repeat-both",
+          "note": "bar before the 2nd ending has dots on both sides (crop confirmed)"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "Compases 7,7,6,7,7 match. Repeat-start in L1 and the double in L5 are right; L1 and L2 end bars are normal."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 46,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Six systems (4 of piece 74-87, 2 of the Allegro moderato); compases 6,4,4,4,6,7 match; repeat-start (L5) and repeat-both (L6) checked by zoom."
+    },
+    {
+      "pdf_id": "chopin__archive__variations",
+      "page": 32,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "the one-sharp armadura sits outside the zone (zone ends about x310, sharp at x322)"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "the 3/4 time signature sits outside the zone (zone ends before it)"
+        }
+      ],
+      "notes": "Compases 5,3,4,3,6 match. Line 4 ends with a single repeat-end bar, and the key change after the double bar is not a compas (nothing segmented there)."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "the two flats of the armadura sit outside the zone (zone ends before them)"
+        }
+      ],
+      "notes": "Six systems, compases 2,2,2,2,3,3 match; all bars normal."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 7,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Five systems, compases 3,3,3,3,4 match; all bars normal."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Five systems, compases 3,4,3,3,3 match; all bars normal."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 37,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 7,
+          "compas": 6,
+          "side": "right",
+          "found": "double",
+          "printed": "final",
+          "note": "end bar looks like thin plus thick (final); not fully sure from the crop"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "Seven systems, compases 4,5,4,6,6,6,6 match. Bars normal inside; end bar kind uncertain."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "batch": "round-a-1/batch-13",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__preludes", "page": 53, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 4, "error": "long", "note": "yellow zone takes in the first quarter note (E, fingering 1) right after the flat"},
+        {"linea": 5, "error": "long", "note": "yellow zone takes in the first half note (with fingering 1) right after the flat"}
+      ],
+      "notes": "bars 18-33 (3+4+3+3+3), all bar lines at the printed x"
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8", "page": 7, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 27, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 upper pentagrama x1 = 586 while its lines run to ~621 (beamed notes on the top line at the end); the línea box still reaches 621.5, so counted right"
+    },
+    {
+      "pdf_id": "chopin__archive__minor_works", "page": 34, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 32, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bars 19-50; L5 ends with a double bar and a courtesy key change (outside every compás), correct"
+    },
+    {
+      "pdf_id": "mozart__klavierstucke", "page": 55, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 41, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bars 100-140 (5+5+9+8+5+4+5); every bar checked against a raw render"
+    },
+    {
+      "pdf_id": "chopin__archive__etudes", "page": 131, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bars 21-40, 4 per línea"
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii", "page": 146, "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [
+        {"linea": 4, "error": "box-short", "note": "box x0 = 53.0 but the system line and the staff lines start at 49.4-49.7 (compás 1 starts at 49.7): ~1 staff space of the five lines missing at the left (faint broken staff lines in this scan); borderline, nothing but blank staff is lost"}
+      ],
+      "compases_total": 21, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 double bar before the key change to C right; the naturals after it sit in compás 5 (mid-línea), fine"
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i", "page": 179, "has_music": false,
+      "lineas_total": 0, "lineas_wrong": [],
+      "compases_total": 0, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "blank scanned page (only 'Digitized by Google'); status no-staff, right"
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i", "page": 116, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 39, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bars 139-177 (6+6+7+7+6+7), every bar checked against a raw render"
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii", "page": 92, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bars 215-234; L4 double bar + key change, L6 final bar, both kinds right"
+    },
+    {
+      "pdf_id": "schumman__piano_works_3", "page": 113, "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [
+        {"linea": 2, "error": "merged", "note": "the 'In Terzen' system (M.D./M.S., 3/4, y 468-559) and the 'In Sexten' system (M.D./M.S., C, y 611-704) are two separate printed systems with no system line, brace or bar joining them; the segmenter made one línea with the Sexten staves as extra 'third'"},
+        {"linea": 2, "error": "missed", "note": "the 'In Sexten' system is not its own línea (absorbed into línea 2)"}
+      ],
+      "compases_total": 13,
+      "compases_wrong": [
+        {"linea": 1, "compas": 1, "error": "missed-bar", "note": "printed compás 1: the thin bar line at x~215 (after the first 6-note run, through both staves) is missed"},
+        {"linea": 1, "compas": 1, "error": "missed-bar", "note": "printed compás 2 (x 215-392, the held thirds before the double bar), merged into segmenter compás 1"},
+        {"linea": 2, "compas": 1, "error": "missed-linea", "note": "Sexten system, printed compás 1 (start-431)"},
+        {"linea": 2, "compas": 2, "error": "missed-linea", "note": "Sexten system, printed compás 2 (431-698, double)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "long", "note": "yellow zone runs to x 235.8: takes in the first beat of thirds after the 3/4 (clef + time signature end at ~163)"},
+        {"linea": 3, "error": "long", "note": "the zone starts at x 83.8, inside the label text 'In Quarten. / En quartes.'; the staff starts at ~132"}
+      ],
+      "notes": "exercise page: text block in the middle, no línea found in it (right). L3 (In Quarten, single staff) is counted right but its box starts at 83.8 in the label text, ~49 pt (9 staff spaces) left of where the staff lines start (~132.5): box too long, not short. Terzen compases (2) counted right by their ends (427.6, 698.1). L4: the line at x 500 after the 3/4 crosses both staves, so a compás holding only the time signature (453-500) is printed and right."
+    }
+  ]
+}

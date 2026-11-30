@@ -1,0 +1,168 @@
+{
+  "batch": "round-c-1/batch-10",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 3,
+          "side": "right",
+          "found": "normal",
+          "printed": "final"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L5 end bar is thin + thick (checked zoomed); found as normal at the thin stroke, position right. L5 lower pentagrama in treble clef, read right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 ends with no bar line (checked zoomed): cont_next on L2 c6 and cont_prev on L3 c1 right. Boxes start over the brace."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 2,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 double bar at c3/c4 right (checked zoomed); L4 c4 is a short compás with the trill chord."
+    },
+    {
+      "pdf_id": "chopin__archive__minor_works",
+      "page": 51,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 indented, c1 holds the upbeat. L2 double bar then a one-beat compás (c4) closed by a normal bar: checked zoomed, right. L5 final right."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 53,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "Printed measure numbers 237/241/245/248/251 agree with 4,4,3,3 compases. L1 box starts over the brace."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 91,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 285/290/296/303/310/317 agree with 5,6,7,7,7 compases. L4 and L5 boxes start over the brace (checked zoomed)."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 141,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "L1 c1 is the upbeat before the repeat-start. L2 volta 1/2 with repeat-end right. L3 upper in bass clef read right. L6 bar between the voltas is thick + thin with dots on the right only (checked zoomed): repeat-start right. L3 and L8 final right."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 34,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 38,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "Small page (staff space 3 pt). L3 c4 is a short compás (grace note + dotted half), both bars printed (checked zoomed)."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 189,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef found null, printed bass"
+        }
+      ],
+      "notes": "L2 and L6 start with a repeat-start right after the clefs: c1 starts there (ruling b). L1 and L5 end with a thin double bar, L3 and L7 with thin + thick then a courtesy key (no compás): all checked zoomed, right."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas",
+      "page": 147,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Editorial notes page (text only, no pentagrama); no-staff is right."
+    }
+  ]
+}

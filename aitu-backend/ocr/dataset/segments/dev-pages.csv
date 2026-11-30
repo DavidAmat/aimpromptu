@@ -1,0 +1,61 @@
+pdf_id,page,why
+chopin__archive__chopin_op2_variations,1,Op. 2: first page (title and the first línea)
+chopin__archive__chopin_op2_variations,5,Op. 2: the smallest staff space of the library (18.9 px native)
+chopin__archive__chopin_op2_variations,9,Op. 2: líneas of three pentagramas (small third pentagrama joined by dotted bar lines)
+chopin__archive__chopin_op2_variations,10,Op. 2: three pentagramas
+chopin__archive__chopin_op2_variations,11,Op. 2: three pentagramas
+chopin__archive__nocturnes,20,Chopin Nocturnes: the largest scan (13778 px wide)
+chopin__nocturnes__nocturne_op9_no2,1,first page of a piece: title and time signature
+chopin__archive__etudes,40,Chopin Etudes: JBIG2 print
+chopin__archive__mazurkas,30,Chopin Mazurkas: Flate print of another edition
+chopin__mazurkas__mazurka_op7_no1,1,first page of a short piece (repeats)
+chopin__archive__polonaises,30,ossia printed small (07 notes it)
+chopin__archive__polonaises_posth,10,07 paired pentagramas wrongly here
+chopin__archive__preludes,20,Chopin Preludes print
+chopin__archive__waltzes,40,Chopin Waltzes print
+chopin__archive__piano_concerto_1,3,concerto: first page (title; tutti in small notes)
+chopin__piano_concerto_1__concerto_op11,10,concerto: Universal Edition print
+chopin__archive__piano_concerto_2-pdf,15,concerto 2
+chopin__rondeaus__rondo_op73_two_pianos,1,two pianos: first page (title and an empty second piano)
+chopin__rondeaus__rondo_op73_two_pianos,5,two pianos: systems of four pentagramas (two braced pairs)
+chopin__archive__scherzos,40,Chopin Scherzos print
+chopin__archive__sonatas,60,Chopin Sonatas print
+chopin__archive__ballades,1,title page
+chopin__archive__rondeaus,69,a slanted page (07 notes 1 degree)
+chopin__archive__variations,30,Chopin Variations print
+chopin__archive__fantasia-berceuse-barcarolle,20,Chopin Fantasia print
+beethoven__piano-compositions-i,50,Beethoven print (5444 px)
+beethoven__piano-compositions-ii,100,Beethoven print
+beethoven__piano_compositions_ii,150,Beethoven another print (3857 px)
+beethoven__sonatas_32,1,title page in colour (DCT)
+beethoven__sonatas_32,50,Augener colour scan: the smallest staff space (8 px native)
+beethoven__sonatas_32,200,a small colour scan (1048 px wide)
+beethoven__sonatas_32,300,Augener colour scan
+beethoven__variations,60,Beethoven Variations print
+brahms__works_1,40,Brahms print
+brahms__works_2,80,Brahms print
+debussy__full_works,100,Debussy print
+debussy__full_works,300,Debussy print
+liszt__consolations_liebestraum,10,Liszt print
+liszt__dances_for_piano_i,20,Liszt print with a wide image
+liszt__rhapsodies,50,Liszt Rhapsodies print
+liszt__rhapsodies_ii,40,Liszt Rhapsodies II print
+mozart__klavierstucke,40,Mozart print
+mozart__sonatas,100,Mozart Sonatas print
+mozart__piano_concerto_21,5,Mozart concerto: very large scan (10096 px)
+mozart__piano_concerto_no7,3,a text page (contents) in a vector PDF
+mozart__piano_concerto_no7,12,vector PDF (engraved by a program)
+mozart__piano_concerto_no8,10,Mozart concerto print (indexed image)
+rachmaninoff__piano_concerto_no2,1,title page of a vector PDF
+rachmaninoff__piano_concerto_no2,25,vector concerto page
+rachmaninoff__piano_concerto_no3,10,cropped scan with a black edge at the left
+rachmaninoff__piano_concerto_no3,13,concerto with orchestra cues
+rachmaninoff__preludes,30,vector PDF
+rachmaninoff__sonatas,50,vector PDF
+rachmaninoff__variation_theme_paganini,2,vector PDF
+schubert__dances_for_piano,40,Schubert print
+schubert__impromptus_moments_musicals,30,Schubert print (13521 px)
+schubert__swan_songs,3,songs: voice pentagrama over the piano
+schubert__swan_songs,10,songs print: piano only
+schumman__piano_works_1,50,Schumann print (JPX grey)
+schumman__piano_works_3,60,Schumann print (JPX grey)

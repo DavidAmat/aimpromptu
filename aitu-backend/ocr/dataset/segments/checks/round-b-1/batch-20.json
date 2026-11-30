@@ -1,0 +1,134 @@
+{
+  "batch": "round-b-1/batch-20",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "schubert__swan_songs",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano intro of Aufenthalt (2/4, triplets); title and tempo text not taken as a línea. 5,5,5,6,6,7 compases, all bar lines found."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 64,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts 8,8,8,6,5,5 agree with the printed measure numbers 140,148,156,164,170,175."
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 42,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts 6,7,7,6,7,6 agree with the printed measure numbers 70,76,83,90,96,103. Boxes of L3/L6 start over the brace (right)."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 69,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 53,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Three dances (XXI-XXIII) with pickups. L2 and L4: repeat-start right after the context zone taken as the left bar of compás 1 (right); repeat-end ends of L1,L2,L3,L5,L6 and the normal end of L4 right. Counts agree with the printed numbers 9 and 17."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 28,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Small engraving, 3 compases per línea (3/4), each holding three beats; no missed bar line."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 108,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "side": "left",
+          "found": "normal",
+          "printed": "start"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L3 (joined_by bars) and L4 boxes start at x 56 over the brace; the system line is at x 63.7 (zoomed), box right. L5 right end on a grey scan background, right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 37,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts 3,3,4,5,6,6 agree with the printed measure numbers 181,184,187,191,196,202. L3 double bar before Presto (2/2) right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 16,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 47,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3/4, dense líneas of 8-11 compases; every compás holds three beats in both hands; no missed or false bar line."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 47,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "6/8; the short compás L4 c3 (fermata) is printed so."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4",
+      "page": 204,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 c2|c3 thick+thin+dots repeat-start, L2 end repeat-end (volta 1), L3 starts volta 2, L5 end normal: zoomed, all right. L5 c3 checked as one 3/4 compás (cross-staff 16th groups)."
+    }
+  ]
+}

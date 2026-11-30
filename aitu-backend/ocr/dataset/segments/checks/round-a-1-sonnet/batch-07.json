@@ -1,0 +1,196 @@
+{
+ "batch": "round-a-1-sonnet/batch-07",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__impromptus",
+   "page": 4,
+   "has_music": false,
+   "lineas_total": 0,
+   "lineas_wrong": [],
+   "compases_total": 0,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Colophon text page, no pentagrama; no linea found: right."
+  },
+  {
+   "pdf_id": "debussy__full_works",
+   "page": 168,
+   "has_music": true,
+   "lineas_total": 4,
+   "lineas_wrong": [
+    {
+     "linea": 3,
+     "error": "box-short",
+     "note": "staff-line box ends at x=581, the printed staves run on to about x=588 (the 4/8 time signature after the last double bar is at the box end)"
+    }
+   ],
+   "compases_total": 15,
+   "compases_wrong": [
+    {
+     "linea": 3,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "printed bar line at x~334 pt (between the first and second bars of the 3rd system) missed; compas 2 covers two printed compases (2 and 3)"
+    },
+    {
+     "linea": 3,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "second printed compas side of the same missed bar: printed compas 3 (334-470) is inside segmenter compas 2"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "time signature left outside the yellow zone"
+    },
+    {
+     "linea": 2,
+     "error": "short",
+     "note": "key signature and time signature left outside the yellow zone (it holds the clefs only)"
+    },
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "key signature left outside the yellow zone (clefs only)"
+    },
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "time signature 4/8 left outside the yellow zone"
+    }
+   ],
+   "notes": "Line 3 ends with a double bar then 4/8 stub; not counted as a compas. Bar at x~470 and x~574 are printed doubles (right kind)."
+  },
+  {
+   "pdf_id": "beethoven__piano-compositions-i",
+   "page": 129,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 29,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Page seen whole at 1650 px; no doubtful place found."
+  },
+  {
+   "pdf_id": "rachmaninoff__preludes",
+   "page": 39,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schubert__sonatas",
+   "page": 104,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 62,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Line 7 compas 10 (x 1447-1550) is only the new key signature after the repeat-end bar, with cont_next: not a printed compas, not counted in the total (62 printed; segmenter has 63). Dense pages checked at whole-page scale and line 7 strip."
+  },
+  {
+   "pdf_id": "brahms__works_1",
+   "page": 161,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 31,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 6,
+     "side": "right",
+     "found": "normal",
+     "printed": "double"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Line 5 compas 7 (x 701-750) is only the new 4-flat key signature after the double bar: not a printed compas, not counted (31 printed; segmenter has 32). Bar at x=701 is a printed double (zoomed on the PDF)."
+  },
+  {
+   "pdf_id": "schubert__dances_for_piano",
+   "page": 50,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 54,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "time signature left outside the yellow zone"
+    },
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "time signature left outside the yellow zone"
+    },
+    {
+     "linea": 5,
+     "error": "short",
+     "note": "time signature left outside the yellow zone"
+    }
+   ],
+   "notes": "Lines 2, 4, 6 start with a repeat-start after the clefs/key; segmenter compas 1 begins at the repeat bar (accepted)."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no7",
+   "page": 21,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 6,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Each line is one printed measure (cadenza), closed by a bar line at the right end."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no7",
+   "page": 22,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 6,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Each line is one printed measure, closed by a bar line at the right end."
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no2",
+   "page": 44,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 2,
+     "error": "short",
+     "note": "2/2 time signature left outside the yellow zone"
+    }
+   ],
+   "notes": "Line 1 ends with a double bar then a 2/2 stub (no compas); bar kind double right."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "batch": "round-a-1-haiku/batch-06",
+ "checker": "haiku-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+   "page": 17,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Clean page. Five systems, three compases each, all bar lines match the print."
+  },
+  {
+   "pdf_id": "beethoven__variations",
+   "page": 23,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 37,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "Yellow stops at x=56.2 pt, inside the three-flat key signature (first flats at about x=58); clef and key not fully taken in. No time signature printed."
+    },
+    {
+     "linea": 4,
+     "error": "long",
+     "note": "Yellow reaches x=139 pt and takes in the p L.H. dynamic next to the 3/4 time signature."
+    }
+   ],
+   "notes": "Seven systems as printed; L2 has one compas (no bar lines inside, correct); FINALE system L4 nine compases, L5 seven, L6 seven, L7 eight, matches the print. L3 final bar kind correct. Context on L4 and L1 checked on a 5x PDF crop."
+  },
+  {
+   "pdf_id": "liszt__dances_for_piano_i",
+   "page": 40,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 24,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Five systems, all bar lines match: 5,5,5,5,4 compases."
+  },
+  {
+   "pdf_id": "liszt__consolations_liebestraum",
+   "page": 27,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 14,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Five systems, all bar lines match: 3,3,3,3,2 compases."
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_i",
+   "page": 16,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 44,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Six systems, all bar lines match: 7,8,7,7,7,8 compases."
+  },
+  {
+   "pdf_id": "chopin__archive__waltzes",
+   "page": 69,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 25,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Five systems, 5 compases each. Double bars in L3 (at the 2nd/3rd boundary) and L4 (before the last compas) are double in the print, as the segmenter has them. L4 context checked on crop: full four-sharp key signature taken in."
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no3",
+   "page": 20,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 43,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Seven systems, all found in order, joined by bars. Compases 7,7,7,6,6,7,3 match the print. The last compas of L6 is an open-end tail (bar at x=575 pt, then a courtesy 3/4, staff ends with no bar): cont_next on L6 and cont_prev on L7 are set, so right. L4 context checked on crop."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no3",
+   "page": 11,
+   "has_music": true,
+   "lineas_total": 8,
+   "lineas_wrong": [],
+   "compases_total": 27,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Eight systems, all bar lines match: 4,3,3,5,3,3,3,3 compases. Context read at strip scale, not cropped."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no3",
+   "page": 12,
+   "has_music": true,
+   "lineas_total": 8,
+   "lineas_wrong": [],
+   "compases_total": 30,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Eight systems, all bar lines match: 3,5,4,3,4,3,5,3 compases. Line 5 ends with no bar line (open end, cont_next set; line 6 starts with cont_prev), counted as right."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 6,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Five systems, all bar lines match: 3,2,3,2,3 compases. Context read at strip scale, not cropped."
+  }
+ ]
+}

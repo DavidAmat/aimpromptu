@@ -1,0 +1,170 @@
+{
+ "batch": "round-a-1/batch-09",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__feuille_d_album",
+   "page": 1,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 21,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "yellow stops before the C time signature (both staves)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__klavierstucke",
+   "page": 23,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__etudes",
+   "page": 101,
+   "has_music": true,
+   "lineas_total": 4,
+   "lineas_wrong": [],
+   "compases_total": 9,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "clef changes inside L1 bass staff; compases look right"
+  },
+  {
+   "pdf_id": "beethoven__piano_compositions_ii",
+   "page": 50,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 38,
+   "compases_wrong": [
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "faint printed bar line at about 1/3 of compas 1 (right of the dim. group) not found; printed 1"
+    },
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed 2 is the other half of the same segmenter compas 1"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L3 has a degraded print at the left; red dashed bar at the start is fine"
+  },
+  {
+   "pdf_id": "beethoven__sonatas_32",
+   "page": 236,
+   "has_music": true,
+   "lineas_total": 9,
+   "lineas_wrong": [],
+   "compases_total": 70,
+   "compases_wrong": [
+    {
+     "linea": 6,
+     "compas": 7,
+     "error": "missed-bar",
+     "note": "printed 7 (ff arpeggio chord) of compas 7; thin bar line after the first chord (about 40% across) missed"
+    },
+    {
+     "linea": 6,
+     "compas": 7,
+     "error": "missed-bar",
+     "note": "printed 8 (fermata chord, p, rest) is the rest of segmenter compas 7"
+    },
+    {
+     "linea": 8,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed 1 (ff arpeggio chord); bar line right after first chord missed (printed bar right of the arpeggio wavy line)"
+    },
+    {
+     "linea": 8,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed 2 (fermata chord, p) is the rest of segmenter compas 1"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "the dotted wavy lines (arpeggio signs) at the start of L6 compas 7 and L8 after the key signature are not bar lines; the bar before L6 compas 7 is right (kind may be dashed/double, not sure)"
+  },
+  {
+   "pdf_id": "schumman__piano_works_1",
+   "page": 159,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 30,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_i",
+   "page": 72,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 28,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 4,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 5,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 12,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L2 lower staff starts with a treble clef (clef change), fine"
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_ii",
+   "page": 134,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  }
+ ]
+}

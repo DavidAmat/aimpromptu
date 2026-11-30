@@ -1,0 +1,270 @@
+{
+ "batch": "round-a-1/batch-04",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__ballades",
+   "page": 10,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 24,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__piano_concerto_1",
+   "page": 11,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 27,
+   "compases_wrong": [
+    {
+     "linea": 2,
+     "compas": 2,
+     "error": "false-bar",
+     "note": "printed compas 2 (after the first bar at x~878 of the strip) is cut by a false bar at x~960, which is the first stem of the bass beam group; segmenter has 6 compases, print has 5"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "segmenter reports 28 compases, print has 27"
+  },
+  {
+   "pdf_id": "chopin__archive__chopin_op2_variations",
+   "page": 2,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schubert__swan_songs",
+   "page": 35,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "linea 5 ends with a double bar followed by a courtesy key signature (naturals) with no further bar"
+  },
+  {
+   "pdf_id": "schubert__dances_for_piano",
+   "page": 31,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 50,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "linea 3 starts with clef+key then a repeat-start bar; the compas 1 starts at that bar, the context zone stops before it; counted right. Not sure about this convention"
+  },
+  {
+   "pdf_id": "chopin__archive__sonatas",
+   "page": 72,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 4,
+     "side": "right",
+     "found": "final",
+     "printed": "repeat-end"
+    }
+   ],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "rachmaninoff__nocturnes",
+   "page": 13,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 25,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "yellow zone covers only the brace edge, not the clefs and the armadura (3 flats)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__klavierstucke",
+   "page": 170,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 28,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "liszt__rhapsodies_ii",
+   "page": 96,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [
+    {
+     "linea": 4,
+     "error": "box-short",
+     "note": "staff lines of the box end at x~2430 of the strip, the printed system goes on to the final double bar at the right edge (about 140 px more)"
+    }
+   ],
+   "compases_total": 28,
+   "compases_wrong": [
+    {
+     "linea": 1,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed thin bars at x~738,1097,1432,1787 of the strip missed; compas 1 covers printed 1 to 5 (printed positions)"
+    },
+    {
+     "linea": 1,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "printed thin bars at x~738,1097,1432,1787 of the strip missed; compas 1 covers printed 1 to 5 (printed positions)"
+    },
+    {
+     "linea": 1,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed thin bars at x~738,1097,1432,1787 of the strip missed; compas 1 covers printed 1 to 5 (printed positions)"
+    },
+    {
+     "linea": 1,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed thin bars at x~738,1097,1432,1787 of the strip missed; compas 1 covers printed 1 to 5 (printed positions)"
+    },
+    {
+     "linea": 1,
+     "compas": 5,
+     "error": "missed-bar",
+     "note": "printed thin bars at x~738,1097,1432,1787 of the strip missed; compas 1 covers printed 1 to 5 (printed positions)"
+    },
+    {
+     "linea": 2,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "thin printed bars at about x 557 and 862 of the page overlay missed; compas 1 covers printed 1 to 3"
+    },
+    {
+     "linea": 2,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "thin printed bars at about x 557 and 862 of the page overlay missed; compas 1 covers printed 1 to 3"
+    },
+    {
+     "linea": 2,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "thin printed bars at about x 557 and 862 of the page overlay missed; compas 1 covers printed 1 to 3"
+    },
+    {
+     "linea": 4,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "thin bar at x~890 of the strip missed; compas 1 covers printed 1 and 2"
+    },
+    {
+     "linea": 4,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "printed compas 2 (x 890 to 1432), wrong because of the missed bar at 890"
+    },
+    {
+     "linea": 4,
+     "compas": 3,
+     "error": "other",
+     "note": "printed compas 4 (starts x~1968) ends at the final double bar at the right end of the print; the segmenter cuts it at x~2430 (red dashed, cont_next) and the linea is short"
+    },
+    {
+     "linea": 5,
+     "compas": 1,
+     "error": "false-bar",
+     "note": "bar at x~258 of the strip, just before the clef; compas 1 holds only the clefs and key, followed by the repeat-start bar at x~395; printed compas 1 counted wrong (unsure)"
+    },
+    {
+     "linea": 5,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "thin printed bars at x~1543 and 2135 missed; compas 4 covers printed 3, 4 and 5"
+    },
+    {
+     "linea": 5,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed compas 4 (1543-2135)"
+    },
+    {
+     "linea": 5,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed compas 5 (2135-end)"
+    },
+    {
+     "linea": 6,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "thin bars at x~1822 and 2232 of the strip missed; compas 3 covers printed 3, 4 and 5"
+    },
+    {
+     "linea": 6,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed compas 4"
+    },
+    {
+     "linea": 6,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed compas 5"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 2,
+     "side": "left",
+     "found": "normal",
+     "printed": "repeat-start"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Very thin bar lines in this print are missed in lineas 1,2,4,5,6. Linea 4 right end: final double bar not found. Printed counts per linea: 6,4,4,4,5,5"
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no7",
+   "page": 24,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 7,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "linea 5 is labelled system-line instead of brace"
+  }
+ ]
+}

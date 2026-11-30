@@ -1,0 +1,310 @@
+{
+  "batch": "round-a-1/batch-04",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 10,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All bar lines right (bars 62-85, matches the printed bar numbers)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 2,
+          "error": "false-bar",
+          "note": "printed compás 2 (x 123-179 pt) cut at x 134: the up stem of the upper half-note chord lines up with the first stem of the lower beam group; seg compases 2+3 make one printed compás"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops after the clef (x 48.7), the 4-sharp armadura is outside"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "stops after the clef (x 47.2), the 4-sharp armadura is outside"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 2,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "ends at x 33.7, at the start of the 2-flat armadura"
+        }
+      ],
+      "notes": "L4 ends with two thick strokes of equal weight, taken as double (accepted). L5 upper pentagrama x1 recorded 550.4 though its lines run to ~558; the línea box reaches 559, so the línea is right."
+    },
+    {
+      "pdf_id": "schubert__swan_songs",
+      "page": 35,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano introduction only (no voice pentagrama on this page). Skewed scan, lines tilt; boxes still cover. L5 double bar then a courtesy armadura (naturals) outside any compás: right."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 31,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 50,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bar kinds checked zoomed: L2 end double, L3 repeat-start after the armadura, repeat-end before volta 2, double at the end, L6 repeat-end: all right. L4 compás 1 is the upbeat (anacrusis)."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas",
+      "page": 72,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 4,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L5 has voltas 1 and 2; the bar at x 432 has two repeat dots before thin+thick."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "ends after the clef (x 36.2); 3-flat armadura and 3/4 outside"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "ends after the clef (x 35.5); armadura outside"
+        },
+        {
+          "linea": 4,
+          "error": "missing",
+          "note": "zone x 10.4-19.4 holds only the brace; clef and armadura outside. The línea box also starts at the brace (x 10.4) instead of the system line (~16), still covers the lines"
+        }
+      ],
+      "notes": "Many clef changes inside compases (no false bars)."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke",
+      "page": 170,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bars 1-28 match the printed numbers; L2 repeat-both and L6 repeat-end right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies_ii",
+      "page": 96,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [
+        {
+          "linea": 4,
+          "error": "box-short",
+          "note": "box ends at x 595.5 but both pentagramas run on to x ~626 and end with a double bar line (the last notes of the bar are past 595)"
+        }
+      ],
+      "compases_total": 28,
+      "compases_wrong": [
+        {
+          "linea": 1,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed pos 1 (x 86-~201), inside seg compás 1; thin bar lines at ~201, ~286, ~365, ~449 pt all missed; seg compás 1 also starts at x 80, left of the system line at 86.5"
+        },
+        {
+          "linea": 1,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed pos 2, inside seg compás 1"
+        },
+        {
+          "linea": 1,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed pos 3, inside seg compás 1"
+        },
+        {
+          "linea": 1,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed pos 4, inside seg compás 1"
+        },
+        {
+          "linea": 1,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "printed pos 5 (to bar 536), inside seg compás 1"
+        },
+        {
+          "linea": 2,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed pos 1, inside seg compás 1; thin bars at ~227 and ~351 pt missed"
+        },
+        {
+          "linea": 2,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed pos 2, inside seg compás 1"
+        },
+        {
+          "linea": 2,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed pos 3 (to bar 462), inside seg compás 1"
+        },
+        {
+          "linea": 3,
+          "compas": 4,
+          "error": "open-end",
+          "note": "print has a thin bar line at the end (x ~624, through both staves); seg sets none + cont_next"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed pos 1 (84-~233): thin bar at ~233 missed; also flagged cont_prev though L3 ends with a bar"
+        },
+        {
+          "linea": 4,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed pos 2 (~233-361), inside seg compás 1"
+        },
+        {
+          "linea": 4,
+          "compas": 3,
+          "error": "open-end",
+          "note": "printed pos 4 (488-626, double bar at the end): seg compás 3 stops at 596 (box-short) with cont_next"
+        },
+        {
+          "linea": 5,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed pos 3 (281-~388), inside seg compás 4; thin bars at ~388 and ~529 missed"
+        },
+        {
+          "linea": 5,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "printed pos 4 (~388-~529), inside seg compás 4"
+        },
+        {
+          "linea": 5,
+          "compas": 6,
+          "error": "open-end",
+          "note": "printed pos 5 (~529-627): end bar line printed (x ~627) but seg has none + cont_next"
+        },
+        {
+          "linea": 6,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed pos 3 (290-~455), inside seg compás 3; thin bars at ~455 and ~553 missed"
+        },
+        {
+          "linea": 6,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed pos 4, inside seg compás 3"
+        },
+        {
+          "linea": 6,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "printed pos 5 (to 626), inside seg compás 3"
+        }
+      ],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 2,
+          "side": "left",
+          "found": "normal",
+          "printed": "repeat-start"
+        },
+        {
+          "linea": 6,
+          "compas": 1,
+          "side": "left",
+          "found": "none",
+          "printed": "start"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "ends at x 105.9, before the flat (109-113)"
+        }
+      ],
+      "notes": "Old engraving with very thin bar lines: most normal bar lines are missed. L5: seg compás 1 (x 84-117) holds only clef+armadura before the repeat-start (should not exist; marked cont_prev) - not a printed compás, so not counted. L6 compás 1 ends are right but it carries a false cont_prev (from the false open end of L5)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 24,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 7,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Modern engraving, one or two bars per línea (bars 50-56). Clef changes inside compases, no false bars."
+    }
+  ]
+}

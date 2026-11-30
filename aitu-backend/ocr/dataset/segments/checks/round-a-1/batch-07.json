@@ -1,0 +1,145 @@
+{
+  "batch": "round-a-1/batch-07",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 4,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Copyright / colophon page, text only. Segmenter status no-staff: right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 168,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [
+        {"linea": 3, "compas": 2, "error": "missed-bar", "note": "printed bar line at x~334 pt (drawn through the gap between the hands) missed; seg compas 2 (208-470) holds printed compases 2 and 3; this is printed compas 2 (208-334)"},
+        {"linea": 3, "compas": 2, "error": "missed-bar", "note": "printed compas 3 (334-470), merged into seg compas 2 by the same missed bar line at x~334"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone ends at 126 pt after the clef; the 5-flat armadura and the 4/8 time signature (to ~140 pt) are outside"},
+        {"linea": 2, "error": "short", "note": "zone ends at 59 pt after the clef; the 5-flat armadura is outside"},
+        {"linea": 3, "error": "short", "note": "zone ends at 61 pt after the clef; the 5-flat armadura is outside"},
+        {"linea": 4, "error": "short", "note": "clef and armadura inside, the 3/8 time signature (~89 pt) is outside (zone ends at 83 pt)"}
+      ],
+      "notes": "Reflets dans l'eau, first page. L3 ends with a double bar then a courtesy 3/8 (belongs to no compas, right). Double bars at 470 and 573 in L3 are right."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 129,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All bar lines right (5,6,5,4,5,4)."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes",
+      "page": 39,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3 compases per linea (measure numbers 15, 18, 21, 24, 27 agree)."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 104,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 63,
+      "compases_wrong": [
+        {"linea": 7, "compas": 10, "error": "other", "note": "extra compas: after the final repeat-end bar (x~580) the print has only a courtesy 5-flat armadura and the lines end with no bar; there is no printed compas there (next page starts the Trio at measure 1), but the segmenter made compas 10 (580-622) with cont_next. Counted like an extra linea: +1 to the total (62 printed compases + 1)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 53, 61, 69, 79, 88, 97, 106 agree with the compases found (8, 8, 10, 9, 9, 9, 9). L2 double bar with key change at 199 right; L7 repeat-end at 580 right."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 161,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [
+        {"linea": 5, "compas": 7, "error": "other", "note": "extra compas: after the last bar line (double, x~701) the print has only a courtesy 5-flat armadura, no printed compas (next page starts with the new key); segmenter made compas 7 (701-750) with cont_next. Counted like an extra linea: +1 to the total (31 printed compases + 1)"}
+      ],
+      "bar_kind_wrong": [
+        {"linea": 5, "compas": 6, "side": "right", "found": "normal", "printed": "double"}
+      ],
+      "context_wrong": [],
+      "notes": "L2 double bar with key change at 638 right."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 50,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 54,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone ends at 128 pt after the 2-flat armadura; the 3/4 time signature (~138 pt) is outside"},
+        {"linea": 3, "error": "short", "note": "zone ends at 135 pt after the 3-flat armadura; the 3/4 time signature is outside"}
+      ],
+      "notes": "Three waltzes (VII, VIII, IX) with pickups and repeats; all repeat-start / repeat-end bars right. L6 last bar (end of the 2nd ending, x~653) printed thin + medium-thick line: 'double' accepted, could be read as final (not sure, not counted)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 6,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "One compas per linea (measures 27-32), right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 6,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "One compas per linea (measures 33-38), right. Boxes of L2, L3, L4, L6 start at ~38 pt, about one staff space left of the system line (42.5 pt, into the brace); lines still fully covered, counted right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 44,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "short", "note": "zone ends at 45 pt after the clef; the 2/2 time signature is outside"}
+      ],
+      "notes": "Measure numbers 390, 394, 397, 401, 405, 409 agree. L1 double bar then courtesy 2/2 right."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "batch": "round-a-1/batch-02",
+  "checker": "haiku-5.5",
+  "pages": [
+    {
+      "pdf_id": "liszt__dances_for_piano_i",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 46,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Whole page and strips checked at page scale; all six lineas and 46 printed compases match. Not zoomed per strip."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 2,
+          "side": "right",
+          "found": "double",
+          "printed": "normal",
+          "note": "Plain bar line at about 224 pt; the wavy arpeggio sign at about 229 pt next to it is taken as the second line of a double. Position also about 3 pt off (uncertain)"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L4 double bar at 253.6 pt confirmed as double (zoomed). Uncertain about L5 bar position (see bar_kind_wrong)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 2,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (Werke fuer Klavier, Band 4). No pentagrama, no overlay; segmenter found no linea: right."
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 44,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All six lineas and 34 compases match; final bar at end of L6 found as final. Not zoomed per strip."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Seven lineas (joined by bars, not brace) and 43 compases match at page scale. Uncertain about the exact context zone at the start of L1 and L3 (small, low-resolution). Strips not zoomed individually."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 92,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Two pianos (I and II) each as a braced pair: six lineas, one per staff pair, correct. 24 compases match. Not zoomed per strip."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Five lineas and 18 compases match. Not zoomed per strip."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 341,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Five lineas and 17 compases match. Not zoomed per strip."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 239,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 6,
+          "error": "open-end",
+          "note": "Fragment after the double bar at about 482 pt (key-change staff) has no compas and the line ends with no bar line; uncertain whether it counts as a printed compas"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Double bar at the end of L2 zoomed: double, correct. Other five lineas and 31 printed compases match. Uncertain about the L2 fragment (counted in compases_total as the sixth compas of L2)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Five lineas and 17 compases match. End bar of L5 zoomed: two equal bars, kept as double (uncertain between double and final). Not zoomed per strip."
+    }
+  ]
+}

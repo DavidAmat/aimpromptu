@@ -1,0 +1,423 @@
+{
+  "batch": "round-b-1/batch-18",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 33,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "yellow zone x 28-48 holds only the clefs; the armadura of 4 flats is outside it (key found 0)"
+        }
+      ],
+      "notes": "Measure numbers 241/246/251/256/261/267 confirm 5+5+5+5+6+6 compases; all bar lines found."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 64,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 44,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Waltzes XI and XII with pickups. L2 repeat-both, L3 repeat-end, L6 repeat-start (thick-thin + dots after the armadura, compás 1 starts there, as accepted in round-a), L6 repeat-end: kinds right. L5 end bar (x 654) printed thin + medium-thick line, found double: accepted, could be read as final (not sure, not counted)."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "2 compases per línea (numbers 32/34/36/38/40), L5 3 with the final bar; all right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 19,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "II. Adagio sostenuto; L1 indented. Measure numbers 6/9/12/15 confirm 5+3+3+3+3. Time-signature changes inside L4/L5 are not context."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 155,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [
+        {
+          "linea": 1,
+          "error": "split",
+          "note": "S1: L1 starts mid-system at x 388 (after printed m3); its 'single' is the upper staff and its 'extra/third' is a piece of the lower staff (x 401-585); m1-m3 in no línea"
+        },
+        {
+          "linea": 2,
+          "error": "extra",
+          "note": "fragment of S1 lower staff (x 546-717) as its own línea"
+        },
+        {
+          "linea": 3,
+          "error": "split",
+          "note": "S2: upper staff from x 286, lower from x 232; the start of the system (x ~75-230) is not in it"
+        },
+        {
+          "linea": 4,
+          "error": "extra",
+          "note": "fragment of S2 lower staff (x 74-274) as a single-staff línea"
+        },
+        {
+          "linea": 5,
+          "error": "box-short",
+          "note": "S3: only x 310-588 of a system that runs x ~65-700"
+        },
+        {
+          "linea": 6,
+          "error": "box-short",
+          "note": "S4: lower pentagrama starts at x 116 (system line ~50) and its fitted lines drift above the printed lower staff at the right"
+        },
+        {
+          "linea": 0,
+          "error": "missed",
+          "note": "S5 (y ~700-800, 7 compases, starts with pp) not found at all"
+        },
+        {
+          "linea": 7,
+          "error": "split",
+          "note": "S6: 'extra' = piece of the upper staff (x 378-571), 'single' = piece of the lower staff (x 349-675); start of the system not in it"
+        },
+        {
+          "linea": 8,
+          "error": "extra",
+          "note": "fragment of S6 lower staff (x 168-353) as its own línea"
+        }
+      ],
+      "compases_total": 41,
+      "compases_wrong": [
+        {
+          "linea": 1,
+          "compas": 1,
+          "error": "missed-linea",
+          "note": "S1 printed m1: in no línea"
+        },
+        {
+          "linea": 1,
+          "compas": 2,
+          "error": "missed-linea",
+          "note": "S1 printed m2: in no línea"
+        },
+        {
+          "linea": 1,
+          "compas": 3,
+          "error": "missed-linea",
+          "note": "S1 printed m3: in no línea"
+        },
+        {
+          "linea": 1,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "S1 printed m4 (x ~387-463): L1 c1 starts at its left bar with kind none and misses the bar at x ~463"
+        },
+        {
+          "linea": 1,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "S1 printed m5 (x ~463-545): merged into L1 c1"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "S2 printed m1 (x ~75-205): L4 c1 (74-274, lower staff only) misses the bar at x ~205"
+        },
+        {
+          "linea": 4,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "S2 printed m2 (x ~205-273): merged into L4 c1"
+        },
+        {
+          "linea": 3,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "S2 printed m3 (x ~273-363): L3 c1 starts at 232 mid-m2 and misses the double bar at ~273 and the bar at ~363"
+        },
+        {
+          "linea": 3,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "S2 printed m4 (x ~363-449): merged into L3 c1"
+        },
+        {
+          "linea": 5,
+          "compas": 1,
+          "error": "missed-linea",
+          "note": "S3 printed m1 (x ~65-273): in no línea"
+        },
+        {
+          "linea": 5,
+          "compas": 2,
+          "error": "missed-linea",
+          "note": "S3 printed m2 (x ~65-273): in no línea"
+        },
+        {
+          "linea": 5,
+          "compas": 3,
+          "error": "other",
+          "note": "S3 printed m3 (x ~273-352): L5 c1 starts at 310 inside it (kind none)"
+        },
+        {
+          "linea": 5,
+          "compas": 6,
+          "error": "open-end",
+          "note": "S3 printed m6 (x ~518-625): L5 c4 ends at 588 with no bar line, false cont_next"
+        },
+        {
+          "linea": 5,
+          "compas": 7,
+          "error": "missed-linea",
+          "note": "S3 printed m7 (x ~625-700): in no línea"
+        },
+        {
+          "linea": 6,
+          "compas": 1,
+          "error": "open-end",
+          "note": "S4 m1: false cont_prev (from L5's false open end); lower staff not covered before x 116"
+        },
+        {
+          "linea": 6,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "S4 printed m3: L6 c3 (275-697) misses the bars at x ~358, 443, 525, 615"
+        },
+        {
+          "linea": 6,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "S4 printed m4: L6 c3 (275-697) misses the bars at x ~358, 443, 525, 615"
+        },
+        {
+          "linea": 6,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "S4 printed m5: L6 c3 (275-697) misses the bars at x ~358, 443, 525, 615"
+        },
+        {
+          "linea": 6,
+          "compas": 6,
+          "error": "missed-bar",
+          "note": "S4 printed m6: L6 c3 (275-697) misses the bars at x ~358, 443, 525, 615"
+        },
+        {
+          "linea": 6,
+          "compas": 7,
+          "error": "missed-bar",
+          "note": "S4 printed m7: L6 c3 (275-697) misses the bars at x ~358, 443, 525, 615"
+        },
+        {
+          "linea": 0,
+          "compas": 1,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m1"
+        },
+        {
+          "linea": 0,
+          "compas": 2,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m2"
+        },
+        {
+          "linea": 0,
+          "compas": 3,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m3"
+        },
+        {
+          "linea": 0,
+          "compas": 4,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m4"
+        },
+        {
+          "linea": 0,
+          "compas": 5,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m5"
+        },
+        {
+          "linea": 0,
+          "compas": 6,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m6"
+        },
+        {
+          "linea": 0,
+          "compas": 7,
+          "error": "missed-linea",
+          "note": "S5 (missed system) printed m7"
+        },
+        {
+          "linea": 8,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "S6 printed m1 (x ~45-180): L8 c1 168-353 starts inside it"
+        },
+        {
+          "linea": 8,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "S6 printed m2 (x ~180-275): L8 c1 misses the bar at ~275"
+        },
+        {
+          "linea": 8,
+          "compas": 3,
+          "error": "open-end",
+          "note": "S6 printed m3 (x ~275-378): L8 c1 ends at 353 with no bar; L7 starts at 349 with kind none"
+        },
+        {
+          "linea": 7,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "S6 printed m4: L7 c1 (349-675) misses the bars at x ~378, 470, 567"
+        },
+        {
+          "linea": 7,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "S6 printed m5: L7 c1 (349-675) misses the bars at x ~378, 470, 567"
+        },
+        {
+          "linea": 7,
+          "compas": 6,
+          "error": "missed-bar",
+          "note": "S6 printed m6: L7 c1 (349-675) misses the bars at x ~378, 470, 567"
+        }
+      ],
+      "bar_kind_wrong": [
+        {
+          "linea": 4,
+          "compas": 1,
+          "side": "right",
+          "found": "normal",
+          "printed": "double"
+        },
+        {
+          "linea": 7,
+          "compas": 1,
+          "side": "right",
+          "found": "normal",
+          "printed": "final"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        },
+        {
+          "linea": 2,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        },
+        {
+          "linea": 3,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        },
+        {
+          "linea": 5,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        },
+        {
+          "linea": 7,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        },
+        {
+          "linea": 8,
+          "error": "missing",
+          "note": "yellow zone placed mid-system over notes; no clefs/armadura there"
+        }
+      ],
+      "notes": "Strongly skewed / warped scan (staff lines slope a few staff spaces across the page). Printed: 6 systems of 7,7,7,7,7,6 compases (S1 y~55-185, S2 y~240-330, S3 y~385-480, S4 y~545-650, S5 y~700-800, S6 y~850-985). The segmenter found only fragments: L1+L2 = parts of S1, L3+L4 = parts of S2, L5 = part of S3, L6 = S4 (lower pentagrama only from x 116 and not followed at the right), S5 not found, L7+L8 = parts of S6. lineas_total = 6 printed + 3 extra fragment líneas (L2, L4, L8). A compás was counted right only when a segmenter compás has both printed bar lines as ends (checked on the strips): S1 m6-m7 (L1 c2,c3), S2 m5-m7 (L3 c2-c4), S3 m4-m5 (L5 c2,c3), S4 m2 (L6 c2) = 8 right; compás positions below are printed positions in the printed system when no segmenter compás matches."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 57,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 41,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Dense old engraving; every bar line checked on zoomed crops (L4, L6 short 3/4 compases, L7 bar lines next to chord stems): all printed and all found. Box starts over the brace (x 28-30) for L1/L5/L7: right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Solo part with Tutti/Solo cues; all bar lines found."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 59,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Old engraving, many short compases (13/10/10/8/6/6/6); every bar line position checked on 5x crops against the JSON: all match."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Page scan cut close to the left edge (system line at x 13-21, brace partly cut); boxes reach it. Orchestral cues (Tutti, Fl., Cl., Fag.) in L5."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4",
+      "page": 2,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Table of contents (Inhalt, Band III), no pentagrama; segmenter found none: right."
+    }
+  ]
+}

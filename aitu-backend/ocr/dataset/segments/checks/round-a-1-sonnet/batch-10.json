@@ -1,0 +1,134 @@
+{
+ "batch": "round-a-1/batch-10",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__nocturnes",
+   "page": 23,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L6 compas 3 is a stub with the new 3/4 time signature, open end with cont_next; counted right."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_21",
+   "page": 3,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+   "page": 25,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 10,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "beethoven__variations",
+   "page": 41,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 49,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L6 repeat-start after the first chord compas looks right; not zoomed with a crop."
+  },
+  {
+   "pdf_id": "liszt__early_and_late_works",
+   "page": 25,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 20,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "liszt__consolations_liebestraum",
+   "page": 40,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L4 is one long compas (cadenza) with a courtesy bass clef before the end bar; counted right."
+  },
+  {
+   "pdf_id": "schubert__sonatas",
+   "page": 123,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 25,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__sonatas",
+   "page": 159,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__sonatas",
+   "page": 218,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 3,
+     "side": "right",
+     "found": "final",
+     "printed": "repeat-end"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Last bar is a repeat dots plus thick bar (checked in a crop); the small ossia pentagrama below is joined to linea 5."
+  },
+  {
+   "pdf_id": "schubert__sonatas_ii",
+   "page": 45,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  }
+ ]
+}

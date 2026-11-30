@@ -1,0 +1,177 @@
+{
+  "batch": "round-a-1/batch-20",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "schubert__swan_songs",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 41,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 25,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 44,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 6,
+          "compas": 9,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end",
+          "note": "dots before thin+thick at the end of the page (x ~652)"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L2 repeat-both, L3/L4 repeat-end, L5 repeat-start after the context zone: all right. L1 and L5 first compás are pickups."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas",
+      "page": 37,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x 85.4 after the armadura; the C time signature (~x 92-100) is left out"
+        },
+        {
+          "linea": 4,
+          "error": "missing",
+          "note": "zone x 7.5-15.8 covers only the brace and system line; clef and armadura (to ~x 56) not in it"
+        }
+      ],
+      "notes": "L4 and L5 boxes start at the brace (x 7.5-7.9), ~6 pt left of the system line (x 14): longer, not short, so counted right."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises_posth",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 17,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with the printed measure numbers (265, 268, 270, 274, 279, 282). L1 lower pentagrama x ends at 544.1 while the lines go to the end bar (~552.9); the línea box covers it through the upper pentagrama."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 238,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas",
+      "page": 138,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [
+        {
+          "linea": 4,
+          "error": "box-short",
+          "note": "box x 47.1-598.3 but the printed lines run from the system line at x ~42.1 to x ~602.9 (past the courtesy armadura): ~1 staff space short at each end. Pentagramas and compases are right."
+        }
+      ],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts agree with the printed measure numbers (238, 242, 246, 250, 254). Double bars (L3 c4 right, L4 c1 right, L4 c4 right) right; courtesy 2/4 and armadura after them belong to no compás."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 292,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 37,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 and L6 boxes start at the brace (~5 pt left of the system line): longer, counted right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4",
+      "page": 218,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed bar line at x ~248.8 (crossed by a slur, thin) missed: printed compases 1 and 2 are merged in segmenter compás 1"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x ~248.8-400), merged into segmenter compás 1"
+        },
+        {
+          "linea": 3,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed bar line at x ~547.8 (crossed by a slur) missed: printed compases 3 and 4 are merged in segmenter compás 2"
+        },
+        {
+          "linea": 3,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 4 (x ~547.8-688), merged into segmenter compás 2"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 prints 4 compases, the segmenter gives 2. L2 ends with the 1st ending and repeat-end (right)."
+    }
+  ]
+}

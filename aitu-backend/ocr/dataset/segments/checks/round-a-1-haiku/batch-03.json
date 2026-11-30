@@ -1,0 +1,169 @@
+{
+  "batch": "round-a-1/batch-03",
+  "checker": "haiku-5.5",
+  "pages": [
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 95,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "yellow stops after the clef; the key signature (3 flats) and the 3/4 time signature lie outside it"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "yellow stops after the clef; the key signature (flats) and the C lie outside it"
+        }
+      ],
+      "notes": "Trio p.65, 5 systems, all found. Repeat-both at end of L1 compás 9, repeat-end at L3 compás 4, final at L3 end: kinds as printed. Not sure: none."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "5 systems of 3 compases each, all bar lines as printed."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 3,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Credits page (Editionsleitung, publisher line), no staff. Segmenter found no linea: right."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 85,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "6 systems, 21 printed compases, all bar lines as printed. Not sure: the right end of L3 (magenta 'double') looks like a double bar, not clearly thin-thick; the footnote text under L6 is not a system (correct)."
+    },
+    {
+      "pdf_id": "rachmaninoff__variation_theme_paganini",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [
+        {
+          "linea": 4,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed bar line at about the middle of L4 (before the 3-tuplet bass group, the thin full-height line) is missing; this segmenter compas holds two printed compases"
+        },
+        {
+          "linea": 4,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "the printed compas right of the missed bar (ends at the right line of L4) is wrong: same missed bar"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 has 4 printed compases, the segmenter has 3 (missed bar). Other lines right."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 65,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 38,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "6 systems (L1 to L6), 5+5+5+5+9+9 compases, all as printed. Final bar at L6 end."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 139,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "6 systems, 6+5+5+5+5+5 compases, all as printed. The small 'a)' music example under L6 is a footnote, not a system; not found: correct."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies_ii",
+      "page": 81,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "5 systems, 4 compases each, all as printed. Ossia pentagramas under L2 and L5 are attached (magenta)."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 379,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "two thin full-height vertical lines inside the 4th compas (about 1/3 and 2/3 of it, over the treble and bass staves) read as bar lines; not drawn, so the segment covers 3 printed compases"
+        },
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "second of the two lines (the one nearer the end of the compas)"
+        },
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "other",
+          "note": "third printed compas of the segment, same missed bars"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Not sure: the two thin lines in L2 compas 4 may be ties or stems, not bar lines. If they are not bar lines, L2 has 5 printed compases, all right, and compases_total is 26. L1, L3, L4 right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "7 systems found, all printed. L1 (10 compases) and L2 (14) and L3 (7) checked on the strips: bar lines as printed. Not sure: L4 to L7 are cadenza passages with open ends (red dashed lines); I did not verify their bar lines or the red short compases at L5 (around the 'sempre piu mosso' passage), so compases_total counts only the verified L1 to L3 (31) and those lines are not counted."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "batch": "round-b-1/batch-13",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__preludes",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Prelude 4; L1 c1 is the upbeat after the time signature; all bar lines found; final bar right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 7,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 lower pentagrama in treble clef (bass clef change before c3). L5 ends with a double bar and a courtesy key change after it; no compás made for the courtesy part (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 76,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed bar numbers 32/36/39/42/46 agree with the counts per línea."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 7,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Engraved edition, one measure per línea (bar numbers 20-25) except L6 (25, 26). Courtesy treble clefs before the last bar of L5 and L6 are inside the compás."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 37,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed bar numbers 362/366/372/378/384 agree with the counts per línea."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 114,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 44,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 3,
+          "compas": 8,
+          "side": "right",
+          "found": "repeat-both",
+          "printed": "repeat-end",
+          "note": "x=625: dots only on the left (end of the 1st ending); the dots after it in the lower pentagrama belong to the bass clef of c9"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "Two waltzes (XII, XIII). L2: repeat-start right after clef and armadura taken as the left bar of c1 (spec). Volta endings L3 c8/c9 and L6 c5/c6. L3 and L6 end bars are two lines of about equal weight: double is right. Footnote text at the bottom, no staff."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 66,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 c2 starts with a key change after the bar line (4 to 3 sharps); clef changes inside compases are not bars."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 235,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 45,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Page slightly rotated; boxes still cover the staff lines. L7: 1st ending ends with repeat-end (right), 2nd ending ends with a normal bar at the line end."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 360,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 and L2 are three-pentagrama systems (piano on three staves); the lowest is marked extra, all three in the box, bar lines cross all three. L3 has two bass-clef pentagramas (joined by system line)."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 24,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Two compases per línea in L1-L5; L6 ends with a final bar."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "batch": "round-a-1/batch-08",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "zone ends at x 70.1 pt, before the second flat (E-flat, about x 71-74) of both hands"
+        }
+      ],
+      "notes": "Measures 31-65 by the printed numbers. L3: repeat-both at 211.9 and the pickup compás 3 (rest) before a printed bar at 233.3 are right. L6: 1st ending ends with repeat-end, 2nd ending with final; both kinds right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 3,
+      "has_music": false,
+      "lineas_total": 1,
+      "lineas_wrong": [
+        {
+          "linea": 1,
+          "error": "extra",
+          "note": "text page (REMARQUE / NOTE / ADVERTENCIA): the lines of text taken as two pentagramas (joined_by gap, no-bar-lines)"
+        }
+      ],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "No pentagrama printed. The segmenter found one línea of text with one compás (cont_next); counted as one extra línea; no printed compases."
+    },
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Ballade Op. 38 first page, measures 1-36 (6 per línea), all bars and contexts right."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at x 48.0 pt, after the clefs but before the F-sharp of the armadura (about x 49-52)"
+        },
+        {
+          "linea": 4,
+          "error": "missing",
+          "note": "zone 34.8-38.7 pt holds only the brace/system line: clefs and the sharp (to about x 53) are left out"
+        }
+      ],
+      "notes": "Three compases per línea, all bar lines right (clef changes inside compases are not bars)."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed position 1 of 2: bar line at x ~308 pt missed (it runs from the 4th line of the upper pentagrama to the bottom line of the lower; its top is hidden by the bass clef change printed on it)"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed position 2 of 2 (x 308-556): same missed bar line at x ~308"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "long",
+          "note": "zone ends at x 52.0 pt and takes in the flat and natural accidentals of the first chord of the upper hand (x ~47-52); armadura ends at ~45"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at x 32.8 pt, before the second flat of both hands (to about x 42)"
+        }
+      ],
+      "notes": "Introduction (Fl./Clar./Fag. cues). L3: I am fairly sure the stroke at x ~308 is a bar line (ends exactly on the bottom staff line, no note head at either end, measures before/after balance); a stem is unlikely. L2 ends with a bar line after a bass-clef change (right)."
+    },
+    {
+      "pdf_id": "schubert__swan_songs",
+      "page": 38,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Die Stadt, piano only on this page (no voice pentagrama printed). L2 ends with a single bar after the fermata (right)."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 68,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measures 185-199 (3 per línea), all right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L6 compás 3 is a cadenza (lunga) with no bar line at the end of the línea: cont_next set, right on this page; the next línea (page 19) has no segment file, so its cont_prev could not be checked."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed position 3: bar line at x ~282 pt (after the Tutti descending eighths, before the grace-note sharps) missed; compás 3 spans 219.6-341.5"
+        },
+        {
+          "linea": 2,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed position 4 (x 282-341.5): same missed bar line"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "zone ends at x 90.8 pt and takes in the first notes of both hands (heads at ~84-88); clefs end at ~73"
+        }
+      ],
+      "notes": "L2 has 8 printed compases (segmenter 7)."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 34,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [
+        {
+          "linea": 6,
+          "error": "box-short",
+          "note": "pentagramas end at x 576.6 (the last bar line) but the five lines of both pentagramas go on, empty, to about x 585; unsure whether this overhang counts (no music in it)"
+        }
+      ],
+      "compases_total": 43,
+      "compases_wrong": [
+        {
+          "linea": 1,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed position 3: the double bar before the (6/4) time change at x ~275 pt missed; compás 3 spans 198.2-395.0"
+        },
+        {
+          "linea": 1,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed position 4 (x 275-395): same missed double bar"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at x 25.0 pt, before the flat of both hands (about x 26-29)"
+        },
+        {
+          "linea": 6,
+          "error": "long",
+          "note": "zone ends at x 38.5 pt and takes in the sharp and natural of the first lower-hand chord (x ~34-41)"
+        }
+      ],
+      "notes": "Scan cut at the left page edge: líneas start at x 8.3 with no system line (left bar kind none, right). L1 has 6 printed compases (segmenter 5). L7 compás 5 starts after a normal bar with a key change (right)."
+    }
+  ]
+}

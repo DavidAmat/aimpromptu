@@ -1,0 +1,118 @@
+{
+  "batch": "round-c-1/batch-16",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__sonatas", "page": 8, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 3, "error": "clef", "note": "lower clef null; a bass clef is printed"}
+      ],
+      "notes": "4 compases per línea, matches the printed numbers 95-111."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3", "page": 1, "has_music": true,
+      "lineas_total": 8, "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [
+        {"linea": 7, "compas": 1, "error": "missed-bar", "note": "printed bar line at x~160 pt (through the gap and the whole lower staff, joins a stem in the upper) is missed; segmenter compás 1 holds printed compases 1 and 2"},
+        {"linea": 7, "compas": 2, "error": "missed-bar", "note": "printed compás 2 (160-287 pt) is inside segmenter compás 1"}
+      ],
+      "bar_kind_wrong": [
+        {"linea": 1, "compas": 1, "side": "left", "found": "start", "printed": "none", "note": "indented first línea: brace only, no system line printed (zoomed)"}
+      ],
+      "context_wrong": [
+        {"linea": 7, "error": "clef", "note": "lower clef found alto; a bass clef is printed"}
+      ],
+      "notes": "L5 ends with no bar line and L6 starts with no system line in the print: cont_next/cont_prev and 'none' are right. L4 courtesy 2/4 after the last bar is in no compás (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__sonatas", "page": 39, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 22, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts match the printed numbers 352-369; L1 lower treble clef is printed (right)."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3", "page": 14, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 33, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 2, "compas": 7, "side": "right", "found": "repeat-start", "printed": "normal", "note": "one slightly heavy bar line, no dots, then a courtesy C"}
+      ],
+      "context_wrong": [
+        {"linea": 1, "error": "long", "note": "zone ends at 38.2 pt and takes in the quarter rests (~34 pt) of both hands; no time signature is printed but time_sig is true"},
+        {"linea": 5, "error": "clef", "note": "lower clef found treble; a bass clef is printed"}
+      ],
+      "notes": "Scan cut at the left: L1, L2, L3, L5 have no system line ('none' right); L4 and L6 show a thin system line next to the dark edge ('start' right)."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes", "page": 43, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 17, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "clef", "note": "upper clef null; a bass clef is printed"}
+      ],
+      "notes": "Counts match the printed numbers 75-87 and the end."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i", "page": 157, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 36, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 repeat-end and double, L3 repeat-start after the clefs (compás 1 starts there, right by the ruling), L6 repeat-end all checked zoomed."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8", "page": 9, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 25, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "long", "note": "zone ends at 110.6 pt and takes in the first notes and chords (C major, no armadura)"},
+        {"linea": 2, "error": "key", "note": "key -5; no armadura is printed (0)"},
+        {"linea": 2, "error": "clef", "note": "lower clef null; a bass clef is printed"},
+        {"linea": 5, "error": "clef", "note": "lower clef null; a bass clef is printed"}
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3", "page": 22, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 63, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 ends with no bar line before the cadenza (cont_next / L3 cont_prev right). Short compases in L3 end, L4 start and L7 checked zoomed: all printed bar lines."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32", "page": 375, "has_music": true,
+      "lineas_total": 9, "lineas_wrong": [],
+      "compases_total": 36, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone stops after the clef, before the 4 sharps"},
+        {"linea": 1, "error": "key", "note": "key 0; 4 sharps printed"},
+        {"linea": 2, "error": "short", "note": "zone stops after the clef, before the 4 sharps"},
+        {"linea": 2, "error": "key", "note": "key 0; 4 sharps printed"},
+        {"linea": 3, "error": "short", "note": "zone stops after the 2nd sharp; the last 2 sharps and the 3/4 are outside (time_sig false)"},
+        {"linea": 3, "error": "key", "note": "key 2; 4 sharps printed"}
+      ],
+      "notes": "Op. 109 variations, E major. Repeat/ending bars of L1-L2 right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii", "page": 203, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 29, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "clef", "note": "lower clef null; a bass clef is printed"},
+        {"linea": 7, "error": "clef", "note": "lower clef null; a bass clef is printed"}
+      ],
+      "notes": "L7 starts with a two-bar repeat sign with a printed bar line in its middle: 5 compases are right."
+    }
+  ]
+}

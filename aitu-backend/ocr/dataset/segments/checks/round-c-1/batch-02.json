@@ -1,0 +1,197 @@
+{
+  "batch": "round-c-1/batch-02",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "liszt__dances_for_piano_i",
+      "page": 33,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1-L2 are three-staff systems: a normal-size treble staff above the braced hands (outside the brace, joined by the system line), marked extra other-instrument; L3-L5 have two staves. All bar lines, clef changes before bar lines and line ends right."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Clean. Final bar (thin + thick) at the end of L5 right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 14,
+      "has_music": true,
+      "lineas_total": 10,
+      "lineas_wrong": [],
+      "compases_total": 77,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 7,
+          "compas": 4,
+          "side": "right",
+          "found": "repeat-end",
+          "printed": "repeat-both"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key -3 found, 4 flats printed (F minor, Menuetto of Op. 2 No. 1); faint flats"
+        },
+        {
+          "linea": 2,
+          "error": "key",
+          "note": "key -3 found, 4 flats printed (F minor, Menuetto of Op. 2 No. 1); faint flats"
+        },
+        {
+          "linea": 3,
+          "error": "key",
+          "note": "key -3 found, 4 flats printed (F minor, Menuetto of Op. 2 No. 1); faint flats"
+        },
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key -3 found, 4 flats printed (F minor, Menuetto of Op. 2 No. 1); faint flats"
+        },
+        {
+          "linea": 5,
+          "error": "key",
+          "note": "key -3 found, 4 flats printed (F minor, Menuetto of Op. 2 No. 1); faint flats"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null, bass clef printed"
+        },
+        {
+          "linea": 10,
+          "error": "clef",
+          "note": "lower clef null, bass clef printed"
+        }
+      ],
+      "notes": "Measure counts match. L5 ends with a repeat-end then a courtesy key change (no compás for it: right). L6 (Trio) compás 1 starts at the repeat-start after clefs/key/time (right by ruling). L7 bar at x=325.9 is :||: (dots both sides, two thick strokes), checked on a zoomed crop."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 is a cadenza line with no printed bar at its end (checked zoomed): cont_next on L1 c1 and cont_prev on L2 c1, right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 109,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 49,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key 0 found, 3 flats printed (C minor), faint"
+        },
+        {
+          "linea": 2,
+          "error": "key",
+          "note": "key 0 found, 3 flats printed (C minor), faint"
+        },
+        {
+          "linea": 9,
+          "error": "short",
+          "note": "zone ends at x=58.4, cutting through the last flat (A-flat, ends near x=62) in both staves"
+        }
+      ],
+      "notes": "All bar lines right; L8 compás 3 (short bar of one whole note) right."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke",
+      "page": 106,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Volta 1 spans L4 c3 and L5 c1; the printed bar at the end of L4 exists (checked zoomed). L5 c1 ends with repeat-end where the volta-2 bracket begins: right."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 66,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 59,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "lower clef null, bass clef printed"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null, bass clef printed"
+        }
+      ],
+      "notes": "Printed measure numbers (1, 12, 24, 37, 49, next page 60) match the counts 11/12/13/12/11. Title page header not taken as a línea."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 169,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers (45, 55, 63, 71, 79) match the counts."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii",
+      "page": 60,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers (54, 59, 64, 69, 74, 78) match the counts. L6 ends with a double bar then a courtesy key change (no extra compás): right. L4/L5 boxes start a few points left of the system line over the brace (allowed)."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 275,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "No key signature (key 0 right). Glissando in L5 c3: the long chord stem is not taken as a bar line."
+    }
+  ]
+}

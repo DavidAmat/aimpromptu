@@ -1,0 +1,154 @@
+{
+  "batch": "round-a-1/batch-07",
+  "checker": "haiku-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 4,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Copyright and credits page, text only, no pentagrama. Segmenter found 0 lineas: right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 168,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "yellow ends before the key signature and the 4/8 time signature (right of the clef, at the start of the line)"
+        }
+      ],
+      "notes": "Bars at 309/448 (L1), 212/335/458 (L2), 209/470 (L3, double at 470 and end bar 573 as double/final, not zoomed to decide), 219/339/464 (L4) match the print. L4 zone zoomed: yellow covers clef, key and time sig."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 129,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Compases per line 5,6,5,4,5,4 = 29 printed, all matched. All bars normal."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes",
+      "page": 39,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3 compases per line, all matched."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 104,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 63,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts 8,8,10,9,9,9,10 = 63 all matched. Double at L2 bar 2/3 (magenta) matches. L7 repeat-end at the 9/10 bar matches, last compas open to the next page (cont_next)."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 161,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts 6,6,7,6,7 = 32 all matched. Double at L2 bar 5/6 matches; L5 end bar (double before the final key change) not zoomed."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 50,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 54,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "yellow stops before the 3/4 time signature (checked zoomed)"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "yellow stops before the 3/4 time signature (seen on the whole page, not zoomed)"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "yellow stops before the 3/4 time signature (seen on the whole page, not zoomed)"
+        }
+      ],
+      "notes": "9 compases per line, 54 all matched. Repeat-start/repeat-end kinds match the print on all lines (checked on the JSON names). L2 zone zoomed: key signature in the yellow, no time signature printed there."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 21,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 6,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "No interior bar line printed on this page: one compas per line, all right. Zones hold the clef and key signature."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 6,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "No interior bar line printed: one compas per line, all right. L3 has joined_by 'system-line' (not a brace) and is drawn with the system line at the left; the pair L3/L4 looks like two separate systems in print, not checked further."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 44,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "yellow ends before the 2/2 time signature in both staves (checked zoomed)"
+        }
+      ],
+      "notes": "Counts 4,3,4,4,4,4 = 23 all matched. Final double bar of L1 matches (magenta)."
+    }
+  ]
+}

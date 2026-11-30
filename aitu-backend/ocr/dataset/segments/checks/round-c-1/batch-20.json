@@ -1,0 +1,112 @@
+{
+  "batch": "round-c-1/batch-20",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "schubert__swan_songs", "page": 27, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 30, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Peters scan, 6 x 5 compases, all bar lines found; key -3 right."
+    },
+    {
+      "pdf_id": "schubert__sonatas", "page": 49, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 56, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 3, "error": "clef", "note": "lower clef null; a bass clef is printed (a treble clef change follows inside compas 1)"}
+      ],
+      "notes": "Counts agree with the printed bar numbers (102, 112, 121, 130, 139, 149). L1 and L3 double bars right; the courtesy armadura after the L3 double bar is in no compas (right). Key changes 4 -> 0 -> 4 read right."
+    },
+    {
+      "pdf_id": "schubert__swan_songs", "page": 42, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 30, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Der Doppelganger, piano part only; courtesy clefs before the end bar lines stay inside the last compas (right)."
+    },
+    {
+      "pdf_id": "schubert__sonatas", "page": 81, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 26, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "key", "note": "key -5 found; 3 flats printed (then 6/8). The zone itself is right."}
+      ],
+      "notes": "Counts agree with the printed bar numbers (pickup, 4, 9, 13, 17, 21)."
+    },
+    {
+      "pdf_id": "debussy__full_works", "page": 109, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [
+        {"linea": 6, "compas": 3, "error": "other", "note": "extra compas: only the courtesy armadura (5 flats) after the last bar line at x 572.9; given cont_next falsely"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "clef", "note": "lower clef null; bass clef printed"},
+        {"linea": 3, "error": "clef", "note": "lower clef null; bass clef printed"},
+        {"linea": 6, "error": "clef", "note": "lower clef null; bass clef printed"}
+      ],
+      "notes": "Pour les tierces, 2 compases per linea, 12 printed + 1 extra. The L4 bar at 316.3 (before the naturals) and the L6 bar at 572.9 are single (zoomed). The false cont_next of L6 c3 may also give a false cont_prev on the next page."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises", "page": 132, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 17, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "clef", "note": "lower clef null; bass printed"},
+        {"linea": 2, "error": "clef", "note": "lower clef null; bass printed"},
+        {"linea": 3, "error": "clef", "note": "lower clef null; bass printed"},
+        {"linea": 4, "error": "clef", "note": "lower clef null; bass printed"},
+        {"linea": 5, "error": "clef", "note": "both clefs null; treble and bass printed"},
+        {"linea": 6, "error": "clef", "note": "lower clef null; bass printed"}
+      ],
+      "notes": "Counts agree with the printed bar numbers (100, 103, 106, 109, 111, 114). L1 double bar (two thin lines, zoomed) right; the key change after it (naturals + 6 flats) is in no compas (right). Keys 4 and -6 right."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano", "page": 88, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 51,
+      "compases_wrong": [
+        {"linea": 2, "compas": 1, "error": "false-bar", "note": "the bracketed arpeggio sign of both hands at the start of bar 18 is taken for two bar lines (x 107.1 and 115.4): segmenter c1 (8 pt wide) and c2 cut the first printed compas (line start to 199.5)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 has no printed system line; with the false bars the part 60.7-107.1 belongs to no compas. Repeat-end (L2, L6) and repeat-start (L4 at 496.0) right. L3 starts dance IX with a one-beat pickup (counted as a compas). Bracketed arpeggios elsewhere (L1 c1/c6, L2 c5/c6) were not taken for bars."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2", "page": 41, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 34, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Counts agree with the printed bar numbers (305, 310, 317, 325, 330, 334). Solo piano reduction, two staves only."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas", "page": 145, "has_music": true,
+      "lineas_total": 1, "lineas_wrong": [],
+      "compases_total": 2, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone ends at 184.5 after the 2nd flat; 4 flats printed (ends near 196)"},
+        {"linea": 1, "error": "key", "note": "key -2 found; 4 flats printed"}
+      ],
+      "notes": "Commentary text page with one inline one-staff music example (bass clef, 4 flats, one bar line at 254.9, open at both ends, no system line). Counted as a music page with one single linea. c1 none->normal and c2 normal->none are at the printed ends; c2 has cont_next although the fragment continues nowhere (no next linea): counted right, but this is a judgement call."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4", "page": 202, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [
+        {"linea": 4, "compas": 3, "error": "missed-bar", "note": "printed position 3 (273.9-372): thin bar line at x ~372 missed (runs from the top of the upper staff to the bottom of the lower one, broken under the pp)"},
+        {"linea": 4, "compas": 3, "error": "missed-bar", "note": "printed position 4 (372-479): bar lines at ~372 and ~479 missed"},
+        {"linea": 4, "compas": 3, "error": "missed-bar", "note": "printed position 5 (479-581.6): thin bar line at x ~479 missed"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 segmenter c3 (273.9-581.6, 308 pt) holds 3 printed compases; L4 has 6 printed compases. L1 starts with a repeat-start after clef and key (compas 1 from it, right) and a pickup; L3 repeat-end at 655.7 right, c6 after it holds an eighth rest and a clef change (a real compas)."
+    }
+  ]
+}

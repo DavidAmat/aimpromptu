@@ -1,0 +1,183 @@
+{
+ "batch": "round-a-1/batch-08",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__mazurkas",
+   "page": 21,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 36,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L3 repeat-both between compases 2 and 3 and L6 repeat-end/final read right."
+  },
+  {
+   "pdf_id": "liszt__rhapsodies",
+   "page": 3,
+   "has_music": false,
+   "lineas_total": 1,
+   "lineas_wrong": [
+    {
+     "linea": 1,
+     "error": "extra",
+     "note": "a linea found on a page of printed text (REMARQUE note, three columns); no pentagrama printed"
+    }
+   ],
+   "compases_total": 0,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "No-staff page: the segmenter found one false linea (with one false compas) over the text lines."
+  },
+  {
+   "pdf_id": "chopin__archive__ballades",
+   "page": 21,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 36,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__piano_concerto_1",
+   "page": 20,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 18,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "yellow zone is a thin strip at the left edge; it does not cover the clefs and the sharp (they are printed after it)"
+    }
+   ],
+   "notes": "Bar lines checked on a crop of the PDF for L1 and L4; clef changes inside compases are not bar lines."
+  },
+  {
+   "pdf_id": "chopin__archive__chopin_op2_variations",
+   "page": 3,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed bar line crossing both staves at about x=308 pt (after the 8-semiquaver run, before 'f energico'); the segmenter has one compas for the line; printed compas 1"
+    },
+    {
+     "linea": 3,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "printed compas 2 (right of that bar line, up to the end of the line); counted in the segmenter compas 1"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Confirmed on a PDF crop. Other lines checked on crops, no missed bars."
+  },
+  {
+   "pdf_id": "schubert__swan_songs",
+   "page": 38,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 18,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schubert__impromptus_moments_musicals",
+   "page": 68,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Bar lines drawn at ends of regular 3-compas lines; no false or missed bar seen."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no8",
+   "page": 18,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L6 ends with no bar line (open end, dashed red); not checked against cont_next in the JSON. L4 and L5 have a treble clef in the lower staff (right in print)."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no8",
+   "page": 20,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 39,
+   "compases_wrong": [
+    {
+     "linea": 2,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed bar line crossing both staves at about x=283 pt (before the sharps, after the 8-note run); the segmenter compas 3 (219.6-341.5 pt) holds two printed compases; printed compas 3"
+    },
+    {
+     "linea": 2,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed compas 4 (right of that bar line); counted in the segmenter compas 3"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 4,
+     "error": "long",
+     "note": "yellow zone reaches x~350 in the strip and takes in the first note (E eighth) after the clef"
+    }
+   ],
+   "notes": "Confirmed missed bar on a PDF crop."
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no3",
+   "page": 34,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 43,
+   "compases_wrong": [
+    {
+     "linea": 1,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed bar line at about x=190+ (left of the 6/4 time signature, crossing both staves); the segmenter compas 3 covers two printed compases; printed compas 3"
+    },
+    {
+     "linea": 1,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed compas 4 (from the 6/4 bar line to the bar before the 'p'); counted in the segmenter compas 3"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Confirmed on a PDF crop. L4 and L6 have a short empty stub of staff after the last bar line; not counted as a compas. The L1 time signature (6/4) is after the missed bar, not in the context zone."
+  }
+ ]
+}

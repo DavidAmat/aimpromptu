@@ -1,0 +1,104 @@
+{
+  "batch": "round-a-1/batch-12",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__polonaises_posth", "page": 4, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 22, "compases_wrong": [],
+      "bar_kind_wrong": [{"linea": 3, "compas": 4, "side": "right", "found": "final", "printed": "repeat-end"}],
+      "context_wrong": [],
+      "notes": "Title page of the piece, first system indented. L4 repeat-start right after the context zone taken as the left bar of compás 1 (right). L3 ends with a repeat-end (dots left of thin+thick) marked (Fine)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7", "page": 11, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Clean engraving, mm. 149-164; all bars right."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas", "page": 73, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [
+        {"linea": 2, "compas": 4, "error": "open-end", "note": "a thin normal bar line is printed at the right end of L2 (x~553, through both staves); segmenter has kind none + cont_next (m. 33 ends here, L3 starts at m. 34)"},
+        {"linea": 3, "compas": 1, "error": "open-end", "note": "false cont_prev: m. 34 starts fresh, the previous línea ends with a printed bar line"}
+      ],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L2 c3 right double bar + key change found right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies", "page": 6, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [
+        {"linea": 4, "compas": 2, "error": "missed-bar", "note": "printed bar line at x~443 pt (after the treble clef change in the RH, before '(cresc.)') not found; segmenter compás 2 covers printed compases 2 and 3"},
+        {"linea": 4, "compas": 3, "error": "missed-bar", "note": "printed position 3 (x~443 to 607), no segmenter compás of its own (same missed bar line)"}
+      ],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Recitativo líneas L1 and L3 have long unmetred last compases (whole rests in the RH); bars right. L3 ends with a thin double bar, found double."
+    },
+    {
+      "pdf_id": "chopin__archive__ballades", "page": 39, "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [
+        {"linea": 6, "error": "box-short", "note": "box x1=552.7 but the staff lines and a faint printed bar line go to x~561 (about 1.8 staff spaces more)"}
+      ],
+      "compases_total": 19,
+      "compases_wrong": [
+        {"linea": 2, "compas": 3, "error": "open-end", "note": "faint broken bar line printed at the right end of L2 (x~560, both staves); segmenter has none + cont_next (m. 205 ends, L3 starts at m. 206)"},
+        {"linea": 3, "compas": 1, "error": "open-end", "note": "false cont_prev caused by the L2 end"},
+        {"linea": 6, "compas": 4, "error": "open-end", "note": "right end at 552.7 with none + cont_next; printed faint bar line at x~561 (more than half a staff space away)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 4, "error": "short", "note": "stops after the third flat; the fourth flat (Db) of the armadura is outside the yellow zone"}
+      ],
+      "notes": "Worn print: the bar lines at the right end of the líneas are thin and broken, which is why two ends were read as open."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1", "page": 46, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 21, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "context zone is ~4 pt wide (35.3 to 39.0): holds neither the clefs nor the 4-sharp armadura"},
+        {"linea": 4, "error": "short", "note": "holds only the clefs; the 4-sharp armadura is outside"}
+      ],
+      "notes": "Small page (383x500 pt). L6 double bar + key change to 5 flats found right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32", "page": 315, "has_music": true,
+      "lineas_total": 9, "lineas_wrong": [],
+      "compases_total": 43, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Dense page, 9 líneas; short compases in L5-L6 all found; mid-compás clef changes not taken as bars."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3", "page": 27, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Scan cropped at the left edge (L1 starts at x=0, the system lines are mostly not visible, start kind none); 3/2 and 4/4 time changes inside the líneas, bars right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3", "page": 33, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [
+        {"linea": 1, "compas": 6, "error": "open-end", "note": "a bar line is printed at the right end of L1 (x~586, through both staves and the gap); segmenter has none + cont_next"},
+        {"linea": 2, "compas": 1, "error": "open-end", "note": "false cont_prev caused by the L1 end"}
+      ],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L6: after the last printed bar line (x~563) the staff lines go on ~19 pt with no music and no bar; the segmenter adds an empty compás 7 (563-582) with cont_next. All 6 printed compases are right, so it is not counted, but the cont_next will wrongly join the next page's first compás."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii", "page": 68, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 17, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "C major, no armadura or time signature: context zone = clefs only (right). Courtesy clefs before the end bars not taken as bars."
+    }
+  ]
+}

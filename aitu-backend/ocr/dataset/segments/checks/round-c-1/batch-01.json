@@ -1,0 +1,215 @@
+{
+  "batch": "round-c-1/batch-01",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 54,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right. Final bar of L9 found as final."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 39,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right; L4 double bar before Tutti right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 58,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends after the first of 3 sharps; the other 2 sharps and the C time signature are outside"
+        },
+        {
+          "linea": 3,
+          "error": "key",
+          "note": "key -1 found, 3 sharps printed (A major); time_sig false though C printed"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends after the first of 3 sharps"
+        },
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key -1 found, 3 sharps printed"
+        }
+      ],
+      "notes": "Compases and bars right (L3 starts with an upbeat compás, L2 ends with final). Only the armadura of the new piece (No. 43) is misread."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 14,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null, bass clef printed"
+        }
+      ],
+      "notes": "L3 and L6 end bars are two thin lines (double), right. L1 upbeat compás right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 70,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [
+        {
+          "linea": 5,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 2 of L5: thin bar line at x~247 pt (between the two 4-eighth groups, through both staves and the gap) missed"
+        },
+        {
+          "linea": 5,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed position 3 of L5 (second half of segmenter compás 2), same missed bar at x~247 pt"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1: a third staff (m.d./m.s.) printed only over compás 4, found as extra ossia: accepted. L2: three staves (treble, treble, bass), bass staff marked extra third: accepted. L5 printed has 6 compases, segmenter 5."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 64,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 34,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        },
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "upper clef null, bass printed"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        }
+      ],
+      "notes": "Two-piano score: each braced pair its own línea, right. Mid-line double bar + 2/4 in L5/L6 right."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 127,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone stops after the clefs, before the 2 flats"
+        },
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key 0 found, 2 flats printed"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone stops after the clefs, before the 2 flats"
+        },
+        {
+          "linea": 2,
+          "error": "key",
+          "note": "key 0 found, 2 flats printed"
+        }
+      ],
+      "notes": "3 compases per línea, matches the printed bar numbers 33..48."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key 0 found, 1 flat printed in both hands (zone itself holds it)"
+        }
+      ],
+      "notes": "Cut scan, no system lines: start kind none, right."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 313,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        }
+      ],
+      "notes": "L2 repeat-end before 2a volta right; L5 recitative ends with no bar line before the courtesy key change (cont_next/cont_prev right). L5 box right end ~1 staff space past the end of the staff lines (overshoot, not short)."
+    }
+  ]
+}

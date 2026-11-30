@@ -1,0 +1,461 @@
+{
+  "batch": "round-b-1/batch-08",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right. L3 ends with repeat-end (found), L4 starts with a repeat-start right after the clefs (left bar of compás 1, as the spec says)."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 19,
+      "lineas_wrong": [
+        {
+          "linea": 9,
+          "error": "split",
+          "note": "incipit 5 (Lento con duolo, left column y~360-430): its upper pentagrama is L9 (single, no bar lines) and its lower pentagrama is L11 (single, box y 413-424 misplaced: it holds lines 3-5 of the bass staff and the space under it, from x 137). One printed system found as two líneas; counted once (L11 is the other half, not added to the total)."
+        }
+      ],
+      "compases_total": 56,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "incipit 1: faint broken (dashed-looking) bar line at x~258.5 pt through both staves missed; printed compás 2 (206-258.5) wrong"
+        },
+        {
+          "linea": 2,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 3 (258.5 to the open end at 329) wrong for the same missed bar (the open end itself with cont_next is right: no bar line at the end)"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev: incipit 2 starts afresh (clefs, key, 2/4); it follows L2 (incipit 1, open end) only in reading order of a thematic index"
+        },
+        {
+          "linea": 9,
+          "compas": 1,
+          "error": "missed-linea",
+          "note": "incipit 5 printed compás 1 (to the bar at ~163 pt): línea split, no bar lines found"
+        },
+        {
+          "linea": 9,
+          "compas": 2,
+          "error": "missed-linea",
+          "note": "incipit 5 printed compás 2 (163-272 pt), bar lines at 163 and 272 missed"
+        },
+        {
+          "linea": 9,
+          "compas": 3,
+          "error": "missed-linea",
+          "note": "incipit 5 printed compás 3 (272 pt to the open end)"
+        },
+        {
+          "linea": 10,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev: incipit 10 (Preludio) starts afresh; cont_prev comes from L9 (incipit 5) in reading order"
+        },
+        {
+          "linea": 12,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev: incipit 11 starts afresh; follows L11 (cont_next) in reading order"
+        },
+        {
+          "linea": 13,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev: incipit 16 starts afresh; follows L12 (incipit 11, open end) in reading order (other column)"
+        },
+        {
+          "linea": 16,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev: incipit 13 starts afresh; follows L15 (incipit 17, open end) in reading order (other column)"
+        }
+      ],
+      "bar_kind_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "side": "left",
+          "found": "normal",
+          "printed": "start"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "side": "left",
+          "found": "normal",
+          "printed": "start"
+        },
+        {
+          "linea": 12,
+          "compas": 1,
+          "side": "left",
+          "found": "normal",
+          "printed": "start"
+        },
+        {
+          "linea": 18,
+          "compas": 1,
+          "side": "left",
+          "found": "normal",
+          "printed": "start"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "incipit 1: zone holds only the clefs; the 3-sharp armadura and the C are outside (ends 128.4 pt)"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "incipit 2: the 2/4 after the armadura is outside"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "incipit 7: the 2/4 is outside"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "incipit 3: the C is outside"
+        },
+        {
+          "linea": 7,
+          "error": "short",
+          "note": "incipit 9: the C (and the edge of the last flat) is outside"
+        },
+        {
+          "linea": 8,
+          "error": "short",
+          "note": "incipit 4: the C is outside"
+        },
+        {
+          "linea": 10,
+          "error": "short",
+          "note": "incipit 10: the 2/4 is outside"
+        },
+        {
+          "linea": 12,
+          "error": "short",
+          "note": "incipit 11: the C is outside"
+        },
+        {
+          "linea": 13,
+          "error": "short",
+          "note": "incipit 16: the 2/4 is outside"
+        },
+        {
+          "linea": 16,
+          "error": "short",
+          "note": "incipit 13: the 2/4 is outside"
+        },
+        {
+          "linea": 17,
+          "error": "short",
+          "note": "incipit 18: the 2/4 is outside"
+        },
+        {
+          "linea": 18,
+          "error": "short",
+          "note": "incipit 14: stops inside the 4-flat armadura (ends 134 pt); the last flats and the C are outside"
+        }
+      ],
+      "notes": "Thematic index (Table thématique): 19 incipits in two columns, each a braced system. The segmenter orders the líneas by y across both columns, so cont_next/cont_prev chain different incipits: every incipit that ends open (1, 4, 5, 11, 17, 15) is right with cont_next, but the next línea in that order gets a false cont_prev (5 compases counted wrong for it; the orchestrator may discount them as an index-page artefact). Context of the split L9/L11 not judged. Bar kinds: the system line at the start of L3, L4, L12, L18 found as normal."
+    },
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 32,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 54,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 41,
+      "compases_wrong": [
+        {
+          "linea": 5,
+          "compas": 8,
+          "error": "other",
+          "note": "extra compás: after the final bar (thin+thick, x~467) the print holds only the courtesy 3-flat armadura and 3/4 of Var. XXIX, and the lines end with no bar line; the segmenter made compás 8 (467-491) with a false normal right bar. Counted +1 to the total (40 printed + 1)"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "Var. XXIX: ends at 114.5 pt after the first flat; the 2nd and 3rd flats and the 3/4 are outside"
+        }
+      ],
+      "notes": "L3 repeat-both and L5 repeat-end / final found right. L6 starts with no cont_prev (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 57,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Text page (Chopin Complete Works list); no-staff, right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right (Solo/Tutti labels, clef changes inside compases are no bars)."
+    },
+    {
+      "pdf_id": "schumman__piano_works_2",
+      "page": 1,
+      "has_music": false,
+      "lineas_total": 9,
+      "lineas_wrong": [
+        {
+          "linea": 1,
+          "error": "extra",
+          "note": "title page engraving: hatched band of the frame taken as two pentagramas"
+        },
+        {
+          "linea": 2,
+          "error": "extra",
+          "note": "ornament + title lettering taken as a single pentagrama with an extra third"
+        },
+        {
+          "linea": 3,
+          "error": "extra",
+          "note": "hatching by the left cherub"
+        },
+        {
+          "linea": 4,
+          "error": "extra",
+          "note": "hatching of the left border"
+        },
+        {
+          "linea": 5,
+          "error": "extra",
+          "note": "hatching by the right statue"
+        },
+        {
+          "linea": 6,
+          "error": "extra",
+          "note": "lower frame ornament taken as ossia + single + third"
+        },
+        {
+          "linea": 7,
+          "error": "extra",
+          "note": "hatching of the lower left pedestal"
+        },
+        {
+          "linea": 8,
+          "error": "extra",
+          "note": "hatching of the lower frame (ossia + single)"
+        },
+        {
+          "linea": 9,
+          "error": "extra",
+          "note": "hatching of the lower frame, overlaps L8"
+        }
+      ],
+      "compases_total": 9,
+      "compases_wrong": [
+        {
+          "linea": 1,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 2,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 5,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 6,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 7,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 8,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        },
+        {
+          "linea": 9,
+          "compas": 1,
+          "error": "other",
+          "note": "extra compás of a false línea (no printed compás); +1 to the total"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (Rob. Schumann's Werke, engraved frame), no pentagrama. The segmenter found 9 líneas with 1 compás each in the hatched engraving. Compases counted by the 'extra compás' ruling (9 total, 9 wrong); round-a-1 counted a similar text page with compases_total 0, so the orchestrator may prefer 0/0 here."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 117,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right. L2 double bar before the key change found as double."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 19,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (Piano Compositions, Beethoven, Vol. II); no-staff, right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 384,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [
+        {
+          "linea": 1,
+          "error": "wrong-role",
+          "note": "upper pentagrama (mano derecha, normal size) marked extra ossia and found only from 39 to 237 pt (the lines run to 480); lower marked single. Scan with slightly bent lines"
+        }
+      ],
+      "compases_total": 34,
+      "compases_wrong": [
+        {
+          "linea": 1,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "bar line at x~276 pt through both staves missed (only one compás 43-480); printed compás 1 (43-276) wrong"
+        },
+        {
+          "linea": 1,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (276-480) wrong for the same missed bar"
+        },
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "other",
+          "note": "extra compás: after the double bar (440) only the key change (naturals + 4 flats) and the lines end with no bar line; segmenter made compás 4 (440-481, cont_next). +1 to the total (33 printed + 1)"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev that follows from the extra L2 compás 4 (L2 ends with a printed double bar)"
+        },
+        {
+          "linea": 9,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "thin bar line at x~179 pt through both staves (under 'dimin.', crossing the ties) missed; printed compás 128-179 wrong"
+        },
+        {
+          "linea": 9,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 179-226 wrong for the same missed bar"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone ends at 57.3 pt after the clefs; the 4-sharp armadura is outside"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "new key: zone ends at 62.6 pt after the first flat; the other 3 flats (to ~72 pt) are outside"
+        },
+        {
+          "linea": 7,
+          "error": "short",
+          "note": "ends at 67.9 pt; the last flat (to ~74 pt) is outside"
+        },
+        {
+          "linea": 9,
+          "error": "short",
+          "note": "ends at 71.9 pt, in the middle of the last upper flat (69-74 pt). Borderline"
+        }
+      ],
+      "notes": "Augener scan, slightly bent lines. L2 double bar found right."
+    }
+  ]
+}

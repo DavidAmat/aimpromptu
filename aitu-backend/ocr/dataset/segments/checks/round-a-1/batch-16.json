@@ -1,0 +1,235 @@
+{
+  "batch": "round-a-1/batch-16",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__sonatas",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x=102.8, before the cut-time sign (x about 108-117) of both hands"
+        }
+      ],
+      "notes": "Clean print; all 20 bar lines found."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone ends at x=33.3 right after the clefs; the armadura (3 sharps, x about 36-55) is outside"
+        }
+      ],
+      "notes": "Title page; L4 c1 holds a fermata and an upbeat before the Allegro bar (single bar, checked zoomed)."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises_posth",
+      "page": 7,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 4,
+          "compas": 1,
+          "side": "left",
+          "found": "final",
+          "printed": "repeat-start"
+        },
+        {
+          "linea": 5,
+          "compas": 5,
+          "side": "right",
+          "found": "normal",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L4 starts with a thick-thin bar with dots after the context zone (taken as left bar of c1, right). L3 and L5 c1 left kind is 'none' although a system line is printed (checked zoomed); not counted."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 14,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Engraved print; counts match the printed measure numbers (205, 207, 210, 213, 218, 223)."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 103,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at x=64.9 right after the clefs; the armadura (4 sharps) is outside"
+        }
+      ],
+      "notes": "Counts match the printed measure numbers (163, 168, 174, 181, 187)."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 86,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1 of 5; thin bar line at x~225 (through both hands, checked zoomed) missed, segmenter c1 runs to 329.3"
+        },
+        {
+          "linea": 2,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x 225-329.3), inside segmenter c1"
+        },
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed compás 4 (x 417.7-528); thin bar line at x~528 missed, segmenter c3 runs to the end"
+        },
+        {
+          "linea": 2,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "printed compás 5 (x 528-626.8), inside segmenter c3"
+        },
+        {
+          "linea": 5,
+          "compas": 6,
+          "error": "open-end",
+          "note": "a thin bar line is printed at the end of L5 (x~627, checked zoomed); found kind none with cont_next"
+        },
+        {
+          "linea": 6,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1 of 5; thin bar at x~225 missed; segmenter c1 (cont_prev, wrong) runs to 429.4"
+        },
+        {
+          "linea": 6,
+          "compas": 2,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x 225-328), inside segmenter c1; thin bar at x~328 missed"
+        },
+        {
+          "linea": 6,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed compás 3 (x 328-429.4), inside segmenter c1"
+        }
+      ],
+      "bar_kind_wrong": [
+        {
+          "linea": 6,
+          "compas": 3,
+          "side": "right",
+          "found": "double",
+          "printed": "final"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "This print has very thin bar lines; several are missed (L2, L6) while L3/L4 thin bars are found. L1 is a one-compás cadenza ('2.' ending). L1 upper pentagrama x0=76.2 starts 1.5 staff spaces left of the system line (box covers the lines, not counted). L3, L5, L6 c1 left kind 'none'."
+    },
+    {
+      "pdf_id": "brahms__works_2",
+      "page": 33,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "bar line at x~514 (through both hands, checked zoomed) missed; segmenter c3 (402.1-618.6) holds printed compases 3 and 4"
+        },
+        {
+          "linea": 3,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed compás 4 (x 514-618.6), inside segmenter c3"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Op. 79 No. 1 first page."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 349,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Dense scan, 9 líneas. Double bars before Presto (L1 c4/c5) and before Tempo I (L2 c2/c3) checked zoomed, right; final bar L2 right. L1 upper pentagrama x0=37.9, 4 pt left of the lower one (covers, not counted)."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 356,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at x=52.8 right after the clefs; the armadura (3 sharps) is outside"
+        }
+      ],
+      "notes": "Double bars with key changes at L2 x=260.8 and L3 x=321.0 checked zoomed, right."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 19,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 c1 left kind 'none' (brace/system line at x~11). All bar lines found."
+    }
+  ]
+}

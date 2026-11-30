@@ -1,0 +1,323 @@
+{
+ "batch": "round-c-1/batch-06",
+ "checker": "opus-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+   "page": 10,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "long",
+     "note": "zone ends at x 102.9, takes in the accidentals (flat; flat+natural) of the first chord after the 4-flat armadura"
+    },
+    {
+     "linea": 1,
+     "error": "key",
+     "note": "key -6, printed 4 flats (-4)"
+    },
+    {
+     "linea": 2,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 3,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    }
+   ],
+   "notes": "measure numbers 124/130/136/142/145 match the counts 6+6+6+3+2"
+  },
+  {
+   "pdf_id": "beethoven__variations",
+   "page": 28,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [
+    {
+     "linea": 4,
+     "error": "box-short",
+     "note": "box and compas 1 start at x 65.7; the system line (with brace, clefs, 2 sharps) is at x ~35 (about 7.7 staff spaces missed). Also pentagrama x: upper starts 161.6, lower ends 431.8 (lines broken/dashed in this print)"
+    }
+   ],
+   "compases_total": 46,
+   "compases_wrong": [
+    {
+     "linea": 4,
+     "compas": 1,
+     "error": "other",
+     "note": "left end at x 65.7 instead of the system line at x ~35; clefs and armadura left out"
+    },
+    {
+     "linea": 4,
+     "compas": 6,
+     "error": "open-end",
+     "note": "printed thin bar line at x ~493 at the line end; found kind none with cont_next"
+    },
+    {
+     "linea": 5,
+     "compas": 1,
+     "error": "open-end",
+     "note": "false cont_prev following from L4's false open end"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 4,
+     "compas": 1,
+     "side": "left",
+     "found": "none",
+     "printed": "start"
+    },
+    {
+     "linea": 4,
+     "compas": 2,
+     "side": "right",
+     "found": "normal",
+     "printed": "repeat-end"
+    },
+    {
+     "linea": 4,
+     "compas": 3,
+     "side": "right",
+     "found": "final",
+     "printed": "repeat-start"
+    },
+    {
+     "linea": 4,
+     "compas": 6,
+     "side": "right",
+     "found": "none",
+     "printed": "normal"
+    },
+    {
+     "linea": 7,
+     "compas": 3,
+     "side": "right",
+     "found": "repeat-end",
+     "printed": "repeat-both"
+    }
+   ],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 2,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 3,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 4,
+     "error": "missing",
+     "note": "zone 65.7-85.8 lies over the first notes; the clefs and the 2 sharps (x 35-60) are outside the línea"
+    },
+    {
+     "linea": 4,
+     "error": "key",
+     "note": "key 0, printed 2 sharps"
+    },
+    {
+     "linea": 4,
+     "error": "clef",
+     "note": "clefs null/null, printed treble/treble"
+    },
+    {
+     "linea": 5,
+     "error": "short",
+     "note": "zone ends at x 49.4 after the clefs, before the 2 sharps"
+    },
+    {
+     "linea": 5,
+     "error": "key",
+     "note": "key 0, printed 2 sharps"
+    }
+   ],
+   "notes": "L4 and L5 (Var. I, second half) printed with thin, broken staff lines and treble clefs in both hands. L1 time_sig false though 2/4 is printed (the zone holds it). L2/L5 first/second endings with repeat bars found right."
+  },
+  {
+   "pdf_id": "chopin__archive__etudes",
+   "page": 48,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 15,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 1,
+     "side": "left",
+     "found": "none",
+     "printed": "start"
+    }
+   ],
+   "context_wrong": [
+    {
+     "linea": 2,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 3,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    }
+   ],
+   "notes": "L5 system line printed thin/broken at x ~33.7. Measure numbers 37/40/43/46/49 match"
+  },
+  {
+   "pdf_id": "beethoven__variations",
+   "page": 97,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 22,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "end bars of L2, L3, L7 are double (checked zoomed)"
+  },
+  {
+   "pdf_id": "chopin__archive__mazurkas",
+   "page": 28,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 20,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    }
+   ],
+   "notes": "measure numbers 25/29/33/37/41 match; double bars L2, L3 and final L5 checked zoomed"
+  },
+  {
+   "pdf_id": "mozart__sonatas",
+   "page": 11,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 40,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L1 compas 1 is the upbeat; L2 repeat-end checked zoomed"
+  },
+  {
+   "pdf_id": "schumman__piano_works_2",
+   "page": 22,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 40,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "slightly skewed scan; L5 has a pasted/retouched patch around compas 4-5, the bar there is printed; L3 double bar checked zoomed"
+  },
+  {
+   "pdf_id": "chopin__archive__scherzos",
+   "page": 68,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 32,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 2,
+     "error": "clef",
+     "note": "upper clef null, printed treble"
+    },
+    {
+     "linea": 3,
+     "error": "clef",
+     "note": "lower clef null, printed bass"
+    },
+    {
+     "linea": 4,
+     "error": "clef",
+     "note": "clefs null/null, printed bass/bass"
+    }
+   ],
+   "notes": "measure numbers 100/106/114/120/125 match"
+  },
+  {
+   "pdf_id": "brahms__works_2",
+   "page": 37,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 33,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L6 ends with a double bar followed by a courtesy key change, correctly no compas; 5 sharps"
+  },
+  {
+   "pdf_id": "beethoven__sonatas_32",
+   "page": 395,
+   "has_music": true,
+   "lineas_total": 9,
+   "lineas_wrong": [
+    {
+     "linea": 4,
+     "error": "box-short",
+     "note": "box ends at x 469.7; staff lines and end bar line reach x ~478.3 (2.2 staff spaces short), dense beams at the line end"
+    }
+   ],
+   "compases_total": 33,
+   "compases_wrong": [
+    {
+     "linea": 4,
+     "compas": 3,
+     "error": "open-end",
+     "note": "printed thin bar line at x ~478.3 at the line end; found none with cont_next at 469.7"
+    },
+    {
+     "linea": 5,
+     "compas": 1,
+     "error": "open-end",
+     "note": "false cont_prev following from L4's false open end"
+    },
+    {
+     "linea": 9,
+     "compas": 4,
+     "error": "other",
+     "note": "extra compas 463.8-481.5 after the double bar: holds only the courtesy armadura (4 flats); +1 to total"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 4,
+     "compas": 3,
+     "side": "right",
+     "found": "none",
+     "printed": "normal"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "32 printed compases + 1 extra. L5 1st/2nd endings and repeat-end right; L6 double bar with key change inside the línea right"
+  }
+ ]
+}

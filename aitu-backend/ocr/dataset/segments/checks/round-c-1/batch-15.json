@@ -1,0 +1,86 @@
+{
+  "batch": "round-c-1/batch-15",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__scherzos", "page": 7, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [
+        {"linea": 1, "compas": 3, "error": "missed-bar", "note": "thin, broken bar line at x~384 pt (between the 3rd and 4th chords, both staves) missed; compás 3 holds printed compases 3 and 4"},
+        {"linea": 1, "compas": 4, "error": "missed-bar", "note": "printed position 4 (x~384-437 pt), no compás of its own: same missed bar line"},
+        {"linea": 3, "compas": 4, "error": "open-end", "note": "index of incipits: the Op. 39 incipit ends with no bar line; cont_next to the next incipit (Op. 54) is wrong"},
+        {"linea": 4, "compas": 1, "error": "open-end", "note": "index of incipits: false cont_prev from the Op. 39 incipit"}
+      ],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Index page: thematic incipits of the four Scherzos (Op. 20, 31, 39, 54), one column. Keys 2, -5, 4, 4 right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2", "page": 2, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 23, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Typeset; L1 indented. Boxes of L2-L6 start over the brace (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos", "page": 8, "has_music": false,
+      "lineas_total": 0, "lineas_wrong": [],
+      "compases_total": 0, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Blank page; segmenter no-staff: right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2", "page": 22, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 18, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "schumman__piano_works_1", "page": 169, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 35, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Peters scan; final bar on L5 found as final."
+    },
+    {
+      "pdf_id": "liszt__early_and_late_works", "page": 57, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [
+        {"linea": 4, "compas": 7, "error": "other", "note": "extra compás: after the double bar (x 545.4) it holds only the courtesy armadura (6 sharps) and 6/8, no note; +1 to the total"},
+        {"linea": 5, "compas": 1, "error": "open-end", "note": "false cont_prev that follows from the extra compás L4 c7 (L4 ends with a double bar)"}
+      ],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L2 courtesy key after its double bar is rightly no compás. L5 has three pentagramas (treble, treble, bass 'L.H.') joined by one brace; the bass one is extra 'third', box covers all three."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7", "page": 16, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 16, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Cadenza; bars agree with the printed measure numbers 249-264."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke", "page": 136, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Bars agree with the printed measure numbers 60-79."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii", "page": 10, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 19, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Bars agree with the printed measure numbers 83-101."
+    },
+    {
+      "pdf_id": "debussy__full_works", "page": 299, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 17, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Low notes on ledger lines under the lower staff (no third pentagrama). L3 upper clef bass (right)."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+ "batch": "round-a-1/batch-02",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "liszt__dances_for_piano_i",
+   "page": 6,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 44,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "liszt__consolations_liebestraum",
+   "page": 5,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "yellow zone stops after the clefs; the four-sharp armadura is left out"
+    }
+   ],
+   "notes": "L4 c3 and L5 c3 start at double bars; kinds look right"
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_i",
+   "page": 2,
+   "has_music": false,
+   "lineas_total": 0,
+   "lineas_wrong": [],
+   "compases_total": 0,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "title page, no staff, no linea found: right"
+  },
+  {
+   "pdf_id": "chopin__archive__waltzes",
+   "page": 44,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 34,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no3",
+   "page": 9,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 43,
+   "compases_wrong": [
+    {
+     "linea": 1,
+     "compas": 5,
+     "error": "open-end",
+     "note": "page is cropped: the system continues past the right edge, no printed bar there; segmenter closes it with a normal bar and no cont_next"
+    },
+    {
+     "linea": 3,
+     "compas": 6,
+     "error": "open-end",
+     "note": "page is cropped: the system continues past the right edge, no printed bar there; segmenter closes it with a normal bar and no cont_next"
+    },
+    {
+     "linea": 5,
+     "compas": 6,
+     "error": "open-end",
+     "note": "page is cropped: the system continues past the right edge, no printed bar there; segmenter closes it with a normal bar and no cont_next"
+    },
+    {
+     "linea": 6,
+     "compas": 6,
+     "error": "open-end",
+     "note": "page is cropped: the system continues past the right edge, no printed bar there; segmenter closes it with a normal bar and no cont_next"
+    },
+    {
+     "linea": 7,
+     "compas": 7,
+     "error": "open-end",
+     "note": "page is cropped: the system continues past the right edge, no printed bar there; segmenter closes it with a normal bar and no cont_next"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Scan cropped at both edges: systems start at the clefs at x=0 and run off the right edge with no bar. L2 c7 and L4 c6 are open ends with cont_next (right). Open-end verdicts are strict reading of the rule; the page is odd."
+  },
+  {
+   "pdf_id": "chopin__archive__rondeaus",
+   "page": 92,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 24,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "two-piano score, three braced pairs, all right"
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 3,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 18,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "debussy__full_works",
+   "page": 341,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 17,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "beethoven__piano_compositions_ii",
+   "page": 239,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 31,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L2 ends with a double bar then a new key signature (3 sharps) before the system ends; counted as 5 printed compases, segmenter agrees"
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_21",
+   "page": 9,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 17,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 5,
+     "side": "right",
+     "found": "double",
+     "printed": "final (thick-thin-thick block, fairly sure)"
+    }
+   ],
+   "context_wrong": [],
+   "notes": ""
+  }
+ ]
+}

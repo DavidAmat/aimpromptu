@@ -1,0 +1,194 @@
+{
+  "batch": "round-c-1/batch-18",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 75,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef found null; a bass clef is printed"
+        }
+      ],
+      "notes": "Final double bar of L5 right (courtesy treble clef before it in the lower hand)."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 15,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at x=106.3, after the 2nd flat; the 3rd flat (A flat, ~x 110) is outside"
+        },
+        {
+          "linea": 3,
+          "error": "key",
+          "note": "key 0 found; 3 flats printed (-3)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 81,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        },
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        }
+      ],
+      "notes": "L4: double bar at 461.7 right, key change (5 sharps to 2 sharps) inside compás 6 after it."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 50,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L5 repeat-start at 609.1 right (thick-thin + dots)."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 49,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 35,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key -3 found; 1 flat printed (-1)"
+        }
+      ],
+      "notes": "L1: pickup compás then repeat-start at 159.8, right. L3 joined_by system-line (brace printed too), roles right."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 109,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        }
+      ],
+      "notes": "Final bar (thin+thick) of L5 right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 26,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 1,
+          "error": "open-end",
+          "note": "a dashed bar line is printed at the end of the system (x~566.5, through both staves); segmenter ends the compás at 569.1 with kind none and cont_next. Unsure whether a dashed bar line counts; counted as printed"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano part only (2 staves). Vertical 'm.d.' brackets in L2 correctly not taken as bars. Clef changes at L4 lower (treble) and L5 upper (bass) found right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 15,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 38,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        },
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef found null; bass clef printed"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "brahms__works_2",
+      "page": 56,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Small ossia staff above each system attached as extra (L4 ossia ends after compás 4, right). L4 double bar at 733.7 right; courtesy 3/4 after it held in no compás (right)."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4",
+      "page": 83,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Wide 4/4 compases (2 per línea); L6 compás 1 is one printed compás (no bar inside). Final bar right."
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+ "batch": "round-a-1/batch-09",
+ "checker": "haiku-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__feuille_d_album",
+   "page": 1,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 21,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 21,
+     "side": "right",
+     "found": "normal",
+     "printed": "final",
+     "note": "thin+thick end bar, checked zoomed"
+    }
+   ],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "yellow stops before the 4/4 time signature"
+    }
+   ],
+   "notes": "clear page"
+  },
+  {
+   "pdf_id": "mozart__klavierstucke",
+   "page": 23,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "repeat-both at line 4 bar 4/5 right"
+  },
+  {
+   "pdf_id": "chopin__archive__etudes",
+   "page": 101,
+   "has_music": true,
+   "lineas_total": 4,
+   "lineas_wrong": [],
+   "compases_total": 9,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "final bar line 4 right; clef changes in bass inside compas 1 of line 1 (not bar lines)"
+  },
+  {
+   "pdf_id": "beethoven__piano_compositions_ii",
+   "page": 50,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 38,
+   "compases_wrong": [
+    {
+     "linea": 3,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed bar after the dim. (about 1/3 of the way in) is missed; printed compases 1 and 2 of line 3 are both wrong"
+    },
+    {
+     "linea": 3,
+     "compas": 2,
+     "error": "missed-bar",
+     "note": "the merged compas of the missed bar, see compas 1"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 3,
+     "compas": 1,
+     "side": "left",
+     "found": "none",
+     "printed": "start"
+    }
+   ],
+   "context_wrong": [
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "yellow stops before the key flat"
+    }
+   ],
+   "notes": "line 3 has a red dashed start line (kind none), bars-labelled"
+  },
+  {
+   "pdf_id": "beethoven__sonatas_32",
+   "page": 236,
+   "has_music": true,
+   "lineas_total": 9,
+   "lineas_wrong": [],
+   "compases_total": 70,
+   "compases_wrong": [
+    {
+     "linea": 8,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed compas 1 of line 8 (start to the dotted bar line, after the ff chords) is merged into the segmenter compas 1"
+    },
+    {
+     "linea": 8,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed compas 2 of line 8 (dotted to solid bar line) is merged into the segmenter compas 1"
+    },
+    {
+     "linea": 8,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed compas 3 of line 8 (solid bar line to the poco ritard. bar) is merged into the segmenter compas 1"
+    }
+   ],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "the dotted bar line of line 8 is counted as a bar line (uncertain: it may be a dotted bar, not a normal one); the end of line 9 is final and right"
+  },
+  {
+   "pdf_id": "schumman__piano_works_1",
+   "page": 159,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 30,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "the first key-signature flats stand past the yellow edge"
+    }
+   ],
+   "notes": "line 2 context borderline (not sure); final bar of line 6 right"
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_i",
+   "page": 72,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 28,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "repeat-start line 3, repeat-end lines 2, 4, 6 right; volta bracket 1./2. at line 6 right; line 1 key/time zone right (not sure about line 6 key)"
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 4,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 13,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "all five lines match the print; key signatures inside the yellow zone"
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no9",
+   "page": 5,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 12,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "all five lines match the print; key signatures inside the yellow zones"
+  },
+  {
+   "pdf_id": "schubert__klavierstucke_ii",
+   "page": 134,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 23,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "all five lines and 23 compases match the print; Allegretto with no bar-kind or context error"
+  }
+ ]
+}

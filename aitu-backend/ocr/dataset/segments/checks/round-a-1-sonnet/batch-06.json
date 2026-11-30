@@ -1,0 +1,133 @@
+{
+  "batch": "round-a-1/batch-06",
+  "checker": "sonnet-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 17,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 37,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 (Finale, Alla Fuga) has very short 2/4 compases (2 to 4); checked zoomed, the bars are printed. L2 is one long compas with no inner bar; L3 ends with a final bar (kind final, right)."
+    },
+    {
+      "pdf_id": "liszt__dances_for_piano_i",
+      "page": 40,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 27,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 16,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 44,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 69,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Double bars in L3 and L4 (key changes) correctly detected as double."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 7,
+          "error": "other",
+          "note": "Spurious compas: a printed bar at x~575pt is followed only by the courtesy 3/4 time signature at the end of the line; the segmenter makes a sliver compas 7 with cont_next. Printed L6 has 6 compases, all right; the extra one is counted as 1 wrong and added to the total (like an extra linea)."
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L7 compas 1 has cont_prev=true although L6 ends with a printed bar (follows from the extra sliver). Verified L1, L2, L4, L5 bars against clean PDF crops."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 11,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    }
+  ]
+}

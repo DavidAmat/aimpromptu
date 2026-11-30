@@ -1,0 +1,135 @@
+{
+  "batch": "round-c-1/batch-07",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 28,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "short", "note": "zone ends at x 65.1, the armadura of 6 flats goes on to about x 74 (other líneas end at 77): the last flat(s) of both hands are outside; key -6 is still right"},
+        {"linea": 2, "error": "clef", "note": "clefs [null, bass]: the upper clef is a printed treble clef"}
+      ],
+      "notes": "Measure numbers 33/36/39/42/45 agree with 3+3+3+3+4. L5 ends with a double bar and a courtesy C in both hands: no compás after it (right)."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 49,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Clefs right in every línea (L1-L2 treble/treble, L3 treble/bass, L4-L5 bass/bass). Courtesy treble clef before the last bar of L5 is inside compás 5 (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 14,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "clef", "note": "clefs [treble, null]: the lower clef is a printed bass clef"}
+      ],
+      "notes": "Measure numbers 195/201/207/213/218 agree with 6+6+6+5+5. L1 c4|c5 is a printed double bar (thin+thin, key change to 5 sharps and 3/4 inside c5). L5 ends with a double bar, then courtesy naturals/flats and cut time: no compás after it (right)."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 95,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [
+        {"linea": 5, "compas": 4, "error": "other", "note": "extra compás: after the double bar at x 559.8 there is only the courtesy armadura (key change) up to the end of the lines (~x 593), no note; it also gets a false cont_next (the next página's first compás would get a false cont_prev; not in this batch)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "15 printed compases (3 per línea) + 1 extra. L4 c2|c3 is a printed double bar with a key change to 6 sharps (right); L5 key 6 right. Box left ends start over the brace (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone ends at x 190.2 after the 5 sharps; the printed 6/8 time signature in both hands (~x 195-205) is outside, time_sig false"}
+      ],
+      "notes": "Op. 9 No. 3 opening, indented first línea. L1 c1 is the upbeat (pickup); measure numbers 5/9/12/17 agree with 5+4+3+5+4."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano reduction (solo part only). Measure numbers 67/70/74/77/80/82 agree with 3+4+3+3+2+2. Mid-measure clef changes in L1 lower are not taken as bars (right)."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas",
+      "page": 86,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 has a dashed vertical line before the 12/8 (Lento) inside compás 3 (~x 362): a mid-measure meter-change mark, not a bar line (measure numbers 5/9 show L2 holds 4 measures), so not splitting there is right. L5 c2 holds a 4/4 change at its start and a courtesy bass clef at its end (right). L1 context holds the C time signature (time_sig true)."
+    },
+    {
+      "pdf_id": "brahms__works_2",
+      "page": 3,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (BRAHMS Klavier-Werke Band II, Peters), no pentagrama; segmenter no-staff: right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_2",
+      "page": 108,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Grey scan; all bar lines found, checked zoomed (L5 c1 and the L5 end bar). Boxes start over the brace."
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 112,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Google scan, both hands in treble clef with 5 flats (right). Footnote text 64)/65) under L6 is not a línea (right)."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "batch": "round-c-1/batch-14",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 25,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 176/181/185/190/196 match 5+4+5+6+5."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 4,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 compás 1 holds a key change to C (naturals) before a normal bar line, printed so; L5 key 0 right."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 36,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 340/345/349/353/357 match 5+4+4+4+5."
+    },
+    {
+      "pdf_id": "rachmaninoff__nocturnes",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [
+        {
+          "linea": 5,
+          "compas": 5,
+          "error": "other",
+          "note": "extra compás: after the last bar line (normal, x 494) only the courtesy armadura of 4 sharps up to the line end, no note; +1 to the total (20 printed). No cont_next, so no false cont_prev follows."
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Footnote staff under L5 (example in the footnote text) correctly in no línea."
+    },
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 66,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 46,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        }
+      ],
+      "notes": "L6 double bar at x 484 right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 180,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 74,
+      "compases_wrong": [
+        {
+          "linea": 9,
+          "compas": 5,
+          "error": "false-bar",
+          "note": "false bar at x 261: the stem of the upper half-note chord and the stem of the lower dotted half line up (no ink through the gap); printed compás 5 runs 247-300 and is cut into segmenter compases 5 and 6"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "zone ends at x 50.7, cutting the first sharp; the second sharp (C#) left out"
+        },
+        {
+          "linea": 8,
+          "error": "short",
+          "note": "zone ends at x 58.3 through the middle of the second sharp (C#) in both hands"
+        },
+        {
+          "linea": 9,
+          "error": "short",
+          "note": "zone ends at x 59.2 through the middle of the second sharp (C#) in both hands"
+        },
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key 3, printed 2 sharps (the third sharp is an accidental of the first note)"
+        },
+        {
+          "linea": 5,
+          "error": "key",
+          "note": "key 0, printed 2 sharps"
+        },
+        {
+          "linea": 6,
+          "error": "key",
+          "note": "key 0, printed 2 sharps"
+        },
+        {
+          "linea": 7,
+          "error": "key",
+          "note": "key -3, printed 2 sharps"
+        },
+        {
+          "linea": 8,
+          "error": "key",
+          "note": "key 1, printed 2 sharps"
+        },
+        {
+          "linea": 9,
+          "error": "key",
+          "note": "key 1, printed 2 sharps"
+        },
+        {
+          "linea": 1,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        },
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        }
+      ],
+      "notes": "Small staff space (3.9 pt), faint scan; D major, 3/4 (Op. 28 first movement). Bar lines checked zoomed on L6-L9 (narrow compases L6 c8, L7 c2, L8 c5 are real)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 74,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano reduction, 2/4; dense short compases checked zoomed on L1, L2, L7; all bar lines normal (no double at Tutti/Solo)."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies_ii",
+      "page": 70,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 6,
+          "error": "clef",
+          "note": "lower clef null, bass printed"
+        }
+      ],
+      "notes": "L5 and L6 are a cadenza with no bar line: one compás each, L5 cont_next, L6 cont_prev + cont_next (goes on to the next page), right as printed. L1 lower pentagrama in treble clef (found treble)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii",
+      "page": 105,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 36,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 87/93/99/105/111/117 match 6 per línea."
+    },
+    {
+      "pdf_id": "schumman__piano_works_3",
+      "page": 188,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page of No. III (Abendlied): title text above L1 correctly not a línea; L1 time signature 2/4 found; final bar on L5 right."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Images never go into git (08-plan section 2.1); page images and crops live in /mnt/ssd2/aimpromptu/ocr/.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+__pycache__/

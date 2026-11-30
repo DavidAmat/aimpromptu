@@ -1,0 +1,155 @@
+{
+  "batch": "round-a-1/batch-01",
+  "checker": "haiku-5.5",
+  "pages": [
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 205,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 35,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Nine braced systems, all found; bar counts match on every línea."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 69,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 1,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end",
+          "note": "dots left of the double bar at the end of compás 1"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "Uncertain: L6 bar at the 3/4 junction (drawn double, print looks like a single or double line) and L5 left of compás 2 (final vs repeat-start). Not counted."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__variations",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Uncertain: L5 (system 74) bar positions, not zoomed; not counted as wrong."
+    },
+    {
+      "pdf_id": "chopin__preludes__prelude_op28_no21",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 2,
+      "lineas_wrong": [],
+      "compases_total": 8,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 17,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "thin bar line at about 1/3 of L3 (between printed compás 1 and 2) not found; segmenter compás 1 spans printed 1 and 2"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 is inside segmenter compás 1 (same missed bar)"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Line 3 missed bar line seen in zoomed strip l03."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 182,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 45,
+      "compases_wrong": [
+        {
+          "linea": 7,
+          "compas": 5,
+          "error": "missed-bar",
+          "note": "double bar with key change near the right end of L7 (about 3/4 along the line) not found; the last segmenter compás covers two printed compases"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Uncertain: bar kinds around L4 (repeat-end and repeat-start at the centre) and the bar kind of the L7 double; not counted."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 25,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 412,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 6,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Three-staff lines with a third pentagrama (extra, marked third); roles right."
+    }
+  ]
+}

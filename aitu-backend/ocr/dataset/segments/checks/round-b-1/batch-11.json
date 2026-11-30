@@ -1,0 +1,72 @@
+{
+  "batch": "round-b-1/batch-11",
+  "checker": "opus-5.5",
+  "pages": [
+    {"pdf_id": "chopin__archive__polonaises", "page": 63, "has_music": true,
+     "lineas_total": 5, "lineas_wrong": [],
+     "compases_total": 11, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Printed bar numbers 42/44/46/49/51 confirm 2+2+3+2+2. L3 end bar is two equal-width lines (measured 11 px each at 8x): double, as found."},
+    {"pdf_id": "mozart__piano_concerto_no7", "page": 19, "has_music": true,
+     "lineas_total": 6, "lineas_wrong": [],
+     "compases_total": 10, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Printed bar numbers 10/11/13/16/18/19 confirm 1+2+3+2+1+1. Clef changes before the end bar of L4 and L5 are inside the last compás, correct."},
+    {"pdf_id": "chopin__archive__minor_works", "page": 53, "has_music": true,
+     "lineas_total": 6, "lineas_wrong": [],
+     "compases_total": 24, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Scan slightly rotated; staff fits follow the tilt. Bar numbers 21/25/29/33/37/41 confirm 4 per línea."},
+    {"pdf_id": "mozart__klavierstucke", "page": 85, "has_music": true,
+     "lineas_total": 6, "lineas_wrong": [],
+     "compases_total": 15, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Bar numbers 36/38/40/42/45/48 confirm 2+2+2+3+3(+3). L3/L4 boxes start ~4 pt left of the system line, over the brace (right by the ruling)."},
+    {"pdf_id": "chopin__archive__nocturnes", "page": 80, "has_music": true,
+     "lineas_total": 5, "lineas_wrong": [],
+     "compases_total": 20, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Bar numbers 45/49/53/57/61 confirm 4 per línea. Bar before 'Più mosso' is a single line, found normal."},
+    {"pdf_id": "rachmaninoff__piano_concerto_no2", "page": 20, "has_music": true,
+     "lineas_total": 5, "lineas_wrong": [],
+     "compases_total": 15, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Bar numbers 18/21/24/27/30 confirm 3 per línea. L1 courtesy 4/4 after the last bar line is correctly no compás; box reaches the line end after it. Mid-line 3/2 and 4/4 changes in L1/L4/L5 are inside compases, fine."},
+    {"pdf_id": "beethoven__piano_compositions_ii", "page": 188, "has_music": true,
+     "lineas_total": 6, "lineas_wrong": [],
+     "compases_total": 20, "compases_wrong": [],
+     "bar_kind_wrong": [],
+     "context_wrong": [
+       {"linea": 3, "error": "short", "note": "armadura is 3 flats (Eb, after the key change at the end of L2); yellow zone ends at x 73 before the third flat (Ab, ~73-75 pt); key read -2"},
+       {"linea": 4, "error": "short", "note": "same: 3 flats printed, zone ends at x 72 before the third flat; key read -2"}
+     ],
+     "notes": "L2 and L6 end with a double bar (two thin) followed by a courtesy key change; no extra compás, kinds right. L1 box starts ~4 pt left of the system line, over the brace. L6 box runs ~2 pt past the line end (not short)."},
+    {"pdf_id": "rachmaninoff__sonatas", "page": 119, "has_music": true,
+     "lineas_total": 4,
+     "lineas_wrong": [
+       {"linea": 1, "error": "box-short", "note": "staff lines end at x 611.9 (after the courtesy 4/4); box and pentagramas end at 606.5, 1.1 staff space short"}
+     ],
+     "compases_total": 10,
+     "compases_wrong": [
+       {"linea": 1, "compas": 4, "error": "other", "note": "extra compás (ruling): after the double bar at 564 it holds only the courtesy 5-flat armadura and 4/4; printed compases on the page are 9 (bar numbers 94/97/99/101), +1 for the extra"}
+     ],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "L1 c3 right double bar (two thin) found double, right."},
+    {"pdf_id": "rachmaninoff__sonatas", "page": 120, "has_music": true,
+     "lineas_total": 4,
+     "lineas_wrong": [
+       {"linea": 4, "error": "box-short", "note": "staff lines end at x 602.9 (after the courtesy 9/8); box ends at 599.6, 0.66 staff space short"}
+     ],
+     "compases_total": 8,
+     "compases_wrong": [
+       {"linea": 4, "compas": 2, "error": "other", "note": "right end at x 593.1 (group x0 586.7, x1 599.6) but the printed double bar is at 586.9-591.3 (middle 589.1): 4 pt = 0.8 staff space off; the bar group took in the courtesy 9/8 digits (592.6-600). Borderline, counted wrong by the half-space rule"}
+     ],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "Bar numbers 103/105/107/109 confirm 2 per línea. L1 upper staff starts with a bass clef; zone right."},
+    {"pdf_id": "debussy__full_works", "page": 368, "has_music": true,
+     "lineas_total": 4, "lineas_wrong": [],
+     "compases_total": 17, "compases_wrong": [],
+     "bar_kind_wrong": [], "context_wrong": [],
+     "notes": "L1 and L2 are three-staff systems (treble, treble, bass under one brace); the bottom staff is in the línea as extra 'third', taken as right. Key change to 5 flats at 'Mouvement' (L2 c3) is a single bar line, found normal. L3/L4 boxes start over the brace (~5 pt left of the system line), right by the ruling."}
+  ]
+}

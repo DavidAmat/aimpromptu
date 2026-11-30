@@ -1,0 +1,182 @@
+{
+  "batch": "round-a-1/batch-14",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 79,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Two-piano score (Rondo Op. 73): 3 systems of 2 braced pairs, each pair its own línea (I/II), 6 líneas of 5 compases, all right. C major, no time signature: context = clefs only."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page with music below (Busoni arrangement): 4 líneas, first indented, 4+4+3+5 compases, all right. Context takes in 3 flats and 3/4 on L1. Scan slightly skewed (L4), lines followed."
+    },
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 79,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "5 líneas x 4 compases (bars 25-44), all right; 4 flats inside each context zone."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 4,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Actually K. 310 (footer 'A. O. K. 310'); 5+4+4+4+3+3 compases, all right. Clef changes before bar lines (L1 c4, L3 c2, L6 c3) not taken as bars."
+    },
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 34,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "stops right after the clef: none of the 6 sharps of the armadura inside (box x 44-65 pt)"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "stops right after the clef: none of the 6 sharps of the armadura inside (box x 44-65 pt)"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops right after the clef: none of the 6 sharps of the armadura inside (box x 44-65 pt)"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "stops right after the clef: none of the 6 sharps of the armadura inside (box x 44-65 pt)"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "stops right after the clef: none of the 6 sharps of the armadura inside (box x 44-65 pt)"
+        }
+      ],
+      "notes": "Barcarolle bars 89-99, F# major: líneas and compases all right (2+2+3+2+2). Every context zone stops after the clef and leaves out the whole 6-sharp armadura."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 129,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [
+        {
+          "linea": 6,
+          "error": "box-short",
+          "note": "box ends at x 482.6 pt; the printed system goes on to a normal bar line at x ~496 pt (lines broken/dashed in the scan at the right edge, but the bar line through both staves is clear in a 8x render)"
+        }
+      ],
+      "compases_total": 30,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 4,
+          "error": "open-end",
+          "note": "right end given as 'none' at 482.6 pt with cont_next; print has a normal bar line at ~496 pt at the end of the system (L7 c1 gets a false cont_prev, its own ends are right)"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Scan with broken/dashed staff lines at the right edge of L4-L7. Pentagrama x1 also short there but the línea box reaches the end (not counted): L4 upper 490.1 and box 493.6 vs bar 497.3 (~1 staff space, borderline), L5 upper 449.2, L7 lower 447.8 vs bar ~497. 5+4+4+4+4+4+5 compases."
+    },
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 29,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "stops after the clef (x 50-68 pt): the 6 flats of the armadura are outside"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops after the clef (x 49-67 pt): the 6 flats of the armadura are outside"
+        }
+      ],
+      "notes": "Impromptu Op. 51 bars 49-62, Gb major: 3+3+3+2+2 compases, all right. L1 context right (6 flats + C), L4 and L5 right."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 171,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 50,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "zone runs to x 90 pt: takes in the first chord of both hands (upper D/F#, lower chord with # and natural) after the 1-sharp armadura"
+        }
+      ],
+      "notes": "Bars 133-182: 10+11+10+9+10 compases, all right. L4 ends with a double bar (found double, right) followed by a courtesy 4-sharp armadura; L5 context holds the 4 sharps right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 2,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page (Werke für Klavier ... Band 3), no pentagrama; segmenter no-staff: right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 463,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Back cover (Schirmer logo, barcodes), no pentagrama; segmenter no-staff: right."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "batch": "round-a-1/batch-11",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 19,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "bar counts agree with the printed measure numbers 34-52"
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 7,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        },
+        {
+          "linea": 8,
+          "error": "short",
+          "note": "stops right after the clef; the armadura (3 flats) is outside"
+        }
+      ],
+      "notes": "all bar lines right; the context zone of every línea holds only the clef"
+    },
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 10,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "stops after the clef, before the 4 flats (x 58.2, others 79)"
+        }
+      ],
+      "notes": "first page of the piece (title); measure numbers 1,3,5,8,11 agree"
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 188,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 147,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L5/L6 box starts ~7 pt left of the system line (brace taken in); lines covered, not counted"
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes",
+      "page": 62,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 compás 2 starts with a 12/8 time change; L2 upper pentagrama x1 600.9 short of the line end 612 but the línea box covers it"
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed bar at x~315 pt (before the double bar at 364.8) not found; compás 3 holds printed compases 3 and 4"
+        },
+        {
+          "linea": 3,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "printed compás 4 (315-364.8, ends at the double bar) merged into segmenter compás 3"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "missing",
+          "note": "zone ends at the start of the lines (x 91.9): clef, 2 flats, 2/4 outside"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "stops after the clef, before the 2 flats"
+        },
+        {
+          "linea": 3,
+          "error": "missing",
+          "note": "zone ends at x 16.1, the start of the lines"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "stops between the two flats of the armadura"
+        }
+      ],
+      "notes": "Thema page; L1 opens with an upbeat compás (right); double bars L3 and L6 and final bar L6 found with the right kind; 43 printed compases (42 found)"
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 29,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "measure numbers 215-243 agree"
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 16,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "long",
+          "note": "takes in the flat and half the head of the first note (D flat) of the upper hand (x 72.8, others 61.7)"
+        }
+      ],
+      "notes": "measure numbers 310-335 agree"
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops before the 2 flats (x 36.1)"
+        },
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "takes in the first notes (upper A flat with its flat, lower half note), x 65.5 vs 48"
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

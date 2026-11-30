@@ -1,0 +1,171 @@
+{
+ "batch": "round-a-1-sonnet/batch-05",
+ "checker": "sonnet-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__etudes",
+   "page": 21,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 19,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "long",
+     "note": "yellow runs to x~518 and takes in the first notes of both staves after the key signature"
+    },
+    {
+     "linea": 2,
+     "error": "short",
+     "note": "yellow stops before the 4th sharp of both staves"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "beethoven__piano_compositions_ii",
+   "page": 46,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 17,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Long measures with clef changes inside; bars read as printed."
+  },
+  {
+   "pdf_id": "beethoven__sonatas_32",
+   "page": 218,
+   "has_music": true,
+   "lineas_total": 9,
+   "lineas_wrong": [],
+   "compases_total": 63,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 2,
+     "error": "long",
+     "note": "yellow takes in the first grace note/upbeat note of both staves"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "schumman__piano_works_1",
+   "page": 126,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 34,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 2,
+     "compas": 2,
+     "side": "right",
+     "found": "repeat-end",
+     "printed": "repeat-both"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "L2 bar between compases 2 and 3 is ':||:' (dots both sides), found repeat-end. L1 first compas is a pickup ending at repeat-start. L5 bars 4,5,6 checked on a PDF crop (pasted-in LH/RH hint boxes); they are real bars."
+  },
+  {
+   "pdf_id": "schubert__impromptus_moments_musicals",
+   "page": 46,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 31,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "chopin__archive__variations",
+   "page": 32,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 21,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 5,
+     "error": "short",
+     "note": "yellow stops after the key signature and leaves out the 3/4 time signature"
+    }
+   ],
+   "notes": "L4 ends with a double bar followed by the new 5-sharp key and 3/4 (attacca); counted as 3 compases, the stuff after the double bar is not a compas."
+  },
+  {
+   "pdf_id": "rachmaninoff__piano_concerto_no2",
+   "page": 11,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 14,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 5,
+     "error": "short",
+     "note": "yellow ends at x~205, before the 3 flats of the treble staff (L1-L4 yellow is wider)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_21",
+   "page": 7,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_21",
+   "page": 8,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": ""
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no8",
+   "page": 21,
+   "has_music": true,
+   "lineas_total": 7,
+   "lineas_wrong": [],
+   "compases_total": 37,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 7,
+     "compas": 6,
+     "side": "right",
+     "found": "double",
+     "printed": "final"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Last bar of L7 looks like thin+thick final bar; found double (fairly sure)."
+  }
+ ]
+}

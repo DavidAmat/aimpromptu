@@ -1,0 +1,165 @@
+{
+  "batch": "round-a-1/batch-18",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 3,
+          "error": "missed-bar",
+          "note": "thin printed bar line at x~376 pt (between bars 268.5 and 472.9) crossing both staves missed; segmenter compás 3 holds printed compases 3 and 4 (bars 222-223); this is printed compás 3"
+        },
+        {
+          "linea": 2,
+          "compas": 4,
+          "error": "missed-bar",
+          "note": "printed compás 4 (x~376 to 472.9) merged into segmenter compás 3 by the missed bar at x~376"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 215/220/225/230/235/241 confirm 5,5,5,5,6,6 printed compases. L2 bar at x~376 is thinner/fainter than the others."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Scan cropped at both sides: staff lines run to the page edges; open ends L1->L2, L2->L3, L5->L6, L6->L7 have cont_next/cont_prev and no bar is visible in print (cut). L3 is one long compás with no inner bar line (cadenza-like). L7 context zone only 8 pt wide because the clef is cut off by the crop; L7 ends with a bar then a cut-off courtesy C time signature (correctly outside any compás)."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 87,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Two-piano score: each braced pair (I, II) is its own línea, found right; 3 systems of 2 líneas each."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 2,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 92,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 68/71/73/75/78 confirm 3,2,2,3,3. Context zones hold the 6-sharp key fully."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Footer reads A.O.K. 310 (sonata). L6 box starts at 71 pt (lower pentagrama x from 71, includes the brace region) while the system starts at ~79 pt; not counted as an error."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas",
+      "page": 85,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 171/173/175/177/180 confirm 2,2,2,3,5. L5 double (after compás 2) and final bar kinds right. Upper pentagrama x of L1/L4 ends at ~604 pt vs 612 pt for the línea box; the línea box covers the lines, not counted."
+    },
+    {
+      "pdf_id": "brahms__works_2",
+      "page": 139,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed bar line at x~234 pt (full height through both staves, checked on a 6x crop) missed; segmenter compás 1 (39-418) holds printed compases 1 and 2; this is printed compás 1"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x~234 to 418) merged into segmenter compás 1 by the missed bar at x~234"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "context ends at 106 pt; it takes in the first beamed notes (A, E) after the clef, which ends ~62 pt (other líneas end ~66 pt)"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "schumman__piano_works_3",
+      "page": 103,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 indented (piece no. 4 start) with 2/4; context right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 121,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 6,
+          "error": "other",
+          "note": "extra compás: after the printed double bar at x~577 pt only a courtesy key change (naturals + 4 sharps) up to the line end; no printed compás there, and its cont_next wrongly says a measure continues on the next page. Counted as wrong and added 1 to the total (29 printed + 1)"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 98/102/106/111/117a/122a confirm 4,4,5,6,5,5. L6 repeat-end (before 2nd ending) and double bar kinds right. Courtesy clefs at the end of L2 and L3 lie inside the last compás, right."
+    }
+  ]
+}

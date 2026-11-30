@@ -1,0 +1,136 @@
+{
+  "batch": "round-b-1/batch-14",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__rondeaus",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [
+        {"linea": 5, "compas": 4, "error": "other", "note": "extra compás: after the double bar (x 523.8) the línea holds only the courtesy key change (naturals + 4 flats), no note; it also carries a false cont_next (the next page, not in this batch, may get a false cont_prev)"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "15 printed compases + 1 extra compás of the segmenter. Double bar before the key change is right (two thin)."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 48,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 6, "error": "short", "note": "zone 14.3-24.2 holds only the brace and system line; the clefs (to ~33) and the flat (to ~42) are outside it (key 0, upper clef null)"}
+      ],
+      "notes": "L6 box starts over the brace (dark scan edge at the left), right by the rules. L1 key=0 although one flat is printed (zone itself holds clef + flat, so not a context error)."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises_posth",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "First page of the piece (title, indented L1 with time signature). L4 repeat-both at 229.4 checked zoomed (dots on both sides): right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Boxes start over the brace, start bars on the system line (checked zoomed L1, L6)."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 57,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 41,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts match the printed bar numbers (296, 304, 312, 320, 330). L4 double bar at 402.9 (two thin) checked zoomed: right."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals",
+      "page": 83,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Counts match the printed bar numbers (113..124; L3 has 1st and 2nd endings, both counted). L3 repeat-end, L6 final: right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies",
+      "page": 66,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Footnote text under L6 (no staff), not a línea: right."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 201,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 and L6 open with a repeat-start (thick+thin+dots) right after the armadura; the segmenter makes it the left bar of compás 1 (per the README rule), counted right. L3 and L7 repeat-end, L5 final (thin+thick, no dots), L4 indented 'Var. VI.' with 2/4: all checked zoomed, right."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies_ii",
+      "page": 51,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [
+        {"linea": 6, "error": "extra", "note": "footnote staff (alternative glissando 'f) or / ou / o:' beside the footnote text at the page foot, not joined to any system) found as a single línea; 5 printed systems + 1"}
+      ],
+      "compases_total": 26,
+      "compases_wrong": [
+        {"linea": 4, "compas": 1, "error": "missed-bar", "note": "thin bar line at x ~184 through both staves and the gap (checked zoomed) missed; segmenter compás 1 (85.8-252.1) holds printed compases 1 and 2"},
+        {"linea": 4, "compas": 2, "error": "missed-bar", "note": "printed position 2 (x ~184 to 252.1), inside segmenter compás 1; same missed bar line"},
+        {"linea": 6, "compas": 1, "error": "other", "note": "extra compás of the footnote línea (no printed compás of a system), adds 1 to the total"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed compases: 4+4+4+7+6 = 25, + 1 extra (footnote). L4 printed 7 compases, segmenter 6."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 425,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 69,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Low-resolution scan; every línea rendered zoomed in two halves and each bar checked. L4 repeat-end, L5 repeat-start: right. L2 joined_by 'bars' and its upper pentagrama x0 = 77.9 (lines in print start at ~40); the línea box (40.2-477.0) covers both staves, so not counted. L1 key=0 although 2 sharps are printed (zone itself right)."
+    }
+  ]
+}

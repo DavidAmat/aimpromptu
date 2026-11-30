@@ -1,0 +1,240 @@
+{
+  "batch": "round-c-1/batch-04",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 16,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key 0; 2 flats printed (zone itself holds them)"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone ends at x 53.5, after the clefs and before both flats of the armadura (flats at ~55-59)"
+        },
+        {
+          "linea": 2,
+          "error": "key",
+          "note": "key 0; 2 flats printed"
+        },
+        {
+          "linea": 2,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        },
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        }
+      ],
+      "notes": "measures 172-186 by the printed numbers (3+3+3+2+2+2); every bar line found"
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 27,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "slightly tilted scan; all bar lines found; boxes starting over the brace"
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 74,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Appassionata, 12/8; footnotes 46) 47) are text only"
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 31,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        }
+      ],
+      "notes": "L2 c1 holds fermatas (one printed measure)"
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-i",
+      "page": 101,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 and L3 joined_by system-line although a brace is printed (not counted)"
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7",
+      "page": 13,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "measures 187-204 by the printed numbers (4+3+2+3+3+3); lower treble clefs in L1, L3, L4 read right"
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 112,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        }
+      ],
+      "notes": "title page of a waltz; L1 c1 is the anacrusis (printed measure before the first bar line); measures by numbers 5,10,15,19"
+    },
+    {
+      "pdf_id": "beethoven__piano-compositions-ii",
+      "page": 2,
+      "has_music": false,
+      "lineas_total": 0,
+      "lineas_wrong": [],
+      "compases_total": 0,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "no-staff: Stanford library bookplate page, no pentagrama; segmenter found no línea: right"
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 288,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 50,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x 67.5; the armadura (4 flats) ends at ~77.5, last 2 flats left out"
+        },
+        {
+          "linea": 1,
+          "error": "key",
+          "note": "key -1; 4 flats printed"
+        },
+        {
+          "linea": 2,
+          "error": "key",
+          "note": "key -1; 4 flats printed"
+        },
+        {
+          "linea": 3,
+          "error": "key",
+          "note": "key -1; 4 flats printed"
+        },
+        {
+          "linea": 3,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        },
+        {
+          "linea": 4,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        },
+        {
+          "linea": 4,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "zone ends at x 76.8, cutting through the 4th flat (ends ~79.0)"
+        },
+        {
+          "linea": 5,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        },
+        {
+          "linea": 6,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        },
+        {
+          "linea": 7,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        },
+        {
+          "linea": 7,
+          "error": "clef",
+          "note": "clefs[1] is null; a bass clef is printed"
+        },
+        {
+          "linea": 8,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        },
+        {
+          "linea": 9,
+          "error": "key",
+          "note": "key -3; 4 flats printed"
+        }
+      ],
+      "notes": "faint dense scan (Appassionata finale, F minor, 2/4); armadura checked on a crop at 6x-12x: 4 flats in every línea; all 50 bar positions right"
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii",
+      "page": 143,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 18,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "measures 23-40 by the printed numbers; L6 ends with a bar at x 628 and short empty staff stubs after it (draft breaks off, footnote *)); no extra compás made, box reaches the line ends"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# No image of a scan goes into git (08-plan section 2.1): only the HTML pages of the galleries.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.pdf

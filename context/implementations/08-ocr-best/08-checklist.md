@@ -9,10 +9,14 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 1.1 PDFs checked; `aitu-backend/ocr/`, data folders and the gallery link `08` created
 - [x] 1.2 Inventory of PDFs and pages; prints grouped
   - 44 prints; 1 297 pages of single Chopin pieces repeat pages of the `Chopin/archive/` books (`pages.csv` column `same_as`): 6 867 unique pages
-- [ ] 1.3 The segmenter: líneas, pentagramas extra, compases, boxes, línea context zone, order; `crop()`
-- [ ] 1.4 Visual check on 200 pages: 99.5 % líneas and 98 % compases right
-- [ ] 1.5 Segmenter run on every page; time per page; counts by print
-- [ ] 1.6 Tests on made-up pages; overlay gallery
+- [x] 1.3 The segmenter: líneas, pentagramas extra, compases, boxes, línea context zone, order; `crop()`
+  - JSON per línea also holds `key`, `clefs`, `time_sig` (for the transcribers of Phase 3); footnote staves are left out of every línea
+- [x] 1.4 Visual check on 200 pages: 99.5 % líneas and 98 % compases right
+  - Passed on round-c (200 pages never tuned on, seg-4): líneas 99.54 % (1092/1097), compases 99.33 % (5174/5209); after round-a (seg-1: 98.62 / 98.08) and round-b (seg-3: 97.04 / 97.96). 60 Opus checkers in all; Sonnet and Haiku were too weak as checkers
+- [x] 1.5 Segmenter run on every page; time per page; counts by print
+  - seg-5 on 8 164 pages: 7 889 with líneas, 275 no-staff, 0 errors; 44 747 líneas, 202 507 compases (unique pages: 37 906 and 173 188); median 0.50 s per page with 6 processes (0.47 s on one core). `counts-by-print.csv`; 19 title, photo, autograph or orchestral pages in `suspect-pages.csv`
+- [x] 1.6 Tests on made-up pages; overlay gallery
+  - 25 tests in `test_segment.py` and 44 in `test_segment_context.py` on made-up pages; 30 pages of round-c at http://192.168.0.112:8099/08/segmenter/index.html
 
 ## Phase 2: Annotation, drawing and metrics (Fable 5.2)
 - [x] 2.1 Study of F1, `frames.check`, the engine and the printed sheet against sections 2.3 and 2.4
@@ -31,10 +35,12 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Suite in the container: 2573 passed, 1 skipped; no golden file changed. Octava page: 154 runs checked, all right after step E4. Examples: 23 instead of 20, each checked by Opus 5.5 against its final drawing (no difference left)
 
 ## Phase 3: The dataset (Opus 5.5)
-- [ ] 3.1 Prompts of the pattern finder and of the transcriber
+- [x] 3.1 Prompts of the pattern finder and of the transcriber
+  - `lab/prompts/` (prompts, `images.py` with zoom, `check_proposals.py`); `AITU_SEGMENTS_DIR` freezes one segmenter version per batch
 - [x] 3.2 DeepSeek V4.1 Flash and Grok 4.7 tried on images through `cursor-agent`
   - Not used: through `cursor-agent` they get a text description of the image, not the pixels; pitches and bar lines wrong in every answer (`lab/pilot/cursor-vision.md`)
-- [ ] 3.3 The pilot: models × sections, effort levels, transcriber and pattern finder chosen per section
+- [x] 3.3 The pilot: models × sections, effort levels, transcriber and pattern finder chosen per section
+  - No model reached 19 of 20 (Opus high 50/60 crops, Sonnet high 44/60): one Sonnet high + one Opus high reading per crop, Opus judge on disagreement, Opus render check; finder Sonnet 5.5; Haiku and effort low out. 60 pilot crops accepted (223 samples)
 - [ ] 3.4 About 3 000 líneas selected over every print
 - [ ] 3.5 Pattern finders run; subsections filled
 - [ ] 3.6 Transcribers run; every sample through agreement, decision, render and compare, audits
@@ -52,9 +58,11 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [ ] 4.8 The stop; test read once; report and diff drawings for the user
 
 ## Phase 5: The new OCR in the app (Opus 5.5)
-- [ ] 5.1 Study of the PDF job, printed sheet, note toolbox, cursor
+- [x] 5.1 Study of the PDF job, printed sheet, note toolbox, cursor
+  - `phase-5/5.1-study.md`; the cursor already crosses the extra space faster; `part_sheet/` loses `stem2`, staff 3 and the printed names at the first edit (fixed in 5.3)
 - [ ] 5.2 The new OCR in the backend; the old reader and its tie logic removed
-- [ ] 5.3 Bar line and grupo space with the cursor; name suggestions on click; choice of the main pentagrama
+- [x] 5.3 Bar line and grupo space with the cursor; name suggestions on click; choice of the main pentagrama
+  - Tried on printed sheets made by the second pass from ground-truth annotations (`npm run check:printed-sheet`, 36 checks); on real OCR output in 5.5. `part_sheet/` now keeps `stem2`, staff 3 and the printed names through every edit
 - [ ] 5.4 The PDF choice visible
 - [ ] 5.5 Op. 2 and two other PDFs in the app; gallery (HUMAN INTERVENTION)
 - [ ] 5.6 Documentation; links check; merge at the user's word

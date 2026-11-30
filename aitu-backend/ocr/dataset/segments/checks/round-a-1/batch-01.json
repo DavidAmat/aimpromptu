@@ -1,0 +1,108 @@
+{
+  "batch": "round-a-1/batch-01",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "beethoven__sonatas_32", "page": 205, "has_music": true,
+      "lineas_total": 9, "lineas_wrong": [],
+      "compases_total": 35, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Clean print, 9 systems (4,4,4,4,3,4,4,4,4 compases); every bar line and the 1-sharp context right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1", "page": 69, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 39, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 5, "compas": 1, "side": "right", "found": "final", "printed": "repeat-end", "note": "dots + thin + thick at x~224 pt (end of the repeat before 'Tempo I')"}
+      ],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "ends at x 93 pt right after the clef; the 6-sharp armadura (to ~130 pt) is left out"},
+        {"linea": 2, "error": "short", "note": "same as L1: ends after the clef, the 6-sharp armadura is outside"},
+        {"linea": 3, "error": "short", "note": "start of No. 11: holds clef + 1 sharp but stops before the 2/4 time signature"}
+      ],
+      "notes": "End of No. 10 (final bar, L2) and No. 11 'Fürchtenmachen' (indented L3). L4 repeat-both and the L6 double bars are right."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals", "page": 8, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 22, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bars 56-77 (4,4,4,4,3,3), all right. The lower pentagrama of L2 starts at x 70.8 pt, about 7 pt left of the system line (into the brace): the box covers the lines, not counted."
+    },
+    {
+      "pdf_id": "chopin__archive__variations", "page": 18, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 14, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bars 180-193 (2,3,3,3,3), all right."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2", "page": 5, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 26, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 4, "error": "short", "note": "ends at x 45 pt right after the clef; the 3-flat armadura (to ~61 pt) is left out (the other líneas end at 61.7)"}
+      ],
+      "notes": "Bars 61-86 (3,3,3,4,7,6), all right; L1 double bar right. The lower pentagrama of L2 starts 4 pt left of the system line; box covers."
+    },
+    {
+      "pdf_id": "chopin__preludes__prelude_op28_no21", "page": 1, "has_music": true,
+      "lineas_total": 2, "lineas_wrong": [],
+      "compases_total": 8, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "holds clef + 2 flats but stops before the 3/4 time signature"}
+      ],
+      "notes": "A small page (487 x 245 pt) cut from a larger print: pedal marks of the system above show at the top edge, no pentagrama lines of it. 4 + 4 compases right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8", "page": 17, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [
+        {"linea": 3, "compas": 1, "error": "missed-bar", "note": "printed compás 1 (start to x~194 pt): the bar line at x~194 pt, before the d#-half-note chord, crosses both pentagramas and the gap and was not found; segmenter compás 1 runs to 316.9"},
+        {"linea": 3, "compas": 2, "error": "missed-bar", "note": "printed position 2 (x~194 to 316.9 pt) is inside segmenter compás 1; segmenter compases 2-4 are printed 3-5 and are right"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "long", "note": "ends at x 81.7 pt: takes in the first eighth note (upper) and the first quarter (lower) after the clef; C major, no armadura"},
+        {"linea": 6, "error": "long", "note": "ends at x 92.2 pt: takes in the first two notes of both hands after the clef"}
+      ],
+      "notes": "Printed compases 5,7,5,7,8,7. The lower pentagrama of L1 ends at 615.1 pt, the upper at 621.5 (the print ends both at ~621); the línea box covers."
+    },
+    {
+      "pdf_id": "beethoven__variations", "page": 182, "has_music": true,
+      "lineas_total": 8, "lineas_wrong": [],
+      "compases_total": 44, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 3, "error": "short", "note": "Var. III start: holds clef + 1 sharp but stops before the 2/4 time signature"},
+        {"linea": 8, "error": "short", "note": "Var. IV start: holds clef + 2 flats but stops before the 2/4 time signature"}
+      ],
+      "notes": "Compases 5,4,5,6,5,5,5,9 right. Kinds right: L1 repeat-start as the left bar of compás 1, repeat-end at L2 end, L4 c4 and L8 end, final at L7 end (the courtesy armadura after it in no compás). L3 and L8 are indented (Var. III, Var. IV)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf", "page": 25, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 13, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 1, "compas": 1, "side": "left", "found": "none", "printed": "start", "note": "a system line is printed at x 36.6 pt (small break at the bottom of the upper pentagrama); compás 1 has no cont_prev, its x is right"}
+      ],
+      "context_wrong": [],
+      "notes": "Compases 2,4,3,2,2 right."
+    },
+    {
+      "pdf_id": "debussy__full_works", "page": 412, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 6, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Three-pentagrama piano writing in L1, L3, L4 (L2 has two): the bottom pentagrama is marked extra 'third', middle as lower, as the segmenter README defines. Long compases (1,1,2,2); time signatures (5/8), (4/8) printed above the pentagrama, not in it. L3 ends with no bar line: cont_next on L3 c2 and cont_prev on L4 c1, right."
+    }
+  ]
+}

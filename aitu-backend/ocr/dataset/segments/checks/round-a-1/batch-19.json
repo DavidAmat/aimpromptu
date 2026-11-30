@@ -1,0 +1,160 @@
+{
+  "batch": "round-a-1/batch-19",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "brahms__works_1",
+      "page": 18,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 40,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Double bar (L2 4|5, Adagio) and repeat-end (L5 3|4) found with the right kinds; final bar at the end of L2 right."
+    },
+    {
+      "pdf_id": "rachmaninoff__variation_theme_paganini",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [
+        {
+          "linea": 2,
+          "error": "box-short",
+          "note": "box x1=546.2 pt, but the staff lines and the end bar line run to 552.2 pt (about 1.3 staff spaces short at the right); upper pentagrama x1=544.6. The last compás still reaches 552.0"
+        }
+      ],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Title page with 4 líneas. L3 lower pentagrama x1=546.2 too, but the línea box reaches 551.8, so L3 counts as right. The arpeggio wavy lines in L4 are not taken as bars (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 56,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 106,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [
+        {
+          "linea": 5,
+          "error": "wrong-pentagrama",
+          "note": "the two small footnote staves (a) 'less skillful players' and b) 'easier', examples of the trill under the system) are attached as extra 'third' pentagramas; they are not part of the system, and the box goes down to 721.7 pt over them"
+        }
+      ],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "context ends at 32.0 pt, after the clefs; the armadura (one flat) is outside"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "context ends at 31.6 pt, after the clefs; the armadura is outside"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "context ends at 32.0 pt, after the clefs; the armadura is outside"
+        }
+      ],
+      "notes": "The footnote staves were not counted as missed líneas (they are not piano systems). The bar lines of L5 are right. L3/L4 lower hand in treble clef."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 81,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 17,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 ends with a double bar followed by the courtesy key change (outside any compás): right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Short 2/4 compases in L6/L7 checked zoomed: real bar lines."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 14,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "schumman__piano_works_2",
+      "page": 222,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 30,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2: double bar then a 6/16 time signature inside compás 3 (right). L4 has a pasted scan patch over compases 4-5; the bars are still right."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 32,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 5,
+          "error": "long",
+          "note": "context ends at 60.6 pt and takes in the first notes (the upper Ab-quarter stem and the lower Eb/Gb chord); the armadura (two flats) ends about 3 staff spaces earlier"
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

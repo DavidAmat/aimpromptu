@@ -1,0 +1,166 @@
+{
+  "batch": "round-b-1/batch-06",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 8,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "3 compases per línea (bars 89-103). L2 lower clef treble, read right."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 24,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 49,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Pale scan, slanted L7. L3 and L5 joined_by 'bars'; their línea box starts at the system line (L3 slightly over the brace), but pentagrama x0 is short: L3 lower x0 72.1 and L5 upper x0 84.5 (staff lines faint there) while the línea box is right; not counted."
+    },
+    {
+      "pdf_id": "chopin__archive__ballades",
+      "page": 54,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x 72.4, cutting the 4th flat (Db, ends ~76.5) in both hands; key read -1 instead of -4"
+        }
+      ],
+      "notes": "Bar numbers 195-214 match the 20 compases. L2 lower clef null (zone right)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_1",
+      "page": 17,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 key read 0 though the zone holds the 1 sharp (zone right). L5 lower clef treble, read right."
+    },
+    {
+      "pdf_id": "liszt__early_and_late_works",
+      "page": 22,
+      "has_music": true,
+      "lineas_total": 3,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "First page of a piece (title, indented L1 with C time signature in the zone). Footnote text below, no footnote staff."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 9,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L8 ends with thin+thick, found final (right)."
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes",
+      "page": 80,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 39,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bar numbers 33-71 match the 39 compases. L1 c1 starts at the repeat-start after the zone (per the spec). L5 ends repeat-end, L6 double before the new key (5 sharps) right."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 62,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 32,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 7,
+          "compas": 1,
+          "side": "left",
+          "found": "final",
+          "printed": "repeat-start"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "faint scan; zone ends at 68.3 in the middle of the 3 flats; key read 0"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at 65.4 before the 3 flats; key read 0"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at 76.1 through the bowl of the 3rd flat (Ab) in both hands; key read -2"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "zone ends at 77.6 through the 3rd flat of the lower hand; key read -2"
+        },
+        {
+          "linea": 8,
+          "error": "short",
+          "note": "zone ends at 76.0, ~3.5 pt before the end of the 3rd flat; key read -2"
+        }
+      ],
+      "notes": "Faded scan with broken flats. L7 c1 left bar is thick+thin with dots on the right (a repeat-start like L4's, which was read right). L6: 1st/2nd endings, repeat-end at 355.7 and double at the end, right. L3 ends double, right. L2 and L5 zones right though key read 0 and -1."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 20,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 10,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Staves start near the left page edge (x ~16); boxes right. L1/L3/L5 lower clef treble, read right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 174,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 43,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bar numbers 344-386 match the 43 compases, including the slash-repeat compases (L3 c2-c3, L5 c3-c5). L6: staff lines go on past the last bar line (manuscript breaks off); no extra compás, box reaches the line ends: right. Footnote text, no footnote staff."
+    }
+  ]
+}

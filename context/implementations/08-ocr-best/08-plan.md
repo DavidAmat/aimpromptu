@@ -11,11 +11,11 @@ Branch: `feat/ocr-best`
 
 | Phase | Title | Model | Status |
 |---|---|---|---|
-| 1 | Pages, lines and compases | Opus 5.5 (orchestrator) | in progress |
+| 1 | Pages, lines and compases | Opus 5.5 (orchestrator) | done (2026-11-30) |
 | 2 | Annotation, drawing and metrics | Fable 5.2 (orchestrator) | done (2026-11-30) |
 | 3 | The dataset | Opus 5.5 (orchestrator) | early start (2026-11-30): the tasks with no gate, see [`08-handoffs.md`](08-handoffs.md) |
-| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | session open and idle until wake-up W4a ([`08-handoffs.md`](08-handoffs.md) section 2b) |
-| 5 | The new OCR in the app | Opus 5.5 (orchestrator) | session open and idle until wake-up W5a ([`08-handoffs.md`](08-handoffs.md) section 2b) |
+| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | early tasks of W4a in progress (2026-11-30): 4.2, the generator of 4.4, a draft of 4.3, a first error map; the rest waits for W4b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
+| 5 | The new OCR in the app | Opus 5.5 (orchestrator) | early tasks 5.1 and 5.3 done (W5a, 2026-11-30); idle until W5b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
 
 Order: 1 + 2 + 3 at the same time (3 opens its tasks through the gates of [`08-handoffs.md`](08-handoffs.md)), then 4, then 5. Phases 4 and 5
 wait in idle sessions and are woken by a message (section 2b of `08-handoffs.md`): early tasks first, the whole phase later. Phase 4's loop starts
@@ -406,3 +406,4 @@ section 10 (Phases 6 to 9); `aitu-backend/src/aitu_backend/pdf_piece/`; `aitu-fr
 | 2026-11-30 | plan | Phase 3 starts early, at the same time as Phases 1 and 2 (the user); gates and messages in `08-handoffs.md` |
 | 2026-11-30 | plan | Phases 4 and 5 open as idle sessions woken by messages, each with early tasks (W4a, W5a) and a full start (W4b, W5b) (the user) |
 | 2026-11-30 | 2 | Phase 2 done. Section 2.8: the vision check of render and compare is Opus 5.5, not Sonnet 5.5 (pilot on 69 pairs with planted errors: Opus found 43 of 46, Sonnet 32, Haiku 19). The annotation writes the printed sign before the letter (`#F5`). The engine places every head by the octava line its column has, for every piece |
+| 2026-11-30 | 1 | Phase 1 done. Task 1.4 used three fresh sets of 200 pages (round-a, round-b, round-c), one per fix round, and passed on round-c (líneas 99.54 %, compases 99.33 %); the segment JSON also holds `key`, `clefs` and `time_sig` per línea for Phase 3; suspect pages listed in `dataset/segments/suspect-pages.csv` |

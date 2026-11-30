@@ -1,0 +1,202 @@
+{
+  "batch": "round-a-1/batch-10",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L6: the segmenter adds a compás 3 (x 696.3 to the end, right bar 'none', cont_next) that holds only the courtesy 3/4 after the last printed bar line (checked zoomed: no bar line after the 3/4). Not a printed compás, so not counted in compases_wrong; the printed compases 1-2 of L6 are right. But its cont_next is false and will give the next page's first compás a false cont_prev. L6 compás 2 starts with a 6/8 time change after the bar at 460.9 (fine)."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_21",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "First page of the piece (title, PIANO label, L1 indented); mid-line clef changes in L3 and L5; L5 ends with a normal bar (fermata measure)."
+    },
+    {
+      "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+      "page": 25,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 10,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 43,45,46,47,50 agree with 2,1,1,3,3 compases."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 41,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 49,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 7,
+          "side": "right",
+          "found": "normal",
+          "printed": "final"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "ends at x 72.2, takes in the sharps of the first notes of both hands (x 67-70.6); clef ends at ~58.8, no armadura"
+        },
+        {
+          "linea": 5,
+          "error": "long",
+          "note": "ends at x 81.4, takes in the first chord (flat at ~68.7, heads at ~74-77) and the first bass note; clef ends at ~63"
+        }
+      ],
+      "notes": "End of a variation in L5 (thin+thick final bar, found normal). L6 starts Var. XIII with a pickup compás then a repeat-start bar (found right). L7 has 1st/2nd endings: repeat-end at 439.6 and final at the end, both right."
+    },
+    {
+      "pdf_id": "liszt__early_and_late_works",
+      "page": 25,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "long",
+          "note": "ends at x 84.2, takes in the flat of the first upper note (~78-82, above the staff) and the flat of the first lower note (~80.6-84.4); clef ends at ~73"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 40,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "ends at x 60.4 after the clefs; the armadura (4 flats) is left out"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "ends at x 61.2 after the clefs; the armadura (4 flats) is left out"
+        }
+      ],
+      "notes": "L3 compás 2 and L4 (one compás) are cadenza runs with no bar lines inside: right."
+    },
+    {
+      "pdf_id": "schubert__sonatas",
+      "page": 123,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 box and context start at x 31.1, about 1 staff space left of the system line (36.7), over the brace; the lines are covered, so counted right. L6 compás 4 (444.4-512.5) is short but both bar lines are printed (checked zoomed)."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 159,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "ends at x 21.7, just after the system line: holds not even the clefs (clef to ~35)"
+        }
+      ],
+      "notes": "L1, L3, L4 boxes start at x 13.5-15.1, about 1.3 staff spaces left of the system line (~19.4), over the brace; the lines are covered, so counted right. No armadura (C major)."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 218,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 3,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "ends at x ~35 after the clef; the armadura (2 sharps, ~42-53) is left out"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "ends at x ~35 after the clef; the armadura (2 sharps, ~42-53) is left out"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "ends at x ~35 after the clef; the armadura (2 sharps, ~42-53) is left out"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "ends at x ~35 after the clef; the armadura (2 sharps, ~42-53) is left out"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "ends at x ~35 after the clef; the armadura (2 sharps, ~42-53) is left out"
+        }
+      ],
+      "notes": "UNSURE: L5 gets an extra pentagrama 'ossia' (small) that is a footnote 'a)' at the foot of the page (the realization of the trill of L5 compás 1), not braced or joined to the system. Counted the línea right (the footnote belongs to that trill), but the box of L5 grows down to 777.6 over it; if footnote staffs must not be joined, L5 is wrong (extra/merged). L3 'Close./Schluss' mark with a normal bar."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 45,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Measure numbers 146,149,152,155,158 agree with 3,3,3,3,4 compases."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "batch": "round-c-1/batch-09",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__minor_works", "page": 28, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "4 compases per línea, all bar lines right; L2 and L3 upper hand in bass clef, read right."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke", "page": 18, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 20, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 indented, starts with an upbeat compás. L4 starts with a repeat-start after the clefs (compás 1 from it, upbeat compás then 4). L3 and L5 end with repeat-end, right."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas", "page": 20, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 31, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 5, "error": "clef", "note": "lower clef null; a bass clef is printed (zone itself right)"}
+      ],
+      "notes": "L4 ends with a thin double bar (double, right) after a short compás; L5 starts with a repeat-start after the armadura (compás 1 from it, right)."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke", "page": 69, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 28, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 starts with a repeat-start after the armadura and an upbeat compás; all right."
+    },
+    {
+      "pdf_id": "chopin__preludes__prelude_op28_no8", "page": 1, "has_music": true,
+      "lineas_total": 2, "lineas_wrong": [],
+      "compases_total": 4, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "small page with two líneas of 2 compases; all right."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano", "page": 85, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 39, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2: 1st ending ends with repeat-end, 2nd ending (short) ends with repeat-start (thick-thin-dots), both kinds right. L4 ends repeat-end. L5 (dance V, C major) starts with an upbeat compás. All bar lines right."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii", "page": 66, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 32, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "skewed scan; L6 lower hand in treble clef, read right. Clef changes before the end bar of L4 and L5 are inside the last compás, right."
+    },
+    {
+      "pdf_id": "rachmaninoff__sonatas", "page": 98, "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [
+        {"linea": 2, "error": "missing-pentagrama", "note": "a printed ossia staff (5 lines, x ~533-605 pt, y ~205-215 pt, between L1 and L2) is joined to L2's end bar line by a dashed line (ossia for its compás 3); it is in no línea"}
+      ],
+      "compases_total": 19, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "key", "note": "key 0; two flats printed (zone right)"},
+        {"linea": 2, "error": "short", "note": "zone ends at 60.1 pt after the clefs, before the two flats (end ~74 pt)"},
+        {"linea": 2, "error": "key", "note": "key 0; two flats printed"},
+        {"linea": 3, "error": "short", "note": "zone ends at 60.2 pt after the clefs, before the two flats"},
+        {"linea": 3, "error": "key", "note": "key 0; two flats printed"}
+      ],
+      "notes": "engraved modern print; L4 and L5 read key -2 right. The footnote text '* The autograph has mf here' is not a staff."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii", "page": 186, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 42, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "key", "note": "key 0; one sharp printed (zone reaches the sharp, ends at 56.5 pt)"},
+        {"linea": 1, "error": "clef", "note": "lower clef null; bass clef printed"},
+        {"linea": 5, "error": "clef", "note": "lower clef null; bass clef printed"}
+      ],
+      "notes": "6 compases in every línea; L6 and L7 lower hand in treble clef, read right."
+    },
+    {
+      "pdf_id": "schumman__piano_works_3", "page": 185, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 12, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "wide compases (2-3 per línea), many clef changes inside; L5 ends with final bar, right."
+    }
+  ]
+}

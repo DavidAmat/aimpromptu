@@ -1,0 +1,256 @@
+{
+  "batch": "round-a-1/batch-15",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__scherzos",
+      "page": 43,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (5 flats) is outside it (context x1 62.5 pt, the flats reach ~90 pt as in L2-L3)"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (5 flats) is outside it (x1 62.2 pt)"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (5 flats) is outside it (x1 62.2 pt)"
+        }
+      ],
+      "notes": "L3 c4|c5 double bar checked zoomed: right."
+    },
+    {
+      "pdf_id": "mozart__sonatas",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 4,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "stops after clef + 1 sharp; the 3/4 time signature (~67-76 pt) is outside it"
+        }
+      ],
+      "notes": "L5 box and context start at 14.7 pt, a few points left of the system line (~20 pt), over the brace; the staff lines are still covered."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 55,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 5,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 7,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        },
+        {
+          "linea": 8,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (3 flats) is outside it (context x1 ~62-67 pt, the flats reach ~84 pt)"
+        }
+      ],
+      "notes": "L7 ends with no printed bar line (checked zoomed): c4 cont_next and L8 c1 cont_prev are right. L4 c1 left kind is 'none' rather than 'start' (system line present); its end is right, not counted."
+    },
+    {
+      "pdf_id": "chopin__archive__impromptus",
+      "page": 19,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 16,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 ends with a double bar then a courtesy key change (checked zoomed): right."
+    },
+    {
+      "pdf_id": "debussy__full_works",
+      "page": 282,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [
+        {
+          "linea": 4,
+          "compas": 6,
+          "error": "missed-bar",
+          "note": "printed compás 6 of 7: a thin bar line at ~542 pt crosses both staves (the tied chords cross it) and was missed; checked zoomed"
+        },
+        {
+          "linea": 4,
+          "compas": 6,
+          "error": "missed-bar",
+          "note": "printed compás 7 of 7 (from ~542 pt to the final bar): same missed bar line"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4 prints 7 compases, the segmenter found 6."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 159,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 1,
+          "compas": 5,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [],
+      "notes": "L1 has no armadura (key change to 3 sharps at its end, after a double bar). L2 opens with a repeat-start right after the context: right. L4 c5|c6 repeat-end and the end final bar: right."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 15,
+      "compases_wrong": [
+        {
+          "linea": 5,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1 of 3: a thin bar line at ~219 pt (between the beamed group and the chord with fingering 5/3) crosses both staves and was missed; checked zoomed"
+        },
+        {
+          "linea": 5,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 of 3 (from ~219 pt to 382 pt): same missed bar line"
+        }
+      ],
+      "bar_kind_wrong": [
+        {
+          "linea": 3,
+          "compas": 3,
+          "side": "right",
+          "found": "final",
+          "printed": "repeat-end"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "the yellow zone ends after the clef; the armadura (2 flats) is outside it (x1 33.7 pt, the flats reach ~45 pt)"
+        }
+      ],
+      "notes": "L1 starts with an upbeat compás (eighth rest) before a repeat-start: right. L4 c1|c2 double bar under the 2nd ending: right."
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 15,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 25,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "stops after clef + 5 flats; the C time signature of Var. V is outside it"
+        },
+        {
+          "linea": 5,
+          "error": "long",
+          "note": "takes in the first chord (with flat/natural accidentals and its dots) after the 5-flat armadura, up to ~88 pt"
+        }
+      ],
+      "notes": "L3 and L4 are one compás each (Adagio cadenza runs), right. L2 final bar and L6 repeat-end / double bar checked zoomed: right. L1 c1 is an upbeat compás: right."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 85,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Compás counts agree with the printed measure numbers (228, 232, 237, 241, 244, 248). All right."
+    }
+  ]
+}

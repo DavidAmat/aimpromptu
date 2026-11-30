@@ -1,0 +1,92 @@
+{
+  "batch": "round-b-1/batch-16",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__sonatas", "page": 20, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 17, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Larghetto, bars 1-17 (4,3,4,3,3), matching the printed bar numbers 1, 5, 8, 12, 15. Indented L1; context with clef, 4 flats and 5/4 right; the bass clef after the time signature stays outside, as it should."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2", "page": 13, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 23, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano part only, bars 244-266 (5,5,5,4,4), matching the printed numbers 244, 249, 254, 259, 263. The thin double bar at rehearsal 11 (L4) is right."
+    },
+    {
+      "pdf_id": "chopin__archive__rondeaus", "page": 15, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 31, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "ends at x 45 pt right after the clef; the 3-flat armadura (to ~62 pt) is outside (key 0, lower clef null)"}
+      ],
+      "notes": "Bars 182-212 (5,5,6,5,5,5), matching the printed numbers 182, 187, 192, 198, 203, 208. L6 ends with a double bar and a courtesy 5-flat armadura after it: no extra compás, right. L1 box starts over the brace (23 pt, system line ~27 pt): right."
+    },
+    {
+      "pdf_id": "mozart__sonatas", "page": 133, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 27, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "ends at x 49.4 pt; the third flat (A flat, x ~50-53 pt) is outside; key read -2, print has 3 flats"}
+      ],
+      "notes": "No bar numbers; counted from renders (4,4,6,5,4,4). L2 ends with repeat-end, right. L3 starts with clef + armadura then a thick-thin-dots repeat-start at 69.8 pt: compás 1 starts at that bar (the part before holds no note), counted right. Footnote staff 'a)' under L6 is in no línea, right."
+    },
+    {
+      "pdf_id": "chopin__archive__waltzes", "page": 62, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 30, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Bars 97-126 (5 per línea), matching the printed numbers 97, 102, 107, 112, 117, 122. Context with clef + 4 sharps right on every línea."
+    },
+    {
+      "pdf_id": "schubert__sonatas", "page": 139, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 24, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Start of an Allegro moderato: pickup compás + bars 1-23 (5,4,4,4,4,3), matching the printed numbers 5, 9, 13, 17, 21. The repeat-start after the pickup is right. Boxes of L2-L6 start over the brace: right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3", "page": 14, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 68, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Dense piano reduction (14,10,8,8,8,13,7); every bar line checked on renders of the raw page at 5x, all at the printed places."
+    },
+    {
+      "pdf_id": "liszt__rhapsodies_ii", "page": 18, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 32, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "(5,5,5,6,5,6). L4 ends with a thin double bar (right). Print has 4 sharps on every línea, but key reads 3 on L1, L5, L6: the zone still holds the 4 sharps (it ends within ~1 pt of the last sharp's right edge), so it is not counted as a context error. Stray specks right of the L2 end bar are no bar."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii", "page": 64, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 43, "compases_wrong": [],
+      "bar_kind_wrong": [
+        {"linea": 7, "compas": 7, "side": "right", "found": "double", "printed": "final", "note": "thin + thick at x ~634 pt (render at 6x)"}
+      ],
+      "context_wrong": [],
+      "notes": "Bars 208-250 (6,6,6,6,6,6,7), matching the printed numbers 208, 214, 220, 226, 232, 238, 244."
+    },
+    {
+      "pdf_id": "schumman__piano_works_3", "page": 41, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 23, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "(5,5,5,4,4). L2 double bar + key change to 1 flat inside compás 2, short fermata compases L2 c4 and L3 c3, L3 end double, L5 end final: all right. L1 has two bass clefs, right. Key of L2 reads -5 but print has 4 flats; the zone holds them all, not counted."
+    }
+  ]
+}

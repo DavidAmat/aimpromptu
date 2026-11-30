@@ -1,0 +1,210 @@
+{
+ "batch": "round-a-1/batch-04",
+ "checker": "haiku-5.5",
+ "pages": [
+  {
+   "pdf_id": "chopin__archive__ballades",
+   "page": 10,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 24,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "All six systems right. A stem/beam end near x=231pt in L1 looks like a bar but is not one; the segmenter bar at 238.5pt is the printed one."
+  },
+  {
+   "pdf_id": "chopin__archive__piano_concerto_1",
+   "page": 11,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 28,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "zone ends at 48.7pt, before the last sharps of the armadura (they run to about 62pt), both staves"
+    },
+    {
+     "linea": 6,
+     "error": "short",
+     "note": "zone ends at 47.2pt, before the sharps of the armadura (to about 61pt), both staves"
+    }
+   ],
+   "notes": "All bar lines right; the beam-end stems near the bar lines were not counted as bars."
+  },
+  {
+   "pdf_id": "chopin__archive__chopin_op2_variations",
+   "page": 2,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L4 final bar drawn as double, looks right. Not sure about L5 context: its zone ends at 33.7pt, and the bass flats may extend a little beyond it."
+  },
+  {
+   "pdf_id": "schubert__swan_songs",
+   "page": 35,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 26,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L5 end is drawn as double and matches the printed double bar before the key change at the right end; that key change belongs to the next system on the next page and is not a line. Not sure about the double kind."
+  },
+  {
+   "pdf_id": "schubert__dances_for_piano",
+   "page": 31,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 50,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "All nine compases of L2 and L3 and all repeat marks right (repeat-start L3 first, repeat-end L3 compas 8, double at L2 end, repeat-end L6 end)."
+  },
+  {
+   "pdf_id": "chopin__archive__sonatas",
+   "page": 72,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 16,
+   "compases_wrong": [],
+   "bar_kind_wrong": [
+    {
+     "linea": 5,
+     "compas": 4,
+     "side": "right",
+     "found": "final",
+     "printed": "repeat-end",
+     "note": "printed bar at about 175pt has dots left of a thin line, then the thick line: repeat-end"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "L5 compas 5 left is the same bar line (repeat-start side) and is also drawn as final; counted once in bar_kind."
+  },
+  {
+   "pdf_id": "rachmaninoff__nocturnes",
+   "page": 13,
+   "has_music": true,
+   "lineas_total": 5,
+   "lineas_wrong": [],
+   "compases_total": 25,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+    {
+     "linea": 1,
+     "error": "short",
+     "note": "zone ends at 36.2pt, before the flats of the armadura (about 41pt) and the time signature"
+    },
+    {
+     "linea": 3,
+     "error": "short",
+     "note": "zone ends at 35.5pt, before the flats of the armadura"
+    },
+    {
+     "linea": 4,
+     "error": "short",
+     "note": "zone ends at 19.4pt, only the first sliver of the start; the armadura and the time signature are outside it"
+    }
+   ],
+   "notes": "All 25 compases right; L2 and L5 zones hold the armadura correctly."
+  },
+  {
+   "pdf_id": "mozart__klavierstucke",
+   "page": 170,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 28,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "L2 repeat-both at 309pt and L6 repeat-end at the end both right; C time signature in L1 is inside the zone."
+  },
+  {
+   "pdf_id": "liszt__rhapsodies_ii",
+   "page": 96,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 29,
+   "compases_wrong": [
+    {
+     "linea": 1,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed bar lines at about 492, 700, 895 and 1100 px (page image) are missed; printed compases 1 to 5 of L1 are wrong, the last one (1316 to 1542 px) is right"
+    },
+    {
+     "linea": 2,
+     "compas": 1,
+     "error": "missed-bar",
+     "note": "printed bar lines at about 557 and 862 px are missed; printed compases 1 to 3 of L2 are wrong, the last one (1135 to 1538 px) is right"
+    },
+    {
+     "linea": 4,
+     "compas": 3,
+     "error": "open-end",
+     "note": "the printed final bar at about 626pt (after the short tail to 1537 px) is not found; the segmenter ends the compas at 595pt with cont_next"
+    },
+    {
+     "linea": 5,
+     "compas": 4,
+     "error": "missed-bar",
+     "note": "printed bar lines at about 953 and 1300 px are missed; printed compases 4, 5 and 6 of L5 are wrong"
+    },
+    {
+     "linea": 6,
+     "compas": 3,
+     "error": "missed-bar",
+     "note": "printed bar lines at about 1117 and 1355 px are missed; printed compases 3, 4 and 5 of L6 are wrong"
+    }
+   ],
+   "bar_kind_wrong": [
+    {
+     "linea": 3,
+     "compas": 4,
+     "side": "right",
+     "found": "none",
+     "printed": "normal",
+     "note": "the printed system-end bar at about 626pt is found as an open end, not as a bar"
+    },
+    {
+     "linea": 5,
+     "compas": 4,
+     "side": "right",
+     "found": "none",
+     "printed": "normal",
+     "note": "uncertain: the printed system-end bar at about 626pt, reported as open"
+    }
+   ],
+   "context_wrong": [],
+   "notes": "Only 14 of 29 printed compases are right: the segmenter merged L1 (6 printed into 2), L2, L5 and L6 by missing internal bar lines. Six systems all found. L3 and the L4 right side are the same end bar at 626pt; L4 end is a final bar, not an open end. Not sure about the L1 context (flats near 105pt) and about the L5 end."
+  },
+  {
+   "pdf_id": "mozart__piano_concerto_no7",
+   "page": 24,
+   "has_music": true,
+   "lineas_total": 6,
+   "lineas_wrong": [],
+   "compases_total": 7,
+   "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Measure numbers 50 to 56 (no 53 in print: L3 holds 52 and 53). L5 is joined by a brace drawn as a line (join system-line), but its pentagramas are right."
+  }
+ ]
+}

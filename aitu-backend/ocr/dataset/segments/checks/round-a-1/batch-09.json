@@ -1,0 +1,214 @@
+{
+  "batch": "round-a-1/batch-09",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__feuille_d_album",
+      "page": 1,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 21,
+      "compases_wrong": [],
+      "bar_kind_wrong": [
+        {
+          "linea": 5,
+          "compas": 4,
+          "side": "right",
+          "found": "normal",
+          "printed": "final"
+        }
+      ],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone stops after the armadura (x 101.9 pt); the C time signature of both hands (~x 105-112) is left out"
+        }
+      ],
+      "notes": "Opening page with title. L1 compás 1 is a pickup. The end of the piece (L5) is a thin+thick final bar found as 'normal' at the thin stroke (x 565.2)."
+    },
+    {
+      "pdf_id": "mozart__klavierstucke",
+      "page": 23,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All bar lines right; L4 repeat-both (:||:) right."
+    },
+    {
+      "pdf_id": "chopin__archive__etudes",
+      "page": 101,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 9,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right; final bar of L4 right."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 50,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 38,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1: bar line at x ~136 pt (before the 'p') missed; segmenter compás 1 (44-206) holds printed compases 1 and 2"
+        },
+        {
+          "linea": 3,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x ~136-206), inside segmenter compás 1"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at x 55.5 pt after the treble clef; the flat of the armadura (x ~55.6-59.4) is left out"
+        }
+      ],
+      "notes": "L3 is a damaged scan: the lower pentagrama (lines, bass clef and armadura) is missing in print from the start to x ~173 pt; the segmenter's lower pentagrama starts at 173, which matches the print, so the línea is counted right. The missed bar at x ~136 crosses only the upper staff in print because the lower staff is missing there."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32",
+      "page": 236,
+      "has_music": true,
+      "lineas_total": 9,
+      "lineas_wrong": [],
+      "compases_total": 70,
+      "compases_wrong": [
+        {
+          "linea": 6,
+          "compas": 7,
+          "error": "missed-bar",
+          "note": "printed compás 7: bar line at x ~432.5 pt (between the arpeggiated ff chord and the fermata chords, through both staves) missed; segmenter compás 7 (396-481) holds printed compases 7 and 8"
+        },
+        {
+          "linea": 6,
+          "compas": 7,
+          "error": "missed-bar",
+          "note": "printed compás 8 (x ~432.5-481), inside segmenter compás 7"
+        },
+        {
+          "linea": 8,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1: bar line at x ~111.5 pt (after the arpeggiated ff chord, through both staves) missed; segmenter compás 1 (44-163) holds printed compases 1 and 2"
+        },
+        {
+          "linea": 8,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x ~111.5-163), inside segmenter compás 1"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 9,
+          "error": "long",
+          "note": "zone ends at x 81.1 pt; the armadura ends at ~71.3, the zone takes in the flats of the first notes of both hands (~76-79) and touches the first note heads (~81)"
+        }
+      ],
+      "notes": "L6 and L8: wavy arpeggio lines (dotted look) through both staves are not bar lines and were rightly not taken; the missed bars are the thin bar lines inside the fermata passages."
+    },
+    {
+      "pdf_id": "schumman__piano_works_1",
+      "page": 159,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [
+        {
+          "linea": 2,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 1: bar line at x ~168 pt through both staves missed; segmenter compás 1 (70-259) holds printed compases 1 and 2"
+        },
+        {
+          "linea": 2,
+          "compas": 1,
+          "error": "missed-bar",
+          "note": "printed compás 2 (x ~168-259), inside segmenter compás 1"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x 97.7 pt after the clefs; the two-flat armadura (~100-114) is left out"
+        },
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone ends at x 105.2 pt; it cuts through the last flat of the armadura (~102-111)"
+        }
+      ],
+      "notes": "The page is printed skewed (staff lines slope down to the right by about one staff space); the fitted lines follow the slope. The last bar is a final (found as final)."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 72,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 28,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 starts with a repeat-start after the clef (left bar of compás 1, right). L6: volta 1 ends with a repeat-end, volta 2 ends with a repeat-start; both found right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 4,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 13,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Piano reduction of the concerto (Tutti/Solo); all right."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no9",
+      "page": 5,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 12,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "All right; L1 ends with a courtesy treble clef before the bar line."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_ii",
+      "page": 134,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 23,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Opening page with title; L1 compás 1 is a pickup. All right."
+    }
+  ]
+}

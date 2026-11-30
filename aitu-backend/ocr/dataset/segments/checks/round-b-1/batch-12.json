@@ -1,0 +1,154 @@
+{
+  "batch": "round-b-1/batch-12",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "chopin__archive__polonaises_posth",
+      "page": 6,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 end double (two thin) right; L3, L5 repeat-end right; L4 repeat-start after clef+armadura is the left bar of compas 1 (as the spec says), so no start bar is listed. Dashed editorial vertical in L4 c3 rightly not a bar."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no8",
+      "page": 3,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Clef changes inside compases (L1 c3/c4 2/4 in the lower hand, L4 c2, L5 c1) handled right."
+    },
+    {
+      "pdf_id": "chopin__archive__nocturnes",
+      "page": 40,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 14/16/18/20/22 agree with the counts."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no3",
+      "page": 7,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 42,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "zone ends at x=78.0, through the third flat (treble flat at about x 77.5-82); other lineas end at about 85"
+        }
+      ],
+      "notes": "L4 c2 is a one-chord Tutti measure between two real bar lines (checked zoomed)."
+    },
+    {
+      "pdf_id": "chopin__archive__polonaises",
+      "page": 91,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 20,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 269/272/275/278/281 agree; L5 end thin+thick = final right; courtesy treble clefs before the last bar of L5 are inside c7."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3",
+      "page": 16,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 19,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 3,
+          "error": "short",
+          "note": "zone ends at x=40.3, before the last flats of the 5-flat armadura (they reach about x 45-48); key read -3"
+        }
+      ],
+      "notes": "Cropped scan: staff lines run to the page edges at both sides. L6 has a heavy double vertical at the very left edge (scan edge or a printed start line); counted as the start."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 197,
+      "has_music": true,
+      "lineas_total": 8,
+      "lineas_wrong": [],
+      "compases_total": 54,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L8 end bar is two thick strokes (left about 2.3 pt, right about 1.7 pt, with a gap): read as thick+thick = final, so final is right; slightly unsure whether the right stroke is meant as thin (then double by the spec)."
+    },
+    {
+      "pdf_id": "chopin__archive__piano_concerto_2-pdf",
+      "page": 28,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 8,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 and L5 are single long measures (cadenza-like runs); no bar line inside, checked on the strips."
+    },
+    {
+      "pdf_id": "beethoven__piano_compositions_ii",
+      "page": 258,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 45,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 2,
+          "error": "short",
+          "note": "zone ends at x=52.5 after the clefs only; the 5-flat armadura (to about x 62) is outside; key 0"
+        },
+        {
+          "linea": 4,
+          "error": "short",
+          "note": "zone ends at x=55.4 after the clefs; the 5 flats and the 2/4 time signature are outside; key 0, time_sig false"
+        },
+        {
+          "linea": 6,
+          "error": "short",
+          "note": "zone ends at x=57.0 after the clefs; the 5 flats are outside; key 0"
+        }
+      ],
+      "notes": "L3 ends with a double bar (two thin) then a courtesy 2/4: no extra compas, right. L7 c4 double bar (two thin, checked zoomed) before a key change, right. L7 lower pentagrama x0=85 (its first ~43 pt of lines are faint/broken in print) while the línea box starts at 42 and covers it, so the línea counts right; the pentagrama x of the lower hand is short."
+    },
+    {
+      "pdf_id": "schubert__sonatas_ii",
+      "page": 231,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 236/241/246/251/256 agree. L5 c3-c4: two empty measures crossed by one long diagonal slash, both bar lines found; L1 c1 uses repeat-measure signs."
+    }
+  ]
+}

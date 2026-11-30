@@ -1,0 +1,77 @@
+{"batch": "round-a-1/batch-05", "checker": "opus-5.5", "pages": [
+  {"pdf_id": "chopin__archive__etudes", "page": 21, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 19, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 1, "error": "long", "note": "the yellow zone takes in the first notes of both hands (x 93, the armadura ends near x 78)"},
+     {"linea": 2, "error": "short", "note": "stops before the 4th sharp of the armadura in both hands (ends x 76, the sharp at about x 78)"}
+   ],
+   "notes": "Measures 59-77; L5 ends with a final bar, found right."},
+  {"pdf_id": "beethoven__piano_compositions_ii", "page": 46, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 17, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Clef changes inside compases (L1, L2, L3, L4, L5) are not taken as bar lines. In L1 the upper pentagrama ends at x 483.5 while the lines run to about x 490, but the línea box reaches 490.0."},
+  {"pdf_id": "beethoven__sonatas_32", "page": 218, "has_music": true,
+   "lineas_total": 9, "lineas_wrong": [],
+   "compases_total": 63, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 2, "error": "long", "note": "the yellow zone (to x 72) takes in the first note of the upper hand and the first bass note; the armadura ends near x 58"}
+   ],
+   "notes": "Old scan with grey background; 9 líneas of 7 compases each, all bar lines found. L1 upper top line is faint at its left end (pentagrama x0 40.9), but the box starts at the system line (35.2)."},
+  {"pdf_id": "schumman__piano_works_1", "page": 126, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 34, "compases_wrong": [],
+   "bar_kind_wrong": [
+     {"linea": 2, "compas": 2, "side": "right", "found": "repeat-end", "printed": "repeat-both"}
+   ],
+   "context_wrong": [],
+   "notes": "L1 starts with an upbeat compás and a repeat-start bar (right). L2 has volte 1./2.; the bar at x 263 has repeat dots on both sides (zoomed). L5 compases 4-5 are printed faint (L.H./R.H. passage), lines found. Page is slightly skewed."},
+  {"pdf_id": "schubert__impromptus_moments_musicals", "page": 46, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 31, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "The printed measure numbers say 74 (L1) and 79 (L2), but the print shows 6 compases in L1 with solid bar lines through both hands (zoomed at x 188, 280, 372, 515, 610); counted 6 as printed. L4 final, L5 repeat-start, L6 repeat-both all right."},
+  {"pdf_id": "chopin__archive__variations", "page": 32, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [
+     {"linea": 4, "error": "box-short", "note": "the lines of both pentagramas run on after the courtesy armadura and 3/4 to x 547.5 (zoomed); the box ends at x 541.3 (about 1.3 staff spaces of empty line ends lost, no ink). Not sure this counts."}
+   ],
+   "compases_total": 21, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 5, "error": "short", "note": "stops after the armadura (x 89); the 3/4 time signature of the new Tempo di Valse is left out"}
+   ],
+   "notes": "Upbeat compás + repeat-start in L1, repeat-end at L1 end, repeat-start after volta 2 in L2, repeat-end and double in L4: all right. The courtesy armadura and time signature after the L4 double bar belong to no compás."},
+  {"pdf_id": "rachmaninoff__piano_concerto_no2", "page": 11, "has_music": true,
+   "lineas_total": 6, "lineas_wrong": [],
+   "compases_total": 14, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [
+     {"linea": 5, "error": "short", "note": "ends at x 45 after the clefs; the armadura of 3 flats (to about x 62) is left out. L5 box also starts at x 23.4 (the lower pentagrama x0 taken from the brace), harmless."}
+   ],
+   "notes": "Measure numbers 201-212 match the compases found."},
+  {"pdf_id": "mozart__piano_concerto_21", "page": 7, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 16, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "Print is K. 310 (A.O.K. 310). Clef change at the end of L5 is not a bar line, right."},
+  {"pdf_id": "mozart__piano_concerto_21", "page": 8, "has_music": true,
+   "lineas_total": 5, "lineas_wrong": [],
+   "compases_total": 16, "compases_wrong": [],
+   "bar_kind_wrong": [],
+   "context_wrong": [],
+   "notes": "K. 310 print. Courtesy bass clef at the end of L1 inside the last compás, right."},
+  {"pdf_id": "mozart__piano_concerto_no8", "page": 21, "has_music": true,
+   "lineas_total": 7, "lineas_wrong": [],
+   "compases_total": 37, "compases_wrong": [],
+   "bar_kind_wrong": [
+     {"linea": 7, "compas": 6, "side": "right", "found": "double", "printed": "final"}
+   ],
+   "context_wrong": [],
+   "notes": "L7 ends with two thick strokes (zoomed, x 612-619), an end bar of the old print; closer to final than to a thin double; not sure which kind the rules want. Tutti/Solo text not taken as bar lines."}
+]}

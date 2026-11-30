@@ -1,0 +1,100 @@
+{
+  "batch": "round-b-1/batch-19",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "brahms__works_1", "page": 6, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 33,
+      "compases_wrong": [
+        {"linea": 1, "compas": 2, "error": "missed-bar", "note": "printed compás 2 (219-355 pt): bar line at x≈355 pt crossing both staves (ties cross it, broken by noteheads) not found, segmenter compás 2 holds printed compases 2 and 3"},
+        {"linea": 1, "compas": 2, "error": "missed-bar", "note": "printed compás 3 (355-487 pt), same missed bar line at x≈355 pt"}
+      ],
+      "bar_kind_wrong": [
+        {"linea": 5, "compas": 1, "side": "right", "found": "final", "printed": "double"}
+      ],
+      "context_wrong": [],
+      "notes": "L5 bar at x≈228: two thin lines of the same width (~1.5 pt each), a double bar, not thin-thick."
+    },
+    {
+      "pdf_id": "schubert__impromptus_moments_musicals", "page": 25, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 12, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Measure numbers 25-35 confirm 2 compases per línea."
+    },
+    {
+      "pdf_id": "chopin__archive__variations", "page": 49, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 23, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Title page of Souvenir de Paganini; measure numbers 1, 7, 13, 19 confirm the counts."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no3", "page": 12, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [
+        {"linea": 5, "compas": 3, "error": "other", "note": "extra compás 577-595 pt after the last bar line holds only the courtesy armadura (3 flats); adds 1 to the total"},
+        {"linea": 6, "compas": 1, "error": "open-end", "note": "false cont_prev that follows from the extra compás at the end of L5"},
+        {"linea": 7, "compas": 3, "error": "missed-bar", "note": "printed compás 3 (323-449 pt): bar line at x≈449 pt (gap at 'poco' between the staves) not found"},
+        {"linea": 7, "compas": 3, "error": "missed-bar", "note": "printed compás 4 (449-591 pt), same missed bar line"}
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 1, "error": "short", "note": "zone ends at 19.4 pt, through the flat; the time signature C (~29-33 pt) is left out"},
+        {"linea": 6, "error": "short", "note": "zone ends at 18.6 pt, through the first flat; armadura of 3 flats reaches ~35 pt (lower clef not read)"}
+      ],
+      "notes": "Low-resolution scan cropped at the page edges; líneas start at x=0, system line at ~4 pt. L6 ends with a courtesy C after the last bar, correctly left out. L5 zone end (28.6 pt) touches the accidental of the first bass note; not counted."
+    },
+    {
+      "pdf_id": "rachmaninoff__preludes", "page": 58, "has_music": true,
+      "lineas_total": 5, "lineas_wrong": [],
+      "compases_total": 13, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L1 starts with an anacrusis compás; measure numbers 3, 5, 7, 10 confirm the counts."
+    },
+    {
+      "pdf_id": "liszt__early_and_late_works", "page": 58, "has_music": true,
+      "lineas_total": 4, "lineas_wrong": [],
+      "compases_total": 24, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "L1-L3 are three-staff piano systems under one brace; the third (bass) staff is an extra pentagrama, attached right."
+    },
+    {
+      "pdf_id": "mozart__sonatas", "page": 195, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 32, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Page cropped at the left edge. Footnote example staff 'a)' under L7 correctly left out of every línea."
+    },
+    {
+      "pdf_id": "mozart__piano_concerto_no7", "page": 30, "has_music": true,
+      "lineas_total": 7, "lineas_wrong": [],
+      "compases_total": 24, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Measure numbers 81-104 confirm the counts; L7 is a cadenza line of one compás with a bar line at its end."
+    },
+    {
+      "pdf_id": "beethoven__sonatas_32", "page": 382, "has_music": true,
+      "lineas_total": 9, "lineas_wrong": [],
+      "compases_total": 30, "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {"linea": 2, "error": "short", "note": "zone ends at 70.4 pt, inside the 4th flat (ends ~74 pt)"},
+        {"linea": 4, "error": "short", "note": "zone ends at 61.1 pt, after the 2nd flat of 4"},
+        {"linea": 5, "error": "short", "note": "zone ends at 61.0 pt, after the 2nd flat of 4"},
+        {"linea": 8, "error": "short", "note": "zone ends at 65.7 pt, before the 4th flat"},
+        {"linea": 9, "error": "short", "note": "zone ends at 69.9 pt, inside the 4th flat"}
+      ],
+      "notes": "Every línea has 4 flats (Ab major); the key read varies from 0 to -4 on a faint old print. L4 compás 3 is the long 32nd-note run, one printed compás."
+    },
+    {
+      "pdf_id": "schumman__piano_works_4", "page": 124, "has_music": true,
+      "lineas_total": 6, "lineas_wrong": [],
+      "compases_total": 25, "compases_wrong": [],
+      "bar_kind_wrong": [], "context_wrong": [],
+      "notes": "Double bars at the end of L2 and inside L4 (x≈569) found as double."
+    }
+  ]
+}

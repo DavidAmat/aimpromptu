@@ -1,0 +1,145 @@
+{
+  "batch": "round-b-1/batch-02",
+  "checker": "opus-5.5",
+  "pages": [
+    {
+      "pdf_id": "liszt__dances_for_piano_i",
+      "page": 26,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [
+        {
+          "linea": 3,
+          "compas": 7,
+          "error": "other",
+          "note": "extra compás: after the last printed bar line (double, x 563) only the courtesy key change (naturals + 4 sharps) up to the line end, no notes; counted +1 in the total"
+        },
+        {
+          "linea": 4,
+          "compas": 1,
+          "error": "open-end",
+          "note": "false cont_prev that follows from the extra compás L3 c7; the printed compás starts at the system line with no carry-over"
+        }
+      ],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "26 printed compases + 1 extra. L4 and L5 are three-staff piano systems (system line through all three, brace on the lower two): the top staff is marked extra 'other-instrument' though it is a piano staff (no voice, 8va passage); all pentagramas are in the línea and the hands are right, so the líneas count right."
+    },
+    {
+      "pdf_id": "liszt__consolations_liebestraum",
+      "page": 12,
+      "has_music": true,
+      "lineas_total": 4,
+      "lineas_wrong": [],
+      "compases_total": 11,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": ""
+    },
+    {
+      "pdf_id": "chopin__archive__chopin_op2_variations",
+      "page": 4,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 9,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L4-L6 are one long compás each (checked on a render: bar line at every line end, none inside)."
+    },
+    {
+      "pdf_id": "schubert__swan_songs",
+      "page": 29,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 31,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Key change to 3 flats after the double bar inside L2 (c4); final bar at the end of L6."
+    },
+    {
+      "pdf_id": "schubert__klavierstucke_i",
+      "page": 79,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [
+        {
+          "linea": 1,
+          "error": "short",
+          "note": "the zone stops after the clefs, before the 2 flats of the armadura (key read 0, printed -2); L2-L6 are right"
+        }
+      ],
+      "notes": "Printed measure numbers 25/29/33/38/42/46 agree with the compás counts."
+    },
+    {
+      "pdf_id": "beethoven__variations",
+      "page": 105,
+      "has_music": true,
+      "lineas_total": 7,
+      "lineas_wrong": [],
+      "compases_total": 22,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L2 and L7 end with repeat-end then a courtesy treble clef: no extra compás (right). L3 is Var. IV, indented. L6 lower clef read null (bass printed), not counted."
+    },
+    {
+      "pdf_id": "chopin__archive__mazurkas",
+      "page": 111,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 24,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1: the print has the clefs, then a repeat-start bar (x 74) before the first notes; the segmenter starts compás 1 at the repeat-start (kind repeat-start), so the clefs (x 42-74) are in no compás and no 'start' bar is kept. Counted right (both ends are the printed bar lines); unsure whether the convention wants compás 1 to begin at the system line. Printed measure numbers 29/33/37/42/48 agree."
+    },
+    {
+      "pdf_id": "schubert__dances_for_piano",
+      "page": 129,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 26,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L1 c1 is the pickup; L2 c4/c5 are the half compases around the repeat-both. Printed numbers 5/10/15/20 agree."
+    },
+    {
+      "pdf_id": "rachmaninoff__piano_concerto_no2",
+      "page": 45,
+      "has_music": true,
+      "lineas_total": 6,
+      "lineas_wrong": [],
+      "compases_total": 27,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "Printed measure numbers 413/417/423/430/432/436 agree with the compás counts."
+    },
+    {
+      "pdf_id": "schumman__piano_works_2",
+      "page": 194,
+      "has_music": true,
+      "lineas_total": 5,
+      "lineas_wrong": [],
+      "compases_total": 14,
+      "compases_wrong": [],
+      "bar_kind_wrong": [],
+      "context_wrong": [],
+      "notes": "L3 ends with no printed bar line (checked on a render): cont_next / L4 cont_prev right. L2 c2 is the small Oboe cue compás."
+    }
+  ]
+}
