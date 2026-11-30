@@ -37,6 +37,11 @@ Phase 2 ended 2026-11-30, 04:20. Pages: examples `http://192.168.0.112:8099/08/r
   (sections 2 and 2b), then SendMessage to `Fase 3` and to `Fase 5` ("W5a ready, read 08-handoffs.md"). Phase 5 then starts tasks 5.1 and 5.3 in
   `aitu-backend/src`; before that it touches no engine file.
 
+- **After the reset of the weekly limit (the user, 2026-11-30, later that day):** the limit ran out during the night. From now: no heavy
+  parallel work with Opus 5.5; prefer Sonnet 5.5, Haiku 5.5, or DeepSeek V4.1 Flash through Cursor. For any later request to Phase 2: one agent
+  at a time, Sonnet 5.5 when a finished example exists, Opus 5.5 only for a change of the engine with no example. What the pilots of this phase
+  measured on images stays true: Haiku 5.5 failed as a transcriber and as a checker, Sonnet 5.5 misses 1 planted error in 4 as a checker.
+
 ## 2. Decisions of the format (the orchestrator, 2026-11-29)
 
 Each with its reason. The user may change them; none was asked (brief: no questions on method).
