@@ -1,0 +1,39 @@
+ann 1
+ctx U=treble L=bass X=bass key=1b
+clef U treble
+clef L bass
+clef X bass
+key 1b
+U: F4:64 dn b1
+U: bE4:64 dn b1
+U: bD4:64 dn b1
+U: bC4:64 dn b1
+U: F3:64 dn b1
+L: B3:64 up b2
+L: bA3:64 up b2
+L: bG3:64 up b2
+L: bE3:64 up b2
+L: E3:64 up b3 X: bA2:8 up
+L: G3:64 up b3
+L: A3:64 up b3
+L: B3:64 up b3
+U: C4:64 dn b3
+U: D4:64 dn b3
+U: E4:64 dn b3
+U: F4:64 dn b4
+U: E4:64 dn b4
+U: D4:64 dn b4
+U: C4:64 dn b4
+U: F3:64 dn b4
+L: B3:64 up b5
+L: A3:64 up b5
+L: G3:64 up b5
+L: E3:64 up b5
+L: E3:64 up b6 X: A2:8 up
+L: G3:64 up b6
+L: A3:64 up b6
+L: B3:64 up b6
+U: C4:64 dn b6
+U: D4:64 dn b6
+U: E4:64 dn b6
+bar

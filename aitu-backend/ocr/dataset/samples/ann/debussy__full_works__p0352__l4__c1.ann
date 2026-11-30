@@ -1,0 +1,26 @@
+ann 1
+ctx U=treble L=treble X=treble key=0
+clef U treble
+clef L treble
+clef X treble
+U: ~F3:4 up X: G4,B4,D5:32 up b1 =G4,=B4,=D5:8 dn b5
+L: #D5:32 dn b1
+L: #C5:32 dn b1
+L: #A4:32 dn b1
+L: #F4:32 dn b1
+X: E4,G4,B4:32 up b2 =E4,=G4,=B4:8 dn b5
+L: C5:32 dn b2
+L: A4:32 dn b2
+L: F4:32 dn b2
+L: #D4:32 dn b2
+X: D4,F4,A4:32 up b3 =D4,=F4,=A4:8 dn b5
+L: A4:32 dn b3
+L: F4:32 dn b3
+L: D4:32 dn b3
+L: #C4:32 dn b3
+X: E4,G4,B4:32 up b4 =E4,=G4,=B4:8 dn b5
+L: C5:32 dn b4
+L: A4:32 dn b4
+L: F4:32 dn b4
+L: D4:32 dn b4
+bar

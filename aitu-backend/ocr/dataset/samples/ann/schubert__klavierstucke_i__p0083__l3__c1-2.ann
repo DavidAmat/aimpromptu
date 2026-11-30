@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=4b
+clef U treble
+clef L bass
+key 4b
+bar repeat-start
+U: A4:8. up b1=0/1
+U: A4:16 up b1=2/0
+bar
+U: E5:8. dn b2=0/1 L: bG3,A3,C4:2 dn
+U: C5:16 dn b2=2/1
+U: A4:8. dn b2=1/1
+U: E5:16 dn b2=2/1
+U: F5:8. dn b2=1/1 L: F3,A3,D4:4 dn
+U: A4:16 dn b2=2/0
+bar

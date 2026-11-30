@@ -1,0 +1,38 @@
+ann 1
+ctx U=treble L=bass key=6#
+L: F1:32 up b1
+L: F2:32 up b1
+L: A2:32 up b1
+L: C3:32 up b1
+L: F3:32 up b1
+L: A3:32 up b1
+L: C4:32 up b1
+L: F4:32 up b1
+U: A5:16 dn b2 L: A4:8 dn
+U: F5:16 dn b2
+U: G5:16 dn b2
+U: F5:16 dn b2
+U: G5:16 dn b3 t1=6
+U: F5:16 dn b3 t1=6
+U: G5:16 dn b3 t1=6
+U: F5:16 dn b3 t1=6
+U: G5:16 dn b3 t1=6
+U: F5:16 dn b3 t1=6
+U: G5:32 dn b4 t2=8
+U: F5:32 dn b4 t2=8
+U: G5:32 dn b4 t2=8
+U: F5:32 dn b4 t2=8
+U: G5:32 dn b4 t2=8
+U: F5:32 dn b4 t2=8
+U: G5:32 dn b4 t2=8
+U: F5:32 dn b4 t2=8
+U: G5:32 dn b5 t3=9
+U: F5:32 dn b5 t3=9
+U: G5:32 dn b5 t3=9
+U: F5:32 dn b5 t3=9
+U: G5:32 dn b5 t3=9
+U: F5:32 dn b5 t3=9
+U: G5:32 dn b5 t3=9
+U: F5:32 dn b5 t3=9
+U: G5:32 dn b5 t3=9
+bar

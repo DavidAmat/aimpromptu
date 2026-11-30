@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=bass key=4#
+L: C3:32 up b1=0/3
+L: B2:8.. up b1=1/0
+L: A2:32 up b2=0/3
+L: G2:8.. up b2=1/0
+L: #E2:32 up b3 gr
+L: F2:32 up b3 gr
+L: G2:32 up b3 gr
+L: F2:2 up tr
+L: E2:16 up b4 sm
+L: F2:16 up b4 sm
+L: G2:16 up b4 sm
+L: A2:16 up b4 sm
+L: #B2:16 up b4 sm
+L: C3:16 up b4 sm
+L: D3:16 up b4 sm
+L: nE3:16 up b4 sm
+L: B2:16 up b4 sm
+L: D3:16 up b4 sm
+L: C3:16 up b4 sm
+L: nB2:16 up b4 sm
+L: A2:16 up b4 sm
+L: G2:16 up b4 sm
+L: A2:16 up b4 sm
+L: #E2:16 up b4 sm
+L: F2:16 up b4 sm
+L: xF2:16. up b4 sm
+L: G2:32 up b4=3/0 sm
+clef U bass
+bar

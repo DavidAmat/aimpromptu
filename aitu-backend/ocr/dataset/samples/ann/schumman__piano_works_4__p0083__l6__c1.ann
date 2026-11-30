@@ -1,0 +1,38 @@
+ann 1
+ctx U=treble L=bass key=6#
+clef U treble
+clef L bass
+key 6#
+U: G5:4 up D5:2 dn L: G2:32 dn b1
+L: B3:32 dn b1
+L: D3,G3:32 dn b1
+L: B3:32 dn b1
+L: xC3:32 dn b2
+L: B3:32 dn b2
+L: D3,G3:32 dn b2
+L: B3:32 dn b2
+L: C3:32 dn b3
+L: B3:32 dn b3
+L: D3,G3:32 dn b3
+L: B3:32 dn b3
+L: C3:32 dn b4
+L: B3:32 dn b4
+L: D3,G3:32 dn b4
+L: B3:32 dn b4
+U: D6:2 up G4:4 dn L: C3:32 dn b5
+L: B3:32 dn b5
+L: D3,G3:32 dn b5
+L: B3:32 dn b5
+L: C3:32 dn b6
+L: B3:32 dn b6
+L: D3,G3:32 dn b6
+L: B3:32 dn b6
+L: C3:32 dn b7
+L: B3:32 dn b7
+L: D3,G3:32 dn b7
+L: B3:32 dn b7
+L: C3:32 dn b8
+L: B3:32 dn b8
+L: D3,G3:32 dn b8
+L: B3:32 dn b8
+bar

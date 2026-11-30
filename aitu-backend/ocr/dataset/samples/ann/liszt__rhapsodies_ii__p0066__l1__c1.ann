@@ -1,0 +1,37 @@
+ann 1
+ctx X=treble,small U=treble L=bass Y=alto,small key=0
+# unsure: the ctx says Y=alto but the clef printed on Y is a treble clef (ink blot on its body); Y is read as treble
+# unsure: a fifth small pentagrama (bass clef, under Y) is printed but the ctx names no part for it: not written
+clef X treble
+clef U treble
+clef L bass
+clef Y treble
+X: D6:16 dn b1 U: B5,D6:16. dn b2 L: B3,D4:8 dn b3 Y: bB4:8 dn b5
+X: C6:16 dn b1
+U: A5,C6:32 dn b2=3/2 Y: D6:8 dn b5
+X: B5:16 dn b1 U: G5,B5:16 dn b2 L: F4:8 dn b3
+Y: D5:8 dn b5
+X: A5:16 dn b1 U: F5,A5:16 dn b2
+X: G5:16 dn b1 U: E5,G5:16 dn b2 L: B3,D4:8 dn Y: F6:8 dn b6
+X: F5:16 dn b1
+U: D5,F5:16 dn b2
+Y: B4:8 dn b6
+X: E5:16 dn b1
+U: C5,E5:16 dn b2
+X: D5:16 dn b1
+Y: D6:8 dn b6
+X: C5:16 dn b1 U: B4,D5:16 dn b2
+X: B4:16 dn b1 U: A4,C5:16 dn b2 L: C3,E3:8 dn b4 Y: A4:8 dn b7
+X: A4:16 dn b1 U: G4,B4:16 dn b2
+X: G4:16 dn b1 U: F4,A4:16 dn b2
+X: F4:16 dn b1 U: E4,G4:16 dn b2 Y: C6:8 dn b7
+X: E4:16 dn b1
+U: D4,F4:16 dn b2 L: A3:8 dn b4
+X: D4:16 dn b1
+U: C4,E4:16 dn b2 Y: C5:8 dn b7
+X: C4:16 dn b1
+X: B3:16 dn b1 U: B3,D4:16 dn b2
+X: A3:8 up U: A3,C4:8 up L: C3,E3:8 dn Y: E6:8 dn b8
+Y: A4:8 dn b8
+Y: C6:8 dn b8
+bar

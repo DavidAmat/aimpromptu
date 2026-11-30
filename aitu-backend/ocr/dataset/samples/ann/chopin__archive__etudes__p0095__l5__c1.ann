@@ -1,0 +1,65 @@
+ann 1
+ctx U=treble L=bass key=4#
+clef U treble
+clef L bass
+key 4#
+U: nG5,bB5:4 up bB4,E5:8 dn b2 L: bB1:8 dn b1
+L: A1:8 dn b1
+L: B1:8 dn b1
+L: nC2:8 dn b1
+L: nD2:8 dn b1
+L: bE2:8 dn b1
+L: nF2:8 dn b1
+L: nG2:8 dn b1
+U: B4,E5:8 dn b2 L: bA2:8 dn b1
+L: bB2:8 dn b1
+L: nC3:8 dn b1
+L: nD3:8 dn b1
+L: bE3:8 dn b1
+L: nF3:8 dn b1
+L: nG3:8 dn b1
+L: bA3:8 dn b1
+L: bB3:8 dn b1
+L: nC4:8 dn b1
+U: E5,G5:4 up nG4,B4:8 dn b3
+L: nD4:8 dn b1
+L: bE4:8 dn b1
+L: nF4:8 dn b1
+L: nG4:8 dn b1
+L: F4:8 dn b1
+L: E4:8 dn b1
+L: D4:8 dn b1
+L: C4:8 dn b1
+L: B3:8 dn b1
+L: nA3:8 dn b1
+U: G4,B4:8 dn b3 L: C4:8 dn b1
+L: B3:8 dn b1
+L: bA3:8 dn b1
+L: G3:8 dn b1
+L: F3:8 dn b1
+L: E3:8 dn b1
+L: D3:8 dn b1
+L: C3:8 dn b1
+L: B2:8 dn b1
+L: nA2:8 dn b1
+U: nF5:8 up b4 bA4,B4:8 dn b5 L: bC3:8 dn b1
+L: B2:8 dn b1
+L: nC3:8 dn b1
+L: nB2:8 dn b1
+L: D3:8 dn b1
+L: C3:8 dn b1
+L: bB2:8 dn b1
+L: A2:8 dn b1
+L: C3:8 dn b1
+L: B2:8 dn b1
+U: B4:8 up b4 nD4,A4:8 dn b5 L: bA2:8 dn b1
+L: G2:8 dn b1
+L: F2:8 dn b1
+L: E2:8 dn b1
+L: D2:8 dn b1
+L: C2:8 dn b1
+L: B1:8 dn b1
+L: bA1:8 dn b1
+L: nG1:8 dn b1
+L: nF1:8 dn b1
+bar

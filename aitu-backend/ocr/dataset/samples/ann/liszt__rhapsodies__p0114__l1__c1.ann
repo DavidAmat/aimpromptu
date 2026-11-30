@@ -1,0 +1,63 @@
+ann 1
+ctx U=treble L=bass key=0
+clef U treble
+clef L bass
+U: E5:8 gr/
+U: E4,B4,E5:4 up L: E2,G3:4 dn
+U: #D5:32 dn b1
+U: E5,B5:32 up b2
+U: #F5,#A5:32 dn b1
+U: G5,B5:32 up b2
+U: D5:32 dn b3
+U: E5,B5:32 up b4
+U: F5,A5:32 dn b3
+U: G5,B5:32 up b4
+U: D5:32 dn b5
+U: E5,B5:32 up b6
+U: F5,A5:32 dn b5
+U: G5,B5:32 up b6
+U: D5:32 dn b7
+U: E5,B5:32 up b8
+U: F5,A5:32 dn b7
+U: G5,B5:32 up b8
+U: D5:32 dn b9
+U: E5,B5:32 up b10
+U: F5,A5:32 dn b9
+U: G5,B5:32 up b10
+U: D5:32 dn b11
+U: E5,B5:32 up b12
+U: F5,A5:32 dn b11
+U: G5,B5:32 up b12
+8va U start
+U: #F4:32 dn b13
+U: G4,E5:32 up b14
+U: #A4,#D5:32 dn b13
+U: B4,E5:32 up b14
+U: A4:32 dn b15
+U: B4,G5:32 up b16
+U: D5,F5:32 dn b15
+U: E5,G5:32 up b16
+U: D5:32 dn b17
+U: E5,B5:32 up b18
+U: F5,#A5:32 dn b17
+U: G5,B5:32 up b18
+U: F5:32 dn b19
+U: G5,E6:32 up b20
+U: A5,#D6:32 dn b19
+U: B5,E6:32 up b20
+U: D5:32 dn b21
+U: E5,B5:32 up b22
+U: F5,A5:32 dn b21
+U: G5,B5:32 up b22
+U: A4:32 dn b23
+U: B4,G5:32 up b24
+U: D5,F5:32 dn b23
+U: E5,G5:32 up b24
+U: D5:32 dn b25
+U: E5,B5:32 up b26
+U: F5,A5:32 dn b25
+U: G5,B5:32 up b26
+U: F5:32 dn b27
+U: G5,E6:32 up b28
+U: A5,D6:32 dn b27
+U: B5,E6:32 up b28

@@ -1,0 +1,32 @@
+ann 1
+ctx U=treble L=bass X=bass key=7#
+clef U treble
+clef L bass
+clef X bass
+key 7#
+# unsure: the sharps and the exact heads of the two chords of the mano derecha (very dense print)
+X: #F2:32 dn b4
+L: A3:32 dn b1 X: C3:32 dn b4
+L: C4:32 dn b1 X: G3:32 dn b4
+L: A3:32 dn b1 X: C3:32 dn b4
+L: C4:32 dn b1 X: G3:32 dn b4
+L: A3:32 dn b1 X: C3:32 dn b4
+L: C4:32 dn b1 X: G3:32 dn b4
+U: #F4,#A4:32 dn b1 X: C3:32 dn b4
+U: E4,G4:32 dn b2 X: G3:32 dn b5
+L: A3:32 dn b2 X: C3:32 dn b5
+L: C4:32 dn b2 X: G3:32 dn b5
+L: A3:32 dn b2 X: C3:32 dn b5
+L: C4:32 dn b2 X: G3:32 dn b5
+L: A3:32 dn b2 X: C3:32 dn b5
+L: C4:32 dn b2 X: G3:32 dn b5
+L: A3:32 dn b2 X: C3:32 dn b5
+L: C4:32 dn b3 X: G3:32 dn b6
+L: A3:32 dn b3 X: C3:32 dn b6
+L: C4:32 dn b3 X: G3:32 dn b6
+L: A3:32 dn b3 X: C3:32 dn b6
+L: C4:32 dn b3 X: G3:32 dn b6
+L: A3:32 dn b3 X: C3:32 dn b6
+L: C4:32 dn b3 X: G3:32 dn b6
+L: A3:32 dn b3 X: C3:32 dn b6
+bar

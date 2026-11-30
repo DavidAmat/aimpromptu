@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=treble key=4b
+clef U treble
+clef L treble
+key 4b
+U: D6:2. dn trzz L: bG3,D4:8 up b1 t1=3
+L: F4:8 up b1 t1=3
+L: bG4:8 up b1 t1=3
+L: D5:2 dn
+bar

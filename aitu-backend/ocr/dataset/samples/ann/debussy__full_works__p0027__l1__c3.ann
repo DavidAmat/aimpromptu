@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=bass key=2b
+# note: the given CTX said U=bass, but the LINEA shows a treble clef printed on the upper pentagrama before this crop
+U: F5:4 up B4:4 dn L: B1,F2:1
+U: D5:2 up B4:8 dn b1
+U: B4:8 dn b1
+U: A4:8 dn b3
+U: A4:8 dn b3
+U: F5:8 up b2 A4:8 dn b3
+U: G5:8 up b2 A4:8 dn b3
+bar

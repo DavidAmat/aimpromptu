@@ -1,0 +1,12 @@
+ann 1
+ctx X=treble,small U=treble L=bass key=1b
+X: G5,A6:8 dn b1 t1=3 U: A6:16 dn b4 L: F3,C4,bE4,F4:1
+X: G5,A6:8 dn b1 t1=3
+X: G5,A6:8 dn b1 t1=3
+X: G5,A6:8 dn b2 t2=3 U: G5:16 dn b4 L: A1:2. dn
+X: G5,A6:8 dn b2 t2=3
+X: G5,A6:8 dn b2 t2=3
+# unsure: the tr sign sits between the two last X heads; given to the first
+X: A5:16 dn b3 tr U: A5:16 dn b5
+X: G5:16 dn b3 U: G5:16 dn b5
+bar

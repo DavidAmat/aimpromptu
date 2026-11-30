@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=treble key=0
+U: ~D6:4. dn
+zzend U
+U: #C6:8 up b1 gr
+U: E6:8 up b1 gr
+U: D6:8 up b1 gr
+bar double
+key 3#
+U: C6:4 dn
+L: A5:8 dn b2
+U: E6:8 dn L: nG5:8 dn b2
+bar

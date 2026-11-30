@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=bass key=5b
+clef U treble
+clef L bass
+key 5b
+U: F3,D4:8 up b1 L: ~D2,D3:8 up
+U: #F3,nD4:8 up b1
+U: nG3,E4:8 up b1
+U: #G3,nE4:8 up b2
+U: nA3,nF4:8 up b2
+U: #A3,#F4:8 up b2
+U: nB3,nG4:8 up b3 L: A2,A3:8 dn b5
+U: C4,bA4:8 up b3 L: E3,bG3:8 dn b5
+U: #C4,nA4:8 up b3 L: A2,A3:8 dn b5
+U: nD4,bB4:8 up b4 L: E3,G3:8 dn b6
+U: #D4,nB4:8 up b4 L: A2,A3:8 dn b6
+U: nE4,nC5:8 up b4 L: E3,G3:8 dn b6
+bar
+U: F4,bD5:8 dn b7 L: A2,A3:8 dn b11
+U: #F4,nD5:8 dn b7 L: E3,G3:8 dn b11
+U: nG4,bE5:8 dn b7 L: A2,A3:8 dn b11
+U: #G4,nE5:8 dn b8 L: E3,G3:8 dn b12
+U: nA4,nF5:8 dn b8 L: A2,A3:8 dn b12
+U: #A4,#F5:8 dn b8 L: E3,G3:8 dn b12
+U: nB4,nG5:8 dn b9 L: A2,A3:8 dn b13
+U: C5,bA5:8 dn b9 L: E3,G3:8 dn b13
+U: #C5,nA5:8 dn b9 L: A2,A3:8 dn b13
+U: nD5,bB5:8 dn b10 L: E3,G3:8 dn b14
+U: #D5,nB5:8 dn b10 L: A2,A3:8 dn b14
+U: nE5,nC6:8 dn b10 L: E3,G3:8 dn b14
+bar

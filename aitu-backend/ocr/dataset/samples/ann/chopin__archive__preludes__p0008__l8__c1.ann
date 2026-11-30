@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble key=4#
+clef U treble
+key 4#
+8va U start
+U: G5:16 dn b1 t1=6
+U: A5:16 dn b1 t1=6
+U: G5:16 dn b1 t1=6
+U: A5:16 dn b1 t1=6
+U: G5:16 dn b1 t1=6
+U: xF5:16 dn b1 t1=6
+bar

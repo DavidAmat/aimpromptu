@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=treble X=bass key=0
+clef U treble
+clef L treble
+clef X bass
+# unsure: the grace notes of the mano izquierda (clutter of signs; only one small head each is readable)
+L: #F4:8 dn gr
+L: C4,F4,G4:4 dn X: C2,G2:4 up
+# unsure: signs of the chord heads hidden in clutter (the flat at C5 may belong elsewhere); grace note before this chord
+L: bC5:8 up gr
+L: F4,bC5,D5:4 dn X: bA3,bD4:4 dn
+U: nB5:8 up gr/
+U: nC5,bA5,C6:4 dn L: bB3,E4,bA4:4 dn
+bar

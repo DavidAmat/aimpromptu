@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass X=bass,small key=2#
+U: A5,A6:4 dn L: B3:32 up b1 X: B3:32 up b4
+L: D3:32 up b1 X: D3:32 up b4
+L: E2:32 up b1 X: E2:32 up b4
+L: #A3:32 up b1 X: D3:32 up b4
+L: B3:32 up b2 X: B3:32 up b5
+L: D3:32 up b2 X: D3:32 up b5
+L: E2:32 up b2 X: E2:32 up b5
+L: A3:32 up b2 X: D3:32 up b5
+U: #G5,#G6:8 dn L: B3:32 up b3 X: B3:32 up b6
+L: D3:32 up b3 X: D3:32 up b6
+L: #E2:32 up b3 X: #E2:32 up b6
+L: B3:32 up b3 X: D3:32 up b6
+bar

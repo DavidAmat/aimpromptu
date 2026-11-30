@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=bass key=2#
+clef U treble
+clef L bass
+key 2#
+bar repeat-start
+U: bB4:4. dn L: C3:4 up
+L: G3,A3,E4:4 dn
+U: A4:8 dn b1
+U: C5:8 dn b1 L: G3,A3,E4:4 dn
+U: E5:8 dn b1
+bar

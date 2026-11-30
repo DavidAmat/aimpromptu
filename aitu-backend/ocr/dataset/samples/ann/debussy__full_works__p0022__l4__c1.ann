@@ -1,0 +1,21 @@
+ann 1
+ctx U=bass L=bass key=0
+clef U bass
+clef L bass
+L: F2:16 up b1
+L: F2:1 C3:16 up b1
+L: D3:16 up b1
+L: E3:16 up b1
+U: F3:16 dn b1
+U: bA3:16 dn b1
+U: C4:16 dn b1
+U: D4:16 dn b1
+L: E4:16 up b2
+U: D4:16 dn b2
+U: C4:16 dn b2
+U: bB3:16 dn b2
+U: A3:16 dn b2
+L: E3:16 up b2
+L: D3:16 up b2
+L: C3:16 up b2
+bar

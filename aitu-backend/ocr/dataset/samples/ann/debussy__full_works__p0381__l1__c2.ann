@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=treble X=bass key=6#
+8vb X start
+U: nF5:32 dn b1=1/3 L: ~F4,~G4:2. up X: ~B3,~D4:2. up C2:2. dn
+8vb X end
+U: bG5:32 dn b1
+U: F5:32 dn b1
+U: nD5:32 dn b1=3/1
+U: C5:32 dn b1=1/3
+U: nC5:32 dn b1
+U: B4:32 dn b1
+U: bA4:32 dn b1=3/0
+8va U end
+U: nG5:32 dn b2 L: B3,B4:8 up
+U: bA5:32 dn b2
+U: G5:32 dn b2
+U: bG5:32 dn b2=3/1
+U: nF5:32 dn b2=1/3 L: nF4:8 up b4 X: nF3:8 up b4
+U: G5:32 dn b2
+U: F5:32 dn b2
+U: nD5:32 dn b2
+U: nC5:32 up b3 L: nG4:8 up b4 X: nG3:8 up b4
+U: nC5:32 up b3
+U: B4:32 up b3
+U: bA4:32 up b3=3/1
+U: nG4:32 up b3=1/3 L: B3:8 up b4 X: B2:8 up b4
+U: F4:32 up b3
+U: nF4:32 up b3
+U: nD4:32 up b3
+clef L bass
+bar

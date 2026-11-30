@@ -1,0 +1,12 @@
+ann 1
+ctx U=bass L=bass key=3b
+clef U bass
+clef L bass
+key 3b
+bar repeat-start
+U: E3:4 dn L: A2,C3:4 up
+U: E3:4 dn L: A2,C3:4 up
+bar
+U: E3:4 dn L: A2,C3:4 up
+U: E3:4 dn L: A2,C3:4 up
+bar

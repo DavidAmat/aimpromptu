@@ -1,0 +1,22 @@
+ann 1
+ctx U=treble L=bass key=1b
+# unsure: the first tr seems to have an extra small sign under it; written as plain tr
+U: D4:8 dn b1 tr L: B2,D3:4 up
+U: #C4:16 up b2 gr
+U: D4:16 up b2 gr
+U: G4:8 dn b1 tr
+U: #F4:16 up b3 gr
+U: G4:16 up b3 gr
+U: B4:8 dn b1 tr
+U: A4:16 up b4 gr
+U: B4:16 up b4 gr
+U: D5:8 dn b1 tr
+U: #C5:16 up b5 gr
+U: D5:16 up b5 gr
+U: G5:8 dn b1 tr
+U: #F5:16 up b6 gr
+U: G5:16 up b6 gr
+U: B5:8 dn b1 tr
+U: A5:16 up b7 gr
+U: B5:16 up b7 gr
+bar

@@ -1,0 +1,11 @@
+ann 1
+ctx X=treble,small Y=treble,small U=treble L=bass key=7#
+clef U treble
+clef L bass
+key 7#
+U: E5:8 up b1 G4:8 dn L: C3:8 dn b2
+U: xF5:8 gr/
+U: G5:8 up b1 L: G3,C4,E4:8 dn b2
+U: C5:4 up E4:4 dn L: G2:8 dn b3
+L: G3,C4,E4:8 dn b3
+bar

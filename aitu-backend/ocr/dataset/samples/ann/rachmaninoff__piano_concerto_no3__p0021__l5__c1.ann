@@ -1,0 +1,36 @@
+ann 1
+ctx U=treble L=treble key=1b
+clef U treble
+clef L treble
+key 1b
+U: G5,B5,bE6,G6:8 dn b1 t1=3 L: G3,B3,bE4,G4:8 up b4 t2=3
+U: bE5,G5,B5,E6:8 dn b1 t1=3 L: C4,E4,G4,C5:8 up b4 t2=3
+U: C5,E5,G5,C6:8 dn b1 t1=3 L: B3,E4,G4,B4:8 up b4 t2=3
+U: B4,E5,G5,B5:8 dn b2 L: G3,B3,E4,G4:8 up b5
+clef L bass
+U: G4,B4,E5,G5:8 dn b2 L: bE3,G3,B3,bE4:8 up b5
+U: bE4,G4,B4,E5:8 up b3 L: C3,E3,G3,C4:8 dn b6
+U: E4,G4,B4:8 up b3 L: B2,E3,G3,B3:8 dn b6
+U: B3,E4,G4:32 up b7 t3=21 L: G2,E3,G3:32 dn b8
+U: F4:32 up b7 t3=21 L: F3:32 dn b8
+U: E4:32 up b7 t3=21 L: E3:32 dn b8
+U: D4:32 up b7 t3=21 L: D3:32 dn b8
+U: C4:32 up b7 t3=21 L: C3:32 dn b8
+L: B3:32 up b7 t3=21 B2:32 dn b8
+L: bA3:32 up b7 t3=21 bA2:32 dn b8
+L: G3:32 up b7 t3=21 G2:32 dn b8
+L: F3:32 up b7 t3=21 F2:32 dn b8
+L: bE3:32 up b7 t3=21 bE2:32 dn b8
+L: D3:32 up b7 t3=21 D2:32 dn b8
+L: C3:32 up b7 t3=21 C2:32 dn b8
+L: B2:32 up b7 t3=21
+L: bA2:32 up b7 t3=21
+L: G2:32 up b7 t3=21
+L: F2:32 up b7 t3=21
+L: bE2:32 up b7 t3=21
+L: D2:32 up b7 t3=21
+L: C2:32 up b7 t3=21
+L: B1:32 up b7 t3=21
+L: bA1:32 up b7 t3=21
+clef U bass
+bar

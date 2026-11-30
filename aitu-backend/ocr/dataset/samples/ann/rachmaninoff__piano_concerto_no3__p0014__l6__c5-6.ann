@@ -1,0 +1,7 @@
+ann 1
+ctx U=bass L=bass key=1b
+U: D2:4 up L: D1:4 up
+U: D3:4 dn L: D1,D2:4 up
+bar
+U: D3:4 dn L: D1,D2:4 up
+bar final

@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=bass key=0
+# the given ctx says L=treble, but a bass clef is printed in L at the end of the compás before (LINEA), so L is read in bass
+U: E4:4. up L: #G3,B3:2. dn
+U: E4:4 up
+U: #F4:8 up
+U: F4:4. up tr# #D4:2. dn L: A3,nC4:2. dn
+U: F4:8. up b1
+U: E4:16 up b1
+U: #G4:16 up b1
+U: F4:16 up b1
+bar

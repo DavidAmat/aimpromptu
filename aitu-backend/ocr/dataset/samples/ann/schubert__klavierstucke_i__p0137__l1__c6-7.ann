@@ -1,0 +1,19 @@
+ann 1
+ctx U=treble L=bass key=0
+# unsure: the given ctx said L=treble, but the bass clef printed in compas 3 of the linea stays in force up to the treble clef printed inside this compas (first chord C4,E4 sits on ledger lines above the bass staff)
+U: C5:4. dn L: C4,E4:8 dn
+clef L treble
+L: E4,G4:8 up b1
+L: E4,G4:8 up b1
+L: E4,G4:8 up b1
+clef L bass
+bar repeat-end
+U: ~C5:4. dn L: E3:16 up b2 C3:2 dn
+L: C4:16 up b2
+L: G3:16 up b2
+L: C4:16 up b2
+L: E3:16 up b3
+L: C4:16 up b3
+U: C5,C6:8 dn L: G3:16 up b3
+L: C4:16 up b3
+bar

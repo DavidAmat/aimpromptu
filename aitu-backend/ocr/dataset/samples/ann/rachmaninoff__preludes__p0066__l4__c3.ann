@@ -1,0 +1,13 @@
+ann 1
+ctx U=bass L=bass key=4#
+# unsure: the CTX said U=treble, but the linea shows a bass clef printed on the U at the end of the compas before and no clef after it until the treble clef printed here after the redonda; so the redonda of the U is read in bass clef (E3; in treble it would be C5)
+U: E3:1 L: E1,E2:1
+clef U treble
+U: E5,E6:8 dn b1 L: E3,E4:8 up b2
+U: C5,C6:8 dn b1 L: C3,C4:8 up b2
+U: C5,C6:8 dn b1 L: C3,C4:8 up b2
+U: C5,C6:2 dn L: C3,C4:2 up
+clef L treble
+L: C5:16 up b3
+L: C4:16 up b3
+bar

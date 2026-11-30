@@ -1,0 +1,8 @@
+ann 1
+ctx U=treble L=treble key=0
+clef U treble
+clef L treble
+# unsure: the arc from the left edge into the Fa may be a slur from a different note of the línea before
+U: ~#F5:4 dn L: A4,#C5:4 dn
+clef L bass
+bar

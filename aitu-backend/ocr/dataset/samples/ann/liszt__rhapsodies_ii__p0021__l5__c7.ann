@@ -1,0 +1,26 @@
+ann 1
+ctx U=treble L=treble key=5b
+U: F6:32 dn b1 sm L: bA4,C5,G5,B5:8 dn
+U: nE6:32 dn b1 sm
+U: bE6:32 dn b1 sm
+U: nD6:32 dn b1 sm
+U: bD6:32 dn b1 sm
+U: C6:32 dn b1 sm
+U: nB5:32 dn b1 sm
+U: bB5:32 dn b1 sm
+U: nA5:32 dn b1 sm
+U: bA5:32 dn b1 sm
+U: nG5:32 dn b1 sm
+U: bG5:32 dn b1 sm
+U: F5:32 dn b1 sm
+U: nE5:32 dn b1 sm
+U: bE5:32 dn b1 sm
+U: nD5:32 dn b1 sm
+U: bD5:32 dn b1 sm
+U: C5:32 dn b1 sm
+U: nB4:32 dn b1 sm
+U: bB5:32 dn b1 sm
+U: nA5:32 dn b1 sm
+U: bA5:32 dn b1 sm
+U: nG5:32 dn b1 sm
+bar

@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=treble X=bass key=2#
+U: nE5,nB5:16 dn b1=0/2 X: D2,A2:4 up
+U: F5,A5:16 dn b1=2/1
+U: E5,B5:16 dn b1=1/2 L: nB4:8 up b2=0/1 A3,D4,F4:4 dn
+U: F5,A5:16 dn b1=2/1
+U: E5,B5:16 dn b1=1/2 L: nC5:8 up b2=1/0
+U: F5,A5:16 dn b1=2/0
+U: E5,B5:16 dn b3=0/2 L: C5:16 up b4=0/2 A3,D4,F4:8 dn
+U: F5,A5:16 dn b3=2/1 L: B4:16 up b4=2/1
+U: E5,B5:16 dn b3=1/2 L: B4:16 up b4=1/2
+U: F5,A5:16 dn b3=2/1 L: A4:16 up b4=2/1
+U: E5,B5:16 dn b3=1/2 L: A4:16 up b4=1/2
+U: F5,A5:16 dn b3=2/0 L: #G4:16 up b4=2/0
+bar

@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=treble key=3b
+clef U treble
+clef L treble
+key 3b
+U: C5:16 dn b1 L: C4:16 up b2
+U: nB4:16 dn b1 L: nB3:16 up b2
+clef L bass
+U: A3,nB3,nD4,A4:8 up L: F1,F2:8 up
+clef L treble
+8va U start
+U: A5:32 dn b3 t1=17 L: A5:32 dn b4 t2=17
+U: nD5:32 dn b3 t1=17 L: nD5:32 dn b4 t2=17
+U: E5:32 dn b3 t1=17 L: E5:32 dn b4 t2=17
+U: nE5:32 dn b3 t1=17 L: nE5:32 dn b4 t2=17
+U: G5:32 dn b3 t1=17 L: G5:32 dn b4 t2=17
+U: F5:32 dn b3 t1=17 L: F5:32 dn b4 t2=17
+U: D5:32 dn b3 t1=17 L: D5:32 dn b4 t2=17
+U: nB4:32 dn b3 t1=17 L: nB4:32 dn b4 t2=17
+8va U end
+U: G5:32 dn b3 t1=17 L: G4:32 dn b4 t2=17
+U: A5:32 dn b3 t1=17 L: A4:32 dn b4 t2=17
+U: F5:32 dn b3 t1=17 L: F4:32 dn b4 t2=17
+U: nD5:32 dn b3 t1=17 L: nD4:32 dn b4 t2=17
+clef L bass
+U: nB4:32 dn b3 t1=17 L: nB3:32 dn b4 t2=17
+U: G4:32 dn b3 t1=17 L: G3:32 dn b4 t2=17
+U: A4:32 dn b3 t1=17 L: A3:32 dn b4 t2=17
+U: F4:32 dn b3 t1=17 L: F3:32 dn b4 t2=17
+U: nD4:32 dn b3 t1=17 L: nD3:32 dn b4 t2=17
+bar

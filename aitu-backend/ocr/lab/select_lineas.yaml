@@ -1,0 +1,23 @@
+# Rules of lab/select_lineas.py pick (task 3.4). Every number can be changed here.
+n_default: 3000
+quota:
+  weight_power: 0.5          # quota per print proportional to (unique music pages) ** power ...
+  boosts:                    # ... times these boosts (they multiply)
+    small_staff: {below_px: 19, factor: 1.5}   # print staff_space_median under 19 px
+    concerto: {factor: 1.5}                    # the work name of a PDF of the print has "concerto"
+    pdf_ids:                                   # extra boost for a given PDF
+      chopin__archive__chopin_op2_variations: 2.0
+    non_paderewski: {factor: 1.3}              # family other than paderewski
+  min_per_print: 20          # or all its líneas when fewer; when n is too small for 20 each, it is cut to half of n / prints
+  max_per_page: 2
+signals:
+  share: 0.5                 # share of the quota taken from líneas with signals
+  extra_pentagrama: true
+  small_pentagrama: true
+  ink_top_quantile: 0.9      # ink_max in the top decile of the print
+  narrow_compas_fraction: 0.6  # compas_width_min below this fraction of the print's median compás width
+  excluded_flags: [no-bar-lines]   # a línea with one of these flags is never a signal (widths are not trusted)
+  drop_flags_from_random: false    # true: such líneas are not picked at all
+spread:
+  pdf_penalty: 1.0           # weight of a candidate = 1 / (1 + pdf_penalty * picked in its PDF) / (1 + page_penalty * picked in its page)
+  page_penalty: 2.0

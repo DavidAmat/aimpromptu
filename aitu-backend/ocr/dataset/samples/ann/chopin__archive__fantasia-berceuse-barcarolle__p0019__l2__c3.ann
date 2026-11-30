@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=4b
+U: C5:4 up C4,E4:4 dn L: A1,A2:4 up
+U: C5:2 up C4,G4:4 dn L: E1,E2:4 up
+U: C4,A4:4 dn L: F1,F2:4 up
+U: C5:4 up E4,G4:4 dn L: C1,C2:4 up
+bar

@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=0
+# ctx corrected: no armadura is printed (the "b" belongs to the text "342 b"; línea 5 of this page has key=0)
+clef U treble
+clef L bass
+# the "5" above the first head is a fingering, not a tuplet number
+U: E5:16 up b1 L: C2:2 up
+U: C5:16 up b1
+U: G4:16 up b1
+U: E4:16 up b1
+clef U bass
+U: C4:16 dn b2
+U: G3:16 dn b2
+U: E3:16 dn b2
+U: C4:16 dn b2
+bar

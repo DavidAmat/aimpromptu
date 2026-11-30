@@ -1,0 +1,40 @@
+ann 1
+ctx U=bass L=bass X=bass key=0
+# X pentagrama is printed small but the ctx does not say small: no sm tags
+clef U bass
+clef L bass
+clef X bass
+8vb X start
+U: nB2:1 tr L: nB1:1 tr X: nB2:1 tr
+U: #A2:32 up b1 L: #A1:32 up b2 X: #A2:32 up b3
+U: B2:32 up b1 L: B1:32 up b2 X: B2:32 up b3
+U: C3:32 up b1 L: C2:32 up b2 X: C3:32 up b3
+U: #C3:32 up b1 L: #C2:32 up b2 X: #C3:32 up b3
+U: D3:32 up b1 L: D2:32 up b2 X: D3:32 up b3
+U: bE3:32 up b1 L: bE2:32 up b2 X: bE3:32 up b3
+U: nE3:32 up b1 L: nE2:32 up b2 X: nE3:32 up b3
+U: F3:32 up b1 L: F2:32 up b2 X: F3:32 up b3
+U: #F3:32 up b1 L: #F2:32 up b2 X: #F3:32 up b3
+U: G3:32 up b1 L: G2:32 up b2 X: G3:32 up b3
+U: bA3:32 up b1 L: bA2:32 up b2 X: bA3:32 up b3
+U: G3:32 up b1 L: G2:32 up b2 X: G3:32 up b3
+U: F3:32 up b1 L: F2:32 up b2 X: F3:32 up b3
+U: nF3:32 up b1 L: nF2:32 up b2 X: nF3:32 up b3
+U: E3:32 up b1 L: E2:32 up b2 X: E3:32 up b3
+U: bE3:32 up b1 L: bE2:32 up b2 X: bE3:32 up b3
+U: D3:32 up b1 L: D2:32 up b2 X: D3:32 up b3
+U: C3:32 up b1 L: C2:32 up b2 X: C3:32 up b3
+U: nC3:32 up b1 L: nC2:32 up b2 X: nC3:32 up b3
+U: B2:32 up b1 L: B1:32 up b2 X: B2:32 up b3
+U: bB2:32 up b1 L: bB1:32 up b2 X: bB2:32 up b3
+U: nA2:32 up b1 L: nA1:32 up b2 X: nA2:32 up b3
+U: bA2:32 up b1 L: bA1:32 up b2 X: bA2:32 up b3
+U: G2:8 up L: G1:32 up b4 X: G2:32 up b5
+L: #F1:32 up b4 X: #F2:32 up b5
+L: G1:32 up b4 X: nF2:32 up b5
+L: A1:32 up b4 X: E2:32 up b5
+L: nA1:32 up b4 X: bE2:32 up b5
+L: B1:32 up b4 X: D2:32 up b5
+L: nB1:32 up b4 X: #C2:32 up b5
+clef U treble
+bar

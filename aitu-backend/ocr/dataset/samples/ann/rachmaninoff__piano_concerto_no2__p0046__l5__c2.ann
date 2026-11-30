@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=bass key=0
+# two separate flats staggered at the heights of the two upper heads (not a doble bemol)
+U: bA5,C6,bG6,bA6:4 dn L: bA1,bA2:8 up
+L: bA3,C4,bG4,bA4:8 dn b1
+U: nA5,C6,G6,nA6:2 dn L: nA3,C4,G4,nA4:8 dn b1
+L: A3,C4,G4,A4:8 dn b1
+L: A3,C4,G4,A4:8 dn b2
+L: bA3,C4,G4,bA4:8 dn b2
+U: bA5,C6,G6,bA6:4 dn L: A3,C4,G4,A4:8 dn b2
+L: bG3,bG4:8 dn b2
+bar

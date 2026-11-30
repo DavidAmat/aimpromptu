@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=bass key=0
+U: nB4:4 up D4:4 dn L: G2:8 up b1
+L: nB2:8 up b1
+L: D3:8 up b1
+# unsure: the slash across the stem top of the dotted note is read as a sign, not a gancho
+U: C4,bE4,#F4,nA4:4 up L: D3:4. up
+U: B3,D4,G4:4 up L: D3:8 up b2
+L: B2:8 up b2
+L: G2:8 up b2
+U: D4,nF4,G4:4 up L: G1:8 up b3
+L: A1:8 up b3
+L: B1:8 up b3
+bar

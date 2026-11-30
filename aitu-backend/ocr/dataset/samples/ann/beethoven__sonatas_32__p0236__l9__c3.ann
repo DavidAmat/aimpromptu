@@ -1,0 +1,8 @@
+ann 1
+ctx U=bass L=bass key=3b
+# the brief gave ctx U=treble; the bass clef printed in U at the end of the compás before (before its bar line) is in force
+U: E4:4 dn L: E3:4 dn
+U: B3:8 dn L: B2:8 up
+U: G3:4 dn L: G2:4 up
+U: E3:8 dn L: E2:8 up
+bar

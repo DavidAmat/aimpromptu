@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass key=3#
+clef U treble
+clef L bass
+key 3#
+U: nC5,bG5,nC6:2 dn L: E3,nG3,bB3,nC4,nG4:2. up
+U: A5,A6:8 up b1 t1=3
+U: E5,E6:8 up b1 t1=3
+L: A1:4 dn
+L: nC4:16 up b2 t2=6
+L: E4:16 up b2 t2=6
+U: A4:16 dn b2 t2=6
+U: bB4:16 dn b2 t2=6
+U: F5:16 dn b2 t2=6
+bar

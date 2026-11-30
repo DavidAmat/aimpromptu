@@ -1,0 +1,24 @@
+ann 1
+ctx U=treble L=bass key=4b
+L: F1,C2:32 up b1
+L: F2:32 up b1
+L: F1,C2:32 up b1
+L: F2:32 up b1
+L: F1,C2:32 up b1
+L: F2:32 up b1
+L: F1,C2:32 up b1
+L: F2:32 up b1
+L: F1,C2:32 up b2
+L: F2:32 up b2
+L: F1,C2:32 up b2
+L: F2:32 up b2
+L: F1,C2:32 up b2
+L: F2:32 up b2
+L: F1,C2:32 up b2
+L: F2:32 up b2
+L: F1,C2,F2:8 up
+# unsure: lower small head of the grace chord hangs under the 5th ledger line (C1), it could be D1
+L: C1,C2:8 up gr/
+L: D1,D2:8 up b3
+L: nE1,nE2:16 up b3
+bar

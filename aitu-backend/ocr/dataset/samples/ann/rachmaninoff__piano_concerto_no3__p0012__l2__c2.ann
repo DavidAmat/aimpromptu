@@ -1,0 +1,36 @@
+ann 1
+ctx U=treble L=treble key=1b
+L: D4:8.. dn b2=0/1 =D4:8.. up b1
+L: A4:8 up b1
+U: D5:8 dn b1
+U: F5:8 dn b1
+U: A5:8 dn b1
+U: F5:8 dn b1
+U: D5:8 dn b1
+L: B4:32 dn b2=3/0 =B4:8 up b1
+L: A4:8.. dn b4=0/1 =A4:8.. up b3
+L: F5:8 up b3
+U: A5:8 dn b3
+U: C6:8 dn b3
+U: A6:8 dn b3
+U: E6:8 dn b3
+U: D6:8 dn b3
+U: A5:8 dn b3 L: #C4:32 dn b4=3/0
+L: D4:8.. dn b6=0/1 =D4:8.. up b5
+L: bG4:8 up b5
+U: bB4:8 dn b5
+U: F5:8 dn b5
+U: #G5:8 dn b5
+U: E5:8 dn b5
+U: B4:8 dn b5
+L: A4:32 dn b6=3/0 =A4:8 up b5
+L: #G4:8.. dn b8=0/1 =G4:8.. up b7
+L: bB4:8 up b7
+L: E5:8 up b7
+U: G5:8 dn b7
+U: bB5:8 dn b7
+U: #G6:8 dn b7
+U: E6:8 dn b7
+U: D6:8 dn b7
+U: G5:8 dn b7 L: nC4:32 dn b8=3/0
+bar

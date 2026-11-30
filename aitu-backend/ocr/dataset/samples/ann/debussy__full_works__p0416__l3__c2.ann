@@ -1,0 +1,35 @@
+ann 1
+ctx U=treble L=treble X=bass key=4#
+# unsure: every grupo of the three sweeps prints five lineas gruesas (128ths); the format stops at four, so they are written as 64. One beam band joins the U stems (down) and the L stems (up); the U and L heads share a column, so they are written as two grupos per band
+8va U start
+U: D6:64 dn b1 t1=3 X: E1:4. up
+U: C6:64 dn b1 t1=3
+U: B5:64 dn b1 t1=3
+U: G5:64 dn b1 t1=3
+U: C5:64 dn b1 t1=3 L: B5:64 up b2 t1=3
+8va U end
+L: D5:64 up b2 t1=3
+L: C5:64 up b2 t1=3
+L: B4:64 up b2 t1=3
+U: D6:64 dn b3 t1=3
+U: C6:64 dn b3 t1=3
+U: B5:64 dn b3 t1=3
+U: G5:64 dn b3 t1=3
+U: C5:64 dn b3 t1=3 L: B4:64 up b4 t1=3
+L: D4:64 up b4 t1=3
+L: C4:64 up b4 t1=3
+L: B3:64 up b4 t1=3
+U: D5:64 dn b5 t1=3
+U: C5:64 dn b5 t1=3
+U: B4:64 dn b5 t1=3
+U: G4:64 dn b5 t1=3
+clef L bass
+U: C4:64 dn b5 t1=3 L: B3:64 up b6 t1=3
+L: D3:64 up b6 t1=3
+L: C3:64 up b6 t1=3
+L: B2:64 up b6 t1=3
+L: C4:32 up
+U: G4,G5:4 dn
+X: B1:8 up
+clef L treble
+bar

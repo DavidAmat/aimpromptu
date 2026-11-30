@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=bass key=1b
+clef U treble
+clef L bass
+key 1b
+8va U start
+# unsure: short arc above the first head read as a tie coming in from the left edge
+U: ~bG5:4 dn L: B2,B3:8 dn b1
+8va U end
+L: bD3,bG3:8 dn b1
+L: B2,B3:8 dn b2
+L: D3,G3:8 dn b2
+U: bD4:16 up
+bar

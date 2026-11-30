@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=treble X=treble,small Y=treble,small key=2b
+U: E4,G4,C5,E5:4 up X: E4,G4,C5,E5:4 up
+L: C4:16 up b1 X: C5:16 dn b2 Y: C4:16 up b3
+L: bD4:16 up b1 X: bD5:16 dn b2 Y: bD4:16 up b3
+L: C4:16 up b1 X: C5:16 dn b2 Y: C4:16 up b3
+U: bD4,G4,B4,bD5:4 up L: E5:4 dn X: G4,B4,D5,E5:4 dn Y: D4:4 up
+L: C4,E4,bA4,C5:4 up Y: C4,E4,bA4,C5:4 up
+U: bA5:16 dn b4
+U: B5:16 dn b4
+U: A5:16 dn b4
+U: C5,C6:4 dn L: B3,nE4,G4,B4:4 up
+bar

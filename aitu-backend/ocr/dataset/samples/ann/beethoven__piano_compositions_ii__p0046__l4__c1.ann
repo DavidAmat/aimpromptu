@@ -1,0 +1,27 @@
+ann 1
+ctx U=bass L=bass key=2b
+clef U bass
+clef L bass
+key 2b
+U: A3:2. up C3,E3:8.. dn b1 L: F1:8 up
+U: D3,F3:32 dn b1
+clef L treble
+U: E3,bG3:4 dn
+L: C6:32 dn b2
+L: E6:32 dn b2
+L: C6:32 dn b2
+L: A5:32 dn b2
+L: C6:32 dn b2
+L: bG5:32 dn b2
+L: A5:32 dn b2
+U: E3,G3:4 dn L: E5:32 dn b3
+L: G5:32 dn b3
+L: C5:32 dn b3
+L: E5:32 dn b3
+L: A4:32 dn b3
+L: C5:32 dn b3
+L: bG4:32 dn b3
+L: A4:32 dn b3
+clef U treble
+clef L bass
+bar

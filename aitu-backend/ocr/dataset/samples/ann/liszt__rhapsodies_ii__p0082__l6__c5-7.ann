@@ -1,0 +1,11 @@
+ann 1
+ctx U=bass L=bass key=2#
+8vb L start
+U: bB2,bB3:4 dn L: bB1,bB2:4 up
+U: B2,B3:4 dn L: B1,B2:4 up
+bar
+U: bB2,bB3:4 dn L: bB1,bB2:4 up
+U: B2,B3:4 dn L: B1,B2:4 up
+bar
+U: bB2,bB3:1 L: bB1,bB2:1
+bar

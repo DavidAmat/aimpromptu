@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=treble key=3#
+clef U treble
+clef L treble
+key 3#
+8va U start
+U: C6:16 dn b1=0/2
+U: D6:16 dn b1=2/2
+U: C6:16 dn b1=2/1
+U: C5:16 dn b1=1/2 L: B4,E5,G5:8 dn
+U: A4:16 dn b1=2/2
+U: B4:16 dn b1=2/1
+L: C6:16 up b1=1/2
+U: C5:16 dn b1=2/2
+U: C5:16 dn b1=2/0
+bar

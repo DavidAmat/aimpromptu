@@ -1,0 +1,12 @@
+ann 1
+ctx X=treble,small U=treble L=treble key=0
+clef X treble
+clef U treble
+clef L treble
+X: B5:16 dn b1 =B5:8 up b2 U: B5:16 dn b3 L: #G4:8 up E4:8 dn b4
+X: B4:16 dn b1 U: B4:16 dn b3
+X: D6:16 dn b1 =D6:8 up b2 U: D5:16 dn b3 L: A4:4 up F4:8 dn b4
+X: D5:16 dn b1 U: D6:16 dn b3
+X: C6:16 dn b1 =C6:8 up b2 U: C6:16 dn b3 L: D4:8 dn b4
+X: C5:16 dn b1 U: C5:16 dn b3
+bar

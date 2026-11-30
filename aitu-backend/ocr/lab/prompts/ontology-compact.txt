@@ -1,0 +1,101 @@
+# ontology version 1: section/slug: what the crop must show ([rare] = a rare case)
+figuras/redondas: a redonda (no stem), alone or in a chord
+figuras/blancas: a blanca with its stem, alone or in a chord, outside a grupo
+figuras/negras: negras outside a grupo
+figuras/corcheas-con-gancho: a corchea alone, with its gancho
+figuras/semicorcheas-fusas-sueltas: a semicorchea, fusa or semifusa alone, with 2, 3 or 4 ganchos
+figuras/acordes: a chord of 3 or more heads on one stem
+figuras/acordes-con-segundas: a chord with two heads a second apart, printed on both sides of the stem
+figuras/puntillo: a note or chord with a puntillo (or two)
+figuras/dos-voces: two voices in one pentagrama, each with its own stem (one up, one down)
+figuras/cabeza-compartida: one head with two stems, none on a grupo (two voices that meet on one note) [rare]
+grupos/corcheas: a plain grupo of corcheas
+grupos/semicorcheas: a plain grupo of semicorcheas
+grupos/fusas-y-semifusas: a grupo of fusas or semifusas
+grupos/mixtos: one grupo with corcheas and semicorcheas (or semicorcheas and fusas) mixed
+grupos/sub-grupos: a grupo whose first línea gruesa is continuous and whose second one is cut (3 + 3, 4 + 4, 2 + 2 + 2)
+grupos/linea-gruesa-corta-de-una-nota: a short línea gruesa on one note (corchea con puntillo and semicorchea, and others)
+grupos/lineas-gruesas-juntas: líneas gruesas so close or so thick that two look like one
+grupos/lineas-gruesas-inclinadas: a grupo with steep líneas gruesas
+grupos/grupo-largo: one grupo that fills the whole compás (8 notes or more)
+grupos/palos-arriba-y-abajo-en-el-mismo-grupo: one grupo with stems up and stems down around its líneas gruesas, in one pentagrama
+grupos/nota-en-grupo-superior-e-inferior: one head with two stems, each on a grupo (an upper and a lower grupo)
+grupos/grupo-entre-las-dos-manos: one grupo that joins notes of the upper and of the lower pentagrama
+grupos/grupo-que-cruza-el-compas: a grupo that goes on across a bar line
+grupos/blancas-dentro-de-grupo: hollow heads joined by líneas gruesas (also two blancas with líneas gruesas between them) [rare]
+grupos/acorde-mixto-hueco-y-lleno: a chord on a grupo with hollow and filled heads [rare]
+grupos/gancho-y-grupo-en-la-misma-nota: a head with a stem to a grupo and another stem with a gancho [rare]
+grupos/grupo-con-silencio-en-medio: a grupo with a silencio between its notes
+grupos/grupo-con-clave-en-medio: a clef printed between two notes of one grupo [rare]
+grupos/grupo-con-alteraciones: a grupo where several notes have printed signs
+grupos/grupo-con-notas-de-adorno: notas de adorno between the notes of a grupo
+grupos/grupo-de-acordes: a grupo whose stems hold chords
+tresillos/tresillo-con-numero: three notes with a printed 3
+tresillos/grupo-de-x-con-numero: a grupo with another printed number (5, 6, 7, 10, 22...)
+tresillos/sin-numero-impreso: three notes in the time of two (or 6 in the time of 4) with no printed number
+tresillos/numero-con-corchete: a printed number with a bracket, over notes that are not one grupo [rare]
+adorno/nota-de-adorno-suelta: one small note alone, with a crossed stem or not
+adorno/grupo-de-notas-de-adorno: 2 to 8 small notes joined by their own líneas gruesas, before or after a normal note
+adorno/notas-pequenas-de-orquesta: small notes of the orchestra (concertos), played in time
+adorno/carrera-de-notas-pequenas: a long free run of more than 8 small notes
+adorno/blancas-pequenas: small hollow heads [rare]
+adorno/alteraciones-pequenas: small signs before small notes
+adorno/tamano-normal-frente-a-pequeno: normal and small heads side by side in one compás
+alteraciones/sostenido: a printed sostenido
+alteraciones/bemol: a printed bemol
+alteraciones/becuadro: a printed becuadro
+alteraciones/doble-sostenido: a printed doble sostenido
+alteraciones/doble-bemol: a printed doble bemol [rare]
+alteraciones/muchas-en-un-acorde: a chord with 3 or more printed signs
+alteraciones/alteracion-en-medio-de-un-grupo: a sign before a note inside a grupo
+alteraciones/formas-de-imprenta: signs of an unusual shape or size (narrow, wide, old prints)
+alteraciones/alteracion-que-dura-el-compas: a note with a sign, and later in the compás the same note with no sign
+alteraciones/ligadura-con-alteracion: a note with a sign, tied across the bar line to the same note [rare]
+alteraciones/alteracion-entre-parentesis: a sign in parentheses [rare]
+claves/cambio-antes-del-compas: a clef change at the end of a compás, before the bar line
+claves/en-medio-del-compas: a clef change inside a compás, between two groups of notes
+claves/en-medio-de-un-grupo: a clef change between two notes of one grupo [rare]
+claves/en-una-sola-mano: a clef change in one pentagrama while the other keeps its clef
+claves/dos-claves-iguales: both pentagramas with the same clef (two claves de sol or two claves de fa)
+armaduras/armadura-al-inicio-de-linea: the first compás of a línea, with its clefs and armadura
+armaduras/cambio-de-armadura-con-becuadros: an armadura change with the becuadros that cancel the old one [rare]
+armaduras/cambio-de-armadura: an armadura change with no becuadros [rare]
+armaduras/armadura-frente-a-alteracion: an armadura, and right after it a first note with its own printed sign
+trinos/tr: the letters "tr" alone
+trinos/zigzag: a zigzag alone (also a mordente)
+trinos/ambos: "tr" and a zigzag or wavy line together
+trinos/con-notas-de-adorno-antes-o-despues: a trino with notas de adorno before or after it
+trinos/trino-dentro-de-un-grupo: a trino on a note of a grupo [rare]
+trinos/alteracion-encima-del-trino: a sign above the trino sign [rare]
+octavas/8va: an 8va line above the upper pentagrama
+octavas/8vb: an 8va line below the lower pentagrama (8va bassa)
+octavas/15ma: a 15ma line [rare]
+octavas/inicio-y-fin-exactos: an octava line that starts or ends inside the compás, between two notes
+lineas-adicionales/notas-colgando-de-la-mano-izquierda-hacia-arriba: notes on ledger lines above the lower pentagrama
+lineas-adicionales/notas-colgando-de-la-mano-derecha-hacia-abajo: notes on ledger lines below the upper pentagrama
+lineas-adicionales/muchas-lineas-adicionales: notes on 4 or more ledger lines, above or below
+lineas-adicionales/lineas-poco-visibles: ledger lines that are faint or seen only at their ends [rare]
+lineas-adicionales/dos-notas-fundidas: two heads a second apart on ledger lines, merged in the print [rare]
+manos/una-mano-parada: one pentagrama empty (or only silencios) while the other plays
+manos/cruce-de-manos: the notes of one pentagrama higher than those of the other, or the hands crossing [rare]
+manos/notas-en-el-pentagrama-de-la-otra: one hand written in the pentagrama of the other (both hands in one pentagrama)
+puntos/puntillo-frente-a-picado: puntillos and picado dots in the same compás
+puntos/picado: picado dots only (none is a puntillo)
+compases/barra-de-compas: normal bar lines (a pack of 2 or 3 compases)
+compases/doble-barra: a double bar line
+compases/barra-final: the final bar line
+compases/repeticion-con-puntos: a repeat bar line with dots
+compases/compas-vacio: a compás with no note (only silencios) [rare]
+pentagramas-extra/ossia: a small pentagrama with another way to play a passage [rare]
+pentagramas-extra/pentagrama-extra-de-la-mano-izquierda: an extra pentagrama under the lower one [rare]
+pentagramas-extra/linea-de-tres-pentagramas: a línea of three normal pentagramas [rare]
+ruido/digitacion: many fingering numbers near the heads
+ruido/texto-con-o-y-0: words or numbers with "o" or "0" near the pentagramas
+ruido/dinamicas: dynamics and < >
+ruido/pedal: pedal marks
+ruido/arpegio: arpegio signs before chords
+ruido/ligaduras: many ligaduras (ties and slurs) across the notes
+ruido/silencios: many silencios of several kinds
+densidad/mucha-notacion-antes-de-una-nota: a chord with signs, an arpegio sign and other marks before it
+densidad/varias-capas: three or more voices or layers in one compás
+densidad/compas-muy-denso: a compás with more than 30 heads

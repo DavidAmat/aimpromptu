@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=1#
+U: B3:4. dn L: B1,B2:4. dn
+U: E4,G4:16. up b1 L: E3,G3:16. up b2
+U: E4,G4:32 up b1=3/0 L: E3,G3:32 up b2=3/0
+U: E4,G4:8 up L: E3,G3:8 up
+U: A3:16. dn b3 L: A1,A2:16. dn b4
+U: G3:32 dn b3=3/0 L: G1,G2:32 dn b4=3/0
+U: G3:4. dn L: G1,G2:4. dn
+# unsure: the stem of the second chord (B3,E4,G4) is broken between E4 and B3 in the print; read as one chord like its neighbours
+U: B3,E4,G4:16. up b5 L: B2,E3,G3:16. up b6
+U: B3,E4,G4:32 up b5=3/0 L: B2,E3,G3:32 up b6=3/0
+U: B3,E4,G4:8 up L: B2,E3,G3:8 up
+L: #D3:16. up b7 #D1,#D2:16. dn b8
+L: E3:32 up b7=3/0 E1,E2:32 dn b8=3/0
+bar

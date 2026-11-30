@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass key=1b
+L: E2:8 up b2
+U: E4:8 up b1 L: E3:8 up b2
+U: #A3:8 up b1 L: #A2:8 up b2
+U: nB3:8 up b3 L: nB2:8 up b4
+U: #C4:8 up b3 L: #C3:8 up b4
+U: D4:8 up b3 L: D3:8 up b4
+U: #C4:8 up b5 L: #C3:8 up b6
+U: nA3:8 up b5 L: nA2:8 up b6
+U: #G3:8 up b5 L: #G2:8 up b6
+U: A3:8 up L: A2:8 up b7
+L: E2:8 up b7
+L: #C2:8 up b7
+bar repeat-end

@@ -1,0 +1,19 @@
+ann 1
+ctx U=treble L=treble key=4b
+# the given ctx said L=bass, but LINEA shows a treble clef printed in L in the compás before
+U: nD6:8 dn b1 L: B3,F4,nD5:4 up
+U: B5:8 dn b1
+U: F5:8 dn b1
+8va U end
+U: nD6:8 dn b2
+U: B5:8 dn b2
+U: F5:8 dn b2
+U: nD5:8 dn b3
+U: B4:8 dn b3
+U: F4:8 dn b3
+clef L bass
+L: B3:8 up b4
+L: F3:8 up b4
+L: B2:8 dn
+clef U bass
+bar

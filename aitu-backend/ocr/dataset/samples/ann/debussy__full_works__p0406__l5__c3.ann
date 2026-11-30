@@ -1,0 +1,6 @@
+ann 1
+ctx U=treble L=bass X=bass key=0
+8vb X start
+L: C2,E2:8 up X: C2,E2:8 up
+8vb X end
+bar

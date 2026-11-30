@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=treble key=5b
+U: D6:1 trzz
+U: D6:4 dn L: B4,D6:4 dn
+U: D6:4 dn L: B4,D6:4 dn
+bar
+U: D6:1
+U: C6:4. dn L: A4,C6:4. dn
+U: B5:8 dn L: G4,B5:8 dn
+zzend U
+bar

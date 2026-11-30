@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=2#
+U: bE4,bE5:2 up L: bA1,bA2:4 up
+# the sign before C3 is a natural followed by a flat (written bC3)
+L: A2,bC3,bE3,nF3:2 up
+U: E5,bE6:4 dn
+bar

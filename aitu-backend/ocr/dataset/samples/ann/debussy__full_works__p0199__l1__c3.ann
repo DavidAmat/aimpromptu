@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=treble X=bass key=1#
+8va U start
+8vb X start
+U: nB4,#F5,nB5:1 X: B1,#F2,B2:1
+8va U end
+8vb X end
+U: B5:16 dn b1 gr
+U: B4:16 dn b1 gr
+L: B4:2 dn
+bar

@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=treble key=0
+U: #C5,G5,A5:4 dn L: E4,G4,A4:4 up
+# the hollow diamond on top of the stem of the first A6 is not a head: ignored
+L: #C4:8 up gr/
+U: A6:4 up G5,A5:2. dn L: C4,A4,E5:2. up
+U: A6:8 up b1
+U: E6:16 up b2 gr
+U: F6:16 up b2 gr
+U: E6:8 up b1
+U: #D6:8 up b1
+U: E6:8 up b1
+bar

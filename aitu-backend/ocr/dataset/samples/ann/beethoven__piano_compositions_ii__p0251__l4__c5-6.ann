@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=bass key=2b
+U: bD6:4 dn
+L: bD4:8 dn
+U: bD4:4 up
+L: bD2:8 up
+U: #C6:4. dn
+L: #F3,#C4:4 dn
+L: nB1:8 up
+bar double
+# unsure: the new armadura is cut by the right edge of the crop; two naturals and two sharps (F, C) are visible
+key 2#

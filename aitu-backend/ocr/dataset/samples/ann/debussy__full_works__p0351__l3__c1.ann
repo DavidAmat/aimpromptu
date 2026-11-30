@@ -1,0 +1,42 @@
+ann 1
+ctx U=bass L=bass X=bass key=0
+clef U bass
+clef L bass
+clef X bass
+L: G3,B3,D4:32 up b1 t1=6 =G3,=B3,=D4:8 dn b2=0/1
+U: bD4:32 dn b1 t1=6
+U: bB3:32 dn b1 t1=6
+U: bA3:32 dn b1 t1=6
+U: bG3:32 dn b1 t1=6
+U: bE3:32 dn b1 t1=6
+L: G3,B3,D4:32 dn b2=1/3 t2=6
+X: D3:32 up b2=3/3 t2=6
+X: G2:32 up b2=3/3 t2=6
+X: D2:32 up b2=3/3 t2=6
+X: G2:32 up b2=3/3 t2=6
+X: D3:32 up b2=3/0 t2=6
+L: G3,B3,D4:32 up b3 =G3,=B3,=D4:8 dn b4=0/1
+U: D4:32 dn b3
+U: B3:32 dn b3
+U: A3:32 dn b3
+U: G3:32 dn b3
+U: E3:32 dn b3
+L: G3,B3,D4:32 dn b4=1/3
+X: D3:32 up b4=3/3
+X: G2:32 up b4=3/3
+X: D2:32 up b4=3/3
+X: G2:32 up b4=3/3
+X: D3:32 up b4=3/0
+L: G3,B3,D4:32 up b5 =G3,=B3,=D4:8 dn b6=0/1
+U: D4:32 dn b5
+U: B3:32 dn b5
+U: A3:32 dn b5
+U: G3:32 dn b5
+U: E3:32 dn b5
+L: G3,B3,D4:32 dn b6=1/3
+X: D3:32 up b6=3/3
+X: G2:32 up b6=3/3
+X: D2:32 up b6=3/3
+X: G2:32 up b6=3/3
+X: D3:32 up b6=3/0
+bar

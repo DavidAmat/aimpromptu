@@ -1,0 +1,17 @@
+ann 1
+ctx U=treble L=bass X=bass key=1b
+key 5b
+L: F4:32 dn b1
+L: E4:32 dn b1
+L: D4:32 dn b1
+L: C4:32 dn b1
+L: B3:32 dn b1
+L: G3:32 dn b1
+L: E3:32 dn b1
+X: A2:32 up b2
+L: E3:32 dn b2
+L: G3:32 dn b2
+L: A3:32 dn b2
+L: C4:32 dn b2
+L: D4:32 dn b2
+L: E4:32 dn b2

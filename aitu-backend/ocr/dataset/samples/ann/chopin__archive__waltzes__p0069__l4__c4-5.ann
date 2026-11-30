@@ -1,0 +1,17 @@
+ann 1
+ctx U=treble L=bass key=4#
+U: ~C5:8 dn b1 L: F2:4 up
+U: xG4:8 dn b1
+U: B4:8 dn b1 L: C3,#A3:4 dn
+U: #A4:8 dn b1
+U: E5:4 dn L: C3,A3:4 dn
+bar double
+key 4b
+# the arc from E5 into bF5 is an enharmonic tie, not at the same height: no ~
+U: bF5:8 dn b2 L: G2:4 up
+U: nD5:8 dn b2
+U: E5:8 dn b2 L: E3,D4:4 dn
+U: E4:8 dn b2
+U: B4:8 dn b2
+U: E5:8 dn b2
+bar

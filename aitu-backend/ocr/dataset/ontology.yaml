@@ -1,0 +1,251 @@
+# The ontology of the dataset (plan 08, section 2.5). Owner: Phase 3. Version 1 (2026-11-30), from the version 0 of Phase 2.
+# sections.<section>.<subsection>: def = what the crop must show (one line); rare: true = minimum `min_samples.rare` (else `normal`).
+# Every subsection also needs `min_samples.test` samples in the test split. A new subsection may be added; a slug that holds
+# samples is never renamed. `aliases` maps an old slug (the 23 examples of Phase 2) to its slug here.
+version: 1
+min_samples:
+  normal: 40
+  rare: 10
+  test: 5
+aliases:
+  densidad/arpegio-y-alteraciones: densidad/mucha-notacion-antes-de-una-nota
+sections:
+  figuras:
+    redondas:
+      def: a redonda (no stem), alone or in a chord
+    blancas:
+      def: a blanca with its stem, alone or in a chord, outside a grupo
+    negras:
+      def: negras outside a grupo
+    corcheas-con-gancho:
+      def: a corchea alone, with its gancho
+    semicorcheas-fusas-sueltas:
+      def: a semicorchea, fusa or semifusa alone, with 2, 3 or 4 ganchos
+    acordes:
+      def: a chord of 3 or more heads on one stem
+    acordes-con-segundas:
+      def: a chord with two heads a second apart, printed on both sides of the stem
+    puntillo:
+      def: a note or chord with a puntillo (or two)
+    dos-voces:
+      def: two voices in one pentagrama, each with its own stem (one up, one down)
+    cabeza-compartida:
+      def: one head with two stems, none on a grupo (two voices that meet on one note)
+      rare: true
+  grupos:
+    corcheas:
+      def: a plain grupo of corcheas
+    semicorcheas:
+      def: a plain grupo of semicorcheas
+    fusas-y-semifusas:
+      def: a grupo of fusas or semifusas
+    mixtos:
+      def: one grupo with corcheas and semicorcheas (or semicorcheas and fusas) mixed
+    sub-grupos:
+      def: a grupo whose first línea gruesa is continuous and whose second one is cut (3 + 3, 4 + 4, 2 + 2 + 2)
+    linea-gruesa-corta-de-una-nota:
+      def: a short línea gruesa on one note (corchea con puntillo and semicorchea, and others)
+    lineas-gruesas-juntas:
+      def: líneas gruesas so close or so thick that two look like one
+    lineas-gruesas-inclinadas:
+      def: a grupo with steep líneas gruesas
+    grupo-largo:
+      def: one grupo that fills the whole compás (8 notes or more)
+    palos-arriba-y-abajo-en-el-mismo-grupo:
+      def: one grupo with stems up and stems down around its líneas gruesas, in one pentagrama
+    nota-en-grupo-superior-e-inferior:
+      def: one head with two stems, each on a grupo (an upper and a lower grupo)
+    grupo-entre-las-dos-manos:
+      def: one grupo that joins notes of the upper and of the lower pentagrama
+    grupo-que-cruza-el-compas:
+      def: a grupo that goes on across a bar line
+    blancas-dentro-de-grupo:
+      def: hollow heads joined by líneas gruesas (also two blancas with líneas gruesas between them)
+      rare: true
+    acorde-mixto-hueco-y-lleno:
+      def: a chord on a grupo with hollow and filled heads
+      rare: true
+    gancho-y-grupo-en-la-misma-nota:
+      def: a head with a stem to a grupo and another stem with a gancho
+      rare: true
+    grupo-con-silencio-en-medio:
+      def: a grupo with a silencio between its notes
+    grupo-con-clave-en-medio:
+      def: a clef printed between two notes of one grupo
+      rare: true
+    grupo-con-alteraciones:
+      def: a grupo where several notes have printed signs
+    grupo-con-notas-de-adorno:
+      def: notas de adorno between the notes of a grupo
+    grupo-de-acordes:
+      def: a grupo whose stems hold chords
+  tresillos:
+    tresillo-con-numero:
+      def: three notes with a printed 3
+    grupo-de-x-con-numero:
+      def: a grupo with another printed number (5, 6, 7, 10, 22...)
+    sin-numero-impreso:
+      def: three notes in the time of two (or 6 in the time of 4) with no printed number
+    numero-con-corchete:
+      def: a printed number with a bracket, over notes that are not one grupo
+      rare: true
+  adorno:
+    nota-de-adorno-suelta:
+      def: one small note alone, with a crossed stem or not
+    grupo-de-notas-de-adorno:
+      def: 2 to 8 small notes joined by their own líneas gruesas, before or after a normal note
+    notas-pequenas-de-orquesta:
+      def: small notes of the orchestra (concertos), played in time
+    carrera-de-notas-pequenas:
+      def: a long free run of more than 8 small notes
+    blancas-pequenas:
+      def: small hollow heads
+      rare: true
+    alteraciones-pequenas:
+      def: small signs before small notes
+    tamano-normal-frente-a-pequeno:
+      def: normal and small heads side by side in one compás
+  alteraciones:
+    sostenido:
+      def: a printed sostenido
+    bemol:
+      def: a printed bemol
+    becuadro:
+      def: a printed becuadro
+    doble-sostenido:
+      def: a printed doble sostenido
+    doble-bemol:
+      def: a printed doble bemol
+      rare: true
+    muchas-en-un-acorde:
+      def: a chord with 3 or more printed signs
+    alteracion-en-medio-de-un-grupo:
+      def: a sign before a note inside a grupo
+    formas-de-imprenta:
+      def: signs of an unusual shape or size (narrow, wide, old prints)
+    alteracion-que-dura-el-compas:
+      def: a note with a sign, and later in the compás the same note with no sign
+    ligadura-con-alteracion:
+      def: a note with a sign, tied across the bar line to the same note
+      rare: true
+    alteracion-entre-parentesis:
+      def: a sign in parentheses
+      rare: true
+  claves:
+    cambio-antes-del-compas:
+      def: a clef change at the end of a compás, before the bar line
+    en-medio-del-compas:
+      def: a clef change inside a compás, between two groups of notes
+    en-medio-de-un-grupo:
+      def: a clef change between two notes of one grupo
+      rare: true
+    en-una-sola-mano:
+      def: a clef change in one pentagrama while the other keeps its clef
+    dos-claves-iguales:
+      def: both pentagramas with the same clef (two claves de sol or two claves de fa)
+  armaduras:
+    armadura-al-inicio-de-linea:
+      def: the first compás of a línea, with its clefs and armadura
+    cambio-de-armadura-con-becuadros:
+      def: an armadura change with the becuadros that cancel the old one
+      rare: true
+    cambio-de-armadura:
+      def: an armadura change with no becuadros
+      rare: true
+    armadura-frente-a-alteracion:
+      def: an armadura, and right after it a first note with its own printed sign
+  trinos:
+    tr:
+      def: the letters "tr" alone
+    zigzag:
+      def: a zigzag alone (also a mordente)
+    ambos:
+      def: '"tr" and a zigzag or wavy line together'
+    con-notas-de-adorno-antes-o-despues:
+      def: a trino with notas de adorno before or after it
+    trino-dentro-de-un-grupo:
+      def: a trino on a note of a grupo
+      rare: true
+    alteracion-encima-del-trino:
+      def: a sign above the trino sign
+      rare: true
+  octavas:
+    8va:
+      def: an 8va line above the upper pentagrama
+    8vb:
+      def: an 8va line below the lower pentagrama (8va bassa)
+    15ma:
+      def: a 15ma line
+      rare: true
+    inicio-y-fin-exactos:
+      def: an octava line that starts or ends inside the compás, between two notes
+  lineas-adicionales:
+    notas-colgando-de-la-mano-izquierda-hacia-arriba:
+      def: notes on ledger lines above the lower pentagrama
+    notas-colgando-de-la-mano-derecha-hacia-abajo:
+      def: notes on ledger lines below the upper pentagrama
+    muchas-lineas-adicionales:
+      def: notes on 4 or more ledger lines, above or below
+    lineas-poco-visibles:
+      def: ledger lines that are faint or seen only at their ends
+      rare: true
+    dos-notas-fundidas:
+      def: two heads a second apart on ledger lines, merged in the print
+      rare: true
+  manos:
+    una-mano-parada:
+      def: one pentagrama empty (or only silencios) while the other plays
+    cruce-de-manos:
+      def: the notes of one pentagrama higher than those of the other, or the hands crossing
+      rare: true
+    notas-en-el-pentagrama-de-la-otra:
+      def: one hand written in the pentagrama of the other (both hands in one pentagrama)
+  puntos:
+    puntillo-frente-a-picado:
+      def: puntillos and picado dots in the same compás
+    picado:
+      def: picado dots only (none is a puntillo)
+  compases:
+    barra-de-compas:
+      def: normal bar lines (a pack of 2 or 3 compases)
+    doble-barra:
+      def: a double bar line
+    barra-final:
+      def: the final bar line
+    repeticion-con-puntos:
+      def: a repeat bar line with dots
+    compas-vacio:
+      def: a compás with no note (only silencios)
+      rare: true
+  pentagramas-extra:
+    ossia:
+      def: a small pentagrama with another way to play a passage
+      rare: true
+    pentagrama-extra-de-la-mano-izquierda:
+      def: an extra pentagrama under the lower one
+      rare: true
+    linea-de-tres-pentagramas:
+      def: a línea of three normal pentagramas
+      rare: true
+  ruido:
+    digitacion:
+      def: many fingering numbers near the heads
+    texto-con-o-y-0:
+      def: words or numbers with "o" or "0" near the pentagramas
+    dinamicas:
+      def: dynamics and < >
+    pedal:
+      def: pedal marks
+    arpegio:
+      def: arpegio signs before chords
+    ligaduras:
+      def: many ligaduras (ties and slurs) across the notes
+    silencios:
+      def: many silencios of several kinds
+  densidad:
+    mucha-notacion-antes-de-una-nota:
+      def: a chord with signs, an arpegio sign and other marks before it
+    varias-capas:
+      def: three or more voices or layers in one compás
+    compas-muy-denso:
+      def: a compás with more than 30 heads

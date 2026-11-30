@@ -1,0 +1,65 @@
+ann 1
+ctx U=treble L=bass key=4b
+clef U treble
+clef L bass
+key 4b
+8va U start
+U: F5:32 up b1
+U: E5:32 up b1
+U: C5:32 up b1
+U: A4:32 up b1
+U: nG4:32 up b1
+U: bG4:32 up b1
+U: A4:32 up b1
+U: nG4:32 up b1
+8va U end
+U: B5:32 up b2
+U: A5:32 up b2
+U: bG5:32 up b2
+U: E5:32 up b2
+U: C5:32 up b2
+U: nB4:32 up b2
+U: D5:32 up b2
+U: C5:32 up b2
+U: F5:32 up b3
+U: E5:32 up b3
+U: C5:32 up b3
+U: A4:32 up b3
+U: nG4:32 up b3
+U: bG4:32 up b3
+U: A4:32 up b3
+U: nG4:32 up b3
+U: B4:32 up b4
+U: A4:32 up b4
+U: bG4:32 up b4
+U: E4:32 up b4
+U: C4:32 up b4
+U: nB3:32 up b4
+U: D4:32 up b4
+U: C4:32 up b4
+U: F4:32 up b5
+U: E4:32 up b5
+U: C4:32 up b5
+U: A3:32 up b5
+clef U bass
+U: nG3:32 up b5
+U: bG3:32 up b5
+U: A3:32 up b5
+U: nG3:32 up b5
+U: B3:32 up b6
+U: A3:32 up b6
+U: bG3:32 up b6
+U: E3:32 up b6
+U: C3:32 up b6
+U: nB2:32 up b6
+U: D3:32 up b6
+U: C3:32 up b6
+U: F3:32 up b7
+U: E3:32 up b7
+U: C3:32 up b7
+U: A2:32 up b7
+U: nG2:32 up b7
+U: bG2:32 up b7
+U: A2:32 up b7
+U: nG2:32 up b7
+bar

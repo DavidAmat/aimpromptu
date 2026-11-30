@@ -1,0 +1,39 @@
+ann 1
+ctx U=bass L=bass key=0
+clef U bass
+clef L bass
+L: #F2:32 dn b2 t1=12
+U: nG3:64 dn b1
+L: #C3:32 dn b2 t1=12
+U: #C4:64 dn b1
+L: #F3:32 dn b2 t1=12
+U: #F4:64 dn b1
+U: G4:64 dn b1 L: #A3:32 dn b2 t1=12
+clef U treble
+L: #C4:32 dn b2 t1=12
+U: G4:64 dn b1
+clef L treble
+U: #C5:64 dn b1
+L: #F4:32 dn b2 t1=12
+U: #F5:64 dn b1
+U: G5:64 dn b1 L: #A4:32 dn b2 t1=12
+U: G5:64 dn b1
+L: #C5:32 dn b2 t1=12
+U: #C6:64 dn b1
+L: #F5:32 dn b2 t1=12
+U: #F6:64 dn b1
+U: G6:64 dn b1 L: #A5:32 dn b2 t1=12
+8va U start
+U: G5:64 dn b1
+L: #C6:32 dn b2 t1=12
+U: #C6:64 dn b1
+L: #F6:32 dn b2 t1=12
+U: #F6:64 dn b1
+U: G6:16 dn L: #A6:16 dn
+8va U end
+L: nC4,E4,G4:32 up b3
+U: bD4,bG4,bB4:32 dn b3
+L: E4,G4,nC5:8 up
+clef U bass
+clef L bass
+bar

@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=bass key=5b
+clef U treble
+clef L bass
+key 5b
+U: C5:8 up b1 C4:32 dn b3 L: C3:32 up b9 A1:16 dn
+# unsure: the flags of A1 are cut by the crop edge; two flags read from the rhythm (16th rest after it)
+U: F4:32 dn b3 L: F3:32 up b9
+U: A4:32 dn b3 L: A3:32 up b9
+U: nE4:32 dn b3 L: nE3:32 up b9
+U: C5:16 up b1 F4:32 dn b4 L: F3:32 up b10
+U: A4:32 dn b4 L: A3:32 up b10
+U: F5:32 dn b4 L: F4:32 up b10
+U: nB4:32 dn b4 L: nB3:32 up b10
+U: C5:32 dn b5 L: C4:32 up b11
+U: A4:32 dn b5 L: A3:32 up b11
+U: F4:32 dn b5 L: F3:32 up b11
+U: bE4:32 dn b5 L: bE3:32 up b11
+U: A4,bC5:8 up b2 nD4:32 dn b6 L: nD3:32 up b12 bB1:16 dn
+U: F4:32 dn b6 L: F3:32 up b12
+U: A4:32 dn b6 L: A3:32 up b12
+U: nE4:32 dn b6 L: nE3:32 up b12
+U: A4,C5:16 up b2 F4:32 dn b7 L: F3:32 up b13
+U: A4:32 dn b7 L: A3:32 up b13
+U: F5:32 dn b7 L: F4:32 up b13
+U: bB4:32 dn b7 L: bB3:32 up b13
+U: bC5:32 dn b8 L: bC4:32 up b14
+U: A4:32 dn b8 L: A3:32 up b14
+U: F4:32 dn b8 L: F3:32 up b14
+U: nD4:32 dn b8 L: nD3:32 up b14
+bar

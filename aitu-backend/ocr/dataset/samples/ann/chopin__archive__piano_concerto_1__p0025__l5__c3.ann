@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=treble key=1#
+# the ctx said L=bass, but the treble clef of compas 2 of the linea is still in force until the bass clef printed here
+U: D5:4 dn L: B4:8 dn b1
+L: D4:8 dn b1
+U: E5:8 dn b2 L: C5:8 dn b1
+U: F5:8 dn b2 L: D4:8 dn b1
+clef L bass
+U: G5:8 dn b2 L: C4:8 dn b1
+U: A5:8 dn b2 L: D3:8 dn b1
+bar

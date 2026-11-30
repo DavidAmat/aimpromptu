@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=3b
+# unsure: low-resolution print; upper sign read as natural before G5 (could be B5), bass natural centred on C3 and flat on F2
+U: E5,nG5,B5,E6:2. dn L: bF2,A2,nC3,E3:2. up
+U: A5:8 up b1 F5:4 dn L: bE2,A2,C3:4 up
+U: bD6:8 up b1
+bar

@@ -1,0 +1,18 @@
+ann 1
+ctx U=treble L=treble key=2b
+# note: CTX said U=bass L=bass, but in the print both pentagramas are in treble at the left edge; the clef change to bass is printed after the first column
+U: B4,D5,G5,B5:8 dn L: G3,G4:8 up
+8va U end
+clef U bass
+clef L bass
+U: D3,G3,B3:4 dn L: G1,G2:4 up
+U: E3,G3,C4:4 dn L: C2,C3:4 up
+U: D3,G3,B3:8 dn L: G1,G2:8 up
+bar
+U: E3,G3,C4:8 dn b1 L: C2,C3:8 up b3
+U: D3,B3:8 dn b1 L: G1,G2:8 up b3
+U: G3:8. dn b2 L: G1,G2:8. up b4
+U: nF3:16 dn b2=2/1 L: nF1,nF2:16 up b4=2/1
+U: nE3:8 dn b2 L: nE1,nE2:8 up b4
+U: D3:8 dn b2 L: D1,D2:8 up b4
+bar

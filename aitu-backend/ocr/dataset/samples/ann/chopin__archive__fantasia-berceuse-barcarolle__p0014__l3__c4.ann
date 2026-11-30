@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=6#
+U: #E4,#A4,xC5:4 up L: #A2,#A3:4 dn
+# unsure: the lower sharp of the second chord is centred between C4 and B3; only a head at C4 exists
+U: #C4,xF4,#C5:4 up L: nA2,nA3:4 dn
+U: nE4,#G4,C5:4 up L: G2,G3:4 up
+bar

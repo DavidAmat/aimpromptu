@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=treble key=3b
+# the todo ctx says L=bass, but the treble clef of L is printed in the compas before (mid compas 3 of the linea); read with treble
+U: E6:8 up C6:16 dn b1 L: C5:16 up b3 C4:8 dn
+U: D6:16 dn b1 L: D5:16 up b3
+U: #D6:16 dn b1 L: #D5:16 up b3
+U: nE6:16 dn b1 L: nE5:16 up b3
+U: C6:16 dn b2 L: C5:16 up b4
+U: nD6:16 dn b2 L: nD5:16 up b4
+U: C7:8 up #D6:16 dn b2 L: #D5:16 up b4
+L: C5:8 dn
+U: E6:16 dn b2 L: E5:16 up b4
+bar

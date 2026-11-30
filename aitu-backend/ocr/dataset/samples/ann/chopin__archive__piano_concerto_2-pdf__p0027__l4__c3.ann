@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=4b
+U: bC5:8 dn b1 L: bC4:8 dn b5
+U: B4:8 dn b1 L: B3:8 dn b5
+U: B4:8 dn b2 t1=3 L: B3:8 dn b6 t2=3
+U: B4:8 dn b2 t1=3 L: B3:8 dn b6 t2=3
+U: B4:8 dn b2 t1=3 L: B3:8 dn b6 t2=3
+U: B4:8 up b3=0/1 L: B3:8 dn b7=0/1
+U: A4:16 up b3=1/2 L: A3:16 dn b7=1/2
+U: B4:16 up b3=2/0 L: B3:16 dn b7=2/0
+U: C5:16 up b4 L: C4:16 dn b8
+U: B4:16 up b4 L: B3:16 dn b8
+U: A4:16 up b4 L: A3:16 dn b8
+U: bC4:16 up b4 L: bC3:16 dn b8
+U: D4:16 up b4 L: D3:16 dn b8
+bar

@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=treble key=2b
+U: #C5,#C6:8 dn L: nE4,G4,bB4,#C5,nE5:8 up b1=1/0
+8va U end
+8va L start
+U: B5:16 dn b2 L: nE5,bD6:8 dn b3
+U: G6:16 dn b2
+U: B5:16 dn b2
+U: A5:16 dn b2
+U: #F6:16 dn b2 L: bE5,C6:8 dn b3
+U: A5:16 dn b2
+bar

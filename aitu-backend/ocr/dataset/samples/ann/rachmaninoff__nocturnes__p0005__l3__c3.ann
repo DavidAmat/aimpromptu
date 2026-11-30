@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=0
+U: #F5,A5,#C6,#F6:8 dn b1 L: #F2,#C3,#F3:8 up b5
+U: C6:8 dn b1 L: C3:8 up b5
+U: A5:8 dn b1 L: F3:8 up b5
+U: F5:8 dn b2 L: A3:8 dn b6
+U: #C5:8 dn b2 L: #C4:8 dn b6
+# unsure: the sharp before the next L head has its centre 9 px above the head F4 (at the height of G4); read as #F4
+U: A4:8 dn b2 L: #F4:8 dn b6
+U: A5,D6,F6,A6:8 dn b3 L: D2,A2,D3:8 up b7
+U: A5,D6,F6,A6:8 dn b3 L: D2,A2,D3:8 up b7
+U: A5,D6,F6,A6:8 dn b3 L: D2,A2,D3:8 up b7
+U: A5,D6,F6,A6:8 dn b4 L: D2,A2,D3:8 up b8
+U: A5,D6,F6:8 dn b4 L: F2,A2,D3:8 up b8
+U: A5,D6,F6:8 dn b4 L: F2,A2,D3:8 up b8
+bar

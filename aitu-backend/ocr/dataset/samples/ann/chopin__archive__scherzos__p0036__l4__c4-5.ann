@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=3#
+U: G6:8 dn b1 L: B2:4 up
+U: F6:8 dn b1
+U: #D6:8 dn b1 L: B3,#D4:2 up
+U: A5:8 dn b1
+U: G5:8 dn b1 L: F3:4 dn
+U: F5:8 dn b1
+bar
+U: #D5:8 dn b2 L: ~B3,~D4:2. up G3:4 dn
+U: B4:8 dn b2
+U: D5:8 dn b2 L: F3:4 dn
+U: C5:8 dn b2
+U: B4:8 dn b2 L: G3:4 dn
+U: A4:8 dn b2
+bar

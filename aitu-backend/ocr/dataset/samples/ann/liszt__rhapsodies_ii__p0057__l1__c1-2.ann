@@ -1,0 +1,24 @@
+ann 1
+ctx X=treble,small U=treble L=bass key=0
+# unsure: the small ossia has two staves (treble above, cut by the crop, and bass); X is read here as the small bass staff the tool measured as X
+clef X bass
+clef U treble
+clef L bass
+X: B3,E4:8 dn b1 U: E5:4. up #G4:8 dn b4 L: B3:8 up b9 E3:4 dn
+X: E3:8 dn b1 U: B4:8 dn b4 L: E4:8 up b9
+X: B3,E4:8 dn U: G4:8 dn b4 L: B3:8 up b9 E3:4 dn
+U: #G5:8 up B4:8 dn b4 L: E4:8 up b9
+X: B3,E4:8 dn b2 U: E5:8 up b5 G4:8 dn b6 L: B3:8 up b10 E3:4 dn
+X: E3:16 dn b2=2/0 U: G5:16 up b5=2/0 B4:16 dn b6=2/0 L: E4:16 up b10=2/0
+X: B3,E4:8 dn b3 U: E5:8 up b7 G4:8 dn b8 L: B3:8 up b11 E3:4 dn
+X: E3:16 dn b3=2/0 U: G5:16 up b7=2/0 B4:16 dn b8=2/0 L: E4:16 up b11=2/0
+bar
+X: B3,E4:8 dn U: E5:8 up b12 #G4:4 dn L: E3,B3:8 dn
+U: B4:8 up b12
+X: E3,#G3,B3,E4:8 dn U: G4:8 up b12 L: E3,#G3,B3,E4:8 dn
+U: B4:8 up b12
+X: B2,E3,G3,B3:8 dn U: E5:8 up b13 E4:4 dn L: B2,E3,G3,B3:8 dn
+U: B4:8 up b13
+X: #G2,B2,E3,G3:8 up U: E5:8 up b13 E4:8 dn b14 L: #G2,B2,E3,G3:8 up
+U: #G5:8 up b13 G4:8 dn b14
+bar

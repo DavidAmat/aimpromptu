@@ -1,0 +1,23 @@
+ann 1
+ctx U=treble L=treble key=0
+clef U treble
+clef L treble
+8va U start
+U: A5,C6:16 dn b1=0/2 t1=3 L: C6:16 dn b5=0/2
+U: E6:16 dn b1=2/2 t1=3
+U: nG5:16 dn b1=2/0 t1=3
+L: B5:32 dn b5=3/0
+U: F5,A5:16 dn b2=0/2 t2=3 L: A5:16 dn b6=0/2
+U: C6:16 dn b2=2/2 t2=3
+U: E5:16 dn b2=2/0 t2=3
+L: G5:32 dn b6=3/0
+U: D5,F5:16 dn b3=0/2 L: F5:16 dn b7=0/2
+U: A5:16 dn b3=2/2
+U: C5:16 dn b3=2/0
+L: E5:32 dn b7=3/0
+U: B4,D5:16 dn b4=0/2 L: D5:16 dn b8=0/2
+U: F5:16 dn b4=2/2
+U: A4:16 dn b4=2/0
+L: C5:32 dn b8=3/0
+8va U end
+bar

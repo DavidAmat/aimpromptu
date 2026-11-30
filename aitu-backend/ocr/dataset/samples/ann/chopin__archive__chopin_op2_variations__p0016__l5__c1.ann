@@ -1,0 +1,37 @@
+ann 1
+ctx U=treble L=bass key=5b
+clef U treble
+clef L bass
+key 5b
+U: B4,D5:16 dn b1 L: nF2:8 up
+U: F4,F5:16 dn b1
+U: B5,D6:16 dn b1
+U: F5,F6:16 dn b2 L: D4:16. up b9=0/2 F3,B3:4 dn
+# unsure: the 8va line (label 8 plus dashes) starts above the second chord of this grupo; read as starting before it
+8va U start
+U: B5,D6:16 dn b2
+U: F5,F6:16 dn b2
+L: G4:32 up b9=3/0
+U: B5,D6:16 dn b3 L: F4:4 up
+U: D5:16 dn b3
+8va U end
+U: B5,D6:16 dn b3
+U: F5:16 dn b4 L: F3,B3,D4:8 dn
+U: B4,D5:16 dn b4
+U: F4:16 dn b4
+U: B4,C5:16 dn b5 L: F2:8 up
+U: F4,F5:16 dn b5
+U: B5,C6:16 dn b5
+U: F5,F6:16 dn b6 L: C4:16. up b10=0/2 F3,B3:4 dn
+8va U start
+U: B5,C6:16 dn b6
+U: F5,F6:16 dn b6
+L: G4:32 up b10=3/0
+U: B5,C6:16 dn b7 L: F4:4 up
+U: F5:16 dn b7
+8va U end
+U: B5,C6:16 dn b7
+U: F5:16 dn b8 L: F3,B3,C4:8 dn
+U: B4,C5:16 dn b8
+U: F4:16 dn b8
+bar

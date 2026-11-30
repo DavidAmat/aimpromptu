@@ -1,0 +1,44 @@
+ann 1
+ctx X=treble,small U=treble L=bass Y=treble,small key=5#
+clef X treble
+clef U treble
+clef L bass
+clef Y treble
+key 5#
+X: nA4:16 dn b1 U: nA4:16 dn b2 L: C4,nE4:8 up nA3:8 dn b4 Y: nA4:16 dn b3
+X: B4:16 dn b1 U: B4:16 dn b2 Y: B4:16 dn b3
+X: C5:16 dn b1 U: C5:16 dn b2 Y: C5:16 dn b3
+X: nD5:16 dn b1 U: nD5:16 dn b2 Y: nD5:16 dn b3
+L: nE3:8 dn b4
+X: nE5:16 dn b1 U: nE5:16 dn b2 Y: nE5:16 dn b3
+X: F5:16 dn b1 U: F5:16 dn b2 Y: F5:16 dn b3
+X: G5:16 dn b1 U: G5:16 dn b2 Y: G5:16 dn b3
+X: nA5:16 dn b1 U: nA5:16 dn b2 L: C4,E4:8 up A3:8 dn b5 Y: nA5:16 dn b3
+X: B5:16 dn b1 U: B5:16 dn b2 Y: B5:16 dn b3
+X: C6:16 dn b1 U: C6:16 dn b2 Y: C6:16 dn b3
+Y: nD6:16 dn b3
+X: nD6:16 dn b1 U: nD6:16 dn b2
+8va Y start
+L: C3:8 dn b5 Y: nE5:16 dn b3
+X: nE6:16 dn b1 U: nE6:16 dn b2 Y: F5:16 dn b3
+X: F6:16 dn b1 U: F6:16 dn b2 Y: G5:16 dn b3
+X: G6:16 dn b1 U: G6:16 dn b2
+bar
+Y: nA5:16 dn b3
+8va X start
+8va U start
+X: nA5:16 dn b1 U: nA5:16 dn b2 L: C4,nE4:8 up nA3:8 dn b6 Y: B5:16 dn b3
+X: B5:16 dn b1 U: B5:16 dn b2 Y: C6:16 dn b3
+X: C6:16 dn b1 U: C6:16 dn b2
+Y: nD6:16 dn b3
+X: nD6:16 dn b1 U: nD6:16 dn b2
+L: nE2:8 dn b6 Y: #D6:16 dn b3
+X: #D6:16 dn b1 U: nE6:16 dn b2 Y: F6:16 dn b3
+X: F6:16 dn b1 U: F6:16 dn b2
+U: G6:16 dn b2
+Y: nE6:8 dn
+8va Y end
+X: nE6:8 dn U: nA6:8 dn L: C4,E4:8 up A3:8 dn b7
+X: A5,C6:8 dn U: A5,C6:8 dn L: C3:8 dn b7
+8va X end
+bar

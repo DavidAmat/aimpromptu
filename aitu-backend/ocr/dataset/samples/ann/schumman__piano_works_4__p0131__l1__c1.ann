@@ -1,0 +1,22 @@
+ann 1
+ctx U=treble L=treble key=0
+# note: the brief CTX said L=bass; the print shows a treble clef on both pentagramas at the start of the linea
+clef U treble
+clef L treble
+U: C5:8 dn b1 t1=4 L: F4:8 up b3
+L: G4:8 up b3
+U: B4:8 dn b1 t1=4
+L: F4:8 up b3
+U: G5:2. up L: D4:2. dn
+L: G4:8 up b4
+U: B4:8 dn t1=4
+L: F4:8 up b4
+U: D5:8 dn b2 t2=4
+L: G4:8 up b5
+U: C5:8 dn b2 t2=4
+L: F4:8 up b5
+U: G5:4. up L: C4:4. dn
+L: G4:8 up b6
+U: C5:8 dn t2=4
+L: F4:8 up b6
+bar

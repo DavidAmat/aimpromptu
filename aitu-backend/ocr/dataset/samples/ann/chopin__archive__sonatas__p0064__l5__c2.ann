@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=treble key=4b
+U: G5:8 dn b1 L: G4:8 up b5
+U: F5:8 dn b1 L: F4:8 up b5
+U: nE5:8 dn b1 L: nE4:8 up b5
+U: bE5:8 dn b2 L: bE4:8 up b6
+U: nD5:8 dn b2 L: nD4:8 up b6
+U: bD5:8 dn b2 L: bD4:8 up b6
+U: E5:8 dn b3 L: E4:8 up b7
+U: nB4:8 dn b3 L: nB3:8 up b7
+U: C5:8 dn b3 L: C4:8 up b7
+U: D5:8 dn b4 L: D4:8 up b8
+U: nA4:8 dn b4 L: nA3:8 up b8
+U: bB4:8 dn b4 L: bB3:8 up b8
+clef L bass
+bar

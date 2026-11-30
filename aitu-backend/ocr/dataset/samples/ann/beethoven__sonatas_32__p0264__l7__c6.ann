@@ -1,0 +1,6 @@
+ann 1
+ctx U=treble L=bass key=0
+L: G2,bB2,#C3,E3:4 up
+# unsure: the stem of the right-hand chord is faint between E4 and C4; read as one chord with one stem up
+U: bB3,#C4,E4,G4:4 up
+bar

@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=bass key=4#
+15ma L start
+L: nC2,nC3:2 up
+U: #C4:16 up b1
+U: nD4:16 up b1
+U: B4:16 up b1
+U: A4:16 up b2
+U: G4:16 up b2
+U: A4:16 up b2
+U: B4:16 dn b3
+U: nC5:16 dn b3
+U: #C5:16 dn b3
+bar

@@ -1,0 +1,32 @@
+ann 1
+ctx U=treble L=bass key=4#
+L: E3:16 gr up b1 E2:16 gr dn b2
+L: nF3:16 gr up b1 nF2:16 gr dn b2
+L: nG3:16 gr up b1 nG2:16 gr dn b2
+L: F2,F3:1 tr
+L: E3:32 up b3 sm E2:32 dn b4 sm
+L: F3:32 up b3 sm F2:32 dn b4 sm
+L: G3:32 up b3 sm G2:32 dn b4 sm
+L: A3:32 up b3 sm A2:32 dn b4 sm
+L: B3:32 up b3 sm B2:32 dn b4 sm
+L: nC4:32 up b3 sm nC3:32 dn b4 sm
+L: nD4:32 up b3 sm nD3:32 dn b4 sm
+L: E4:32 up b3 sm E3:32 dn b4 sm
+L: B3:32 up b3 sm B2:32 dn b4 sm
+L: D4:32 up b3 sm D3:32 dn b4 sm
+L: C4:32 up b3 sm C3:32 dn b4 sm
+L: B3:32 up b3 sm B2:32 dn b4 sm
+L: A3:32 up b3 sm A2:32 dn b4 sm
+L: #G3:32 up b3 sm #G2:32 dn b4 sm
+L: B3:32 up b3 sm B2:32 dn b4 sm
+L: A3:32 up b3 sm A2:32 dn b4 sm
+L: E3:32 up b3 sm E2:32 dn b4 sm
+L: nG3:32 up b3 sm nG2:32 dn b4 sm
+L: #F3:32 up b3 sm #F2:32 dn b4 sm
+L: nF3:32 up b3 sm nF2:32 dn b4 sm
+L: E3:32 up b3 sm E2:32 dn b4 sm
+L: #D3:32 up b3 sm #D2:32 dn b4 sm
+L: nD3:32 up b3 sm nD2:32 dn b4 sm
+L: #C3:32 up b3 sm #C2:32 dn b4 sm
+L: nC3:32 up b3 sm nC2:32 dn b4 sm
+bar

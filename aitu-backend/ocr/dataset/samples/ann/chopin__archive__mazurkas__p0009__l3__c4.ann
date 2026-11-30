@@ -1,0 +1,10 @@
+ann 1
+ctx U=bass key=5#
+U: C3:8 up b1
+# unsure: two small slashed heads (C3 then E3); a flag is not clearly visible, figure 8 as for the other slashed graces
+U: C3:8 gr/
+U: E3:8 gr/
+U: B2:8 up b1
+U: A2:4 up
+U: G2:4 up
+bar

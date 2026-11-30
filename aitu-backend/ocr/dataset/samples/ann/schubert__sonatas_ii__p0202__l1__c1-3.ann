@@ -1,0 +1,70 @@
+ann 1
+ctx U=treble L=bass X=treble,small Y=bass,small key=3#
+# unsure: the ossia pentagramas X and Y have their own bar lines (x 709, 1215, 1789, 2307); their columns are merged with U and L by horizontal overlap of the heads
+clef U treble
+clef L bass
+clef X treble
+clef Y bass
+key 3#
+U: E4:8 dn b1 L: D3,E3,G3,B3:4 dn X: E5,F5,#A5:4 dn Y: #C4:8 dn b20
+U: F5:8 dn b1 Y: F3:8 dn b20
+Y: C3:8 dn b20
+U: E5:8 dn b1 X: E5,F5,B5:4 dn Y: B3:8 dn b21
+U: G4:8 dn b2 Y: F3:8 dn b21
+U: A5:8 dn b2 Y: B2:8 dn b21
+U: G5:8 dn b2 X: E5,F5,C6:4 dn Y: #A3:8 dn b22
+Y: F3:8 dn b22
+U: B4:8 dn b3
+U: C6:8 dn b3 Y: #A2:8 dn b22
+bar
+U: B5:8 dn b3
+U: E5:8 dn b4 X: #D5,F5,B5:4 dn Y: B3:8 dn b23
+Y: F3:8 dn b23
+U: F6:8 dn b4
+Y: B2:8 dn b23
+U: E6:8 dn b4
+X: nC5:8 up b13 Y: #A2,E3,F3:4 up
+bar
+X: F4:8 up b13
+X: E4:8 up b13
+U: E5:8 dn b5 L: C3,E3,A3,C4:2 dn X: B4:8 up b14 Y: B2,E3,F3:4 up
+U: E6:8 dn b5 X: F4:8 up b14
+X: E4:8 up b14
+U: C6:8 dn b5
+U: A5:8 dn b6 X: #A4:8 up b15 Y: nC3,E3,F3:4 up
+X: F4:8 up b15
+U: E5:8 dn b6 X: E4:8 up b15
+bar
+U: #B4:8 dn b6
+X: B4:8 up b16 Y: B2,#D3,F3:4 dn
+U: C5:8 dn b7 L: A2,C3,E3,A3:2 dn X: F4:8 up b16
+U: #D5:8 dn b7 X: #D4:8 up b16
+U: E5:8 dn b7 X: E5,F5,#C6:4 dn Y: #A2:8 dn b24
+U: F5:8 dn b8 Y: F3:8 dn b24
+U: G5:8 dn b8
+U: A5:8 dn b8 X: E5,F5,B5:4 dn Y: #A3:8 dn b24
+Y: B2:8 dn b25
+bar
+Y: F3:8 dn b25
+U: B4:8 dn b9 L: G2,B2,E3,G3:2 up X: E5,F5,#A5:4 dn Y: B3:8 dn b25
+Y: C3:8 dn b26
+U: B5:8 dn b9 Y: F3:8 dn b26
+U: G5:8 dn b9 Y: C4:8 dn b26
+bar
+U: E5:8 dn b10
+U: B4:8 dn b10 X: #D5,F5,B5:4 dn Y: B2:8 dn b27
+Y: F3:8 dn b27
+U: G4:8 dn b10
+Y: B3:8 dn b27
+U: #A4:8 dn b11 L: C3,E3,F3,#A3,C4:2 dn X: nA4:8 up b17 Y: nC3,E3,F3:4 up
+X: F4:8 up b17
+U: E6:8 dn b11 X: E4:8 up b17
+U: C6:8 dn b11 X: B4:8 up b18 Y: B2,E3,F3:4 up
+X: F4:8 up b18
+X: E4:8 up b18
+U: #A5:8 dn b12 X: nC5:8 up b19 Y: #A2,E3,F3:4 up
+U: F5:8 dn b12 X: F4:8 up b19
+X: E4:8 up b19
+U: A5:8 dn b12
+bar
+bar

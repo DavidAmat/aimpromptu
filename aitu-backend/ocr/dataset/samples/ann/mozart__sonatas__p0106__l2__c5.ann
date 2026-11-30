@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=treble key=2b
+U: ~F5:4 dn L: F4:16 up b1
+L: G4:16 up b1
+L: A4:16 up b1
+L: B4:16 up b1
+L: C5:16 up b2
+L: B4:16 up b2
+L: A4:16 up b2
+L: G4:16 up b2
+L: F4:8 up b3
+L: F4:8 up b3
+L: F4:8 up b3
+L: F4:8 up b3
+bar

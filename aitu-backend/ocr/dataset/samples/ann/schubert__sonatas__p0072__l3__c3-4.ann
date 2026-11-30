@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=bass key=0
+# unsure: the ctx says L=bass but the treble clef printed at the end of the compas before this crop is in force (read with treble)
+clef L treble
+U: F5,A5:8 dn b1 L: F4,C5:8 up b2
+U: F5,A5:8 dn b1 L: F4,C5:8 up b2
+U: F5,A5:8 dn b1 L: F4,C5:8 up b2
+bar
+U: F5,A5:8 dn b3 L: F4,C5:8 up b4
+U: F5,A5:8 dn b3 L: F4,C5:8 up b4
+U: F5,A5:8 dn b3 L: F4,C5:8 up b4
+bar

@@ -1,0 +1,46 @@
+ann 1
+ctx U=treble L=bass key=0
+clef U treble
+clef L bass
+# unsure: ganchos of the mano izquierda stems read from a blurred scan (2 and 3 alternate); ledger heads of the low chords read E2,C2,A1
+U: A4,C5:16 dn b1
+U: A4,C5:16 dn b1 L: F2,F3:16 up
+U: A4,C5:32 dn b2=0/3
+L: F2,F3:32 up
+U: A4,C5:16 dn b2=2/0
+U: A4,F5:16 dn b3
+U: A4,F5:16 dn b3 L: D2,D3:16 up
+U: A4,D5,F5:32 dn b4=0/3
+L: D2,D3:32 up
+U: A4,D5,F5:16 dn b4=2/0
+U: A4,C5,E5,A5:16 dn b5
+U: A4,C5,E5,A5:16 dn b5 L: A1,C2,E2,A2:16 up
+U: A4,C5,E5,A5:32 dn b6=0/3
+L: A1,C2,E2,A2:32 up
+U: A4,C5,E5,A5:16 dn b6=2/0
+U: A4,C5,E5,A5:16 dn b7
+U: A4,C5,E5,A5:16 dn b7 L: A1,C2,E2,A2:16 up
+U: A4,C5,E5,A5:32 dn b8=0/3
+L: A1,C2,E2,A2:32 up
+U: A4,C5,E5,A5:16 dn b8=2/0
+U: A4,C5,E5,A5:16 dn b9
+U: A4,C5,E5,A5:16 dn b9 L: A1,C2,E2,A2:16 up
+U: A4,A5:32 dn b10=0/3
+L: A1,A2:32 up
+U: A4,A5:16 dn b10=2/0
+U: A4,A5:16 dn b11
+U: A4,A5:16 dn b11 L: A1,A2:16 up
+U: A4,A5:32 dn b12=0/3
+L: A1,A2:32 up
+U: A4,A5:16 dn b12=2/0
+U: A4,A5:16 dn b13
+U: A4,A5:16 dn b13 L: A1,A2:16 up
+U: A4,A5:32 dn b14=0/3
+L: A1,A2:32 up
+U: A4,A5:16 dn b14=2/0
+U: A4,A5:16 dn b15
+U: A4,A5:16 dn b15 L: F1,F2:16 up
+U: A4,A5:32 dn b16=0/3
+L: F1,F2:32 up
+U: A4,A5:16 dn b16=2/0
+bar double

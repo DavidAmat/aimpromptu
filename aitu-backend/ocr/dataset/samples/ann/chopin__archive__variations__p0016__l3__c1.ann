@@ -1,0 +1,32 @@
+ann 1
+ctx U=treble L=bass key=3#
+clef U treble
+clef L bass
+key 3#
+# unsure: the arcs from the left edge to the G#5 and G#3 may be slurs, not ties
+U: #G4,~#G5:8 dn L: #G2,~#G3:8 up
+8va U start
+clef L treble
+U: #B5,#D6:16 dn b1 t1=3 L: G3,G4:8 up b8
+U: nB5:16 dn b1 t1=3
+U: #A5:16 dn b1 t1=3
+U: nA5,#B5:16 dn b2 t2=3 L: #D4,F4,G4:8 up b8
+U: G5:16 dn b2 t2=3
+U: nG5:16 dn b2 t2=3
+U: F5,A5:16 dn b3 L: G3,G4:8 up b8
+U: E5:16 dn b3
+U: #D5:16 dn b3
+U: E5,A5:16 dn b4 L: C4,E4,A4:8 up b9
+U: #G5:16 dn b4
+U: E5:16 dn b4
+8va U end
+U: #D6:16 dn b5 L: G3,G4:8 up b9
+U: C6:16 dn b5
+U: nB5:16 dn b5
+U: A5:16 dn b6 L: C4,E4,xF4:8 up b9
+U: G5:16 dn b6
+U: #F5:16 dn b6
+U: E5:16 dn b7 L: G3,G4:8 up b9
+U: #D5:16 dn b7
+U: C5:16 dn b7
+bar

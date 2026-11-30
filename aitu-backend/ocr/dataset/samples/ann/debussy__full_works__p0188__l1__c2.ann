@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=treble key=0
+U: C4,G4:8 up b1 L: bB3:16 up b2
+L: bE4:16 up b2
+L: F4:16 up b2=2/1
+U: C4,G4:8 up b1 L: C5:16 up b2=1/2
+L: F4:16 up b2
+L: E4:16 up b2
+U: C4,G4:8 up b1 L: G3:16 up b3
+L: E4:16 up b3
+L: F4:16 up b3=2/1
+U: D4,A4:8 up b1 L: C5:16 up b3=1/2
+L: F4:16 up b3
+L: E4:16 up b3
+bar

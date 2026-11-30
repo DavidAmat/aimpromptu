@@ -1,0 +1,23 @@
+ann 1
+ctx U=treble L=bass key=5b
+clef U treble
+clef L bass
+key 5b
+U: #D5,nA5,#C6,#D6:8 up
+L: nE3,nA3,#C4:8 dn b2 t1=3
+U: nE5,A5,C6,nE6:4 up
+L: #F3,A3,nD4:8 dn b2 t1=3
+clef U bass
+U: nA1:2 dn L: nG3,C4,nE4:8 dn b3 t2=3
+clef U treble
+L: A3,C4,#F4:8 dn b3 t2=3
+8va U start
+U: #F4,nA4,nC5,#F5:8 up b1
+L: nD2,#E2,nB2:8 dn b3 t2=3
+U: nG4,C5,E5,nG5:8 up b1 L: E2,nG2,nC3:8 up b4 t3=3
+L: nF2,nA2,nD3:8 up b4 t3=3
+U: A4,C5,F5,nA5:8 up b1
+L: G2,B2,#E3:8 up b4 t3=3
+clef L bass
+bar
+# unsure: very low-resolution print; signs in the dense chords of the mano izquierda (nD3, nA2, nF2) and the clef U treble position relative to the L chord at the same x

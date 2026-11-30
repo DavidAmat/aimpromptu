@@ -1,0 +1,15 @@
+ann 1
+ctx U=bass L=treble key=1#
+# unsure: the given ctx said L=bass, but a treble clef printed in L before the last note of the previous compas is still in force at the left edge (the first L head, on 3 ledger lines above, is then E6)
+U: G3:8 dn b1 L: E6:4 dn
+U: B3:8 dn b1
+U: E4:8 dn b1
+U: G3:8 dn b2
+U: B3:8 dn b2
+clef L bass
+U: E4:8 dn b2
+U: G3:8 dn b3 L: A1:4 up
+U: #C4:8 dn b3
+U: E4:8 dn b3
+clef U treble
+bar

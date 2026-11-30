@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=bass key=2b
+# note: the brief CTX said L=treble; a bass clef is printed on L at the end of the previous compas (left of the left bar line), so L is read in bass
+U: C5:8. dn b1 L: E4:4 up E3:4 dn
+U: D5:16 dn b1=2/0
+U: B4:4 dn L: D4:4 up F3:2 dn
+U: A4:8. up b2 tr L: C4:4 up
+U: G4:32 up b2=1/3
+U: A4:32 up b2
+bar

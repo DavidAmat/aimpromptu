@@ -1,0 +1,57 @@
+ann 1
+ctx U=treble L=bass key=2b
+clef U treble
+clef L bass
+key 2b
+8va U start
+L: F2:8 up gr/
+U: G5:32 dn b1 t1=48 L: F3:8 dn b2
+U: A5:32 dn b1 t1=48
+U: #G5:32 dn b1 t1=48
+U: B5:32 dn b1 t1=48
+U: A5:32 dn b1 t1=48
+U: nB5:32 dn b1 t1=48
+U: #A5:32 dn b1 t1=48 L: B3:8 dn b2
+U: C6:32 dn b1 t1=48
+U: B5:32 dn b1 t1=48
+U: C6:32 dn b1 t1=48
+U: #C6:32 dn b1 t1=48
+U: nE6:32 dn b1 t1=48
+U: D6:32 dn b1 t1=48 L: G4:8 dn b2
+U: nC6:32 dn b1 t1=48
+U: #C6:32 dn b1 t1=48
+U: nB5:32 dn b1 t1=48
+U: nC6:32 dn b1 t1=48
+U: bB5:32 dn b1 t1=48
+U: nB5:32 dn b1 t1=48 L: D4:8 dn b2
+U: A5:32 dn b1 t1=48
+U: bB5:32 dn b1 t1=48
+U: #G5:32 dn b1 t1=48
+U: A5:32 dn b1 t1=48
+U: nG5:32 dn b1 t1=48
+L: F2:8 up gr/
+U: #G5:32 dn b1 t1=48 L: F3:8 dn b3
+U: #F5:32 dn b1 t1=48
+U: nG5:32 dn b1 t1=48
+U: nF5:32 dn b1 t1=48
+U: #F5:32 dn b1 t1=48
+U: nE5:32 dn b1 t1=48
+U: nF5:32 dn b1 t1=48 L: B3:8 dn b3
+U: bE5:32 dn b1 t1=48
+U: nE5:32 dn b1 t1=48
+U: D5:32 dn b1 t1=48
+U: bE5:32 dn b1 t1=48
+U: #C5:32 dn b1 t1=48
+U: D5:32 dn b1 t1=48 L: nE4:8 dn b3
+U: nC5:32 dn b1 t1=48
+U: #C5:32 dn b1 t1=48
+U: nB4:32 dn b1 t1=48
+U: nC5:32 dn b1 t1=48
+U: bB4:32 dn b1 t1=48
+U: nB4:32 dn b1 t1=48 L: C4:8 dn b3
+U: A4:32 dn b1 t1=48
+U: bB4:32 dn b1 t1=48
+U: #G4:32 dn b1 t1=48
+U: A4:32 dn b1 t1=48
+U: nG4:32 dn b1 t1=48
+bar

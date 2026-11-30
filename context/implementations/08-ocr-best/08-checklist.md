@@ -41,10 +41,14 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Not used: through `cursor-agent` they get a text description of the image, not the pixels; pitches and bar lines wrong in every answer (`lab/pilot/cursor-vision.md`)
 - [x] 3.3 The pilot: models × sections, effort levels, transcriber and pattern finder chosen per section
   - No model reached 19 of 20 (Opus high 50/60 crops, Sonnet high 44/60): one Sonnet high + one Opus high reading per crop, Opus judge on disagreement, Opus render check; finder Sonnet 5.5; Haiku and effort low out. 60 pilot crops accepted (223 samples)
-- [ ] 3.4 About 3 000 líneas selected over every print
-- [ ] 3.5 Pattern finders run; subsections filled
-- [ ] 3.6 Transcribers run; every sample through agreement, decision, render and compare, audits
-- [ ] 3.7 Splits frozen; baseline of 07 measured on val
+- [x] 3.4 About 3 000 líneas selected over every print
+  - 2 625 líneas of every print (pilot, batch 1, round A 1 200, test 300, round B 651 aimed at rare cases, test B 204); `lab/select_lineas.py`, `runs/phase3/pick_roundB.py`
+- [x] 3.5 Pattern finders run; subsections filled
+  - Sonnet finders, 6 líneas per call; plus subsections derived from the truths (`runs/phase3/derive.py`, `samples.py tag`). 70 of 100 subsections at their minimum; 30 short (407 samples, rare cases the PDFs barely hold) left for synthetic samples
+- [x] 3.6 Transcribers run; every sample through agreement, decision, render and compare, audits
+  - The user's choice (2026-11-30): Sonnet only (two readings, judge, render check-and-fix); the Opus audits are replaced by the user's review, and Opus fixes only the crops marked "mal". 1 533 crops, 3 807 accepted samples (171 test crops)
+- [x] 3.7 Splits frozen; baseline of 07 measured on val
+  - `dataset/samples/splits.csv` by `lab/make_splits.py` (test = test PDFs; train/val by page group with `same_as`, hash, ~80/20): train 1 102, val 261, test 171 crops. Baseline07 on val: accuracy 0.316, intra-muestra 0.775, notas 0.905 (692 samples)
 - [ ] 3.8 Review page for the user; every mark fixed with its cause (HUMAN INTERVENTION)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2)

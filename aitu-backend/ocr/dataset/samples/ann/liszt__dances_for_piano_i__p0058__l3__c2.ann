@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=treble key=3#
+L: E3:8 up b3
+U: E4,G4:16 up b1
+L: #B4:8 gr/
+L: C5:8 up b3
+U: E4,G4:16 up b1
+L: E3:8 up b4
+U: D4,G4:16 up b2
+L: #A4:8 gr/
+L: nB4:8 up b4
+U: D4,G4:16 up b2
+bar

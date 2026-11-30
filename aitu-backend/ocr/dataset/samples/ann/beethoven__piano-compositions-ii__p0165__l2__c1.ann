@@ -1,0 +1,29 @@
+ann 1
+ctx U=treble L=bass key=0
+clef U treble
+clef L bass
+U: D4,E4,B4:32 up b1=0/3 L: #G1:32 up b4=0/3
+L: B1:64 up b4=4/3
+U: D4,E4,B4:32 up b1 L: E2:32 up b4
+U: D4,E4,B4:64 up b1=4/3 L: #G2:64 up b4=4/3
+U: D4,E4,B4:32 up b1=3/3 L: B2:32 up b4
+L: E3:64 up b4=4/3
+U: D4,E4,B4:32 up b1 L: #G3:32 up b4
+U: D4,E4,B4:64 up b1=4/0 L: A3:64 up b4=4/0
+U: C6:32 dn b2=0/3 L: G3,B3,E4:32 dn b5=0/3
+U: B5:64 dn b2=4/3
+U: E6:32 dn b2 L: G3,B3,E4:32 dn b5
+U: B5:64 dn b2=4/3 L: G3,B3,E4:64 dn b5=4/3
+U: A5:32 dn b2 L: G3,B3,E4:32 dn b5
+U: #G5:64 dn b2=4/3
+U: B5:32 dn b2 L: G3,B3,E4:32 dn b5
+U: E5:64 dn b2=4/0 L: G3,B3,E4:64 dn b5=4/0
+U: B5:32 dn b3=0/3 L: G3,B3,E4:32 dn b6=0/3
+U: E5:64 dn b3=4/3
+U: F5:32 dn b3 L: G3,B3,E4:32 dn b6
+U: D5:64 dn b3=4/3 L: G3,B3,E4:64 dn b6=4/3
+U: C5:32 dn b3 L: G3,B3,E4:32 dn b6
+U: B4:64 dn b3=4/3
+U: E5:32 dn b3 L: G3,B3,E4:32 dn b6
+U: B4:64 dn b3=4/0 L: G3,B3,E4:64 dn b6=4/0
+bar

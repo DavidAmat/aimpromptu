@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=treble key=4b
+# unsure: the 15 (with an arc above it) under the staff, left of the half-note chord, is read as 15mb; no line is drawn after it, so no end
+U: ~B5:4 up ~E5,~G5:4 dn L: ~B4:4 up ~E4:4 dn
+clef L bass
+L: B2:8 up b1
+L: E3:8 up b1
+L: A3:8 up b1
+15mb L start
+L: bG3:8 up b2 E2,B2:2 dn E1:4 dn
+L: F3:8 up b2
+L: E3:8. up b2
+L: G3:8 up b3
+L: A3:8 up b3
+L: bC4:8 up b3
+bar

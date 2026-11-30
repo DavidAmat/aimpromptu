@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=bass key=4b
+clef U treble
+clef L bass
+key 4b
+# unsure: the upper stem of B5 is faint (only a fragment shows); the tr below U is given to the E5 voice
+U: B5:2. up E5:2. dn trzz L: C1,C2:2. up trzz
+U: D5:32 dn b1 gr L: B1:32 up b2 gr
+U: E5:32 dn b1 gr L: C2:32 up b2 gr
+bar

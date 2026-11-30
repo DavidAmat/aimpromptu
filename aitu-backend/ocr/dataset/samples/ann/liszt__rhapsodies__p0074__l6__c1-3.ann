@@ -1,0 +1,35 @@
+ann 1
+ctx U=treble L=treble key=1#
+clef U treble
+clef L treble
+key 1#
+U: G4:16 dn b1 =G4:16 up b2 L: B3:16 dn b3
+U: A4:16 dn b1 =A4:16 up b2 L: D4:16 dn b3
+U: B4:16 dn b1 L: G4:16 dn b3
+U: D5:16 dn b1
+U: G5:16 dn b1
+U: B5:16 dn b1
+8va U start
+U: D5:16 dn b1 L: nF5,B5:8 dn
+U: B5:16 dn b1
+bar
+U: G5:16 dn b4 L: E5,C6:8 dn b6
+# unsure: the stem of the chord E5,C6 stops at the ledger line below the C6 head (print gap); kept as one chord
+U: C6:16 dn b4
+U: G5:16 dn b4 L: G5:8 dn b6
+U: E5:16 dn b4
+U: G5:16 dn b5 L: D5,B5:8 dn b7
+U: B5:16 dn b5
+U: G5:16 dn b5 L: G5:8 dn b7
+U: D5:16 dn b5
+bar
+U: F5:16 dn b8 L: D5,A5:8 dn b10
+U: A5:16 dn b8
+U: F5:16 dn b8 L: F5:8 dn b10
+U: C5:16 dn b8
+U: D5:16 dn b9 L: B4,G5:8 dn
+U: G5:16 dn b9
+U: D5:16 dn b9
+U: B4:16 dn b9
+8va U end
+bar

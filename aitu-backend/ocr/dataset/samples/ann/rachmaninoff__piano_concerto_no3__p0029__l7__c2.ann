@@ -1,0 +1,31 @@
+ann 1
+ctx U=treble L=bass key=3b
+# note: the CTX said L=treble, but the print shows a bass clef printed on L at the end of the compas before the crop; L is read in bass
+U: bF4:32 up b1
+U: E4:32 up b1
+U: D4:32 up b1
+U: E4:32 up b1=3/2
+U: D4:32 up b1=2/3
+U: bD4:32 up b1
+U: C4:32 up b1
+U: D4:32 up b1
+U: C4:32 up b2
+U: bC4:32 up b2
+L: B3:32 up b2
+L: bC4:32 up b2=3/2
+L: B3:32 up b2=2/3
+L: nA3:32 up b2
+L: bA3:32 up b2
+L: nA3:32 up b2
+L: bA3:32 dn
+L: G3:32 up b3
+L: bG3:32 up b3
+L: F3:32 up b3=3/2
+L: bF3:32 up b3=2/3
+L: E3:32 up b3
+L: D3:32 up b3
+L: bD3:32 up b3
+L: C3:32 up
+L: bC3:32 dn
+L: B2:16 dn
+bar

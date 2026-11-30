@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=bass key=4#
+clef U treble
+clef L bass
+# unsure: the ctx says 4# but five sharps are printed in both pentagramas
+key 5#
+U: D5:8 up b1 xF4:4. dn L: A3:4. up D3:4. dn
+U: nE5:8 up b1
+U: D5:8 up b1
+bar

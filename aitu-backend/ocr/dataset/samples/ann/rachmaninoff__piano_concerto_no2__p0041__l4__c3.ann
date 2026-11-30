@@ -1,0 +1,13 @@
+ann 1
+ctx U=treble L=bass key=3b
+L: bD3:8 dn b1
+# the bold 8 before the first chord has no octava line: read as no 8va
+U: ~bbD5,~bD6:4 up
+L: A3:8 dn b1
+U: bC5,bC6:4 up L: bC4:8 dn b1
+L: bbE4:8 dn b1
+U: A4,A5:4 up L: bG4:8 dn b2
+L: E4:8 dn b2
+U: bG4,bG5:4 up L: C4:8 dn b2
+L: A3:8 dn b2
+bar

@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=2#
+U: nD4,F4:4 up L: F3,A3:4 up ~D3:4 dn
+U: #G3,B3,F4:4 up L: D2,D3:4 up
+bar
+U: A3,C4,E4:2 up L: A1,A2:2 up
+bar repeat-end

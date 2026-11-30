@@ -1,0 +1,17 @@
+ann 1
+ctx U=treble L=treble X=bass key=0
+clef U treble
+clef L treble
+clef X bass
+# unsure: the short arc under the flat of the first chord, read as a tie coming in from the left edge
+L: ~bA4,C5:8. up b1
+U: bA5,C6:16 dn b1=2/0
+L: D5,#F5:8. up b2
+U: D4,#F4:16 dn b2=2/0
+clef L bass
+bar
+key 3b
+L: A3,C4:4 up
+L: A3,C4:8. up b3 X: B1:8 up
+U: E4,G4:16 dn b3=2/0
+bar

@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=treble key=4#
+clef U treble
+clef L treble
+key 4#
+U: nG3,nG4:16 dn b1=0/2
+L: B3:16 up b1=2/2
+U: A3,A4:16 dn b1=2/1
+L: E4:16 up b1=1/2
+U: B3,B4:16 dn b1=2/2
+L: F4:16 up b1=2/1
+U: C4,C5:16 dn b1=1/2
+L: E4:16 up b1=2/2
+U: G3,G4:16 dn b1=2/0
+bar

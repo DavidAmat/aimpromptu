@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=bass key=2#
+# note: the ctx said L=treble, but the print shows a bass clef at the start of compas 1 of the linea and a treble clef printed at the end of this crop, so L is bass here
+U: B4:4 dn L: D4:4 up A3:2 dn
+U: A4:4 up L: C4:4 up
+bar repeat-both
+U: A5:8 dn b1
+U: B5:8 dn b1
+U: #G5:8 dn b1
+U: A5:8 dn b2
+U: B5:8 dn b2
+U: G5:8 dn b2
+clef L treble
+bar

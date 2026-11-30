@@ -1,0 +1,47 @@
+ann 1
+ctx U=treble L=treble X=bass key=1b
+clef U treble
+clef L treble
+clef X bass
+key 1b
+U: E5:64 dn b1
+U: D5:64 dn b1
+U: nC5:64 dn b1
+U: B4:64 dn b1
+U: G4:64 dn b1=4/1
+L: E4:64 up b1=1/4
+L: D4:64 up b1
+L: nC4:64 up b1
+X: B3:64 up b1
+X: G3:64 up b1
+X: G3:64 up b2 C3:8 dn
+X: B3:64 up b2
+L: #C4:64 up b2
+L: D4:64 up b2
+L: E4:64 up b2=4/1
+U: G4:64 dn b2=1/4
+U: B4:64 dn b2
+U: #C5:64 dn b2
+U: D5:64 dn b2
+U: E5:64 dn b3
+U: D5:64 dn b3
+U: nC5:64 dn b3
+U: B4:64 dn b3
+U: G4:64 dn b3=4/1
+L: E4:64 up b3=1/4
+L: D4:64 up b3
+L: nC4:64 up b3
+X: B3:64 up b3
+X: G3:64 up b3
+X: G3:64 up b4 C3:8 dn
+X: B3:64 up b4
+# unsure: "?#" printed above the staff over this C4 and over the last group C5 (editorial), not just before the head: not written
+L: C4:64 up b4
+L: D4:64 up b4
+L: E4:64 up b4=4/1
+U: G4:64 dn b4=1/4
+U: B4:64 dn b4
+U: C5:64 dn b4
+U: D5:64 dn b4
+U: E5:64 dn b4
+bar

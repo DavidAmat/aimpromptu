@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=bass key=5#
+clef U treble
+clef L bass
+key 5#
+U: A3,F4:8 up L: F2:8 up
+L: F3,C4:8 dn b1
+L: C3:8 dn b1
+L: F3,C4:8 dn b1
+bar

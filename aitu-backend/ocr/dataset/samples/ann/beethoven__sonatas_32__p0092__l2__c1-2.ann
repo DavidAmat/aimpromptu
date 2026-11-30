@@ -1,0 +1,60 @@
+ann 1
+ctx X=treble U=bass key=0
+clef X treble
+clef U bass
+U: B2:4. up D2:8 dn b4
+X: F3:32 up b1
+X: B3:32 up b1
+X: D4:32 up b1
+X: B3:32 up b1
+X: F3:32 up b1
+U: A1:8 dn b4
+X: F3:32 up b2
+X: B3:32 up b2
+X: D4:32 up b2
+X: B3:32 up b2
+X: F3:32 up b2
+U: B1:8 dn b4
+X: F3:32 up b3
+X: B3:32 up b3
+X: D4:32 up b3
+X: B3:32 up b3
+X: F3:32 up b3
+bar
+U: bG1:16. up b11=0/2
+X: bG3:32 up b5
+X: B3:32 up b5
+X: bE4:32 up b5
+X: B3:32 up b5
+X: G3:32 up b5
+U: B1:16 up b11=2/1
+X: G3:32 up b6
+X: B3:32 up b6
+X: E4:32 up b6
+X: B3:32 up b6
+X: G3:32 up b6
+U: bE2:8 up b11
+X: G3:32 up b7
+X: B3:32 up b7
+X: E4:32 up b7
+X: B3:32 up b7
+X: G3:32 up b7
+U: bG2:16. up b12=0/2
+X: G3:32 up b8
+X: B3:32 up b8
+X: E4:32 up b8
+X: B3:32 up b8
+X: G3:32 up b8
+U: B2:8 up b12=1/1
+X: G3:32 up b9
+X: B3:32 up b9
+X: E4:32 up b9
+X: B3:32 up b9
+X: G3:32 up b9
+U: bE3:8 up b12
+X: G3:32 up b10
+X: B3:32 up b10
+X: E4:32 up b10
+X: B3:32 up b10
+X: G3:32 up b10
+bar

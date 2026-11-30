@@ -1,0 +1,10 @@
+ann 1
+ctx U=bass L=bass key=5#
+L: G2:8 up
+U: F3,#B3,D4:4 dn
+L: G1:8 up
+U: G3,B3,E4:8 dn
+U: F3,B3,D4:16 dn b1=0/2
+U: E3,A3,C4:8. dn b1=1/0
+U: E3,A3,C4:8 dn L: C2,E2,A2:8 up
+bar

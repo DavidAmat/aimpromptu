@@ -1,0 +1,20 @@
+ann 1
+ctx U=treble L=bass X=treble,small key=2b
+L: F2:8 up
+U: F5:16 dn b1 X: F5:16 dn b5
+U: F6:16 dn b1 L: F3,C4:4 dn X: F6:16 dn b5
+U: E6:16 dn b1 X: E6:16 dn b5
+U: A5:16 dn b2 X: A5:16 dn b6
+U: F5:16 dn b2 t1=3 X: F5:16 dn b6
+U: bD5:16 dn b2 t1=3 L: B3,bD4:4 dn X: bD5:16 dn b6
+U: B4:16 dn b2 t1=3 X: B4:16 dn b6
+U: F4:16 up b3 t2=3
+U: bD4:16 up b3 t2=3
+clef U bass
+U: B3:16 up b3 t2=3 L: D4,F4:4 dn X: bD4,F4:4 up
+U: F3:16 up b3 t3=3
+U: bD3:16 up b4 t3=3
+U: B2:16 up b4 t3=3
+U: A2:16 up b4 L: C4,E4:8 dn X: C4,E4:8 up
+U: F3:16 up b4
+bar

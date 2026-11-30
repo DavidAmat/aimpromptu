@@ -1,0 +1,6 @@
+ann 1
+ctx U=bass L=bass key=1#
+# note: the CTX said U=treble, but the bass clef printed in the compas before the crop is in force
+U: ~F3,~B3,~D4:4 dn L: B1,B2:4 up
+U: D3,F3,B3:16 dn
+bar

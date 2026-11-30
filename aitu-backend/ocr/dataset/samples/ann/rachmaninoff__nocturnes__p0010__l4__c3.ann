@@ -1,0 +1,6 @@
+ann 1
+ctx U=bass L=bass key=4#
+U: A3,nF4:8 dn L: nF2,nC3:8 up
+U: A3,F4:8 dn L: F2,C3:8 up
+# only the four cancelling becuadros of the armadura are printed before the bar line (no new key inside the crop)
+bar

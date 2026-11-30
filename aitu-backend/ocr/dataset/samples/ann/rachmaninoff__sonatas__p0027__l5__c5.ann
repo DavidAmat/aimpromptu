@@ -1,0 +1,7 @@
+ann 1
+ctx U=treble L=bass key=2#
+# unsure: CTX says U=bass, but the treble clef printed in compas 4 of the linea is never cancelled; read in treble (A5 over A3, D5 over D3 as octave doublings)
+U: F3,D4,F4:1 L: D1,D2:1
+U: A5:8 up L: A3:8 up
+U: D5:2 up L: D3:2 up
+bar final

@@ -1,0 +1,56 @@
+ann 1
+ctx U=treble L=treble X=bass key=1b
+clef U treble
+clef L treble
+clef X bass
+key 1b
+U: bC5,bD5:2 dn F4,F5:32 up b1 X: G1:32 up b2
+X: G1:2 dn G2:32 up b2
+X: bD3:32 up b2
+X: bE3:32 up b2
+U: C5,bC6:16. up b1 X: F3:32 up b2
+X: bC4:32 up b2
+L: bD4:32 dn b2
+L: bE4:32 dn b2
+U: C5,C6:8 up b1
+L: F4:32 dn b2
+L: E4:32 dn b2
+L: D4:32 dn b2
+L: bC4:32 dn b2
+X: F3:32 up b2
+X: E3:32 up b2
+X: D3:32 up b2
+X: G2:32 up b3
+X: D3:32 up b3
+X: E3:32 up b3
+L: F3:32 dn b3
+L: C4:32 dn b3
+L: D4:32 dn b3
+L: E4:32 dn b3
+L: F4:32 dn b3
+X: G3:32 up b4
+X: bD4:32 up b4
+X: bE4:32 up b4
+L: F4:32 dn b4
+L: bC5:32 dn b4
+L: bD5:32 dn b4
+L: bE5:32 dn b4
+L: F5:32 dn b4
+L: G4:32 up b5
+L: D5:32 up b5
+L: E5:32 up b5
+U: F5:32 dn b5
+U: C6:32 dn b5
+U: bD6:32 dn b5
+U: bE6:32 dn b5
+U: F6:32 dn b5
+L: G5:32 up b6
+L: bD6:32 up b6
+L: bE6:32 up b6
+8va U start
+U: F5:32 dn b6
+U: bC6:32 dn b6
+U: bD6:32 dn b6
+clef X treble
+U: bE6:32 dn b6
+bar

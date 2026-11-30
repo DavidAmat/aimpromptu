@@ -1,0 +1,21 @@
+ann 1
+ctx U=bass L=bass key=4#
+L: E1:32 up b1
+L: E2:32 up b1
+U: B2:32 dn b1
+U: E3:32 dn b1
+U: G3:32 dn b1
+clef L treble
+U: B3:32 dn b1
+L: E4:32 up b1
+L: G4:32 up b1
+L: B4:32 up b1
+clef U treble
+U: E5:32 dn b1
+U: G5:32 dn b1
+U: D6:4 up t2=3 E5,G5:1 L: E4,G4,B4:1
+U: C6:4 up t2=3
+U: B5:4 up t2=3
+U: B5:2 up
+bar
+bar

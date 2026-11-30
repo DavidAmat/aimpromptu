@@ -1,0 +1,29 @@
+ann 1
+ctx U=treble L=treble key=5b
+clef U treble
+clef L treble
+key 5b
+L: nA3:16 up b5=0/2
+L: nF4:16 up b5=2/2
+L: G4:16 up b5=2/1
+U: bA6:8 up b1 F6:16 dn b2 L: D5:16 up b5=1/2
+L: G4:16 up b5=2/2
+U: nE6:16 dn b2
+L: F4:16 up b5=2/0
+U: F6:8 up b1 bE6:16 dn b2 L: bB3:16 up b6=0/2
+L: F4:16 up b6=2/2
+U: nD6:16 dn b2
+L: nG4:16 up b6=2/1
+U: bD6:8 up b3 C6:16 dn b4 L: E5:16 up b6=1/2
+L: bA4:16 up b6=2/2
+U: nB5:16 dn b4
+L: F4:16 up b6=2/0
+U: C6:8 up b3 bB5:16 dn b4 L: C4:16 up b7=0/2
+L: G4:16 up b7=2/2
+U: nA5:16 dn b4
+L: B4:16 up b7=2/1
+U: B5:8 up b3 bA5:16 dn b4 L: nE5:16 up b7=1/2
+L: B4:16 up b7=2/2
+U: nG5:16 dn b4
+L: G4:16 up b7=2/0
+bar

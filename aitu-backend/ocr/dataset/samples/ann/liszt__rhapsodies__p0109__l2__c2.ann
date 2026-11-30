@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=treble key=4#
+# unsure: CTX said L=bass, but the linea shows a treble clef in the left hand in compas 1 (after the bass clef at the start) and a bass clef printed at the end of this compas; read as treble
+U: C6:4 dn trzz L: E4,G4:16 up b1 B3:8 dn
+L: D4,F4:16 up b1
+L: E4,G4:8 up gr/
+L: D4,F4:16 up b2
+zzend U
+U: #B5:16 up b3 gr
+L: xC4,#E4:16 up b2
+U: C6:16 up b3 gr
+U: F6:16 up b3 gr
+U: F5,nB5:8 dn L: D4,F4:8 up
+8va U end
+clef L bass
+bar

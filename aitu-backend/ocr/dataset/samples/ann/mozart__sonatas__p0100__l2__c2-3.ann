@@ -1,0 +1,18 @@
+ann 1
+ctx U=treble L=treble key=3b
+U: B5:4 dn L: B3:16 up b1
+L: F4:16 up b1
+L: A4:16 up b1
+L: B3:16 up b2
+L: E4:16 up b2
+L: G4:16 up b2
+U: F5:8 dn tr L: B3:16 up b3
+L: D4:16 up b3
+L: F4:16 up b3
+U: E5:16 up b4 gr
+U: F5:16 up b4 gr
+bar
+L: nA3,E4:8 up
+U: bG5:8 dn b5
+U: E5:8 dn b5
+bar

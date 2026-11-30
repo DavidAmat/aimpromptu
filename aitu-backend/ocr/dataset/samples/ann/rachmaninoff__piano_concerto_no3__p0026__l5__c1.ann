@@ -1,0 +1,46 @@
+ann 1
+ctx U=treble L=treble key=3b
+clef U treble
+clef L treble
+key 3b
+U: C6,E6:8 up L: nG4:32 up b1 t1=10
+L: A4:32 up b1 t1=10
+L: nB4:32 up b1 t1=10
+L: C5:32 up b1 t1=10
+L: E5:32 up b1 t1=10
+U: G5:32 dn b1 t1=10
+U: A5:32 dn b1 t1=10
+U: nB5:32 dn b1 t1=10
+U: C6:32 dn b1 t1=10
+U: E6:32 dn b1 t1=10
+L: bG4:32 up b2 t2=10
+L: A4:32 up b2 t2=10
+L: B4:32 up b2 t2=10
+L: C5:32 up b2 t2=10
+L: E5:32 up b2 t2=10
+U: bG5:32 dn b2 t2=10
+U: A5:32 dn b2 t2=10
+U: B5:32 dn b2 t2=10
+U: C6:32 dn b2 t2=10
+U: E6:32 dn b2 t2=10
+L: F4:32 up b3 t3=10
+L: A4:32 up b3 t3=10
+L: B4:32 up b3 t3=10
+L: C5:32 up b3 t3=10
+L: E5:32 up b3 t3=10
+U: F5:32 dn b3 t3=10
+U: A5:32 dn b3 t3=10
+U: B5:32 dn b3 t3=10
+U: C6:32 dn b3 t3=10
+U: E6:32 dn b3 t3=10
+L: bF4:32 up b4 t4=10
+L: A4:32 up b4 t4=10
+L: B4:32 up b4 t4=10
+L: C5:32 up b4 t4=10
+L: E5:32 up b4 t4=10
+U: bF5:32 dn b4 t4=10
+U: A5:32 dn b4 t4=10
+U: B5:32 dn b4 t4=10
+U: C6:32 dn b4 t4=10
+U: E6:32 dn b4 t4=10
+bar

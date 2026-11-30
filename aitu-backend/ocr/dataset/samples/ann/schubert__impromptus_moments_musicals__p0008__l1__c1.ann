@@ -1,0 +1,19 @@
+ann 1
+ctx U=treble L=treble key=3b
+clef U treble
+clef L treble
+key 3b
+# unsure: the short arc at the left edge, above the picado of E6, read as the end of a slur (no ~)
+U: E5,E6:4 dn L: A3:8 up b1
+L: C4:8 up b1
+L: A4:8 up b1
+U: E5,E6:4 dn L: C4:8 up b2
+L: E4:8 up b2
+L: A4:8 up b2
+U: E5,E6:4 dn L: nB3:8 up b3
+L: D4:8 up b3
+L: A4:8 up b3
+U: E5,E6:4 dn L: C4:8 up b4
+L: E4:8 up b4
+L: A4:8 up b4
+bar

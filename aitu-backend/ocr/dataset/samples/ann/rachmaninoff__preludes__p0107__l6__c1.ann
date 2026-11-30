@@ -1,0 +1,32 @@
+ann 1
+ctx U=treble L=treble key=4#
+clef U treble
+clef L treble
+key 4#
+U: ~C5:4. dn L: C4:16 up b1
+L: G4:16 up b1
+L: B4:16 up b1
+L: xF4:16 up b1
+L: G4:16 up b1
+L: B4:16 up b1
+U: G5:4. dn L: xC4:16 up b2
+L: G4:16 up b2
+L: B4:16 up b2
+L: F4:16 up b2
+L: G4:16 up b2
+L: B4:16 up b2
+U: G5:4 dn L: D4:16 up b3
+L: G4:16 up b3
+L: B4:16 up b3
+L: F4:16 up b3
+U: #F5:8 dn L: G4:16 up b3
+L: B4:16 up b3
+U: E5:16 up gr b5
+U: F5:16 up gr b5
+U: E5:8 dn b6 L: G3:16 up b4
+L: E4:16 up b4
+U: D5:8 dn b6 L: G4:16 up b4
+L: D4:16 up b4
+U: C5:8 dn b6 L: E4:16 up b4
+L: G4:16 up b4
+bar

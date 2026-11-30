@@ -1,0 +1,25 @@
+ann 1
+ctx U=treble L=treble key=2b
+clef U treble
+clef L treble
+key 2b
+U: F5,F6:8 dn L: F4,F5:8 dn
+clef L bass
+L: F2:16 up b2 F1:16 dn b3
+L: B2:16 up b2 B1:16 dn b3
+L: D3:16 up b2 D2:16 dn b3
+L: F3:16 up b4 F2:16 dn b5
+L: B3:16 up b4 B2:16 dn b5
+L: D4:16 up b4 D3:16 dn b5
+U: F4:16 up b1 L: F3:16 dn b6
+U: B4:16 up b1 L: B3:16 dn b6
+U: D5:16 up b1 L: D4:16 dn b6
+clef L treble
+8va U start
+U: F4:16 dn b7 L: F4:16 dn b8
+U: B4:16 dn b7 L: B4:16 dn b8
+U: D5:16 dn b7 L: D5:16 dn b8
+U: F5:16 dn b9 L: F5:16 dn b10
+U: B5:16 dn b9 L: B5:16 dn b10
+U: D6:16 dn b9 L: D6:16 dn b10
+bar

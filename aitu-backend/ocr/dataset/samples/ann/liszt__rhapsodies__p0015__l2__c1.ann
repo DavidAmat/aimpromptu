@@ -1,0 +1,51 @@
+ann 1
+ctx U=treble L=bass key=4b
+clef U treble
+clef L bass
+key 4b
+8va U start
+U: F5:64 up b1
+U: nE5:64 up b1
+U: bE5:64 up b1
+U: nD5:64 up b1=4/2
+U: bD5:64 up b1=2/4
+U: E5:64 up b1
+U: nE5:64 up b1
+U: F5:64 up b1=4/2
+U: C5:64 up b1=2/4
+U: nB4:64 up b1
+U: bB4:64 up b1
+U: nA4:64 up b1=4/2
+8va U end
+U: F5:64 up b1=2/4
+U: bG5:64 up b1
+U: nG5:64 up b1
+U: bA5:64 up b1=4/2
+U: F5:64 up b1=2/4
+U: nE5:64 up b1
+U: bE5:64 up b1
+U: nD5:64 up b1=4/2
+U: bD5:64 up b1=2/4
+U: E5:64 up b1
+U: nE5:64 up b1
+U: F5:64 up b1=4/2
+U: C5:64 up b1=2/4
+U: nB4:64 up b1
+U: bB4:64 up b1
+U: nA4:64 up b1=4/2
+U: F4:64 up b1=2/4
+U: bG4:64 up b1
+U: nG4:64 up b1
+U: bA4:64 up b1=4/2
+U: F4:64 up b1=2/4
+U: nE4:64 up b1
+U: bE4:64 up b1
+U: nD4:64 up b1=4/2
+U: bD4:64 up b1=2/4
+U: E4:64 up b1
+U: nE4:64 up b1
+U: F4:64 up b1=4/2
+U: C4:64 up b1=2/4
+U: nB3:64 up b1
+U: bB3:64 up b1
+U: nA3:64 up b1

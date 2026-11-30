@@ -1,0 +1,26 @@
+ann 1
+ctx U=treble L=bass key=4#
+# unsure: the sharp left of the first chord is centred at the height of A4 (not G4)
+U: C4,G4,#A4:2 up L: F2:8 up b1
+L: C3:8 up b1
+L: C4:8 up b1
+L: F3:8 up b1
+L: C3:8 up b1
+L: F2:8 up b1
+U: C4,F4,A4:2 up L: F1:8 up b2
+L: C3:8 up b2
+L: C4:8 up b2
+L: F3:8 up b2
+L: C3:8 up b2
+L: F2:8 up b2
+bar
+U: G4,C5:2 up F4:2 dn L: C1:8 up b3
+L: C2:8 up b3
+L: G2:8 up b3
+# unsure: dot right of the head C3 (printed)
+L: C3:8. up b3
+L: G3:8 up b3
+L: C4:8 up b3
+U: G4,C5:4 up #E4:4 dn
+L: C3,#E3,G3:4 up G2:4 dn
+bar

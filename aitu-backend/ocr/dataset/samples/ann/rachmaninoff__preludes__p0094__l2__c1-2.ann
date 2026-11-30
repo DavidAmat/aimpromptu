@@ -1,0 +1,46 @@
+ann 1
+ctx X=treble,small U=treble L=bass key=3#
+clef U treble
+clef L bass
+key 3#
+U: D4,F4,B4,D5:4 up L: E1,E2:4. up
+U: B3,D4,G4:8 dn b1
+U: C5:8 up C4,D4,A4:8 dn b1 L: E2:16 dn b6
+L: B2:16 dn b6
+U: B3,D4,G4,B4:4. up L: E3:16 dn b7 t1=5
+L: B2:16 dn b7 t1=5
+U: F3,D4:8 dn b2
+L: E2:16 dn b7 t1=5
+U: G3,D4,E4:8 dn b2 L: B2:16 dn b7 t1=5
+L: E2:16 dn b7 t1=5
+X: A4:8. up b4 t3=4 A3,D4,F4:16 dn b5 U: A3,D4,F4,A4:4 up L: F3:16 dn b8 t2=5
+X: G3,E4:16 dn b5 L: B2:16 dn b8 t2=5
+U: A3,D4,F4:8 dn b3
+L: E2:16 dn b8 t2=5
+X: A3,F4:16 dn b5
+L: B2:16 dn b8 t2=5
+U: B4:8 up B3,D4,G4:8 dn b3
+X: B4:16 up b4=2/0 t3=4 B3,D4,G4:16 dn b5
+L: E2:16 dn b8 t2=5
+bar
+X: C5:8. up b10 t4=4 C4,D4,A4:16 dn b11 U: C4,D4,A4,C5:4 up L: E1,E2:4. up
+X: B3,G4:16 dn b11
+U: C4,D4,A4:8 dn b12
+X: C4,A4:16 dn b11
+U: D5:8 up D4,G4,B4:8 dn b12 L: E2:16 dn b13
+X: D5:16 up b10=2/0 t4=4 D4,G4,B4:16 dn b11
+L: B2:16 dn b13
+X: E5:4. up E4,G4,C5:8 dn b15 U: E5:4. up E4,G4,C5:8 dn b16 L: G3:16 dn b14 t5=5
+L: B2:16 dn b14 t5=5
+X: D4,G4,B4:8 dn b15 U: D4,G4,B4:8 dn b16
+L: E2:16 dn b14 t5=5
+X: E4,G4,C5:8 dn b15 U: E4,G4,C5:8 dn b16 L: B2:16 dn b14 t5=5
+L: E2:16 dn b14 t5=5
+X: F5:8. up b18 t7=4 F4,A4,D5:16 dn b19 U: F4,A4,D5,F5:4 up L: A3:16 dn b17 t6=5
+X: E4,C5:16 dn b19 L: B2:16 dn b17 t6=5
+U: F4,A4,D5:8 dn b20
+L: E2:16 dn b17 t6=5
+X: F4,D5:16 dn b19
+X: G5:16 up b18=2/0 t7=4 G4,D5,E5:16 dn b19 U: G5:8 up G4,D5,E5:8 dn b20 L: B2:16 dn b17 t6=5
+L: E2:16 dn b17 t6=5
+bar

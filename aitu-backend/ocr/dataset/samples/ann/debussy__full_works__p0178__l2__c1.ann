@@ -1,0 +1,20 @@
+ann 1
+ctx U=treble L=bass key=6#
+clef U treble
+clef L bass
+key 6#
+U: C5,nF5,nA5,C6:8 dn b1 L: C1,C2:1.
+U: B4,D5,nG5,B5:8 dn b1
+U: nA4,C5,F5,A5:4 dn L: B2,B3:4 up
+U: A4,C5,F5,A5:8 dn b2 L: nF3,nF4:4 up
+U: nG4,B4,D5,G5:8 dn b2
+clef L treble
+U: A4,C5,F5,A5:8 dn b2 L: C4,C5:8 up b3
+U: B4,D5,G5,B5:8 dn b2 L: nG3,nG4:8 up b3
+U: C5,F5,A5,C6:8 dn L: nF3,nF4:4 up
+U: D5,G5,B5,D6:4 dn
+clef L bass
+L: B2,B3:4 up
+U: F5,A5,C6,nF6:8 dn
+bar
+# unsure: dense chords of the mano derecha (heads and signs read from merged blobs); all heads read as filled

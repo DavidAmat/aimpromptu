@@ -1,0 +1,10 @@
+ann 1
+ctx U=treble L=treble key=4#
+U: ~G5:16 dn b1 L: C5,F5,B5:8 dn b3
+U: F5:16 dn b1 zz
+U: D5:16 dn b1 L: G5,D6:8 dn b3
+U: B4:16 dn b1
+U: E5:8 dn b2=0/1 L: C5,E5,C6:8 dn b4
+U: G5:16 dn b2=1/2 L: G5,E6:8 dn b4
+U: A5:16 dn b2=2/0
+bar

@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=bass key=0
+# unsure: the dot right of the first C6 (half a space above the head, as a puntillo) may be a speck
+U: C6:8. dn b1 L: E3:8 dn b5
+U: G5:8 dn b1 L: G3:8 dn b5
+U: E5:8 dn b1 L: C4:8 dn b5
+U: G5:8 dn b2 L: C3:8 dn b6
+U: E5:8 dn b2 L: E3:8 dn b6
+U: C5:8 dn b2 L: G3:8 dn b6
+U: F5:8 dn b3 L: D3:8 dn b7
+U: D5:8 dn b3 L: F3:8 dn b7
+U: B4:8 dn b3 L: G3:8 dn b7
+U: B5:8 dn b4 L: F3:8 dn b8
+U: G5:8 dn b4 L: G3:8 dn b8
+U: D5:8 dn b4 L: D4:8 dn b8
+bar

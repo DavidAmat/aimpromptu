@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass key=1b
+clef U treble
+clef L bass
+key 1b
+# unsure: a bare bold "8" above the first F5 and no octava line is drawn; read as a printed number, not an 8va
+U: F5:4. dn L: A3:2 dn
+L: C4,F4:4 up
+U: G5:32 up gr b1
+U: F5:32 up gr b1
+U: E5:32 up gr b1
+U: F5:8 dn b2
+U: G5:8 dn b2
+U: A5:8 dn b2
+bar

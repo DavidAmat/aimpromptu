@@ -1,0 +1,24 @@
+ann 1
+ctx U=treble L=bass key=4b
+U: B4:16 up b1 t1=21 L: B3:16 dn b2 t2=21
+U: bC5:16 up b1 t1=21 L: bC4:16 dn b2 t2=21
+U: B4:16 up b1 t1=21 L: B3:16 dn b2 t2=21
+U: nA4:16 up b1 t1=21 L: nA3:16 dn b2 t2=21
+U: B4:16 up b1 t1=21 L: B3:16 dn b2 t2=21
+U: C5:16 up b1 t1=21 L: C4:16 dn b2 t2=21
+U: E5:16 up b1 t1=21 L: E4:16 dn b2 t2=21
+U: D5:16 up b1 t1=21 L: D4:16 dn b2 t2=21
+U: C5:16 up b1 t1=21 L: C4:16 dn b2 t2=21
+U: B4:16 up b1 t1=21 L: B3:16 dn b2 t2=21
+U: bA4:16 up b1 t1=21 L: bA3:16 dn b2 t2=21
+U: nG4:16 up b1 t1=21 L: nG3:16 dn b2 t2=21
+U: A4:16 up b1 t1=21 L: A3:16 dn b2 t2=21
+U: B4:16 up b1 t1=21 L: B3:16 dn b2 t2=21
+U: D4:16 up b1 t1=21 L: D3:16 dn b2 t2=21
+U: E4:16 up b1 t1=21 L: E3:16 dn b2 t2=21
+U: bF4:16 up b1 t1=21 L: bF3:16 dn b2 t2=21
+U: B3:16 up b1 t1=21 L: B2:16 dn b2 t2=21
+U: F4:16 up b1 t1=21 L: F3:16 dn b2 t2=21
+U: E4:16 up b1 t1=21 L: E3:16 dn b2 t2=21
+U: D4:32 up b1 t1=21 L: D3:32 dn b2 t2=21
+bar

@@ -1,0 +1,54 @@
+ann 1
+ctx U=treble L=treble key=3b
+U: G5,bB5:8.. up b1=0/1 L: E4:32 up b2
+L: #F4:32 up b2
+L: G4:32 up b2
+L: B4:32 up b2
+L: E5:32 up b2
+U: F5:32 dn b2
+U: #F5:32 dn b2
+U: nA5:32 up b1=3/0 F5:32 dn b2
+U: G5,B5:8.. up b3=0/1 L: D4:32 up b4
+L: F4:32 up b4
+L: G4:32 up b4
+L: B4:32 up b4
+L: D5:32 up b4
+U: E5:32 dn b4
+U: nF5:32 dn b4
+U: A5:32 up b3=3/0 #F5:32 dn b4
+U: G5,B5:8.. up b5=0/1 L: C4:32 up b6 t1=9
+L: E4:32 up b6 t1=9
+L: G4:32 up b6 t1=9
+L: B4:32 up b6 t1=9
+L: C5:32 up b6 t1=9
+U: D5:32 dn b6 t1=9
+U: E5:32 dn b6 t1=9
+U: F5:32 dn b6 t1=9
+U: A5:32 dn b6 t1=9 =A5:32 up b5=3/0
+U: G5,B5:16 up b7=0/2 L: B3:32 up b8
+L: D4:32 up b8
+U: F5,D6:16 up b7=2/2 L: E4:32 up b8
+L: G4:32 up b8
+U: G5,E6:16 up b7=2/2 L: B4:32 up b8
+U: D5:32 dn b8
+U: A5:16 up b7=2/0 E5:32 dn b8
+U: #F5:32 dn b8
+U: bG5,B5:8.. up b9=0/1 L: A3:32 up b10 t2=9
+L: B3:32 up b10 t2=9
+L: D4:32 up b10 t2=9
+L: bG4:32 up b10 t2=9
+L: B4:32 up b10 t2=9
+U: D5:32 dn b10 t2=9
+U: E5:32 dn b10 t2=9
+U: F5:32 dn b10 t2=9
+U: A5:32 up b9=3/0 F5:32 dn b10 t2=9
+U: G5,B5:8.. up b11=0/1 L: bG3:32 up b12
+L: B3:32 up b12
+L: bD4:32 up b12
+L: G4:32 up b12
+L: B4:32 up b12
+U: C5:32 dn b12
+clef L bass
+U: bD5:32 dn b12
+U: A5:32 up b11=3/0 E5:32 dn b12
+bar

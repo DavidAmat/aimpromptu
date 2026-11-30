@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=treble X=bass key=3b
+# unsure: broken wavy line over the first chord read as a trino zigzag ending above the second column
+U: C5,C6:4. dn zz X: G2,G3:4 up
+L: E4,G4,C5:8 up b1
+L: E4,G4,C5:8 up b1
+zzend U
+U: nB4,nB5:4. dn L: E4,G4,nB4:8 up b2
+L: E4,G4,B4:8 up b2
+L: E4,G4,B4:8 up b2
+bar

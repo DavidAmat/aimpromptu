@@ -1,0 +1,9 @@
+ann 1
+ctx U=treble L=treble key=1b
+# the CTX says L=bass but both clefs printed at the start of the linea are treble
+U: B4:2 L: D5:4 dn
+L: F5:8. dn b1=0/1
+L: F5:16 dn b1=2/0
+U: B5:2 dn L: F5:4 dn
+L: F4:4 up
+bar

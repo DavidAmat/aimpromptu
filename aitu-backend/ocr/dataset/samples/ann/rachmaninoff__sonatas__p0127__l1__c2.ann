@@ -1,0 +1,21 @@
+ann 1
+ctx U=treble L=bass key=0
+# ctx corrected: the given CTX said U=bass, but the upper pentagrama already holds a treble clef from the compas before (printed in compas 1 of the linea)
+L: nA1,nE2,nC3,nE3,nA3,nC4,nE4:1
+U: E6:16 dn b1
+clef L treble
+U: #D6:16 dn b1 L: E5:8 dn b4
+U: nD6:16 dn b1
+U: #C6:16 dn b2 L: #D5:8 dn b4
+U: nC6:16 dn b2
+U: A5:16 dn b2 L: nD5:8 dn b4
+U: E5:16 dn b2
+U: E5:16 dn b3 L: C5:8. up b5
+U: #D5:16 dn b3
+U: nD5:16 dn b3
+U: #C5:16 dn b3 L: A4:16 up b5
+U: nC5:16 up b6 L: E4:4 up
+U: A4:16 up b6
+U: E4:16 up b6
+U: #D4:16 up b6
+bar

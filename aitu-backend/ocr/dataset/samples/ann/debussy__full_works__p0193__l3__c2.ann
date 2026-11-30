@@ -1,0 +1,44 @@
+ann 1
+ctx U=treble L=treble X=bass key=0
+X: bE4:32 up b1
+U: bB4:2. dn
+X: bG3,bD4:32 up b1
+L: C4:32 dn b1
+L: F4:32 dn b1
+L: bG4:32 dn b1
+X: C4:32 up b2
+X: bE3,bB3:32 up b2
+L: bD4:32 dn b2
+L: F4:32 dn b2
+L: G4:32 dn b2
+X: E4:32 up b3
+X: G3,D4:32 up b3
+L: C4:32 dn b3
+L: F4:32 dn b3
+L: G4:32 dn b3
+X: C4:32 up b4
+X: E3,B3:32 up b4
+L: D4:32 dn b4
+L: F4:32 dn b4
+L: G4:32 dn b4
+X: E4:32 up b5
+X: G3,D4:32 up b5
+L: C4:32 dn b5
+L: F4:32 dn b5
+L: G4:32 dn b5
+X: C4:32 up b6
+X: E3,B3:32 up b6
+L: D4:32 dn b6
+L: F4:32 dn b6
+L: G4:32 dn b6
+X: E4:32 up b7
+X: D4:32 up b7
+L: C4:32 dn b7
+L: F4:32 dn b7
+L: G4:32 dn b7
+X: C4:32 up b8
+X: B3:32 up b8
+L: D4:32 dn b8
+L: F4:32 dn b8
+L: G4:32 dn b8
+bar

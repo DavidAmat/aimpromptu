@@ -1,0 +1,19 @@
+ann 1
+ctx U=treble L=bass X=bass key=1b
+clef U treble
+clef L bass
+clef X bass
+key 1b
+U: D4:16. up b1=0/2 L: A3:8 up X: F3:8 up ~F2:8 dn
+U: C4:32 up b1=3/1
+U: D4:16. up b1=1/2
+U: E4:32 up b1=3/0
+U: D4,F4:16. up b2=0/2
+U: C4,E4:32 up b2=3/1
+U: D4,F4:16. up b2=1/2
+U: E4,G4:32 up b2=3/0
+U: F4,A4:16. up b3=0/2
+U: E4,G4:32 up b3=3/1
+U: F4,A4:16. up b3=1/2
+U: G4,nB4:32 up b3=3/0
+bar

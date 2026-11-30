@@ -1,0 +1,26 @@
+ann 1
+ctx U=treble L=bass key=4b
+U: #F5:32 dn b1 t1=23 L: ~F3,~B3,~D4,~E4:4. dn
+U: G5:32 dn b1 t1=23
+U: A5:32 dn b1 t1=23
+U: B5:32 dn b1 t1=23
+U: C6:32 dn b1 t1=23
+U: D6:32 dn b1 t1=23
+U: nE6:32 dn b1 t1=23
+U: nF6:32 dn b1 t1=23
+U: G6:32 dn b1 t1=23
+U: F6:32 dn b1 t1=23
+U: E6:32 dn b1 t1=23
+U: D6:32 dn b1 t1=23
+U: C6:32 dn b1 t1=23
+U: B5:32 dn b1 t1=23
+U: A5:32 dn b1 t1=23
+U: G5:32 dn b1 t1=23
+U: nF5:32 dn b1 t1=23
+U: nE5:32 dn b1 t1=23
+U: D5:32 dn b1 t1=23
+U: C5:32 dn b1 t1=23
+U: B4:32 dn b1 t1=23
+U: A4:32 dn b1 t1=23
+U: G4:32 dn b1 t1=23
+bar

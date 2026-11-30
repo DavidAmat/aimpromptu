@@ -1,0 +1,28 @@
+ann 1
+ctx U=bass L=bass key=5b
+clef U bass
+clef L bass
+key 5b
+U: nA3:16 dn b1 L: ~F1,~F2:8. up b3
+U: nC3:16 dn b1
+U: nE3:16 dn b1=2/1
+U: B3:16 dn b1=1/2
+U: D3:16 dn b1
+L: B1:16 up b3=2/1
+U: F3:16 dn b1=2/1
+U: bC4:16 dn b1=1/2 L: G2:8 up b3
+U: G3:16 dn b1
+U: nD3:16 dn b1
+U: bE3:16 dn b2 L: G2:16 up b4
+U: bA3:16 dn b2
+L: B1:16 up b4
+U: C4:16 dn b2=2/1
+U: nC4:16 dn b2=1/2 L: nA2:8. up b4
+U: nA3:16 dn b2
+U: nE3:16 dn b2=2/1
+U: F3:16 dn b2=1/2
+U: B3:16 dn b2
+L: B1:16 up b4
+U: bD4:16 dn b2
+clef U treble
+bar

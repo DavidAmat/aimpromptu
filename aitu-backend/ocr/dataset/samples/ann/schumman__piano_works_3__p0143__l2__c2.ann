@@ -1,0 +1,22 @@
+ann 1
+ctx U=treble L=bass key=2b
+U: F4:2 up B3:2 dn L: C4:4 up B2:4 dn
+U: E4:4 dn L: ~F3:16 dn b1
+L: F3:16 dn b1
+L: F3:16 dn b1
+L: F3:16 dn b2
+L: F3:16 dn b2
+L: F3:16 dn b2
+U: D4:4 dn L: F3:8 up B2:16 dn b3
+L: B2:16 dn b3
+L: B2:16 dn b3
+L: B2:16 dn b4
+L: B2:16 dn b4
+L: B2:16 dn b4
+U: #F4:4 up C4,D4:4 dn L: A2:16 up b5
+L: D3:16 up b5
+L: C3:16 up b5
+L: B2:16 up b6
+L: A2:16 up b6
+L: bA2:16 up b6
+bar repeat-end

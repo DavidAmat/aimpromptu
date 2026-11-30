@@ -1,0 +1,13 @@
+ann 1
+ctx U=bass L=bass key=3b
+U: nA2:16 up b1=0/2 L: nA1:16 up b2=0/2
+U: C3:16 up b1=2/2 L: C2:16 up b2=2/2
+U: nD3:16 up b1=2/1 L: nD2:16 up b2=2/1
+U: bG3:16 up b1=1/2 L: bG2:16 up b2=1/2
+U: E3:16 up b1=2/1 L: E2:16 up b2=2/2
+L: bD2,bD3:16 up b2=2/1
+U: A2:16 up b1=1/2 L: A1:16 up b2=1/2
+U: C3:16 up b1=2/2 L: C2:16 up b2=2/2
+U: D3:16 up b1=2/0 L: nD2:16 up b2=2/0
+clef U treble
+bar

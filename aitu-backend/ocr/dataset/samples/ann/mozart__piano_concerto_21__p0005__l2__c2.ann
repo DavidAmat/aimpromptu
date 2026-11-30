@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=treble key=0
+U: B4,D5,G5:4 dn L: G3:4 up
+# unsure: the first L head stands left of the printed bass clef (treble reading G3 under the 2nd ledger line; ctx says bass)
+clef L bass
+U: G3:16 up b1 L: G2:16 up b4
+U: A3:16 up b1 L: A2:16 up b4
+U: B3:8 up b2 L: B2:8 up b5
+U: B3:16 up b2 L: B2:16 up b5
+U: C4:16 up b2 L: C3:16 up b5
+U: D4:8 up b3 L: D3:8 up b6
+U: D4:16 up b3 t1=3 L: D3:16 up b6 t2=3
+U: E4:16 up b3 t1=3 L: E3:16 up b6 t2=3
+U: #F4:16 up b3 t1=3 L: #F3:16 up b6 t2=3
+bar

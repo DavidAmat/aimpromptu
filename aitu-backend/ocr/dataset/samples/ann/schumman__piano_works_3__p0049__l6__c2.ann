@@ -1,0 +1,14 @@
+ann 1
+ctx U=bass L=bass key=1b
+# unsure: the given CTX said U=treble, but the LINEA shows a bass clef printed on the upper pentagrama inside the compas before this crop; heads of U are read in bass clef
+U: ~E3,~B3,~D4:2 dn L: ~F1,~F2:4 up
+L: F2:16 up b2 t1=6
+L: B2:16 up b2 t1=6
+L: C3:16 up b2 t1=6
+L: bD3:16 up b2 t1=6
+L: C3:16 up b2 t1=6
+L: B2:16 up b2 t1=6
+U: F3,A3,C4:8 dn L: F2:8 up
+L: F1:8 up gr/
+U: bD3,E3,B3:4 dn L: F1,F2:4 up
+bar

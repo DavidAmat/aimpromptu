@@ -1,0 +1,28 @@
+ann 1
+ctx U=treble L=bass key=2b
+# turn (grupeto) with a natural over C6 in the second column is not written
+U: C6:8 dn b1=0/1 L: E4:32 dn b2
+L: bG4:32 dn b2
+L: C4:32 dn b2
+L: E4:32 dn b2
+U: C6:16. dn b1=1/2 L: A3:32 dn b2
+L: C4:32 dn b2
+L: bG3:32 dn b2
+U: D6:32 dn b1=3/0 L: A3:32 dn b2
+U: E6:4 dn L: C3:32 dn b3
+L: G3:32 dn b3
+L: E3:32 dn b3
+L: A3:32 dn b3
+L: G3:32 dn b3
+L: C4:32 dn b3
+L: A3:32 dn b3
+L: G3:32 dn b3
+U: C4,E4,bG4:4 up
+L: E3:32 dn b4
+L: B2:32 dn b4
+L: G3:32 dn b4
+L: E3:32 dn b4
+L: B3:32 dn b4
+L: G3:32 dn b4
+L: E3:32 dn b4
+bar

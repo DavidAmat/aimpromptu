@@ -1,0 +1,36 @@
+ann 1
+ctx U=treble L=bass key=2#
+clef U treble
+clef L bass
+key 2#
+U: F5,F6:16 dn L: #B3:32 dn b6
+L: A4:32 dn b6
+U: F6:16 dn b1 L: #D4,F4:32 dn b6
+L: A4:32 dn b6
+U: F6:16 dn b1 L: #B2:32 dn b7
+L: A3:32 dn b7
+U: F6:16 dn b2 L: #D3,F3:32 dn b7
+L: A3:32 dn b7
+U: F6:16 dn b2 L: B3:32 dn b8
+L: A4:32 dn b8
+U: F6:16 dn b3 L: D4,F4:32 dn b8
+L: A4:32 dn b8
+U: F6:16 dn b3 L: B2:32 dn b9 t1=3
+L: A3:32 dn b9 t1=3
+L: D3,F3:32 dn b9 t1=3
+U: F6:16 dn b4 L: A3:32 dn b9 t2=3
+L: D3,F3:32 dn b9 t2=3
+L: A3:32 dn b9 t2=3
+U: F6:16 dn b4 L: B3:32 dn b10 t3=3
+L: A4:32 dn b10 t3=3
+L: D4,F4:32 dn b10 t3=3
+U: F6:16 dn b5 L: A4:32 dn b10 t4=3
+L: D4,F4:32 dn b10 t4=3
+L: A4:32 dn b10 t4=3
+U: F6:16 dn b5 L: B2:32 dn b11 t5=3
+L: A3:32 dn b11 t5=3
+L: D3,F3:32 dn b11 t5=3
+U: F6:16 dn L: A3:32 dn b11 t6=3
+L: D3,F3:32 dn b11 t6=3
+L: A3:32 dn b11 t6=3
+bar double

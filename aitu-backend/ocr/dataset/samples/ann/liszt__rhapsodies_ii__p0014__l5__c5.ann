@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=bass key=7#
+8va U start
+U: A4,F5,A5:8 dn b1 L: C3,C4:8 dn b2
+U: B4,G5,B5:8 dn b1 L: F3,F4:8 dn b2
+U: #B4,xG5,#B5:8 dn b1 L: A3,A4:8 dn b2
+clef L treble
+# unsure: the stems of the top heads of some chords are faintly broken in the print; read as one chord per stem
+U: C5,A5,C6:8 dn b1 L: C4,C5:8 dn b2
+clef L bass
+bar

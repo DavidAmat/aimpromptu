@@ -1,0 +1,14 @@
+ann 1
+ctx U=treble L=treble key=4#
+# the CTX said L=bass but a treble clef is printed on L in compas 1 of the linea (bass again only at compas 5); L is read in treble, as printed under the 8va line
+U: C6:16 dn b1=0/2
+U: G5:8. dn b1=1/0
+8va L start
+L: D5:16 dn b3=0/2
+L: E5:16 dn b3=2/0
+U: B5:16 dn b2=0/2
+U: G5:8. dn b2=1/0
+L: G5:16 dn b4=0/2
+L: B5:16 dn b4=2/0
+8va L end
+bar

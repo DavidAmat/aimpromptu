@@ -1,0 +1,53 @@
+ann 1
+ctx U=treble L=treble key=5b
+U: D5:4 dn tr L: G4,B4,D5,G5,B5:4 dn
+U: C5:32 up b1 gr
+U: D5:32 up b1 gr
+U: E5:32 dn b2 sm
+U: D5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: E5:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: D6:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: E6:32 dn b2 sm
+U: D6:32 dn b2 sm
+U: G6:32 dn b2 sm
+U: D6:32 dn b2 sm
+U: E6:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: D6:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: E5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: D5:32 dn b2 sm
+8va U end
+U: E6:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: D6:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: B5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: A5:32 dn b2 sm
+U: E5:32 dn b2 sm
+U: G5:32 dn b2 sm
+U: D5:32 dn b2 sm
+U: E5:32 dn b2 sm
+U: B4:32 dn b2 sm
+U: D5:32 dn b2 sm
+U: A4:32 dn b2 sm
+U: B4:32 dn b2 sm
+U: G4:32 dn b2 sm
+U: A4:32 dn b2 sm
+U: E4:32 dn b2 sm
+U: G4:32 dn b2 sm
+U: D4:32 dn b2 sm
+U: E4:32 dn b2 sm
+U: B3:32 dn b2 sm
+clef L bass

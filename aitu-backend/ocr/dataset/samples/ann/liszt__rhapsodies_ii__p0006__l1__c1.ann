@@ -1,0 +1,23 @@
+ann 1
+ctx U=treble L=bass key=0
+clef U treble
+clef L bass
+U: C5,E5:64 dn b1=0/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+U: A5:64 dn b1=4/4
+U: C5,E5:64 dn b1=4/4
+clef L treble
+U: A5:64 dn b1=4/0
+L: C5,E5,A5:8 up
+bar

@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass key=5b
+clef U treble
+clef L bass
+key 5b
+8va U start
+L: bD3,bD4:16 dn b1
+U: bD4,nF4,bA4,bD5:16 dn b3 L: C3,C4:16 dn b1
+L: bC3,bC4:16 dn b1
+U: D5,F5,A5,D6:16 dn b3 L: B2,B3:16 dn b1
+L: nA2,nA3:16 dn b2
+U: nE4,nA4,#C5,nE5:16 dn b4 L: #G2,#G3:16 dn b2
+L: nG2,nG3:16 dn b2
+U: E5,nA5,#C6,nE6:16 dn b4 L: #F2,#F3:16 dn b2
+bar

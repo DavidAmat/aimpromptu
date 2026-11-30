@@ -1,0 +1,30 @@
+ann 1
+ctx U=treble L=bass key=3#
+U: C4,G4,C5:8 up L: C2,G2,#E3:8 up
+U: C5:16 dn b1 t1=9 L: G2,E3:8 dn b4 t4=3
+U: #B4:16 dn b1 t1=9
+U: C5:16 dn b1=2/1 t1=9
+U: #D5:16 dn b1=1/2 t1=9 L: C4:8 dn b4 t4=3
+U: C5:16 dn b1 t1=9
+clef L treble
+U: D5:16 dn b1 t1=9
+U: #E5:16 dn b2 t2=9 L: #E4,C5:8 up b5 t5=3
+U: D5:16 dn b2 t2=9
+U: E5:16 dn b2=2/1 t2=9
+U: F5:16 dn b2=1/2 t2=9 L: C4:8 up b5 t5=3
+U: E5:16 dn b2 t2=9
+U: F5:16 dn b2=2/1 t2=9
+U: G5:16 dn b2=1/2 t2=9 L: G3:8 up b5 t5=3
+U: F5:16 dn b2 t2=9
+U: G5:16 dn b2 t2=9
+U: nD5,F5:8 dn A5:16 up b3 t3=9 L: G3,D4,F4,B4:4 up
+U: G5:16 up b3 t3=9
+U: A5:16 up b3=2/1 t3=9
+U: B5:16 up b3=1/2 t3=9
+U: A5:16 up b3 t3=9
+clef L bass
+U: B5:16 up b3=2/1 t3=9
+U: #B5:16 up b3=1/2 t3=9 L: G3:8 dn
+U: nB5:16 up b3 t3=9
+U: #B5:16 up b3 t3=9
+bar

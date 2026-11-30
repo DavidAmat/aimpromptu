@@ -1,0 +1,41 @@
+ann 1
+ctx X=bass U=bass key=0
+clef X bass
+clef U bass
+8vb U start
+U: F2:16 up b1
+U: E2:16 up b1
+U: F2:16 up b1
+U: #F2:16 up b1
+U: G2:16 up b1
+U: #G2:16 up b1
+U: A2:16 up b1
+U: #A2:16 up b1
+U: B2:16 up b1
+U: nC3:16 up b1
+U: #C3:16 up b1
+U: D3:16 up b1
+U: C3:16 up b1
+U: nC3:16 up b1
+U: B2:16 up b1
+U: #A2:16 up b1
+bar
+U: nA2:16 up b1
+U: #G2:16 up b1
+U: A2:16 up b1
+U: #A2:16 up b1
+U: B2:16 up b1
+U: C3:16 up b1
+U: #C3:16 up b1
+U: D3:16 up b1
+U: #D3:16 up b1
+U: E3:16 up b1
+U: nF3:16 up b1
+U: E3:16 up b1
+U: #D3:16 up b1
+U: nD3:16 up b1
+U: #C3:16 up b1
+U: nC3:16 up b1
+U: B2:16 up b1
+U: bB2:16 up b1
+bar

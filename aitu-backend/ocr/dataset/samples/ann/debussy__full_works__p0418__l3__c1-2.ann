@@ -1,0 +1,53 @@
+ann 1
+ctx U=bass L=bass X=bass key=1b
+clef U bass
+clef L bass
+clef X bass
+key 1b
+8vb X start
+X: B1:32 up b1
+X: C2:32 up b1
+X: B2:32 up b1
+8vb X end
+# unsure: the natural before the chord is read on the D (centre at the D2 height)
+L: C2,nD2:32 dn b1
+L: B2:32 dn b1
+L: C3:32 dn b1
+L: D3:32 dn b1
+X: B1:32 up b2
+X: C2:32 up b2
+X: B2:32 up b2
+L: C3,D3:32 dn b2
+L: B3:32 dn b2
+L: C4:32 dn b2
+L: D4:32 dn b2
+X: B2:32 up b3
+X: C3:32 up b3
+X: B3:32 up b3
+clef L treble
+L: C4,D4:32 dn b3
+L: B4:32 dn b3
+L: C5:32 dn b3
+clef U treble
+L: D5:32 dn b3
+U: C6:32 dn b4 L: C4,C5:32 up b5
+U: G5,G6:16. dn b4 L: G4:16. up b5
+8vb X start
+U: G5,G6:8 dn b4 L: G4:8 up b5 X: E2:8 up
+clef L bass
+bar
+X: B1:32 up b6
+X: C2:32 up b6
+X: B2:32 up b6
+8vb X end
+L: C2,D2:32 dn b6
+L: B2:32 dn b6
+L: C3:32 dn b6
+L: D3:32 dn b6
+X: B1:32 up b7
+X: C2:32 up b7
+X: B2:32 up b7
+L: C3,D3:32 dn b7
+L: B3:32 dn b7
+L: C4:32 dn b7
+L: D4:32 dn b7

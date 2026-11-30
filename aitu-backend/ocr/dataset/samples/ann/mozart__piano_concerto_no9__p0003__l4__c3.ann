@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=treble key=3b
+# ctx corrected: a treble clef is printed on L late in compás 1 of the línea, no clef after it before this crop
+U: B5:8 gr/
+U: B5:8. up b1 B4:2. dn L: B3,nG4:8. up b3
+U: C6:16 up b1 L: B3,A4:16 up b3
+U: A5:8 up b2 L: B3,F4:8 up b4
+U: F5:8 up b2 L: B3,D4:8 up b4
+U: G5:8 up b2 L: B3,E4:8 up b4
+U: A5:8 up b2 L: B3,F4:8 up b4
+bar

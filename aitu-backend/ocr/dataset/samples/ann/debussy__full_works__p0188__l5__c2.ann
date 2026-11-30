@@ -1,0 +1,17 @@
+ann 1
+ctx U=treble L=bass key=0
+# unsure: both heads of the tied chord are crushed by the tie ink; read as hollow (blanca)
+U: ~C4,~G4:2 dn
+U: D4:16 up b1 L: D2,A2,D3:8 up b2
+U: E4:16 up b1
+U: F4:16 up b1=2/1
+U: D4:16 up b1=1/2 L: C2,G2,C3:8 up b2
+U: E4:16 up b1
+U: F4:16 up b1=2/1
+U: D4:16 up b1=1/2 L: C2,G2,C3:8 up b2
+U: E4:16 up b1
+U: F4:16 up b1=2/1
+U: D4:16 up b1=1/2 L: G1:8 up b2
+U: E4:16 up b1
+U: F4:16 up b1
+bar

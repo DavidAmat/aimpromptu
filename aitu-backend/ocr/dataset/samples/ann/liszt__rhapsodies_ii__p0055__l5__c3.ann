@@ -1,0 +1,16 @@
+ann 1
+ctx U=treble L=treble key=0
+# unsure: the CTX said L=bass, but the print shows a treble clef on the left hand since the compas before (the bass clef returns at the end of this compas)
+L: #C4,#C5:16 up b1=2/2
+U: #C5,#C6:16 dn b1
+L: D4,D5:16 up b1
+U: D5,D6:16 dn b1
+L: #D4,#D5:16 up b1
+U: #D5,#D6:16 dn b1
+L: E4,E5:16 up b1
+U: E5,E6:16 dn b1
+L: F4,F5:16 up b2
+U: F5,F6:16 dn b2
+8va U end
+clef L bass
+bar

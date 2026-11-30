@@ -1,0 +1,23 @@
+ann 1
+ctx U=treble L=bass key=0
+L: E2,#F2,#A2,C3,E3:8 up gr/
+U: #D5,#F5,A5,C6,#D6:8 dn L: E2,F2,A2,C3,E3:8 up
+8va U start
+8vb L start
+L: #F3,#A3:16 up b1
+U: #F5,#D6,#F6:16 dn b1
+L: nF3,nA3:16 up b1
+U: nF5,nD6,nF6:16 dn b1
+L: #F3,#A3:16 up b1
+U: #F5,#D6,#F6:16 dn b1
+L: A2,F3:16 up b2
+U: D5,F5:16 dn b2
+8va U end
+L: A2,F3:16 up b3
+8vb L end
+U: F5,D6,#F6:16 dn b3
+L: nA2,nF3:16 up b3
+U: nF5,nD6,nF6:16 dn b3
+L: #A2,#F3:16 up b3
+U: #F5,#D6,#F6:16 dn b3
+bar

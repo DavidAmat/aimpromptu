@@ -1,0 +1,10 @@
+ann 1
+ctx U=bass L=bass X=bass key=1b
+8vb X start
+L: G3:8. up b1 X: F2,F3:16 up
+U: A3,C4,D4:8 dn
+L: F3:16 up b1=2/0
+L: D3:8. up b2 X: C2,C3:16 up
+U: A3,C4,D4:8 dn
+L: F3:16 up b2=2/0
+bar

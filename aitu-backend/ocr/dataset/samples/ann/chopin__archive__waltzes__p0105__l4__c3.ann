@@ -1,0 +1,11 @@
+ann 1
+ctx U=treble L=bass key=4#
+# unsure: the printed 3 stands over a grace group of only two heads (F5, #G5)
+U: F5:16 up gr b1 t1=3
+U: #G5:16 up gr b1 t1=3
+U: nA4,F5:4 dn L: B2:4 up
+U: #E5:8 dn b2 L: D4,F4:4 dn
+U: F5:8 dn b2
+U: A5:8 dn b2 L: B3:4 dn
+U: G5:8 dn b2
+bar

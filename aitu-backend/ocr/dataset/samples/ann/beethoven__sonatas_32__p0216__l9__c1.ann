@@ -1,0 +1,12 @@
+ann 1
+ctx U=treble L=treble key=1b
+clef U treble
+clef L treble
+key 1b
+U: bE5:8 dn L: #F4:16. up b2
+L: A4:16 up b2
+L: nC5:16 up b2
+U: E5:16 dn b1
+U: A5:16 dn b1
+U: B5:16 dn b1
+bar

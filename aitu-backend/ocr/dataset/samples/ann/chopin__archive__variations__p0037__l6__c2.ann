@@ -1,0 +1,21 @@
+ann 1
+# note: CTX says L=bass but the línea prints a treble clef in the mano izquierda before this compás (and a bass clef at the end of this one), so L is read in treble
+ctx U=treble L=treble key=2b
+U: A6:16 dn b1=0/2 L: E4,A4,C5:4 up
+U: G6:32 dn b1=3/2
+U: E6:16 dn b1=2/2
+U: D6:32 dn b1=3/0
+U: F6:16 dn b2=0/2
+U: E6:32 dn b2=3/2
+U: C6:16 dn b2=2/2
+U: #G5:32 dn b2=3/0
+U: D6:16 dn b3=0/2
+U: C6:32 dn b3=3/2
+U: A5:16 dn b3=2/2
+U: D5:32 dn b3=3/0
+U: A5:16 dn b4=0/2
+U: nG5:32 dn b4=3/2
+U: E5:16 dn b4=2/2
+U: C5:32 dn b4=3/0
+clef L bass
+bar

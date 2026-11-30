@@ -1,0 +1,18 @@
+ann 1
+ctx U=treble L=treble key=3b
+clef U treble
+clef L treble
+key 3b
+8va U start
+U: B5,bD6,E6:8 dn b1 L: ~G3,~D4,~E4,~B4:2 up
+U: E5:8 dn b1
+8va U end
+U: B5,bD6,E6:8 dn b2
+U: E5:8 dn b2
+clef L bass
+U: B4,bD5,E5:8 dn b3 L: G1,G2:2 up
+U: E4:8 dn b3
+clef U bass
+U: B3,bD4,E4:8 dn b4
+U: E3:8 dn b4
+bar

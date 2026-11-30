@@ -1,0 +1,34 @@
+ann 1
+ctx X=treble,small U=treble L=bass key=0
+# note: the bass clef printed on X just before the left bar line (end of the previous compas) is in force: X is read in bass
+clef X bass
+# note: the F5 head (normal size) carries the 8th stem down and the start of the small run (stem up); a short dash over the left end of the first beam is not a beam
+X: D3:8 dn U: nF5:8 dn b2 =F5:32 up b1 L: nF2,C3,D3:8 up
+U: G5:32 up b1 sm
+X: A4:16 up b4
+U: A5:32 up b1 sm
+U: B5:32 up b1 sm
+U: C6:32 up b1 sm
+8va U start
+U: D5:32 up b1 sm
+U: E5:32 up b1 sm
+U: F5:32 up b1 sm
+U: G5:32 up b1 sm
+X: B3:16 up b4 U: A5:8 dn b2
+X: F4:16 up b4
+X: B2:8 dn U: A5:32 up b3 sm L: B1,A2,D3:8 up
+U: G5:32 up b3 sm
+X: F4:16 up b5
+U: F5:32 up b3 sm
+U: E5:32 up b3 sm
+U: D5:32 up b3 sm
+U: C5:32 up b3 sm
+U: B4:32 up b3 sm
+U: A4:32 up b3 sm
+8va U end
+U: G5:32 up b3 sm
+U: F5:32 up b3 sm
+U: E5:32 up b3 sm
+X: G3:16 up b5 U: D5:16 dn
+X: D4:16 up b5
+bar

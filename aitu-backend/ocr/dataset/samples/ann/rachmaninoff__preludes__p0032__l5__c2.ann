@@ -1,0 +1,19 @@
+ann 1
+ctx U=treble L=bass key=2b
+U: D3,D4:1 L: D1,D2:1
+clef L treble
+U: A5,D6,#F6,A6:16 dn b1 L: A3,D4,#F4,A4:16 up b5
+U: A5,D6,F6,A6:16 dn b1 L: A3,D4,F4,A4:16 up b5
+U: A5,D6,F6,A6:16 dn b2 L: A3,D4,F4,A4:16 up b6
+U: B5,D6,F6,B6:16 dn b2 L: B3,D4,F4,B4:16 up b6
+U: B5,D6,F6,B6:16 dn b2 L: B3,D4,F4,B4:16 up b6
+U: A5,D6,F6,A6:16 dn b2 L: A3,D4,F4,A4:16 up b6
+U: A5,D6,F6,A6:16 dn b3 L: A3,D4,F4,A4:16 up b7
+U: B5,D6,F6,B6:16 dn b3 L: B3,D4,F4,B4:16 up b7
+U: B5,D6,F6,B6:16 dn b3 L: B3,D4,F4,B4:16 up b7
+U: A5,D6,F6,A6:16 dn b3 L: A3,D4,F4,A4:16 up b7
+U: A5,D6,F6,A6:16 dn b4 L: A3,D4,F4,A4:16 up b8
+U: B5,D6,F6,B6:16 dn b4 L: B3,D4,F4,B4:16 up b8
+U: B5,D6,F6,B6:16 dn b4 L: B3,D4,F4,B4:16 up b8
+U: A5,D6,F6,A6:16 dn b4 L: A3,D4,F4,A4:16 up b8
+bar

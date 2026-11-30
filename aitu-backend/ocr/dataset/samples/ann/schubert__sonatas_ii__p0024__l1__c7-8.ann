@@ -1,0 +1,8 @@
+ann 1
+ctx U=treble L=treble key=2#
+# unsure: CTX said L=bass, but LINEA shows a treble clef in L from compas 3 to the end of compas 7; a bass clef returns at the end of compas 8
+U: ~B5:2 up B4:2 dn L: D4:2 up B3:2 dn
+bar repeat-end
+U: ~B5:4. up B4:4. dn L: D4:4. up B3:4. dn
+clef L bass
+bar final

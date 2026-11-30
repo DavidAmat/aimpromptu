@@ -1,0 +1,39 @@
+ann 1
+ctx U=treble L=bass X=bass key=5b
+U: B4:32 up b5 gr
+U: B4:32 up b5 gr
+U: E5:8. dn L: F4:32 dn b1
+L: E4:32 dn b1
+L: D4:32 dn b1
+L: C4:32 dn b1
+L: B3:32 dn b1
+L: G3:32 dn b1
+L: E3:32 dn b1
+X: A2:32 up b2
+L: E3:32 dn b2
+L: G3:32 dn b2
+L: A3:32 dn b2
+L: C4:32 dn b2
+L: D4:32 dn b2
+L: E4:32 dn b2
+L: F4:32 dn b3
+L: E4:32 dn b3
+L: D4:32 dn b3
+L: C4:32 dn b3
+L: B3:32 dn b3
+8va U start
+L: G3:32 dn b3
+U: B5:32 up b6 gr
+U: B5:32 up b6 gr
+L: E3:32 dn b3
+U: E6:32 dn X: A2:32 up b4
+8va U end
+L: E3:32 dn b4
+U: B5:32 dn b7
+L: G3:32 dn b4
+L: A3:32 dn b4
+U: E6:32 dn b7
+L: C4:32 dn b4
+U: C5:32 dn b7 L: D4:32 dn b4
+L: E4:32 dn b4
+bar

@@ -1,0 +1,52 @@
+ann 1
+ctx U=treble L=bass key=0
+clef U treble
+clef L bass
+L: nD4:16 up b1
+U: #D4:16 dn b1
+U: #D5:16 dn b1
+L: E3:16 up b2
+L: #D4:16 up b2
+U: E4:16 dn b2
+U: E5:16 dn b2
+L: F2,F3:16 up b3
+U: F4,F5:16 dn b3
+L: #G2,#G3:16 up b3
+U: #G4,#G5:16 dn b3
+L: A2,A3:16 up b3
+U: A4,A5:16 dn b3
+L: bB2,bB3:16 up b3
+U: bB4,bB5:16 dn b3
+bar
+L: #C3,#C4:16 up b3
+U: #C5,#C6:16 dn b3
+L: D3,D4:16 up b3
+U: D5,D6:16 dn b3
+L: #D3,#D4:16 up b3
+U: #D5,#D6:16 dn b3
+L: E3,E4:16 up b3
+U: E5,E6:16 dn b3
+L: F3,F4:16 up b3
+8va U start
+clef L treble
+U: F4,F5:16 dn b3
+L: #G3,#G4:16 up b3
+U: #G4,#G5:16 dn b3
+L: A3,A4:16 up b3
+U: A4,A5:16 dn b3
+L: bB3,bB4:16 up b3
+U: bB4,bB5:16 dn b3
+bar
+L: #C4,#C5:16 up b3
+U: #C5,#C6:16 dn b3
+L: D4,D5:16 up b3
+U: D5,D6:16 dn b3
+L: #D4,#D5:16 up b3
+U: #D5,#D6:16 dn b3
+L: E4,E5:16 up b3
+U: E5,E6:16 dn b3
+L: F4,F5:16 up b4
+U: F5,F6:16 dn b4
+8va U end
+clef L bass
+bar

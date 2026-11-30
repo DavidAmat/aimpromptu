@@ -1,0 +1,15 @@
+ann 1
+ctx U=treble L=bass X=bass,small key=1b
+clef U treble
+clef L bass
+clef X bass
+key 1b
+U: G5,#C6,G6:16 dn b1 L: A1,A2:16 dn b3 X: A1,A2:16 dn b5
+U: G4,#C5,G5:16 dn b1 L: A3,E4:16 dn b3 X: A3,E4:16 dn b5
+U: F5,D6,F6:16 dn b1 L: A1,A2:16 dn b3
+U: F4,D5,F5:16 dn b1 L: A3,D4:16 dn b3 X: A3,D4:16 dn b5
+U: E5,D6,E6:16 dn b2 L: A1,A2:16 dn b4
+U: E4,D5,E5:16 dn b2 L: A3,D4:16 dn b4 X: A2,E3,A3:16 dn b6
+U: E5,C6,E6:16 dn b2 L: A1,A2:16 dn b4
+U: E4,C5,E5:16 dn b2 L: A3,#C4:16 dn b4 X: A2,#C3,E3,A3:16 dn b6
+bar
