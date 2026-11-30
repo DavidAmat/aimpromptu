@@ -119,7 +119,7 @@ import { FramesPdfDialog } from "./FramesPdfDialog";
 import { FramesPreviewDialog } from "./FramesPreviewDialog";
 import { FramesSheetToolbox, MAX_ZOOM, MIN_ZOOM, type FramesSheetTab } from "./FramesSheetToolbox";
 import { msAtPoint, placeAt, steadyColumns } from "./geometry";
-import { frameOf, handForKey, midiOf, oneColumn } from "./readingTools";
+import { frameOf, handForKey, midiOf, onExtraStaff, oneColumn } from "./readingTools";
 import { runChoiceOf, songRunOf } from "./navigation";
 import { SpeedField } from "./SpeedField";
 import { useFramesLyrics } from "./useFramesLyrics";
@@ -493,6 +493,10 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
     [pick, audioUuid, notes],
   );
   const pickedSet = useMemo(() => new Set(picked), [picked]);
+  // The notes of the part (a note of the pentagrama extra, staff 3, is not one: no hand edit reaches it), and those
+  // of them picked: what every edit but **Keep this staff** acts on.
+  const handNotes = useMemo(() => (sheet?.notes ?? []).filter((note) => !onExtraStaff(note)), [sheet?.notes]);
+  const handPicked = useMemo(() => picked.filter((ref) => !onExtraStaff(notes.get(ref)!)), [picked, notes]);
   // The toolbox opens beside the notes, measured when a pick starts (it is dragged after that).
   const [toolboxAt, setToolboxAt] = useState<{ x: number; y: number } | undefined>(undefined);
   // The stretch marked in the strip above the staves (Phase 7): one selection at a time, notes or a stretch.
@@ -557,8 +561,15 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const unmark = useCallback(() => setMark(null), []);
 
   const moveHand = (hand: SheetNote["hand"]) => {
+    if (width === null || handPicked.length === 0) return;
+    void edit(() => sheetApi.moveHands(audioUuid, handPicked, hand, width));
+  };
+  /** **Keep this staff** (implementation 08): one step of undo; the notes picked may be gone after it. */
+  const keepStaff = () => {
     if (width === null || picked.length === 0) return;
-    void edit(() => sheetApi.moveHands(audioUuid, picked, hand, width));
+    void edit(() => sheetApi.mainStaff(audioUuid, picked, width)).then((done) => {
+      if (done) setPick({ uuid: audioUuid, refs: [] });
+    });
   };
   const apply = useCallback(
     async (change: ReadingEdit) => {
@@ -570,7 +581,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   /** Something asked of the lyrics could not be done: said once, in words, at the foot of the window. */
   const [refused, setRefused] = useState<string | null>(null);
   const editNotes = (change: Omit<ReadingEdit, "notes">) => {
-    if (picked.length > 0) void apply({ ...change, notes: picked });
+    if (handPicked.length > 0) void apply({ ...change, notes: handPicked });
   };
   const editRange = (change: Omit<ReadingEdit, "start" | "end">) => {
     if (range) void apply({ staff: rangeHand, ...change, start: range.start, end: range.end });
@@ -675,7 +686,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const cursorFrame = cursorAt && cursorAt.column >= 0 ? (steady[cursorAt.column]?.frame ?? null) : null;
   const sounding = useMemo(() => {
     if (!sheet || cursorFrame === null) return [] as (SoundingNote & { ref: string; end: number })[];
-    return sheet.notes
+    return handNotes
       .filter((note) => {
         const frame = frameOf(note.ref);
         return frame === cursorFrame || (frame < cursorFrame && (note.end ?? frame) > cursorFrame);
@@ -687,7 +698,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
         ref: note.ref,
         end: note.end ?? frameOf(note.ref) + 1,
       }));
-  }, [sheet, cursorFrame]);
+  }, [sheet, handNotes, cursorFrame]);
   const soundingColours = useMemo(() => {
     const out: Record<number, string> = {};
     for (const note of sounding) out[note.row] = note.onsetFrame === cursorFrame ? HAND_COLOUR[note.hand] : HELD_COLOUR[note.hand];
@@ -724,28 +735,30 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
       if (found.length > 0) return setPick({ uuid: audioUuid, refs: found });
     }
     for (const near of [0, -1, 1, -2, 2]) {
-      const found = answer.notes.filter((note) => frameOf(note.ref) === column + near && hands.has(note.hand));
+      const found = answer.notes.filter(
+        (note) => !onExtraStaff(note) && frameOf(note.ref) === column + near && hands.has(note.hand),
+      );
       if (found.length > 0) return setPick({ uuid: audioUuid, refs: found.map((note) => note.ref) });
     }
     setPick({ uuid: audioUuid, refs: [] });
   };
   const pressChordKey = (midi: number, add: boolean) => {
-    const pickedNotes = picked.map((ref) => notes.get(ref)).filter((note): note is SheetNote => note !== undefined);
+    const pickedNotes = handPicked.map((ref) => notes.get(ref)).filter((note): note is SheetNote => note !== undefined);
     const column = oneColumn(pickedNotes);
     if (width === null || !sheet || column === null) return;
-    const here = sheet.notes.filter((note) => frameOf(note.ref) === column);
+    const here = handNotes.filter((note) => frameOf(note.ref) === column);
     const hands = new Set(pickedNotes.map((note) => note.hand));
     const lit = here.find((note) => midiOf(note.ref) === midi);
     if (lit && add) {
       // ⌘ and a click picks that note or lets it go: the keyboard picks within its chord, as ⌘ on the sheet does.
       // The last note picked stays (the toolbox would close).
-      const kept = picked.includes(lit.ref) ? picked.filter((ref) => ref !== lit.ref) : [...picked, lit.ref];
+      const kept = handPicked.includes(lit.ref) ? handPicked.filter((ref) => ref !== lit.ref) : [...handPicked, lit.ref];
       if (kept.length > 0) setPick({ uuid: audioUuid, refs: kept });
       return;
     }
     if (lit) {
       void edit(() => sheetApi.remove(audioUuid, [lit.ref], width)).then((answer) => {
-        if (answer) repick(answer, column, picked.filter((ref) => ref !== lit.ref), hands);
+        if (answer) repick(answer, column, handPicked.filter((ref) => ref !== lit.ref), hands);
       });
       return;
     }
@@ -764,20 +777,20 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   /** The picked notes a semitone or a tone up or down (the note toolbox's ST and T); they stay picked. */
   const shiftPicked = useCallback(
     (semitones: number) => {
-      if (width === null || picked.length === 0) return;
-      void edit(() => sheetApi.shift(audioUuid, picked, semitones, width)).then((done) => {
+      if (width === null || handPicked.length === 0) return;
+      void edit(() => sheetApi.shift(audioUuid, handPicked, semitones, width)).then((done) => {
         const moved = (done as { picked?: string[] } | null)?.picked;
         if (moved && moved.length > 0) setPick({ uuid: audioUuid, refs: moved });
       });
     },
-    [width, picked, edit, audioUuid],
+    [width, handPicked, edit, audioUuid],
   );
   const removePicked = useCallback(() => {
-    if (width === null || picked.length === 0) return;
-    void edit(() => sheetApi.remove(audioUuid, picked, width)).then((done) => {
+    if (width === null || handPicked.length === 0) return;
+    void edit(() => sheetApi.remove(audioUuid, handPicked, width)).then((done) => {
       if (done) setPick({ uuid: audioUuid, refs: [] });
     });
-  }, [width, picked, edit, audioUuid]);
+  }, [width, handPicked, edit, audioUuid]);
 
   // **Delete these frames** of the range toolbox (the user, 2026-10-30): the notes and the audio of the stretch.
   const deleteFrames = useCallback(() => {
@@ -790,19 +803,19 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   // **Duplicate** and **Unite** (the user, 2026-10-30): they change the notes, so the picked refs are let go.
   const duplicatePicked = useCallback(
     (figure: number) => {
-      if (width === null || picked.length === 0) return;
-      void edit(() => sheetApi.duplicate(audioUuid, picked, figure, width)).then((done) => {
+      if (width === null || handPicked.length === 0) return;
+      void edit(() => sheetApi.duplicate(audioUuid, handPicked, figure, width)).then((done) => {
         if (done) setPick({ uuid: audioUuid, refs: [] });
       });
     },
-    [width, picked, edit, audioUuid],
+    [width, handPicked, edit, audioUuid],
   );
   const unitePicked = useCallback(() => {
-    if (width === null || picked.length === 0) return;
-    void edit(() => sheetApi.unite(audioUuid, picked, width)).then((done) => {
+    if (width === null || handPicked.length === 0) return;
+    void edit(() => sheetApi.unite(audioUuid, handPicked, width)).then((done) => {
       if (done) setPick({ uuid: audioUuid, refs: [] });
     });
-  }, [width, picked, edit, audioUuid]);
+  }, [width, handPicked, edit, audioUuid]);
 
   /** The frames the picked notes cover: from the first one to the column after the last one. */
   const framesOfPicked = (): MarkedRange | null => {
@@ -813,7 +826,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
     const next = sheet.columns.find((column) => column.frame > last);
     return { start, end: next ? next.frame : last + 1 };
   };
-  const pickedHands = new Set(picked.map((ref) => notes.get(ref)?.hand).filter(Boolean));
+  const pickedHands = new Set(handPicked.map((ref) => notes.get(ref)?.hand).filter(Boolean));
   const selectFrames = () => {
     const next = framesOfPicked();
     if (!next) return;
@@ -824,7 +837,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   };
   const selectNotes = () => {
     if (!range || !sheet) return;
-    const refs = sheet.notes
+    const refs = handNotes
       .filter((note) => {
         const frame = frameOf(note.ref);
         return frame >= range.start && frame < range.end && (rangeHand === "both" || note.hand === rangeHand);
@@ -993,7 +1006,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
     const frames = picked.length > 0 ? framesOfPicked() : null;
     if (frames) {
       const hand: StretchHand = pickedHands.size === 1 ? ([...pickedHands][0] as StretchHand) : "both";
-      return { request: { ...frames, notes: picked }, what: picked.length === 1 ? "this note" : `these ${picked.length} notes`, hand };
+      return { request: { ...frames, notes: handPicked }, what: handPicked.length === 1 ? "this note" : `these ${handPicked.length} notes`, hand };
     }
     return range ? { request: { ...range }, what: "this stretch", hand: rangeHand } : null;
   };
@@ -1440,6 +1453,9 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           onSelectFrames={selectFrames}
           onEnhance={aiHere ? openEnhance : null}
           onCopy={() => void copySelection()}
+          onKeepStaff={keepStaff}
+          printed={sheet?.printed === true}
+          extraStaff={sheet?.extraStaff ?? null}
           busy={editing}
           locked={locked}
         />
@@ -1468,7 +1484,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           columns={sheet.columns}
           onFrames={markFrames}
           reading={sheet.reading}
-          notes={sheet.notes}
+          notes={handNotes}
           at={rangeAt}
           rangeHand={rangeHand}
           setRangeHand={setRangeHand}

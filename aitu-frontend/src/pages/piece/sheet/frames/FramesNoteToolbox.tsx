@@ -6,7 +6,12 @@
  *   figure by hand (the rule keeps it, and it is never a grace note); ⌫ gives the chords back the rule's figure.
  * - **Alteration** (the user, 2026-10-30), for notes written with a sharp or a flat (or a double one): the same key
  *   under another name, pressed by hand (La-# 4 as Si-b 4 in a key of sharps); the spelling rule then keeps it, and ⌫
- *   gives the notes back the spelling of the key.
+ *   gives the notes back the spelling of the key. On a sheet read from a PDF (implementation 08) the row is there for
+ *   every note, natural ones too, and each button says the name it writes (Sol 5 offers Fa-## 5 and La-bb 5).
+ * - **Staff** (implementation 08), on a printed sheet with a pentagrama extra: **Keep this staff** on a note of the
+ *   pentagrama extra, or of its hand inside one of its passages, keeps that staff for the passage and removes the
+ *   other staff of the hand there (one step of undo). A note of the pentagrama extra is not a note of the part: picked
+ *   alone, the toolbox shows this row only; picked with hand notes, the other rows act on the hand notes.
  * - **Finger** 1 to 5: one number on every picked note, or on a single chord one number per note (the smallest from
  *   the lowest note up in the right hand, the largest in the left).
  * - **Hand** Right / Left: written into the notes (Phase 6).
@@ -55,7 +60,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import CallMergeIcon from "@mui/icons-material/CallMerge";
 import LinkIcon from "@mui/icons-material/LinkOutlined";
 import SwapHorizIcon from "@mui/icons-material/SwapHorizOutlined";
-import type { ReadingEdit, SheetNote } from "../../../../api";
+import type { ExtraStaff, ReadingEdit, SheetNote } from "../../../../api";
 import FigureGlyph from "../../../../components/time/FigureGlyph";
 import { FIGURE_SHORT } from "../../../../music/figures";
 import { spanishNoteName, spanishNoteShort } from "../../../../music/noteNames";
@@ -72,7 +77,9 @@ import {
   handColumns,
   handForKey,
   midiOf,
+  onExtraStaff,
   oneColumn,
+  passageAt,
 } from "./readingTools";
 
 type Hand = SheetNote["hand"];
@@ -220,10 +227,13 @@ export function FramesNoteToolbox({
   onSelectFrames,
   onEnhance,
   onCopy,
+  onKeepStaff,
+  printed = false,
+  extraStaff = null,
   busy,
   locked,
 }: {
-  /** The refs picked (`"<frame>:<midi>"`). */
+  /** The refs picked (`"<frame>:<midi>"`, `"<frame>:<midi>:3"` on the pentagrama extra). */
   picked: readonly string[];
   /** Every drawn note, by ref. */
   notes: ReadonlyMap<string, SheetNote>;
@@ -249,13 +259,29 @@ export function FramesNoteToolbox({
   onEnhance: (() => void) | null;
   /** **Copy** the frames these notes cover, for a Paste anywhere (Phase 8B). */
   onCopy: () => void;
+  /** **Keep this staff**: the staff of the picked notes stays over their passage, the other staff of the hand goes. */
+  onKeepStaff: () => void;
+  /** A sheet read from a PDF: the Alteration row offers the other names of every note. */
+  printed?: boolean;
+  /** The pentagrama extra of a printed sheet, or `null`. */
+  extraStaff?: ExtraStaff | null;
   /** An edit is on its way. */
   busy: boolean;
   /** Why the notes cannot be changed now (the AI is writing the sheet), or `null`. */
   locked: string | null;
 }) {
-  const known = picked.map((ref) => notes.get(ref)).filter((note): note is SheetNote => note !== undefined);
-  const frames = known.map((note) => frameOf(note.ref)).sort((a, b) => a - b);
+  const found = picked.map((ref) => notes.get(ref)).filter((note): note is SheetNote => note !== undefined);
+  // The notes of the part picked (the rows below act on them), and those of the pentagrama extra.
+  const known = found.filter((note) => !onExtraStaff(note));
+  const extraOnly = known.length === 0 && found.length > 0;
+  // Keep this staff: notes of the pentagrama extra, or notes of its hand inside one of its passages (not both).
+  const keepable =
+    extraOnly ||
+    (extraStaff !== null &&
+      known.length === found.length &&
+      known.length > 0 &&
+      known.every((note) => note.hand === extraStaff.hand && passageAt(extraStaff, frameOf(note.ref)) !== null));
+  const frames = found.map((note) => frameOf(note.ref)).sort((a, b) => a - b);
   const first = frames[0];
   const last = frames[frames.length - 1];
   const time = (frame: number) => formatSeconds((frame * frameMs) / 1000);
@@ -265,20 +291,33 @@ export function FramesNoteToolbox({
   const why = locked ?? undefined;
 
   // The chords the picked notes belong to: a figure, a beam, a grace note and an ornament belong to a chord.
-  const all = [...notes.values()];
+  const all = [...notes.values()].filter((note) => !onExtraStaff(note));
   const chordKeys = [...new Set(known.map(chordOf))];
   const chords = chordKeys.map((key) => all.filter((note) => chordOf(note) === key));
   const heads = chords.map((chord) => chord[0]!).filter(Boolean);
   const figures = new Set(heads.map((note) => (note.grace ? null : note.figure)));
   const figureNow = figures.size === 1 ? [...figures][0] : null;
   const anyFixed = known.some((note) => note.fixed);
-  // Alteration: shown for notes written with a sharp or a flat, or spelled by hand.
+  // Alteration: shown for notes written with a sharp or a flat, or spelled by hand; on a printed sheet, for every note,
+  // each button with the name it writes and the name printed now left out.
   const midiOf = (note: SheetNote) => Number(note.ref.split(":")[1]);
-  const altered = known.some((note) => alterOf(note.pitch) !== 0 || note.spelled);
+  const altered = printed ? known.length > 0 : known.some((note) => alterOf(note.pitch) !== 0 || note.spelled);
   const altersNow = new Set(known.map((note) => alterOf(note.pitch)));
   const alterNow = altersNow.size === 1 ? [...altersNow][0]! : null;
   const anySpelled = known.some((note) => note.spelled);
-  const alterOptions = ALTERS.filter(({ alter }) => known.every((note) => spelledAs(midiOf(note), alter) !== null));
+  const alterOptions = ALTERS.filter(
+    ({ alter }) => known.every((note) => spelledAs(midiOf(note), alter) !== null) && !(printed && alterNow === alter),
+  );
+  /** The name an alteration writes: one note with its octave; several, the name they share without it (or none). */
+  const writtenName = (alter: number): string | null => {
+    const names = new Set(
+      known.map((note) => {
+        const name = printedName(spelledAs(midiOf(note), alter) ?? "");
+        return known.length === 1 ? name : name.replace(/ -?\d+$/, "");
+      }),
+    );
+    return names.size === 1 ? [...names][0]! : null;
+  };
   // Duplicate: the figures shorter than the picked chords', up to 16 copies of a note.
   const shorter = figureNow ? FIGURES.filter(({ figure }) => figure > figureNow && figure / figureNow <= 16) : [];
   // Unite: two or more chords of one hand, any figures, become one chord of the figure that fills them. Their sum, in
@@ -314,6 +353,34 @@ export function FramesNoteToolbox({
   // The keyboard: the picked notes' one column, both hands.
   const columnFrame = oneColumn(known);
   const columnNotes = columnFrame === null ? [] : all.filter((note) => frameOf(note.ref) === columnFrame);
+
+  const staffRow = keepable ? (
+    <Row label="Staff">
+      <Tooltip title={why ?? "Remove the other staff of this hand here"}>
+        <span>
+          <Button size="small" variant="outlined" disabled={off} onClick={onKeepStaff} data-testid="keep-staff">
+            Keep this staff
+          </Button>
+        </span>
+      </Tooltip>
+    </Row>
+  ) : null;
+
+  if (extraOnly) {
+    return (
+      <Toolbox
+        open
+        title={found.length === 1 ? printedName(found[0]!.pitch) : `${found.length} notes`}
+        subtitle={first === undefined ? undefined : first === last ? time(first) : `${time(first)} – ${time(last)}`}
+        initialPosition={at ?? { x: 420, y: 140 }}
+        onClose={onClose}
+      >
+        <Stack spacing={1.25} data-frames-note-toolbox>
+          {staffRow}
+        </Stack>
+      </Toolbox>
+    );
+  }
 
   return (
     <Toolbox
@@ -430,31 +497,58 @@ export function FramesNoteToolbox({
         */}
         {altered ? (
           <Row label="Alteration">
-            {alterOptions.map(({ alter, glyph, words }) => (
+            {printed
+              ? alterOptions.map(({ alter, glyph, words }) => {
+                  const name = writtenName(alter);
+                  return (
+                    <Tooltip
+                      key={alter}
+                      title={why ?? (known.length === 1 ? `Write as ${name}` : `Write ${known.length} notes with ${words}`)}
+                    >
+                      <span>
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          disabled={off}
+                          onClick={() => onEdit({ action: "alter", value: alter })}
+                          data-testid={`alter-${alter}`}
+                          sx={{ minWidth: 40, textTransform: "none" }}
+                        >
+                          {name ?? glyph}
+                        </Button>
+                      </span>
+                    </Tooltip>
+                  );
+                })
+              : alterOptions.map(({ alter, glyph, words }) => (
+                  <IconAction
+                    key={alter}
+                    title={
+                      known.length === 1
+                        ? `Write as ${printedName(spelledAs(midiOf(known[0]!), alter) ?? "")}`
+                        : `Write ${known.length} notes with ${words}`
+                    }
+                    icon={<AlterGlyph text={glyph} />}
+                    active={alterNow === alter}
+                    disabled={off}
+                    disabledTitle={why}
+                    onClick={() => onEdit({ action: "alter", value: alter })}
+                    data-testid={`alter-${alter}`}
+                  />
+                ))}
+            {!printed || anySpelled ? (
               <IconAction
-                key={alter}
-                title={
-                  known.length === 1
-                    ? `Write as ${printedName(spelledAs(midiOf(known[0]!), alter) ?? "")}`
-                    : `Write ${known.length} notes with ${words}`
-                }
-                icon={<AlterGlyph text={glyph} />}
-                active={alterNow === alter}
-                disabled={off}
-                disabledTitle={why}
-                onClick={() => onEdit({ action: "alter", value: alter })}
-                data-testid={`alter-${alter}`}
+                title="Back to the spelling of the key"
+                icon={<BackspaceIcon fontSize="small" />}
+                disabled={off || !anySpelled}
+                disabledTitle={why ?? "The spelling of these notes follows the key"}
+                onClick={() => onEdit({ action: "alter", value: null })}
               />
-            ))}
-            <IconAction
-              title="Back to the spelling of the key"
-              icon={<BackspaceIcon fontSize="small" />}
-              disabled={off || !anySpelled}
-              disabledTitle={why ?? "The spelling of these notes follows the key"}
-              onClick={() => onEdit({ action: "alter", value: null })}
-            />
+            ) : null}
           </Row>
         ) : null}
+
+        {staffRow}
 
         <Row label="Hand">
           <Segmented<Hand | "mixed">

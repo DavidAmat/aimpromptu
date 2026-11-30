@@ -30,6 +30,9 @@ export interface SheetSystem {
   staff_bottom: number;
   left: number;
   right: number;
+  /** A line that draws the pentagrama extra (staff 3, a sheet read from a PDF): its top and bottom lines. */
+  extra_top?: number;
+  extra_bottom?: number;
 }
 
 /**
@@ -67,11 +70,29 @@ export interface SheetLlm {
   written: string | null;
 }
 
+/**
+ * The pentagrama extra of a printed sheet (an ossia or a third staff, implementation 08): the hand it is an
+ * alternative of, where it is drawn, and its passages (runs of compases that hold its notes; `end` inclusive, the last
+ * frame of the passage's last compás).
+ */
+export interface ExtraStaff {
+  hand: "right" | "left";
+  place: "above" | "between" | "below";
+  passages: { start: number; end: number }[];
+}
+
 /** One drawn note as its notehead names it (implementation 03, Phase 6), and its reading (Phase 7). */
 export interface SheetNote {
-  /** `"<frame>:<midi>"`: the `data-note` of its notehead (a head of merged unisons lists several). */
+  /**
+   * `"<frame>:<midi>"`: the `data-note` of its notehead (a head of merged unisons lists several). A head of the
+   * pentagrama extra is `"<frame>:<midi>:3"` (implementation 08): the frame and the key read the same way, and it never
+   * names a hand note.
+   */
   ref: string;
+  /** Its hand; a note of the pentagrama extra: the hand it is an alternative of (`FramesSheet.extraStaff.hand`). */
   hand: "right" | "left";
+  /** The staff it is drawn on: 1 the right hand's, 2 the left hand's, 3 the pentagrama extra (not in the notes). */
+  staff: 1 | 2 | 3;
   /** The name the sheet prints, as it sounds: `C#5`, `Bb3`. */
   pitch: string;
   /** The figure printed: 1 redonda, 2 blanca, 4 negra, 8 corchea, 16 semicorchea, 32 fusa, 64 semifusa. */
@@ -486,6 +507,8 @@ export interface FramesSheet {
    * false).
    */
   printed: boolean;
+  /** The pentagrama extra of a printed sheet, or `null`. */
+  extraStaff: ExtraStaff | null;
   /** A piece read from a PDF plays a piano sound made from its notes: this names it, and changes with the notes. */
   soundKey: string | null;
   timings: Record<string, number>;
@@ -681,6 +704,17 @@ export const sheetApi = {
       method: "POST",
       query: { width: Math.round(width) },
       body: { notes, semitones },
+    }),
+
+  /**
+   * **Keep this staff** (implementation 08): over the passage of the picked note, the staff it is on stays the hand's
+   * staff and the other staff of that hand goes (the pentagrama extra, or the hand's notes there); one step of undo.
+   */
+  mainStaff: (audioUuid: string, notes: readonly string[], width: number) =>
+    request<SheetEdited>(`/sheet/${audioUuid}/main-staff`, {
+      method: "POST",
+      query: { width: Math.round(width) },
+      body: { notes },
     }),
 
   remove: (audioUuid: string, notes: readonly string[], width: number) =>

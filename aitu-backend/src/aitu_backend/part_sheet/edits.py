@@ -47,6 +47,9 @@ order and under the part's lock, so that the notation always follows the notes (
 4. *The AI's figures* kept as set by hand (a stretch, a level), except on a decoration note.
 5. *Stored* with the run in the record, as one step of undo.
 
+Implementation 08, Phase 5 adds **Keep this staff** (:func:`main_staff`) on a printed sheet with a pentagrama extra:
+the notes of one of the two staves of a hand over a passage, the other staff's taken out (both ways one step).
+
 Phase 8B adds **a paste** (:func:`paste_passage`): a copied passage put in at a frame, or over a marked stretch, with
 its notes, its sheet and its audio, everything after it moved (``editing.paste``). The paste keeps the part as it was
 as a snapshot of its history, so its step holds two versions, not changes: undo puts the snapshot back (which keeps
@@ -70,7 +73,7 @@ from aitu_backend.matrix.keys import KEY_COUNT, LOWEST_MIDI
 from aitu_backend.pmn import events_file
 from aitu_backend.sheet.proposal.frames import short_clefs
 from aitu_backend.sheet.sheet import f1, frames
-from aitu_backend.sheet.sheet.data import FRAME_MS, Sheet
+from aitu_backend.sheet.sheet.data import FRAME_MS, GRACE_MS, Sheet, collapse_clefs
 from aitu_backend.sheet.sheet.figures import FIGURES, NAMES, nominal_ms
 from aitu_backend.transcription.engine import NoteEvent
 from aitu_backend.sheet.sheet.frames import note_columns
@@ -78,6 +81,7 @@ from aitu_backend.storage import locate, paths
 from aitu_backend.transcription import pipeline, saved_hands
 
 from . import build, reading, store
+from . import printed as printed_sheet
 
 __all__ = [
     "LIMIT",
@@ -91,6 +95,7 @@ __all__ = [
     "edit_reading",
     "forget",
     "history",
+    "main_staff",
     "move_hands",
     "note_ends",
     "paste_passage",
@@ -480,8 +485,11 @@ def _settled(
     drawn = build.current(part_id)
     sheet = f1.read(drawn.text)
     known = set(frames.check(sheet))
+    names = printed_sheet.names(sheet)
     label = change(sheet)
-    settled = build.reapply(sheet, pipeline.starting_hands(part_id))
+    settled = build.reapply(
+        sheet, pipeline.starting_hands(part_id), renamed=printed_sheet.renamed(sheet, names)
+    )
     why = holds(settled) if holds is not None else None
     if why:
         raise reading.Refused(why)
@@ -645,7 +653,9 @@ def _store_written(
             for n in spliced.notes
             if start <= n.frame < end and (n.frame, n.midi) not in now_places
         ]
-        gone = change_notes(stored, now_places - kept_places, added, quarter)
+        gone = change_notes(
+            stored, now_places - kept_places, added, quarter, printed=build.is_printed(drawn.text)
+        )
         by_id = {event.id: event for event in stored.events if event.id is not None}
         notes = events_file.notes_from_events(stored.events)
         hands = build.hands_of_sheet(spliced, notes)
@@ -732,16 +742,22 @@ def _store_written(
 
 
 def change_notes(
-    stored: Any, left: set[tuple[int, int]], added: list[Any], quarter_ms: float
+    stored: Any,
+    left: set[tuple[int, int]],
+    added: list[Any],
+    quarter_ms: float,
+    *,
+    printed: bool = False,
 ) -> dict[int, tuple[bool, bool]]:
     """Notes the AI left out and added (a stretch, Phase 7; the rules of simplicity of a whole run, implementation 04,
     Phase 3), changed in ``stored.events`` (not written): the live notes at the drawn columns and keys ``left``
     marked removed, as :func:`remove_notes` does; each note of ``added`` (sheet notes) a new note at the onset of the
     column it joins (or of its frame), as long as its measured length or its figure, in the hand of its staff, as
     loud as the notes of its column. Returns the step's ``note id -> (removed before, removed after)``: undo takes
-    the added notes off again and puts the others back."""
+    the added notes off again and puts the others back. ``printed``: the columns are the print's (a sheet read from a
+    print, as :func:`_notes_at`)."""
     by_id = {event.id: event for event in stored.events if event.id is not None}
-    at = _notes_at(stored.events)
+    at = _notes_at(stored.events, printed=printed)
     gone = {i: (False, True) for place in left for i in at.get(place, []) if not by_id[i].removed}
     for i in gone:
         by_id[i].removed = True
@@ -819,9 +835,12 @@ def transpose_notes(part_id: str, semitones: int, *, preview: bool = False) -> T
                 gone[event.id] = (False, True)
                 event.removed = True
         sheet = f1.read(drawn.text)
+        names = printed_sheet.names(sheet)
         reading.transpose_sheet(sheet, semitones)
         notes = events_file.notes_from_events(stored.events)
-        settled = build.reapply(sheet, starting(part_id, notes))
+        settled = build.reapply(
+            sheet, starting(part_id, notes), renamed=printed_sheet.renamed(sheet, names)
+        )
         build.fit_clefs(settled, reading.far_notes(settled))
         short_clefs(settled)  # the shortest stretch of a clef, also where the far notes were fitted (04-7)
         after = f1.write(settled, mode="frames")
@@ -876,7 +895,8 @@ def shift_notes(part_id: str, refs: list[str], semitones: int) -> Shifted:
         if stored is None:
             raise FileNotFoundError("This part has no notes.")
         drawn = build.current(part_id)
-        at = _notes_at(stored.events)
+        is_printed = build.is_printed(drawn.text)
+        at = _notes_at(stored.events, printed=is_printed)
         ids = {i for place in places for i in at.get(place, [])}
         if not ids:
             raise reading.Refused("These notes are not on the sheet any more.")
@@ -888,9 +908,13 @@ def shift_notes(part_id: str, refs: list[str], semitones: int) -> Shifted:
             keys[i] = (by_id[i].midi_note, by_id[i].midi_note + semitones)
             by_id[i].midi_note += semitones
         sheet = f1.read(drawn.text)
+        names = printed_sheet.names(sheet)
         reading.transpose_sheet(sheet, semitones, places)
         notes = events_file.notes_from_events(stored.events)
-        settled = build.reapply(sheet, starting(part_id, notes))
+        # The moved notes take the spelling rule; on a printed sheet the others keep the print's names.
+        settled = build.reapply(
+            sheet, starting(part_id, notes), renamed=printed_sheet.renamed(sheet, names)
+        )
         build.fit_clefs(settled, reading.far_notes(settled))
         after = f1.write(settled, mode="frames")
         saved = _write_hands(part_id, stored, before=stored.header, hands=False, notes=True)
@@ -907,7 +931,7 @@ def shift_notes(part_id: str, refs: list[str], semitones: int) -> Shifted:
         count = len(ids)
         label = f"Move {'the note' if count == 1 else f'{count} notes'} {_steps_words(semitones)}"
         _record(_Step(label, {}, _sheet_change(drawn.text, after), {}, keys), part_id)
-        now = _notes_at(stored.events)
+        now = _notes_at(stored.events, printed=is_printed)
         moved = sorted(f"{frame}:{midi}" for (frame, midi), found in now.items() if ids & set(found))
         return Shifted(label, count, moved)
 
@@ -974,6 +998,212 @@ def add_note(part_id: str, frame: int, midi: int, hand: str, length_ms: float | 
         return label
 
 
+# ------------------------------------------------------------------ the main pentagrama (implementation 08, Phase 5)
+
+
+def _clef_in(sheet: Sheet, staff: int, frame: int) -> str:
+    """The clef of ``staff`` in force at ``frame`` (the pentagrama extra: its own, else the clef of its hand)."""
+    if staff == 3:
+        hand = sheet.extra_staff.hand if sheet.extra_staff is not None else 2
+        clef = sheet.clefs.get(3) or reading.OWN_CLEF.get(hand or 2, "F4")
+    else:
+        clef = sheet.clefs.get(staff, reading.OWN_CLEF[staff])
+    for f, st, c in sorted(sheet.clef_changes, key=lambda c: c[0]):
+        if st == staff and f <= frame:
+            clef = c
+    return clef
+
+
+def _sounding_ms(n: Any, quarter_ms: float) -> float:
+    """How long a printed note sounds: its figure, with its puntillos and its tuplet (a grace note: ``GRACE_MS``)."""
+    if n.grace:
+        return GRACE_MS
+    figure = n.figure if n.figure in FIGURES and n.figure else 4
+    length = nominal_ms(figure, quarter_ms) * (2 - 0.5**n.dots)
+    if n.tuplet:
+        try:
+            played, time = (int(v) for v in str(n.tuplet).split("/"))
+            length *= time / played
+        except ValueError:
+            pass
+    return length
+
+
+def _picked_staff(sheet: Sheet, refs: list[str], hand: int) -> tuple[bool, list[int]]:
+    """What a pick of **Keep this staff** keeps: ``True`` the pentagrama extra (heads ``"<frame>:<midi>:3"``),
+    ``False`` the hand's own staff (heads of ``hand``), and the frames picked."""
+    extra = {(n.frame, n.midi) for n in sheet.notes if n.staff == 3 and not n.stem2}
+    heads = {(n.frame, n.midi, n.staff) for n in sheet.notes if n.staff in (1, 2) and not n.stem2}
+    kinds: set[bool] = set()
+    frames_picked: list[int] = []
+    for ref in refs:
+        parts = ref.split(":")
+        try:
+            frame, midi = int(parts[0]), int(parts[1])
+        except (ValueError, IndexError):
+            raise reading.Refused("Pick a note of one of the two staves.") from None
+        if len(parts) == 3 and parts[2] == "3" and (frame, midi) in extra:
+            kinds.add(True)
+        elif len(parts) == 2 and (frame, midi, hand) in heads:
+            kinds.add(False)
+        else:
+            raise reading.Refused("Pick a note of one of the two staves of this hand.")
+        frames_picked.append(frame)
+    if not kinds:
+        raise reading.Refused("Pick a note of the staff to keep.")
+    if len(kinds) > 1:
+        raise reading.Refused("Pick the notes of one staff.")
+    return kinds.pop(), frames_picked
+
+
+def main_staff(part_id: str, refs: list[str]) -> str:
+    """**Keep this staff** (implementation 08, Phase 5, decision 6): of the two staves of the hand of the pentagrama
+    extra (``Sheet.extra_staff.hand``), the one of the picked notes is kept over the whole passage of each pick
+    (:func:`.printed.passages`: the consecutive compases that hold notes of the pentagrama extra), and the other one
+    goes:
+
+    * the hand's own staff kept: the notes of the pentagrama extra of the passage go from the sheet (they never
+      sounded: ``notes.pmn`` does not change);
+    * the pentagrama extra kept: the hand's notes of the passage go from ``notes.pmn`` and from the sheet, and the
+      notes of the pentagrama extra become live notes of that hand in ``notes.pmn`` (at the onset of their column,
+      as long as their figure) and notes of the hand's staff in the sheet: their figures, stems, beam groups and
+      names as printed, and the clefs they were printed in.
+
+    When no note of the pentagrama extra is left, the sheet has none (``extra_staff`` and its clef go). One step
+    (the notes removed and added, and the sheet), which undo takes back whole. Refused (``reading.Refused``) on a
+    sheet not read from a print, or a pick outside a passage."""
+    with pipeline.piece_lock(part_id):
+        stored = pipeline.load_note_events(part_id)
+        if stored is None:
+            raise FileNotFoundError("This part has no notes.")
+        drawn = build.current(part_id)
+        sheet = f1.read(drawn.text)
+        if not sheet.printed:
+            raise reading.Refused("Only a sheet read from a PDF has another staff to keep.")
+        if sheet.extra_staff is None or not any(n.staff == 3 for n in sheet.notes):
+            raise reading.Refused("This sheet has no other staff.")
+        hand = sheet.extra_staff.hand or 2
+        side = "right" if hand == 1 else "left"
+        keep_extra, picked = _picked_staff(sheet, refs, hand)
+        spans = printed_sheet.passages(sheet)
+        chosen = [(a, b) for a, b in spans if any(a <= f <= b for f in picked)]
+        if any(not any(a <= f <= b for a, b in spans) for f in picked):
+            raise reading.Refused("This note is not in a passage with another staff.")
+
+        def inside(frame: int | None) -> bool:
+            return frame is not None and any(a <= frame <= b for a, b in chosen)
+
+        known = set(frames.check(sheet))
+        gone: dict[int, tuple[bool, bool]] = {}
+        if keep_extra:
+            notes = events_file.notes_from_events(stored.events)
+            live = notes.live()
+            column = note_columns(live.on_ms, printed=True)
+            drawn_hand = build.hands_of_sheet(sheet, notes)
+            by_id = {event.id: event for event in stored.events if event.id is not None}
+            onset: dict[int, float] = {}
+            loud: dict[int, list[int]] = {}
+            for i in range(len(live)):
+                note_id, col = int(live.id[i]), int(column[i])
+                onset[col] = min(onset.get(col, float("inf")), by_id[note_id].start)
+                loud.setdefault(col, []).append(by_id[note_id].velocity)
+                if inside(col) and drawn_hand.get(note_id) == side and not by_id[note_id].removed:
+                    gone[note_id] = (False, True)
+            for note_id in gone:
+                by_id[note_id].removed = True
+            every = [e.velocity for e in stored.events if not e.removed]
+            quarter = sheet.quarter_ms or drawn.quarter_ms or 500.0
+            next_id = max([stored.header.next_id, *(i + 1 for i in by_id)])
+            seen: set[tuple[int, int]] = set()
+            for n in sorted(
+                (n for n in sheet.notes if n.staff == 3 and not n.stem2 and inside(n.frame)),
+                key=lambda n: (n.frame, n.midi),
+            ):
+                if (n.frame, n.midi) in seen:
+                    continue
+                seen.add((n.frame, n.midi))
+                begin = onset.get(n.frame, n.frame * FRAME_MS / 1000)
+                velocity = loud.get(n.frame) or every
+                stored.events.append(
+                    NoteEvent(
+                        id=next_id,
+                        midi_note=n.midi,
+                        start=begin,
+                        end=begin + _sounding_ms(n, quarter) / 1000,
+                        velocity=int(np.median(velocity)) if velocity else 64,
+                        hand=side,
+                    )
+                )
+                gone[next_id] = (True, False)
+                next_id += 1
+            stored.events.sort(key=lambda event: (event.start, event.midi_note))
+            # The sheet: the hand's notes of the passage go, the extra's become the hand's, in the clefs they were
+            # printed in (the hand's own clef again after the passage).
+            changes = list(sheet.clef_changes)
+            start = min((n.frame for n in sheet.notes if n.frame is not None), default=0)
+            for a, b in chosen:
+                mine = sorted(n.frame for n in sheet.notes if n.staff == 3 and inside(n.frame) and a <= n.frame <= b)
+                after = sorted(n.frame for n in sheet.notes if n.staff == hand and n.frame > b)
+                if not mine:
+                    continue
+                first = mine[0]
+                back = _clef_in(sheet, hand, after[0]) if after else None
+                changes = [c for c in changes if not (c[1] == hand and a <= c[0] <= b)]
+                changes = [
+                    (c[0], hand, c[2]) if c[1] == 3 and a <= c[0] <= b else c for c in changes
+                ]
+                if first <= start:  # the passage starts the sheet: the extra's clef is the hand's first one
+                    sheet.clefs[hand] = _clef_in(sheet, 3, first)
+                else:
+                    changes.append((first, hand, _clef_in(sheet, 3, first)))
+                if back is not None and not any(c[1] == hand and c[0] == after[0] for c in changes):
+                    changes.append((after[0], hand, back))
+            sheet.clef_changes = [c for c in changes if c[1] != hand] + collapse_clefs(
+                [c for c in changes if c[1] == hand],
+                {hand: sheet.clefs.get(hand, reading.OWN_CLEF[hand])},
+            )
+            sheet.notes = [
+                replace(n, staff=hand) if n.staff == 3 and inside(n.frame) else n
+                for n in sheet.notes
+                if not (n.staff == hand and inside(n.frame))
+            ]
+        else:
+            sheet.notes = [n for n in sheet.notes if not (n.staff == 3 and inside(n.frame))]
+            sheet.clef_changes = [
+                c for c in sheet.clef_changes if not (c[1] == 3 and inside(c[0]))
+            ]
+        if not any(n.staff == 3 for n in sheet.notes):
+            sheet.extra_staff = None
+            sheet.clefs.pop(3, None)
+            sheet.clef_changes = [c for c in sheet.clef_changes if c[1] != 3]
+        # Laid on the notes as they will be, and checked, before anything is written.
+        settled = build.reapply(sheet, starting(part_id, events_file.notes_from_events(stored.events)))
+        broken = [p for p in frames.check(settled) if p not in known]
+        if broken:  # pragma: no cover - a safety net, as the reading edits have
+            raise reading.Refused(f"The sheet would break one of its rules: {broken[0]}.")
+        revision = stored.header.hands_revision
+        if gone:
+            revision = _write_hands(
+                part_id, stored, before=stored.header, hands=True, notes=True
+            ).header.hands_revision
+        after_text = f1.write(settled, mode="frames")
+        kept = store.load(part_id)
+        record = (
+            kept.record
+            if kept is not None
+            else store.Record(source="algorithm", quarter_ms=drawn.quarter_ms, printed=True)
+        )
+        record.edited = True
+        record.hands_revision = revision
+        store.save(part_id, after_text, record)
+        build.mark_settled(part_id, after_text)
+        build.forget(part_id)
+        word = printed_sheet.extra_place(f1.read(drawn.text))[0 if keep_extra else 1]
+        label = f"Keep the {word} staff of the {side} hand"
+        _record(_Step(label, {}, _sheet_change(drawn.text, after_text), gone), part_id)
+        return label
+
+
 #: The most copies one note may become (a negra into eight fusas, a redonda into sixteen semicorcheas).
 MOST_COPIES = 16
 
@@ -1005,14 +1235,22 @@ def _rewrite(part_id: str, plan: Plan) -> str:
         sheet = f1.read(drawn.text)
         quarter = drawn.quarter_ms or sheet.quarter_ms or 500.0
         places, added, figure, label, groups = plan(sheet, quarter)
-        gone = change_notes(stored, places, added, quarter)
+        gone = change_notes(stored, places, added, quarter, printed=build.is_printed(drawn.text))
         saved = _write_hands(part_id, stored, before=stored.header, hands=True, notes=True)
         sheet_change = None
         kept = store.load(part_id)
         if kept is not None and kept.record.decided:
             # The notes taken off leave the stored reading first, so a new note at the same frame and key does not
-            # keep the old figure; every new note then prints the figure asked, as set by hand.
-            without = replace(sheet, notes=[n for n in sheet.notes if (n.frame, n.midi) not in places])
+            # keep the old figure; every new note then prints the figure asked, as set by hand. A second stem goes
+            # with its head; a note of the pentagrama extra at the same place is not a note of a hand: it stays.
+            without = replace(
+                sheet,
+                notes=[
+                    n
+                    for n in sheet.notes
+                    if (n.frame, n.midi) not in places or n.staff not in (1, 2)
+                ],
+            )
             laid = build.reapply(without, pipeline.starting_hands(part_id))
             mine = {(n.frame, n.midi) for n in added}
             fresh = max((n.beam for n in laid.notes if n.beam is not None), default=0) + 1
@@ -1040,8 +1278,17 @@ def _rewrite(part_id: str, plan: Plan) -> str:
 
 
 def _usable(sheet: Sheet, refs: list[str]) -> list[Any]:
+    """The picked heads of the hands (not a second stem, not the pentagrama extra), not grace, not covered."""
     picked = _places(refs)
-    return [n for n in sheet.notes if (n.frame, n.midi) in picked and not n.grace and not n.covered]
+    return [
+        n
+        for n in sheet.notes
+        if (n.frame, n.midi) in picked
+        and n.staff in (1, 2)
+        and not n.stem2
+        and not n.grace
+        and not n.covered
+    ]
 
 
 def duplicate_notes(part_id: str, refs: list[str], figure: int) -> str:

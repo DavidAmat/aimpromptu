@@ -249,7 +249,9 @@ def fit_clefs(sheet: Sheet, changed: set[tuple[int, int, int]]) -> int:
     return done
 
 
-def reapply(stored: Sheet, notes: Notes) -> Sheet:
+def reapply(
+    stored: Sheet, notes: Notes, *, renamed: set[tuple[int, int, int]] | frozenset = frozenset()
+) -> Sheet:
     """The decisions of a stored sheet laid on the current notes and their hands (the case 2 of the module). A note
     on another staff than in the stored sheet, or new to it, gets the clefs and 8va of the rule around it
     (:func:`fit_clefs`). Then the shortest stretch of a clef (``short_clefs``, implementation 04-7): on every stored
@@ -258,9 +260,9 @@ def reapply(stored: Sheet, notes: Notes) -> Sheet:
 
     A sheet read from a print (``Sheet.printed``, implementation 07, Phase 7) is laid again by
     :func:`.printed.reapply` instead: every note it can match is kept whole, and only the notes an edit brings take
-    the rules."""
+    the rules; ``renamed`` (``printed.renamed``) the notes there whose name the spelling rule gives again."""
     if stored.printed:
-        return printed.reapply(stored, notes)
+        return printed.reapply(stored, notes, renamed)
     algo = propose_frames(
         notes,
         key=stored.key or 0,
@@ -395,7 +397,7 @@ def hands_of_sheet(sheet: Sheet, notes: Notes) -> dict[int, str]:
     column = note_columns(live.on_ms, printed=sheet.printed)
     at: dict[tuple[int, int], set[int]] = defaultdict(set)
     for n in sheet.notes:
-        if n.staff in (1, 2):
+        if n.staff in (1, 2) and not n.stem2:
             at[(n.frame, n.midi)].add(n.staff)
     out: dict[int, str] = {}
     for i in range(len(live)):
@@ -542,25 +544,36 @@ def drawn_notes(sheet: Sheet) -> list[dict[str, Any]]:
     and what the toolbox of Phase 7 shows pressed: the figure (``4`` a negra), the beam group (a number unique in
     the sheet, or ``null``), a grace note, the user's marks (a figure set by hand, the grace note switch, the
     finger), the ornaments and the 8va (``1`` 8va, ``2`` 15ma, ``-1`` 8vb, ``-2`` 15mb).
+
+    Implementation 08, Phase 5 (decisions 4 and 7): ``staff`` is the pentagrama of the head (1, 2, or 3 the
+    pentagrama extra of a printed sheet). A head of the pentagrama extra is ``"<frame>:<midi>:3"`` (its
+    ``data-note``) and has the hand the extra staff is an alternative of. A second stem (``Note.stem2``) is not a
+    head: it is not listed.
     """
-    return [
-        {
-            "ref": f"{n.frame}:{n.midi}",
-            "hand": "right" if n.staff == 1 else "left",
-            "pitch": spn(n.step, n.alter, n.octave),
-            "figure": n.figure,
-            "beam": n.beam,
-            "grace": n.grace is not None,
-            "fixed": n.fixed,
-            "graceRule": n.grace_rule,
-            "spelled": n.spelled,
-            "finger": n.finger,
-            "ornaments": list(n.ornaments),
-            "ottava": n.ottava,
-        }
-        for n in sheet.notes
-        if n.frame is not None and not n.covered and n.staff in (1, 2)
-    ]
+    extra_hand = (sheet.extra_staff.hand if sheet.extra_staff is not None else None) or 2
+    out = []
+    for n in sheet.notes:
+        if n.frame is None or n.covered or n.stem2 or n.staff not in (1, 2, 3):
+            continue
+        hand = extra_hand if n.staff == 3 else n.staff
+        out.append(
+            {
+                "ref": f"{n.frame}:{n.midi}:3" if n.staff == 3 else f"{n.frame}:{n.midi}",
+                "hand": "right" if hand == 1 else "left",
+                "staff": n.staff,
+                "pitch": spn(n.step, n.alter, n.octave),
+                "figure": n.figure,
+                "beam": n.beam,
+                "grace": n.grace is not None,
+                "fixed": n.fixed,
+                "graceRule": n.grace_rule,
+                "spelled": n.spelled,
+                "finger": n.finger,
+                "ornaments": list(n.ornaments),
+                "ottava": n.ottava,
+            }
+        )
+    return out
 
 
 HAND_NAMES = {1: "right", 2: "left"}
@@ -602,6 +615,7 @@ def draw(text: str, width: float) -> dict[str, Any]:
         "width": rendered.width,
         "height": rendered.height,
         "notes": notes,
+        "extraStaff": printed.extra_staff(sheet),
         "reading": reading_summary(sheet),
         **sheet_settings(sheet),
         "timings": {k: round(v, 1) for k, v in rendered.timings.items()},

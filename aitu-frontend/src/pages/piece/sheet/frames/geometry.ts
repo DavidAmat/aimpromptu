@@ -86,6 +86,14 @@ export function boxesOf(
   return out;
 }
 
+/** The top and bottom staff lines of a line, the pentagrama extra's included where the line draws it. */
+export function staffSpan(system: SheetSystem): { top: number; bottom: number } {
+  return {
+    top: Math.min(system.staff_top, system.extra_top ?? Infinity),
+    bottom: Math.max(system.staff_bottom, system.extra_bottom ?? -Infinity),
+  };
+}
+
 /**
  * A box cut to one staff of its line, `1` the right hand's (above) or `2` the left hand's (below): the two meet halfway
  * between the staves. Without a staff, the box as it is.
@@ -153,7 +161,7 @@ export interface ColumnHeads {
 
 /**
  * The noteheads of each column. A head carries `data-note="<frame>:<midi>"` (several when it stands for merged
- * unisons); a column holds the frames from its own time to the next column's. Its own frame and the one after (a
+ * unisons; `"<frame>:<midi>:3"` on the pentagrama extra, which lights with its column too); a column holds the frames from its own time to the next column's. Its own frame and the one after (a
  * chord played unevenly spans one or two frames) light with it. A decoration note has an onset of its own, before
  * its note and after the column before: it lights when the cursor reaches that onset, never while the note before
  * it still sounds alone (the user, implementation 04-3, Phase 2b; until then it lit with the column before).

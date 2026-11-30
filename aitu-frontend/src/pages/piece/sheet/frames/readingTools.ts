@@ -4,7 +4,7 @@
  * and the hand of the note toolbox's chord keyboard.
  */
 
-import { KEY_LABELS, KEY_SIGNATURES, type FigureName, type SheetNote } from "../../../../api";
+import { KEY_LABELS, KEY_SIGNATURES, type ExtraStaff, type FigureName, type SheetNote } from "../../../../api";
 
 /** The seven plain figures, longest first, as the backend numbers them (4 is a negra). */
 export const FIGURES: { figure: number; name: FigureName }[] = [
@@ -50,6 +50,7 @@ export function keyName(fifths: number): string {
   return label.split(" / ")[0] ?? "";
 }
 
+/** The frame of a ref: `"<frame>:<midi>"`, or `"<frame>:<midi>:3"` for a head of the pentagrama extra. */
 export function frameOf(ref: string): number {
   return Number(ref.split(":")[0]);
 }
@@ -93,6 +94,16 @@ export function midiOf(ref: string): number {
   return Number(ref.split(":")[1]);
 }
 
+/** A note of the pentagrama extra (staff 3): not a note of the part, so no hand edit reaches it. */
+export function onExtraStaff(note: SheetNote): boolean {
+  return note.staff === 3;
+}
+
+/** The passage of the pentagrama extra a frame is in, or `null` (`end` is inclusive). */
+export function passageAt(extra: ExtraStaff | null | undefined, frame: number): { start: number; end: number } | null {
+  return extra?.passages.find((passage) => frame >= passage.start && frame <= passage.end) ?? null;
+}
+
 /** The one drawn column the notes are in (both hands share it), or `null` when they are in several or none. */
 export function oneColumn(notes: readonly SheetNote[]): number | null {
   const frames = new Set(notes.map((note) => frameOf(note.ref)));
@@ -115,15 +126,15 @@ export function handForKey(midi: number, picked: readonly SheetNote[], column: r
   return best?.hand ?? "right";
 }
 
-/** A chord of one hand: its notes share the column and the hand. */
+/** A chord of one hand: its notes share the column and the hand (a chord of the pentagrama extra is its own). */
 export function chordOf(note: SheetNote): string {
-  return `${note.hand}:${frameOf(note.ref)}`;
+  return `${onExtraStaff(note) ? "extra" : note.hand}:${frameOf(note.ref)}`;
 }
 
 /** The main (not grace) columns of each hand, in order: what "the note before" means for a beam. */
 export function handColumns(notes: readonly SheetNote[]): Record<SheetNote["hand"], number[]> {
   const out: Record<SheetNote["hand"], Set<number>> = { right: new Set(), left: new Set() };
-  for (const note of notes) if (!note.grace) out[note.hand].add(frameOf(note.ref));
+  for (const note of notes) if (!note.grace && !onExtraStaff(note)) out[note.hand].add(frameOf(note.ref));
   return {
     right: [...out.right].sort((a, b) => a - b),
     left: [...out.left].sort((a, b) => a - b),

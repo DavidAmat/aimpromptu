@@ -38,7 +38,7 @@
  *   other: a block moved keeps its frames. While a piece is picked, the strip marks no stretch.
  *
  * Hooks for the browser checks: `data-frames-sheet` on the root (with `data-source`, `data-llm`, `data-working`),
- * `data-note="<frame>:<midi>"` on each notehead, `data-lit` on the lit ones, `data-selected` on the picked ones,
+ * `data-note="<frame>:<midi>"` on each notehead (`"<frame>:<midi>:3"` on the pentagrama extra), `data-lit` on the lit ones, `data-selected` on the picked ones,
  * `data-frames-cursor` (with `data-ms`; `data-dragging` while it is dragged), `data-segment-state="working"` on the veil, `data-revealing` while a
  * segment appears, `data-pick-box` while a box is dragged, `data-range-band` on the marked stretch (one per line,
  * with `data-start` and `data-end`) and `data-range-strip` on the strip under the pointer; `data-lyric-lit` and
@@ -53,7 +53,8 @@ import { keyframes } from "@mui/material/styles";
 import type { FramesSheet, LyricFont } from "../../../../api";
 import { palette, semantic } from "../../../../ui";
 import { batchColour, REFERENCE_COLOUR, type BatchPreview } from "./batches";
-import { boxesOf, columnEdges, columnsOf, headsByColumn, laterOnsets, type ColumnHeads, msAtPoint, onStaff, placeAt, steadyColumns } from "./geometry";
+import { boxesOf, columnEdges, columnsOf, headsByColumn, laterOnsets, type ColumnHeads, msAtPoint, onStaff, placeAt, staffSpan, steadyColumns } from "./geometry";
+import { frameOf } from "./readingTools";
 import { LYRIC_LEADING, LYRIC_MAX, LYRIC_MIN, familyOf, wrapWords } from "./lyricsText";
 
 /** The reveal of a segment takes about this long, whatever its number of columns. */
@@ -437,7 +438,7 @@ export function FramesSheetView({
   const place = cursorMs === null ? null : placeAt(columns, sheet.systems, cursorMs);
   const lit = place ? place.column : -1;
   // The decoration notes of the column whose onset the cursor has reached (they light at their own onset).
-  const onsets = useMemo(() => laterOnsets(columns, sheet.notes.map((note) => Number(note.ref.split(":")[0]))), [columns, sheet.notes]);
+  const onsets = useMemo(() => laterOnsets(columns, sheet.notes.map((note) => frameOf(note.ref))), [columns, sheet.notes]);
   const started = cursorMs === null ? 0 : (onsets[lit]?.filter((ms) => ms <= cursorMs).length ?? 0);
   useEffect(() => {
     const column = heads.current[lit];
@@ -532,8 +533,8 @@ export function FramesSheetView({
     const reach = CURSOR_PX / matrix.a;
     return (
       Math.abs(point.x - place.x) <= reach &&
-      point.y >= line.staff_top - 1.5 - reach &&
-      point.y <= line.staff_bottom + 1.5 + reach
+      point.y >= staffSpan(line).top - 1.5 - reach &&
+      point.y <= staffSpan(line).bottom + 1.5 + reach
     );
   };
   /** The time under a point of the screen, for the cursor dragged (as a click moves the recording). */
@@ -1404,8 +1405,8 @@ export function FramesSheetView({
             style={{ scrollMarginTop: keepClear + 8 }}
             x1={place.x}
             x2={place.x}
-            y1={line.staff_top - 1.5}
-            y2={line.staff_bottom + 1.5}
+            y1={staffSpan(line).top - 1.5}
+            y2={staffSpan(line).bottom + 1.5}
             stroke={semantic.pressedKey}
             strokeWidth={0.28}
             strokeLinecap="round"

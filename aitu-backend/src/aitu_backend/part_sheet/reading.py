@@ -44,6 +44,8 @@ from aitu_backend.sheet.sheet.frames import MAX_BEAM
 from aitu_backend.sheet.sheet.pitch import _STEP_PC, STEPS, pitch_to_midi
 from aitu_backend.sheet.sheet.spelling import spell
 
+from .printed import mend_groups
+
 __all__ = [
     "ACTIONS",
     "OWN_CLEF",
@@ -102,7 +104,15 @@ def _ref(ref: str) -> tuple[int, int] | None:
 
 
 def _drawn(sheet: Sheet) -> list[Note]:
-    return [n for n in sheet.notes if n.staff in (1, 2) and not n.covered and n.frame is not None]
+    """The heads of the hands. A second stem (``Note.stem2``, a printed sheet) is not a head, so an edit of a head
+    never changes it: a figure, a beam, a grace switch, a finger or an ornament set on a head is its own stem's
+    (the second stem keeps its figure and group); its name follows the head's (``spelling.name_notes``). A note of
+    the pentagrama extra (``staff=3``) is not a note of a hand (implementation 08, Phase 5, decision 3)."""
+    return [
+        n
+        for n in sheet.notes
+        if n.staff in (1, 2) and not n.covered and not n.stem2 and n.frame is not None
+    ]
 
 
 def picked_notes(sheet: Sheet, refs: list[str]) -> list[Note]:
@@ -168,6 +178,15 @@ def set_figure(sheet: Sheet, refs: list[str], figure: int | None) -> str:
                 n.fixed = False
             else:
                 n.figure, n.fixed, n.grace_rule = figure, True, None
+    if sheet.printed and figure is not None:
+        # A printed beam group whose figures change draws its lines from the figures (its counts were the print's),
+        # and a chord of a figure with no beam line (a negra or longer) leaves its group (implementation 08, Phase 5).
+        groups = {n.beam for ns in chords.values() for n in ns if n.beam is not None}
+        if figure < 8:
+            for ns in chords.values():
+                for n in ns:
+                    n.beam, n.beam_counts = None, None
+        mend_groups(sheet.notes, groups)
     k = len(chords)
     if figure is None:
         return f"Give {_count(k, 'a chord', 'chords')} back {'its' if k == 1 else 'their'} figure"
@@ -704,7 +723,9 @@ def transpose_sheet(sheet: Sheet, semitones: int, places: set[tuple[int, int]] |
         sheet.key = moved_key(sheet.key or 0, semitones)
         sheet.key_changes = [(f, moved_key(k, semitones)) for f, k in sheet.key_changes]
     for n in sheet.notes:
-        if places is not None and (n.frame, n.midi) not in places:
+        # The picked notes are of the hands (a second stem goes with its head); the pentagrama extra moves only
+        # with the whole piece.
+        if places is not None and ((n.frame, n.midi) not in places or n.staff not in (1, 2)):
             continue
         at = sheet.key
         for f, k in sorted(sheet.key_changes):

@@ -1,0 +1,8 @@
+ann 1
+# Made up (task 5.3): one compas in E major (4#) with a printed F double sharp, B sharp, natural G and E sharp.
+ctx U=treble L=bass key=4#
+U: xF5:4 up L: E3:2 dn
+U: #B4:4 up
+U: nG4:4 up L: B2:2 dn
+U: #E5:4 up
+bar

@@ -16,6 +16,10 @@
   `POST /sheet/{uuid}/remove` takes notes off the page. A refused edit answers 400 with the reason.
 * `POST /sheet/{uuid}/shift?width=N` — the picked notes a semitone or a tone up or down (the note toolbox's ST and T
   buttons); one step of undo; answers the refs of the moved notes.
+* `POST /sheet/{uuid}/main-staff?width=N` — **Keep this staff** on a sheet read from a PDF with a pentagrama extra
+  (implementation 08, Phase 5): the staff of the picked notes kept over their passage, the other one taken out.
+  The answer's `extraStaff` says where the pentagrama extra stands (`null`: none); its heads are
+  `data-note="<frame>:<midi>:3"`.
 * `POST /sheet/{uuid}/paste?width=N` — a copied passage put in at the cursor or over a marked stretch (Phase 8B,
   `part_sheet.edits.paste_passage`): its notes, its sheet and its audio; one step of undo.
 * `GET /sheet/{uuid}/stretch?start=A&end=B` — the armadura in force at a stretch and the one with the fewest signs
@@ -195,6 +199,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
             "width": width + 8,
             "height": 0,
             "notes": [],
+            "extraStaff": None,
             "reading": {"key": 0, "keyChanges": [], "clefs": {}, "clefChanges": []},
             "titles": {},
             "lyrics": [],
@@ -581,6 +586,25 @@ def remove_notes(
     _not_running(audio_uuid)
     done = edits.remove_notes(audio_uuid, body.notes)
     return {**_answer(audio_uuid, width), "moved": done.moved, "unmatched": done.unmatched}
+
+
+@router.post("/{audio_uuid}/main-staff")
+def main_staff(
+    audio_uuid: str,
+    body: NotesRequest = Body(...),
+    width: float = Query(DEFAULT_WIDTH, ge=build.MIN_WIDTH, le=build.MAX_WIDTH),
+) -> dict[str, Any]:
+    """**Keep this staff** (implementation 08, Phase 5) on a sheet read from a PDF with a pentagrama extra: the staff
+    of the picked notes (``"<frame>:<midi>:3"`` the pentagrama extra, ``"<frame>:<midi>"`` the hand's own) kept over
+    the whole passage of each pick, the other one taken out (`notes.pmn` follows: the sound too); one step of undo;
+    the sheet drawn again. Refused (409) on another sheet or a pick outside a passage."""
+    _notes_or_404(audio_uuid)
+    _not_running(audio_uuid)
+    try:
+        label = edits.main_staff(audio_uuid, body.notes)
+    except reading.Refused as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return {**_answer(audio_uuid, width), "edited": label}
 
 
 @router.get("/{audio_uuid}/stretch")

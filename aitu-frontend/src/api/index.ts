@@ -43,6 +43,7 @@ export type {
   SheetLyric,
   SheetLyricBlock,
   SheetNote,
+  ExtraStaff,
   SheetPage,
   SheetPreview,
   SheetReading,
