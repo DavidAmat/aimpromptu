@@ -237,7 +237,7 @@ def test_a_beam_group_and_a_clef_change_in_the_extra_pentagrama():
     f60 = next(col for col in lay.columns if col.frame == 60)
     assert changes[0].data[1] < f60.x
     # its notes after the change are read in the bass clef: D3 on the middle line
-    d3 = next(p for p in head_glyphs(sysm, 3) if p.ref == "60:50")
+    d3 = next(p for p in head_glyphs(sysm, 3) if p.ref == "60:50:3")  # its own data-note (08, Phase 5)
     assert d3.data[2] == pytest.approx(2 * engine.EXTRA_SMALL)
     # the dot of the G5:4.
     dots = [p for p in staff_prims(sysm, 3, "g") if p.data[0] == "augmentationDot"]

@@ -256,6 +256,10 @@ class Chord:
     # engine only): a thinner and shorter stem and a smaller flag; a beam group of small chords only has thinner and
     # closer beam lines, as grace notes (implementation 08, Phase 2).
     small: bool = False
+    # ``grace_figures``: a sheet read as printed (set by the frames engine only): each grace note is drawn with its own
+    # figure (a lone one: 8 one flag, 16 two, 32 three; 4 no flag; 2 a hollow head), and grace notes of a negra or
+    # longer are never beamed (implementation 08, Phase 2, e5). False: every grace note as a corchea, as before.
+    grace_figures: bool = False
 
     @property
     def rest(self) -> bool:
@@ -959,8 +963,44 @@ def _room_of_note(c: Chord) -> float:
     return room + (ARPEGGIO_ROOM if "arpeggio" in c.ornaments else 0.0)
 
 
+def _grace_fig(slot: list[Note]) -> int:
+    """The figure of a grace note (a slot of one column): its own, 8 when it has none."""
+    return (slot[0].figure or 8) if slot else 8
+
+
+def _grace_alone(c: Chord, slots: list[list[Note]]) -> bool:
+    """The grace notes ``slots`` of a chord are drawn one by one, each with its own stem (no beam): one grace note, or
+    on a printed sheet (``Chord.grace_figures``) a group that holds a negra or a longer figure."""
+    return len(slots) == 1 or (c.grace_figures and any(_grace_fig(s) < 8 for s in slots))
+
+
+def _grace_flag(c: Chord, slot: list[Note]) -> str | None:
+    """The flag of a grace note drawn alone: a corchea's, or on a printed sheet that of its own figure (8 one, 16 two,
+    32 three; none for a negra or a longer figure)."""
+    if not c.grace_figures:
+        return "flag8thUp"
+    f = _grace_fig(slot)
+    return f"flag{FLAGS.get(f, '64th')}Up" if f >= 8 else None
+
+
+def _grace_head(c: Chord, n: Note) -> str:
+    """The head of a grace note: black, or on a printed sheet that of its figure (a blanca hollow, a redonda whole)."""
+    f = (n.figure or 8) if c.grace_figures else 8
+    return "noteheadWhole" if f <= 1 else "noteheadHalf" if f == HOLLOW else "noteheadBlack"
+
+
+def _lone_tail(c: Chord, slots: list[list[Note]]) -> float:
+    """What the last of the grace notes ``slots`` has right of its head when they are drawn alone: its flag."""
+    if not slots or not _grace_alone(c, slots):
+        return 0.0
+    name = _grace_flag(c, slots[-1])
+    return box(name).width * GRACE_SCALE if name else 0.0
+
+
 def _grace_tail(c: Chord) -> float:
     """What a grace note has right of its head: a flag and a slash when it is alone; a beamed one has only its stem."""
+    if c.grace_figures:
+        return _lone_tail(c, c.graces)
     return box("flag8thUp").width * GRACE_SCALE if len(c.grace_heads) == 1 else 0.0
 
 
@@ -979,6 +1019,8 @@ def _grace_positions(c: Chord) -> list[float]:
 
 def _after_tail(c: Chord) -> float:
     """What a grace note after the chord has right of its head: a flag when it is alone."""
+    if c.grace_figures:
+        return _lone_tail(c, c.graces_after)
     return box("flag8thUp").width * GRACE_SCALE if len(c.after_heads) == 1 else 0.0
 
 
@@ -1656,7 +1698,7 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
                     pen.l(c.staff, x - ext, y_of(p), x + hw + ext, y_of(p), LEDGER_W)
             pen.g(
                 c.staff,
-                "noteheadBlack",
+                _grace_head(c, h.note),
                 x,
                 y_of(h.pos),
                 s,
@@ -1666,6 +1708,11 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
             if h.acc is not None:
                 pen.g(c.staff, ACC_GLYPH[h.acc], x - h.acc_off, y_of(h.pos), s)
     marks = [_mark_of([h.note for h in heads]) for _, heads in xs]
+    if c.grace_figures and _grace_alone(c, c.graces):  # a printed sheet: each with its own figure, no beam
+        c.grace_boxes = []
+        for (x, heads), slot, mark in zip(xs, c.graces, marks):
+            c.grace_boxes += _draw_lone_grace(pen, c, x, heads, slot, mark)
+        return
     if len(xs) == 1:
         x, heads = xs[0]
         st = vrv.grace_stem(0, [h.pos for h in heads])
@@ -1734,6 +1781,39 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
             21 / k,
             cls=_cls("stem", marks[0]),
         )
+
+
+def _draw_lone_grace(
+    pen: Pen, c: Chord, x: float, heads: list[Head], slot: list[Note], mark: str | None
+) -> list[tuple[int, int, int, int]]:
+    """The stem and flag of a grace note drawn alone on a printed sheet (``Chord.grace_figures``; implementation 08,
+    Phase 2, e5): the stem of ``vrv.grace_stem``; the flag of its figure hangs from its end (a flag that reaches above
+    its anchor, the fusa's, takes the stem on to its top); no flag for a negra or a blanca; no stem for a redonda;
+    Verovio's slash on a ``grace/`` note. Returns the boxes a beam must clear (Verovio units)."""
+    s, k = GRACE_SCALE, vrv.VU
+    if _grace_fig(slot) <= 1:
+        return []
+    st = vrv.grace_stem(0, [h.pos for h in heads])
+    name = _grace_flag(c, slot)
+    fb = box(name) if name else None
+    top = round(max(0.0, fb.top) * s * k) if fb else 0
+    sx, at = x + st.x / k, -st.y_end / k
+    pen.l(c.staff, sx, -st.y_start / k, sx, at - top / k, STEM_W, cls=_cls("stem", mark))
+    X = round(sx * k)
+    boxes = [(X - vrv.STEM_W // 2, X + vrv.STEM_W // 2, st.y_end + top, st.y_start)]
+    if fb:
+        pen.g(c.staff, name, sx - STEM_W / 2, at, s, cls=_cls("flag", mark))
+        boxes.append(
+            (
+                X - vrv.STEM_W // 2,
+                X + round(fb.width * s * k),
+                st.y_end + top,
+                st.y_end + round(fb.bottom * s * k),
+            )
+        )
+    if slot and slot[0].grace == "acc":  # Verovio's slash (MEI grace="unacc"), measured on its SVG
+        pen.l(c.staff, sx - 67 / k, at + 268 / k, sx + 134 / k, at + 67 / k, 21 / k, cls=_cls("stem", mark))
+    return boxes
 
 
 def _draw_graces(pen: Pen, c: Chord) -> None:

@@ -120,3 +120,27 @@ def test_head_name():
     assert ba.head_name(-2, "treble") == ("C", 4)
     assert ba.head_name(8, "bass") == ("A", 3)
     assert ba.head_name(-1, "bass") == ("F", 2)
+
+
+def test_find_pdf_resolves_an_inventory_id():
+    import csv
+    from pathlib import Path
+
+    import pytest
+
+    from lab.ocrs.baseline07 import find_pdf
+
+    if not Path("/mnt/ssd2/aimpromptu/ocr/partituras").is_dir():
+        pytest.skip("the PDFs folder is missing")
+    inv = Path(__file__).resolve().parents[1] / "dataset" / "inventory" / "pdfs.csv"
+    row = next(csv.DictReader(open(inv, newline="")))
+    assert find_pdf(row["pdf_id"]).is_file()
+
+
+def test_find_pdf_unknown_name_raises():
+    import pytest
+
+    from lab.ocrs.baseline07 import find_pdf
+
+    with pytest.raises(FileNotFoundError, match="inventory"):
+        find_pdf("no-such-pdf-anywhere")

@@ -292,7 +292,8 @@ def test_old_sheet_takes_none_of_the_new_paths(monkeypatch):
 def test_printed_flag_alone_changes_no_drawing(monkeypatch):
     """The same notes (no signs) with ``printed=1`` and no printed field: the same drawing, but for the extra space
     between beam groups of a printed sheet (spec 5.6, step E2: set to nothing here)."""
-    plain = OLD.replace("key=1#", "key=0")
+    # a corchea grace note: a printed sheet draws a lone grace note with its own figure (step E5), a corchea alike
+    plain = OLD.replace("key=1#", "key=0").replace("A5:16 grace/", "A5:8 grace/")
     printed = plain.replace("quarterMs=500", "quarterMs=500 printed=1")
     monkeypatch.setattr(engine, "GROUP_PAD", 0.0)
     monkeypatch.setattr(engine, "SUBGROUP_PAD", 0.0)

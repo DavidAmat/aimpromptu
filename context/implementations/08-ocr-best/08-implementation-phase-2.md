@@ -210,6 +210,20 @@ agent checked 154 runs enlarged: **147 right, 7 wrong**. The library holds only 
      low). Left: a run that goes on into a line whose first column has grace notes starts after them (4 runs, an old fault).
 - For one moment during E4 the backend failed to start (a `NameError` between two saves); the next save fixed it. No job was running.
 
+## 2h. After the end: two requests of other phases (2026-11-30, 05:00 to 06:00)
+
+- **Phase 3 (false alarms of its render-and-compare check on 60 pilot crops): engine step E5**, printed sheets only
+  (`tests/test_sheet_printed_engine5.py`, 22 tests; 592 sheet tests pass; every sheet without `printed` draws the same): a clef change with no
+  note after it is drawn small before the bar line (`frames._tail_clefs`); a single nota de adorno is drawn with its own figure (corchea one
+  gancho, semicorchea two, fusa three, negra a stem and no gancho, blanca a small hollow head; the slash only for `gr/`); small negras in a row
+  are not joined. A grupo of notas de adorno was already drawn small: that alarm was not a fault of the drawing. Left: a clef printed before a bar
+  line with notes of that hand after it is drawn after the bar line.
+- **Phase 4**: `lab/ocrs/baseline07.py` `find_pdf` also resolves a `pdf_id` through `dataset/inventory/pdfs.csv` (the dataset of Phase 3 writes
+  ids, the examples write file names).
+- Phase 5 edits `aitu-backend/src` since 04:20 (`part_sheet/`, `api/sheet.py`, and in `sheet/engrave/frames.py` only `_extra_ref` and two
+  lines of `plan`: the id of a head of the pentagrama extra is now `<frame>:<midi>:3`). The second commit of Phase 2 holds those lines of
+  `frames.py` and Phase 5's one-line change of `tests/test_sheet_printed_engine3.py`, because the two sessions share the files.
+
 ## 3. Commands
 
 - Tests of the package: `cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 uv run python -m pytest ocr/tests -q`

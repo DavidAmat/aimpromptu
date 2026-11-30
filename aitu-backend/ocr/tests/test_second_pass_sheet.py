@@ -278,3 +278,54 @@ def test_marks_at_the_start_of_a_linea_that_agree_with_the_context_change_nothin
     clean(r)
     assert (r.sheet.key, r.sheet.key_changes, r.sheet.clef_changes) == (-3, [], [])
     assert "key=3b clefs: R=treble L=bass" in r.f1_text
+
+
+# ------------------------------------------------------------------ e5: what the drawing needs from the sheet
+
+
+def test_a_clef_change_before_the_last_bar_is_in_the_sheet_at_the_bar_line():
+    """`clef L bass` with no note after it (the print shows it at the end of the compás): the sheet keeps it at the
+    frame of the bar line, after the last column (the frames engine draws it before that bar line)."""
+    r = second_pass([ann("""
+        U: C5:4 L: E4:4
+        clef L bass
+        bar
+    """, "U=treble L=treble key=0")])
+    clean(r)
+    assert r.sheet.bar_lines == [(13, "normal")]
+    assert r.sheet.clef_changes == [(13, 2, "F4")]
+    assert max(n.frame for n in r.sheet.notes) < 13
+    assert "f13      L: clef=bass" in r.f1_text
+
+
+def test_notas_de_adorno_keep_their_figures():
+    r = second_pass([ann("""
+        U: F5:4 up gr
+        U: E5:4 dn
+        U: C5:16 up gr
+        U: A4:4 dn
+        U: G4:2 up gr/
+        U: F4:4 dn
+        bar
+    """)])
+    clean(r)
+    graces = [at(r, 0), at(r, 2), at(r, 4)]
+    assert [(g.figure, g.grace, g.beam) for g in graces] == [(4, "unacc", None), (16, "unacc", None), (2, "acc", None)]
+    assert "F5:4 up grace" in r.f1_text and "G4:2 up grace/" in r.f1_text
+
+
+def test_a_grupo_of_notas_de_adorno_after_a_note_keeps_its_figures():
+    """chopin, sonatas, p. 72, l5 c5: two grace semicorcheas in their own grupo after a trino."""
+    r = second_pass([ann("""
+        U: C4:2 up L: #A1:2 up trzz
+        L: xG1:16 up b1 gr
+        zzend L
+        L: A1:16 up b1 gr
+        bar
+    """)])
+    clean(r)
+    graces = [at(r, 1, "L"), at(r, 2, "L")]
+    assert [(g.figure, g.grace_after, g.beam, g.beam_counts) for g in graces] == [
+        (16, True, None, None),
+        (16, True, None, None),
+    ]

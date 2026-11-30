@@ -56,7 +56,8 @@ The files the page reads in `frames.py` are `FRAME_MS` (40 ms per frame) and `LY
    beside the heads; the signs of the voices of one column are placed together (`L._column_accidentals_vrv`).
 3. **Clef and armadura changes.** A clef change is drawn before the first column of its hand at or after the change.
    When grace notes sound before the change, the clef goes between them and their note. Changes where a hand plays
-   nothing meet before its next chord: only the last one is drawn, and none when it gives back the clef in force. An
+   nothing meet before its next chord: only the last one is drawn, and none when it gives back the clef in force. A
+   change after the last chord of its hand is dropped, except on a printed sheet (section 5c). An
    armadura change draws the cancelling becuadros and the new armadura before its column (a printed sheet: section
    5c).
 4. **Gaps.** `_gap` gives the natural gap after each column from the time to the next column in either hand. The
@@ -165,6 +166,8 @@ section 2. These fields are never set on another sheet, so another sheet draws a
 | Slashed grace notes | A group of `grace/` notes gets one slash across its first stem | `layout._draw_graces_vrv` (`Chord.grace_slash`) |
 | Small notes (`Note.print_small`; every frames sheet) | A chord whose notes are all small (`Chord.small`): a stem `STEM_W` × `GRACE_SCALE` wide, its free length at the cue size (`vrv.CUE`, 0.75) and never stretched to the middle line, and the flag at `GRACE_SCALE`; the stem stands where a normal head's would. A beam group whose chords are all small: beam lines 0.75 as thick and as far apart, short lines 0.75 as long, stems at the cue length (`vrv.beam(small=True)`, `vrv.small_sizes`). A group that mixes small and normal notes keeps normal lines, each chord its own stem | `layout._stem_size`, `_draw_unbeamed_stem`, `_draw_vrv_beam`, `_draw_printed_beam`; `vrv.small_stem` |
 | Grace notes after a note (`Note.grace_after`) | They go with the chord before them in their hand, not with the next one. They stand at the end of that note: before the next column of their hand, or the bar line before it. The wavy line of a trill ends before them | `frames._chords`, `_after_target`, `_place_graces_after`; `layout._draw_graces_after` |
+| Grace notes with their figures (`Chord.grace_figures`, step E5) | A lone grace note has the flags of its figure: 8 one, 16 two, 32 three (the stem goes on to the top of a fusa's flag); a negra has a stem and no flag, a blanca a hollow head and a stem; the slash only on `grace/`. A group of grace notes, before a note or after one, has the beam lines of its figures, at the cue size; a group that holds a negra or a longer figure is not beamed (each note alone). A sheet without `printed` draws every grace note as a corchea, as before | `layout._grace_alone`, `_grace_flag`, `_grace_head`, `_draw_lone_grace`, `_grace_tail`, `_after_tail` |
+| Clef change after the last chord of its hand (step E5) | The print shows it at the end of the compás, for the next one: it is drawn small on its staff, `CLEF_PAD` before the bar line at the end of that compás (or before the next column, or at the end of the line), with its room in the gap; grace notes after a note stand left of it. Only the last such change of a hand, and none that gives back the clef in force. A sheet without `printed` drops it, as before | `frames._tail_clefs`, `_draw_tail_clefs`, `Layout.tail_clefs` |
 
 ## 5d. The octava line (implementation 08, Phase 2)
 

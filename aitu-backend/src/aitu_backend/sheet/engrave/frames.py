@@ -222,6 +222,9 @@ class Layout:
     # whole compases (None: a sheet with no bar lines, where each line draws it from its first to its last column)
     extra_beams: dict[int, list[Chord]] = field(default_factory=dict)
     stretches: list[tuple[int, int]] | None = None
+    # a printed sheet: the clef changes after the last chord of their hand, (staff, clef) by the column before which
+    # they stand (len(columns): after the last column), at the end of the compás (:func:`_tail_clefs`; e5)
+    tail_clefs: dict[int, list[tuple[int, str]]] = field(default_factory=dict)
 
 
 # ------------------------------------------------------------------ the chords
@@ -251,6 +254,14 @@ def merge_unisons(sheet: Sheet) -> Sheet:
         return sheet
     dropped = set(drop)
     return replace(sheet, notes=[n for i, n in enumerate(sheet.notes) if i not in dropped])
+
+
+def _extra_ref(n: Note) -> Note:
+    """A head of the pentagrama extra with its own ``data-note``, ``"<frame>:<midi>:3"`` (implementation 08, Phase 5,
+    decision 4): the frame stays the first number, and it never names a note of a hand at the same column and key."""
+    if n.staff != 3 or n.stem2 or n.frame is None or n.ref is not None:
+        return n
+    return replace(n, ref=f"{n.frame}:{n.midi}:3")
 
 
 def _staves(sheet: Sheet) -> tuple[int, ...]:
@@ -348,6 +359,7 @@ def _chords(sheet: Sheet, signs: dict[int, str], tl) -> list[Chord]:
                 stem2=all(n.stem2 for n in notes),
                 grace_slash=sheet.printed,
                 small=all(n.print_small for n in notes),
+                grace_figures=sheet.printed,  # each grace note with its own figure (e5)
             )
             # a second stem stands on its head: the head's place on the staff, no sign
             heads = {n.midi: n for n in notes if not n.stem2}
@@ -575,6 +587,8 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
         raise ValueError("engrave_frames draws a frames sheet (no compases)")
     if opts.merge_unisons:
         sheet = merge_unisons(sheet)
+    if sheet.extra_staff is not None:  # a head of the pentagrama extra is "<frame>:<midi>:3" (08, Phase 5)
+        sheet = replace(sheet, notes=[_extra_ref(n) for n in sheet.notes])
     model = opts.model or load()
     clearance = opts.clearance if opts.clearance is not None else model.clearance
     quarter = opts.quarter_ms or sheet.space_ms or sheet.quarter_ms or DEFAULT_QUARTER_MS
@@ -625,10 +639,13 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
     placed: dict[tuple[int, int], tuple[list[str], list[str]]] = (
         {}
     )  # (column, staff) -> (before, inner)
+    tail: list[tuple[int, int, str]] = []  # a printed sheet: changes with no later chord of their hand (e5)
     for f, s, clef in sorted(sheet.clef_changes, key=lambda c: c[0]):
         k = next(
             (k for k, col in enumerate(columns) if col.frame >= f and s in col.note_left), None
         )
+        if k is None and sheet.printed and s != 3:
+            tail.append((f, s, clef))
         if k is None or (k == 0 and not _graces_before(columns[0], s, f)):
             continue
         placed.setdefault((k, s), ([], []))[1 if _graces_before(columns[k], s, f) else 0].append(
@@ -666,6 +683,10 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
                 now[s] = inner[-1]
     # bar lines (spec 5.5): before the first column at or after their frame
     bar_at, end_bar = _bar_places(sheet, columns)
+    tail_clefs = _tail_clefs(columns, tail, now) if tail else {}
+    for t, changes in tail_clefs.items():  # a line that starts after it has that clef in its header
+        for col in columns[t:]:
+            col.clef_in.update(changes)
     # armadura changes: before the first column at or after the change (after its bar line, with no more room)
     for f, k in sorted(sheet.key_changes):
         target = next((col for col in columns if col.frame >= f), None)
@@ -738,6 +759,15 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
             else:
                 mins[t - 1] += room
                 nat[t - 1] = max(nat[t - 1], mins[t - 1])
+    # a printed sheet: room for the clef changes at the end of a compás, before its bar line (e5)
+    for t, changes in tail_clefs.items():
+        room = max(sum(_clef_w(c) for s, c in changes if s == st) for st, _ in changes)
+        ends[t - 1] = (ends[t - 1][0] + room, ends[t - 1][1] + room)
+        if t == len(columns):
+            nat[-1], mins[-1] = ends[-1]
+        else:
+            mins[t - 1] += room
+            nat[t - 1] = max(nat[t - 1], mins[t - 1])
     # the strokes of an octava line need room beside the run: before its first column and after its last (spec 5.8)
     for staff in staves:
         seq = _octava_seq(columns, staff)
@@ -748,6 +778,7 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
                 mins[k] += OCT_AFTER
     lay = Layout(sheet, columns, nat, mins, ends, [], beams, tl, key_at, opts, None, bar_at, end_bar)
     lay.extra_beams, lay.stretches = extra_beams, stretches
+    lay.tail_clefs = tail_clefs
     lay.lines = _break_lines(lay, frames)
     return lay
 
@@ -795,6 +826,49 @@ def _bar_places(sheet: Sheet, columns: list[Column]) -> tuple[dict[int, str], st
         else:
             at[k] = kind
     return at, end
+
+
+def _tail_clefs(
+    columns: list[Column], tail: list[tuple[int, int, str]], now: dict[int, str]
+) -> dict[int, list[tuple[int, str]]]:
+    """A printed sheet (e5): the clef changes ``tail`` (frame, staff, clef) that no later chord of their hand
+    follows. The print shows such a clef at the end of its compás, for the next one: it stands before the first
+    column at or after it (and before that column's bar line), or after the last column (``len(columns)``). Only the
+    last one of a hand is drawn, and none when it gives back the clef in force (``now``, the clef after the last
+    chord of each hand)."""
+    last: dict[int, tuple[int, str]] = {}
+    for f, s, clef in tail:
+        last[s] = (f, clef)
+    out: dict[int, list[tuple[int, str]]] = {}
+    for s, (f, clef) in sorted(last.items()):
+        t = next((k for k, col in enumerate(columns) if col.frame >= f), len(columns))
+        if t and clef != now.get(s):
+            out.setdefault(t, []).append((s, clef))
+    return out
+
+
+def _tail_w(lay: "Layout", t: int, staff: int) -> float:
+    """The room of the clef changes of ``staff`` that stand at the end of a compás before column ``t`` (e5)."""
+    return sum(_clef_w(c) for s, c in lay.tail_clefs.get(t, []) if s == staff)
+
+
+def _draw_tail_clefs(lay: "Layout", si: int, end_x: float, pen: Pen) -> None:
+    """The clef changes after the last chord of their hand (a printed sheet, e5): small, on their staff, ``CLEF_PAD``
+    before the bar line at the end of their compás (or before the next column, or the end of the line)."""
+    i, j, _ = lay.lines[si]
+    for t, changes in lay.tail_clefs.items():
+        if not i < t <= j:
+            continue
+        if t < j:
+            nxt = lay.columns[t]
+            kind = lay.bar_at.get(t)
+            limit = nxt.x - nxt.left - (BAR_PAD + _bar_width(kind) if kind else 0.0)
+        else:
+            closing = lay.bar_at.get(j) if j < len(lay.columns) else lay.end_bar
+            limit = end_x + L.BAR_W / 2 - _bar_width(_line_end_kind(closing)) if closing else end_x
+        for s, clef in changes:
+            name = "gClefChange" if clef != "F4" else "fClefChange"
+            pen.g(s, name, limit - CLEF_PAD - box(name).width, L.y_of(2 if clef != "F4" else 6))
 
 
 def _bar_width(kind: str) -> float:
@@ -1032,6 +1106,8 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
                 col.x - left - box(name).width - CLEF_AFTER,
                 L.y_of(2 if clef != "F4" else 6),
             )
+    if lay.tail_clefs:
+        _draw_tail_clefs(lay, si, end_x, pen)
     _place_graces_after(lay, si, end_x)
     drawn, cross_groups = _draw_chords(pen, sys_chords, lay.beams)
     _trill_waves(lay, si, cols, end_x, pen, cross=False)
@@ -1371,6 +1447,8 @@ def _place_graces_after(lay: Layout, si: int, end_x: float, k3: float | None = N
             else:
                 closing = lay.bar_at.get(j) if j < len(lay.columns) else lay.end_bar
                 limit = end_x - (BAR_PAD + _bar_width(_line_end_kind(closing)) if closing else 0.3)
+            if lay.tail_clefs:  # a clef change at the end of the compás stands after them (e5)
+                limit -= _tail_w(lay, len(lay.columns) if t is None else t, c.staff)
             if k3 is not None:
                 limit /= k3
             own = c.x + c.shift + c.after_x + L.GRACE_GAP

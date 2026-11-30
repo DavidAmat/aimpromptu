@@ -37,14 +37,28 @@ PDF_DIRS = [
 
 
 def find_pdf(name: str) -> Path:
-    """The PDF of a crop's ``pdf`` (a file name, or a path below ``partituras``): the Chopin folders first, then any file of that name."""
+    """The PDF of a crop's ``pdf`` (a file name, a path below ``partituras``, or a ``pdf_id`` of the inventory): the Chopin folders first, then any file of that name."""
     for d in PDF_DIRS:
         if (d / name).is_file():
             return d / name
     hits = sorted(PDF_DIRS[-1].rglob(Path(name).name))
     if hits:
         return hits[0]
-    raise FileNotFoundError(f"no PDF {name} in {', '.join(map(str, PDF_DIRS))}")
+    row = _inventory().get(name)
+    if row and (PDF_DIRS[-1] / row).is_file():
+        return PDF_DIRS[-1] / row
+    raise FileNotFoundError(f"no PDF {name} in {', '.join(map(str, PDF_DIRS))}, and it is not a pdf_id of the inventory")
+
+
+def _inventory() -> dict[str, str]:
+    """``pdf_id`` -> path below ``partituras``, from the inventory of the dataset (empty when it is missing)."""
+    import csv
+
+    f = Path(__file__).resolve().parents[2] / "dataset" / "inventory" / "pdfs.csv"
+    if not f.is_file():
+        return {}
+    with open(f, newline="") as fh:
+        return {r["pdf_id"]: r["path"] for r in csv.DictReader(fh)}
 
 
 def cache_folder(cache: Path, pdf: str) -> Path:
