@@ -49,9 +49,13 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2)
 - [ ] 4.1 Error map of the baseline on val
-- [ ] 4.2 State of the art report
+  - A first map on the 60 pilot crops (W4a; notes, section 5): accuracy 0.464, intra-muestra 0.874, notas 0.968; most errors come after the heads (líneas gruesas, the cut of the compás, figures on a grupo, tuplet numbers)
+- [x] 4.2 State of the art report
+  - Five reports in `phase-4/` (detectors, assembly, end-to-end, tools, training data) and the ranking in the notes, section 3; nobody reads the exact beam structure from the image, so that part is ours to build
 - [ ] 4.3 Design of the new OCR
+  - First draft in the notes, section 4 (W4a); final after the error map on val
 - [ ] 4.4 Training data: synthetic pages, pseudo-labels, public sets
+  - The generator of synthetic crops is built and measured (W4a; notes, section 6; set-a1 of 3 000 images); pixel labels on real crops and the public sets are not done
 - [ ] 4.5 The loop, with its log
 - [ ] 4.6 The dataset grows where the OCR fails (train and val only)
 - [ ] 4.7 Speed: a page in 2 s on the GPU; CPU time measured

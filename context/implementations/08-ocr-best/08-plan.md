@@ -14,7 +14,7 @@ Branch: `feat/ocr-best`
 | 1 | Pages, lines and compases | Opus 5.5 (orchestrator) | done (2026-11-30) |
 | 2 | Annotation, drawing and metrics | Fable 5.2 (orchestrator) | done (2026-11-30) |
 | 3 | The dataset | Opus 5.5 (orchestrator) | early start (2026-11-30): the tasks with no gate, see [`08-handoffs.md`](08-handoffs.md) |
-| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | early tasks of W4a in progress (2026-11-30): 4.2, the generator of 4.4, a draft of 4.3, a first error map; the rest waits for W4b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
+| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | early tasks of W4a done (2026-11-30): 4.2, the generator of 4.4, a draft of 4.3, a first error map ([`08-implementation-phase-4.md`](08-implementation-phase-4.md)); idle until W4b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
 | 5 | The new OCR in the app | Opus 5.5 (orchestrator) | early tasks 5.1 and 5.3 done (W5a, 2026-11-30); idle until W5b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
 
 Order: 1 + 2 + 3 at the same time (3 opens its tasks through the gates of [`08-handoffs.md`](08-handoffs.md)), then 4, then 5. Phases 4 and 5
@@ -218,6 +218,7 @@ filled), and where a wrong grupo has its stems and líneas gruesas in red. A mis
 |---|---|---|
 | 2026-11-29 | The brief decides the scope: dataset first, OCR second, audio transcription later | The brief |
 | 2026-11-30 | Use the Claude weekly quota left before its reset (07:00): more parallel agents, a more complete dataset, better checks of the samples; try Sonnet 5.5 (and Haiku 5.5) as visual checkers where they are enough | The user, in the session of Phase 1 |
+| 2026-11-30 (10:00) | After the reset of the weekly limit: no hard parallel fan-outs of Opus 5.5. Prefer Sonnet 5.5, Haiku 5.5 or DeepSeek V4.1 Flash through `cursor-agent` (text and code only: it does not see images, task 3.2); Opus 5.5 for the single task that needs it | The weekly limit of the Claude subscription ran out in the night and cut subagents off (the user, in the session of Phase 4) |
 
 ## 4. Phase 1: Pages, lines and compases
 
@@ -407,3 +408,5 @@ section 10 (Phases 6 to 9); `aitu-backend/src/aitu_backend/pdf_piece/`; `aitu-fr
 | 2026-11-30 | plan | Phases 4 and 5 open as idle sessions woken by messages, each with early tasks (W4a, W5a) and a full start (W4b, W5b) (the user) |
 | 2026-11-30 | 2 | Phase 2 done. Section 2.8: the vision check of render and compare is Opus 5.5, not Sonnet 5.5 (pilot on 69 pairs with planted errors: Opus found 43 of 46, Sonnet 32, Haiku 19). The annotation writes the printed sign before the letter (`#F5`). The engine places every head by the octava line its column has, for every piece |
 | 2026-11-30 | 1 | Phase 1 done. Task 1.4 used three fresh sets of 200 pages (round-a, round-b, round-c), one per fix round, and passed on round-c (líneas 99.54 %, compases 99.33 %); the segment JSON also holds `key`, `clefs` and `time_sig` per línea for Phase 3; suspect pages listed in `dataset/segments/suspect-pages.csv` |
+| 2026-11-30 | 3 | Acceptance of a ground truth (section 2.8) in Phase 3: no model reached 19 of 20 in the pilot (Opus 5.5 high 50 of 60 crops, Sonnet 5.5 high 44 of 60; Haiku 5.5 8 of 20), so: two independent readings per crop (batch 1: Sonnet high + Opus high; from batch 2, after the user's instruction on Opus: two Sonnet high readings), the agreement compared by a script, an Opus 5.5 judge for each disagreement, then the render-and-compare check (Opus 5.5; Sonnet 5.5 only for crops where a Sonnet and an Opus reading agreed), an Opus fixer for flagged crops, and the Opus audits. The finder is Sonnet 5.5 with no verifier; the check also answers whether each subsection is shown. At most about 6 Opus agents at once. DeepSeek and Grok are not used for images (task 3.2) |
+| 2026-11-30 | 4 | W4a done. The generator draws with Verovio 6.4.1 through a new `.ann` -> MEI converter (run with `uv run --with`, not a dependency of the backend). On the pilot the 07 reader finds 96.8 % of the heads, so the first draft of 4.3 starts from structure after the heads (stem tips, tuplet numbers) and measures the networks of 07 as the first variant of the detector |
