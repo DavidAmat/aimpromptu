@@ -1,3 +1,9 @@
+chopin__archive__piano_concerto_1__p0043__l4__c6	alturas corregidas (líneas del pentagrama)
+chopin__archive__variations__p0038__l1__c3	alturas corregidas (líneas del pentagrama)
+chopin__archive__sonatas__p0051__l4__c4-5	alturas corregidas (líneas del pentagrama)
+chopin__archive__piano_concerto_1__p0043__l4__c3	alturas corregidas (líneas del pentagrama)
+schubert__sonatas_ii__p0058__l2__c7	alturas corregidas (líneas del pentagrama)
+chopin__archive__mazurkas__p0159__l1__c2	alturas corregidas (líneas del pentagrama)
 beethoven__piano_compositions_ii__p0146__l3__c2	clave o armadura distinta del segmentador (U=treble L=treble key=0 / U=treble L=bass key=0)
 beethoven__sonatas_32__p0236__l9__c3	clave o armadura distinta del segmentador (U=treble L=bass key=3b / U=bass L=bass key=3b)
 chopin__archive__fantasia-berceuse-barcarolle__p0017__l1__c2	clave o armadura distinta del segmentador (U=treble L=bass key=4b / U=treble L=treble key=4b)
@@ -155,7 +161,6 @@ chopin__archive__mazurkas__p0059__l3__c1	las dos lecturas no coincidían
 chopin__archive__mazurkas__p0059__l3__c3	las dos lecturas no coincidían
 chopin__archive__mazurkas__p0060__l1__c1	las dos lecturas no coincidían
 chopin__archive__mazurkas__p0063__l4__c1	las dos lecturas no coincidían
-chopin__archive__mazurkas__p0159__l1__c2	las dos lecturas no coincidían
 chopin__archive__mazurkas__p0163__l1__c3	las dos lecturas no coincidían
 chopin__archive__mazurkas__p0179__l1__c6	las dos lecturas no coincidían
 chopin__archive__minor_works__p0016__l3__c2	las dos lecturas no coincidían
@@ -168,7 +173,6 @@ chopin__archive__nocturnes__p0096__l1__c1	las dos lecturas no coincidían
 chopin__archive__piano_concerto_1__p0020__l6__c2	las dos lecturas no coincidían
 chopin__archive__piano_concerto_1__p0027__l4__c1	las dos lecturas no coincidían
 chopin__archive__piano_concerto_1__p0039__l3__c4	las dos lecturas no coincidían
-chopin__archive__piano_concerto_1__p0043__l4__c6	las dos lecturas no coincidían
 chopin__archive__piano_concerto_1__p0046__l2__c3	las dos lecturas no coincidían
 chopin__archive__piano_concerto_2-pdf__p0027__l5__c1	las dos lecturas no coincidían
 chopin__archive__piano_concerto_2-pdf__p0027__l5__c4	las dos lecturas no coincidían
@@ -197,7 +201,6 @@ chopin__archive__sonatas__p0081__l5__c1	las dos lecturas no coincidían
 chopin__archive__sonatas__p0083__l1__c3	las dos lecturas no coincidían
 chopin__archive__sonatas__p0085__l4__c5	las dos lecturas no coincidían
 chopin__archive__sonatas__p0088__l2__c1	las dos lecturas no coincidían
-chopin__archive__variations__p0038__l1__c3	las dos lecturas no coincidían
 chopin__archive__waltzes__p0022__l5__c6	las dos lecturas no coincidían
 chopin__archive__waltzes__p0069__l1__c1	las dos lecturas no coincidían
 chopin__archive__waltzes__p0069__l1__c4	las dos lecturas no coincidían
@@ -401,7 +404,6 @@ schubert__sonatas__p0171__l5__c1	las dos lecturas no coincidían
 schubert__sonatas__p0190__l4__c4	las dos lecturas no coincidían
 schubert__sonatas__p0215__l5__c3	las dos lecturas no coincidían
 schubert__sonatas_ii__p0021__l3__c2	las dos lecturas no coincidían
-schubert__sonatas_ii__p0058__l2__c7	las dos lecturas no coincidían
 schubert__sonatas_ii__p0058__l7__c4	las dos lecturas no coincidían
 schubert__sonatas_ii__p0066__l6__c1	las dos lecturas no coincidían
 schubert__sonatas_ii__p0085__l1__c2	las dos lecturas no coincidían

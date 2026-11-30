@@ -419,6 +419,15 @@ def cmd_lines(args) -> dict:
     if not staffs:
         out["note"] = "no pentagrama found; try --x0/--x1 on a part with few notes"
     out["other_lines_y"] = [round(y, 1) for y, t in cands if not any(abs(y - s) < 2 for st in staffs for s in st)]
+    # A beam or a ledger line next to a pentagrama can be taken for its outer line, and the true outer line is then left
+    # out: one space beyond the five lines found. Every head would then be read a line off (seen on a real crop).
+    for k, ys in enumerate(staffs):
+        sp = (ys[-1] - ys[0]) / 4
+        for o in out["other_lines_y"]:
+            if abs(o - (ys[-1] + sp)) < 0.15 * sp or abs(o - (ys[0] - sp)) < 0.15 * sp:
+                out.setdefault("warnings", []).append(
+                    f"pentagrama {k + 1}: a line at y {o} is one space beyond the five found ({ys[0]}..{ys[-1]}): zoom and check "
+                    "which five are the thin, long, evenly spaced lines; a thick or slanted one is a beam, not a line")
     return out
 
 

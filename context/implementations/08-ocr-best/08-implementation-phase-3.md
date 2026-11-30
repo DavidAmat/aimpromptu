@@ -316,6 +316,19 @@ every sample was rejected: no ann). 37 accepted crops have a truth ctx (clef or 
 ones the user confirms. 107 crops have every sample rejected (the check said the subsection is not shown): they stay in `crops.jsonl`
 with no ann; the loader and the runner skip them.
 
+**The user's first review (19:00 to 22:00, 9 crops marked "mal").** Truth errors (5): a bemol that is a becuadro, a chord of 5 heads
+that has 3, a semifusa that is a fusa, a passage read a third low, a wrong subsection label (`muchas-lineas-adicionales` on two líneas).
+One Opus agent fixed the four truths (`runs/phase3/userfix/`, `--gt "user review + opus fix"`); the label was rejected. Drawing faults (4
+crops: fusas whose líneas gruesas cross the heads; a tresillo against corcheas spaced unevenly and too wide; a second-voice head of a chord
+drawn away from its column): request to Phase 2 in `08-handoffs.md` section 3; Phase 2 took it (with Phase 5's agreement).
+
+**Cause of the passage read a third low: the staff-lines tool.** `lab.prompts.images lines` took a thick beam one space above the treble
+pentagrama for its top line, so every head was read one line low; two Sonnet readings and the Sonnet check all trusted it. Fixes: the tool
+now prints `warnings` when a line stands one space beyond the five it found (`transcriber.md` step 2 says to zoom then); a scan of every
+accepted crop against the segmenter's lines (`runs/phase3/staff_vs_segmenter.py`: tool top line off by 0.5 to 2.6 spaces) flagged 163
+crops; a Sonnet re-check (41 agents, 3.0 M tokens, 12 min) found **6 more crops with a pentagrama read a third off** (fixed, accepted, first in
+`review-first.txt` as "alturas corregidas") and 157 right.
+
 ### Render-and-compare checkers (Phase 2's pilot)
 69 pairs (23 right, 46 with one planted error of 15 kinds), 3 pairs of different crops per agent, zoom tool. Found / flagged for another reason
 / missed of 46: **Opus 5.5 43 / 2 / 1**, Sonnet 5.5 32 / 3 / 11, Haiku 5.5 19 / 5 / 22. Right pairs flagged (of 23): Opus 5 (3 engine faults

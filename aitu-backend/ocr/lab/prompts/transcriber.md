@@ -31,7 +31,9 @@ out in full in every command: `PYTHONPATH=ocr:src CUDA_VISIBLE_DEVICES= taskset 
    `RUN -m lab.prompts.images grid CROP WORK/grid.png` (labels = pixels of the crop).
 2. **Measure the lines**: `RUN -m lab.prompts.images lines CROP --ctx "CTX"`. It gives the y of the five lines of
    each pentagrama and the note of each line and space for the clef of `CTX` (redo the reading after a clef change).
-   A head's place is decided by its centre y against these numbers, never by counting lines by eye.
+   A head's place is decided by its centre y against these numbers, never by counting lines by eye. If the output has
+   `warnings` (a line one space beyond the five found), the tool may have taken a beam for a line: zoom on the edge of the
+   pentagrama and use the five thin, long, evenly spaced lines.
 3. **List** for yourself, pentagrama by pentagrama, left to right: every head with its centre (x, y from the grid), its
    place, its stem and where the stem ends; every grupo; every sign, dot, small head, clef, bar line, octava line, trino.
 4. **Zoom. Fixed step, never skipped.** `RUN -m lab.prompts.images zoom CROP x0 y0 x1 y1 WORK/z1.png --scale 3`

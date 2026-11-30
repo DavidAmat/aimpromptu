@@ -1,14 +1,14 @@
 ann 1
-ctx U=bass L=bass key=5b
-U: nC2,nC3:8 up b1 L: nA1,nA2:4 up
-U: C2,C3:8 up b1
-U: C2,C3:8 up b1 L: nB1,nB2:8 up b2
-U: C2,C3:8 up b1 L: nC2,nC3:8 up b2
-U: C2,C3:4 up L: #C2,#C3:4 up
+ctx U=treble L=bass key=5b
+U: nA3,nA4:8 up b1 L: nA1,nA2:4 up
+U: A3,A4:8 up b1
+U: A3,A4:8 up b1 L: nB1,nB2:8 up b2
+U: A3,A4:8 up b1 L: nC2,nC3:8 up b2
+U: A3,A4:4 up L: #C2,#C3:4 up
 bar
-U: nD2,A2,nC3,nD3:8 up b3 L: nD2,nD3:4 up
-U: D2,A2,C3,D3:8 up b3
-U: D2,A2,C3,D3:8 up b3 L: #D2,#D3:8 up b4
-U: D2,A2,C3,D3:8 up b3 L: nE2,nE3:8 up b4
-U: D2,A2,C3,D3:4 up L: F2,F3:4 up
+U: nB3,F4,nA4,nB4:8 up b3 L: nD2,nD3:4 up
+U: B3,F4,A4,B4:8 up b3
+U: B3,F4,A4,B4:8 up b3 L: #D2,#D3:8 up b4
+U: B3,F4,A4,B4:8 up b3 L: nE2,nE3:8 up b4
+U: B3,F4,A4,B4:4 up L: F2,F3:4 up
 bar

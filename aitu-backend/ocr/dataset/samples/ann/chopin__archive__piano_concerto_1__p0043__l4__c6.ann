@@ -1,10 +1,10 @@
 ann 1
 ctx U=treble L=treble key=4#
-U: nB5:16 up b1 gr L: nD5:16 up b2 gr
-U: C6:16 up b1 gr L: E5:16 up b2 gr
-U: B5:8 dn b3=0/1 L: D5:8 dn b5=0/1
-U: A5:16 dn b3=1/2 L: C5:16 dn b5=1/2
-U: G5:16 dn b3=2/0 L: B4:16 dn b5=2/0
-U: A5:8 dn b4 L: C5:8 up b6
-U: C5:8 dn b4 L: E4:8 up b6
+U: nD6:16 up b1 gr L: nD5:16 up b2 gr
+U: E6:16 up b1 gr L: E5:16 up b2 gr
+U: D6:8 dn b3=0/1 L: D5:8 dn b5=0/1
+U: C6:16 dn b3=1/2 L: C5:16 dn b5=1/2
+U: B5:16 dn b3=2/0 L: B4:16 dn b5=2/0
+U: C6:8 dn b4 L: C5:8 up b6
+U: E5:8 dn b4 L: E4:8 up b6
 bar
