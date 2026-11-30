@@ -65,11 +65,11 @@ def cells(notes: Notes, frame_ms: float = FRAME_MS) -> set[tuple[int, int, int]]
 
 
 def cells_of_sheet(sheet: Sheet) -> set[tuple[int, int, int]]:
-    """Onset cells of the notes of a frames sheet (inside the 88 keys)."""
+    """Onset cells of the notes of a frames sheet (inside the 88 keys; a second stem, ``Note.stem2``, is not a note)."""
     return {
         (n.staff, n.midi, n.frame)
         for n in sheet.notes
-        if n.frame is not None and LOWEST_MIDI <= n.midi <= LOWEST_MIDI + 87
+        if n.frame is not None and not n.stem2 and LOWEST_MIDI <= n.midi <= LOWEST_MIDI + 87
     }
 
 

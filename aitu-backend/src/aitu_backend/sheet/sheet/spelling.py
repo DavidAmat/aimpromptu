@@ -45,6 +45,7 @@ from aitu_backend.sheet.sheet.pitch import STEPS
 __all__ = [
     "C_MAJOR_BLACK",
     "POINTS",
+    "SIGNS",
     "STEP_PC",
     "WHITE",
     "black_without_signature",
@@ -139,11 +140,16 @@ def spell(midi: int, key: int, *, sharp: bool = False) -> tuple[str, int, int]:
     return step, alter, (midi - STEP_PC[step] - alter) // 12 - 1
 
 
+#: The printed sign of each alteration (``sign``): sostenido, bemol, becuadro, doble sostenido, doble bemol.
+SIGNS = {1: "#", -1: "b", 0: "n", 2: "##", -2: "bb"}
+
+
 def sign(step: str, alter: int, key: int) -> str | None:
-    """The sign printed before a note (rule 1: every time): ``"#"``, ``"b"``, ``"n"`` (becuadro) or ``None``."""
+    """The sign printed before a note (rule 1: every time): ``"#"``, ``"b"``, ``"n"`` (becuadro), ``"##"`` (doble
+    sostenido), ``"bb"`` (doble bemol; the names of a printed sheet, implementation 08, Phase 2) or ``None``."""
     if alter == key_alter(key, step):
         return None
-    return {1: "#", -1: "b", 0: "n"}.get(alter, "?")
+    return SIGNS.get(alter, "?")
 
 
 def signs_of(pcs: list[int], key: int) -> int:
@@ -358,7 +364,7 @@ def apart_heights(notes: list, key_of: Callable[[int], int]) -> None:
     """
     columns: dict[int, dict[tuple[int, bool], list]] = defaultdict(lambda: defaultdict(list))
     for n in notes:
-        if not n.covered:
+        if not n.covered and not n.stem2:
             columns[n.staff][(n.frame, not n.grace)].append(
                 n
             )  # a grace note comes before the note of its column
@@ -386,8 +392,10 @@ def apart_heights(notes: list, key_of: Callable[[int], int]) -> None:
 def name_notes(notes: list, key_of: Callable[[int], int]) -> None:
     """Every note of a frames sheet that the user did not spell named by the rules of the module, in place: the single
     names (with the columns of Sol#), then the chords, then the heights of single black keys. ``key_of``: the armadura
-    in force at a column (``frames.key_at``). Notes without a column are left as they are."""
-    placed = [n for n in notes if n.frame is not None]
+    in force at a column (``frames.key_at``). Notes without a column are left as they are. A second stem
+    (``Note.stem2``) is not a head: it takes the name of its head."""
+    stems = [n for n in notes if n.frame is not None and n.stem2]
+    placed = [n for n in notes if n.frame is not None and not n.stem2]
     sharps = sharp_columns(((n.frame, n.midi) for n in placed if not n.covered), key_of)
     for n in placed:
         if not n.spelled:
@@ -406,6 +414,11 @@ def name_notes(notes: list, key_of: Callable[[int], int]) -> None:
             if not n.spelled:
                 n.step, n.alter, n.octave = name
     apart_heights(placed, key_of)
+    heads = {(n.staff, n.frame, n.midi): n for n in placed}
+    for n in stems:
+        head = heads.get((n.staff, n.frame, n.midi))
+        if head is not None:
+            n.step, n.alter, n.octave = head.step, head.alter, head.octave
 
 
 def check_rules() -> list[str]:

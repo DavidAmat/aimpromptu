@@ -38,7 +38,16 @@ sheet (``Sheet.printed``: kept as printed). After the clefs line one line per ti
 (the words as a JSON string, ``\n`` breaks a line; ``size`` and ``lift`` in staff spaces, left out at their
 defaults). Phase 8A++ adds a block moved by hand and its style, also left out at their defaults:
 ``at=f412 dx=1.5 dy=-3 width=12 font=geist bold=1 italic=0`` (``data.Lyric``). Implementation 04-7 adds one line
-per stretch whose clef the user set by hand (``Sheet.user_clefs``), ``clefset L f1998 f2033 treble``. Example::
+per stretch whose clef the user set by hand (``Sheet.user_clefs``), ``clefset L f1998 f2033 treble``.
+
+Implementation 08, Phase 2 adds what a sheet read "as printed" says (frames view; ``data.Note`` and ``data.Sheet``
+hold the meanings; written only when set, so the text of an older sheet does not change): ``up`` / ``dn`` the stem
+side, ``b3=2/1`` the beam group with the beam lines on the left and the right of the stem, ``stem2`` a second stem on
+the head of the same pitch (not a head), ``after`` a grace note drawn after the note before it; a line
+``f80 bar`` or ``f80 bar=double`` (also ``final``, ``repeat-start``, ``repeat-end``, ``repeat-both``), a bar line just
+before column 80; and the pentagrama extra: the hand ``X:``, ``X=treble`` in the clefs line and a line
+``extra X=above`` (``between``, ``below``; then ``,small`` and ``,hand=R`` or ``,hand=L`` when it is not the default of its
+place) after the clefs line. Example::
 
     F1 bars
     clefs: R=treble L=bass
@@ -52,6 +61,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 from fractions import Fraction
 
 from aitu_backend.sheet.sheet.common import (
@@ -66,8 +76,10 @@ from aitu_backend.sheet.sheet.common import (
 from aitu_backend.sheet.sheet.data import (
     CLEF_CODES,
     CLEF_NAMES,
+    EXTRA_PLACES,
     TITLE_FIELDS,
     Bar,
+    ExtraStaff,
     LYRIC_FONTS,
     Lyric,
     Note,
@@ -79,8 +91,8 @@ from aitu_backend.sheet.sheet.data import (
 
 __all__ = ["write", "read", "with_titles"]
 
-HAND = {1: "R", 2: "L", 0: "?"}
-STAFF = {"R": 1, "L": 2, "?": 0}
+HAND = {1: "R", 2: "L", 3: "X", 0: "?"}
+STAFF = {"R": 1, "L": 2, "X": 3, "?": 0}
 _OTTAVA = {1: "8va", -1: "8vb", 2: "15ma", -2: "15mb"}
 _OTTAVA_CODES = {v: k for k, v in _OTTAVA.items()}
 _FIG = {0: "breve", -1: "long"}
@@ -94,6 +106,9 @@ def _tuplet_tag(ratio: str) -> str:
 _TRILL_ACC = {1: "#", -1: "b", 0: "n", 2: "##", -2: "bb"}
 _TRILL_ACC_CODES = {v: k for k, v in _TRILL_ACC.items()}
 _TRILL_TAG = re.compile(r"(trs|tr)(##|bb|#|b|n)")
+_STEM = {1: "up", -1: "dn"}
+_STEM_CODES = {v: k for k, v in _STEM.items()}
+_BEAM_COUNTS = re.compile(r"b(\d+)=(\d+)/(\d+)")
 
 
 def _col_text(column) -> str:
@@ -102,10 +117,20 @@ def _col_text(column) -> str:
 
 
 def _note_text(
-    pitches: list[str], n: Note, beam_no: dict[int, int], tstart: bool = False, end_text=None
+    pitches: list[str],
+    n: Note,
+    beam_no: dict[int, int],
+    tstart: bool = False,
+    end_text=None,
+    printed_marks: bool = False,
 ) -> str:
     """``end_text``: the text of the end of a trill's wavy line (bars view: a position in the note's bar, or
-    ``<bar label>:<position>`` in a later bar); None in the frames view, where the end is a column."""
+    ``<bar label>:<position>`` in a later bar); None in the frames view, where the end is a column.
+    ``printed_marks``: the frames view, which alone writes the stems and beam lines of a printed sheet (the bars view
+    is not changed: the PDF reader of implementation 07 keeps research fields of its own on its notes, such as a
+    ``stem`` index, which this view must not write)."""
+    if not printed_marks:
+        n = _without_printed_marks(n)
     head = ",".join(pitches)
     if n.figure is not None:
         head += ":" + _FIG.get(n.figure, str(n.figure)) + "." * n.dots
@@ -113,9 +138,16 @@ def _note_text(
     if n.tuplet:
         tags.append(("(" if tstart else "") + _tuplet_tag(n.tuplet))
     if n.beam is not None:
-        tags.append(f"b{beam_no[n.beam]}")
+        counts = f"={n.beam_counts[0]}/{n.beam_counts[1]}" if n.beam_counts is not None else ""
+        tags.append(f"b{beam_no[n.beam]}{counts}")
+    if n.stem is not None:
+        tags.append(_STEM[n.stem])
+    if n.stem2:
+        tags.append("stem2")
     if n.grace:
         tags.append("grace/" if n.grace == "acc" else "grace")
+    if n.grace_after:
+        tags.append("after")
     if n.print_small:
         tags.append("small")
     tags += [
@@ -141,7 +173,18 @@ def _note_text(
     return " ".join([head] + tags)
 
 
-def _attrs(n: Note, starts: set[int]) -> tuple:
+#: The fields of a sheet read "as printed" (implementation 08, Phase 2), written in the frames view only.
+_PRINTED_MARKS = {"stem": None, "beam_counts": None, "stem2": False, "grace_after": False}
+
+
+def _without_printed_marks(n: Note) -> Note:
+    if all(getattr(n, k) == v for k, v in _PRINTED_MARKS.items()):
+        return n
+    return replace(n, **_PRINTED_MARKS)
+
+
+def _attrs(n: Note, starts: set[int], printed_marks: bool = False) -> tuple:
+    marks = (n.stem, n.beam_counts, n.stem2, n.grace_after) if printed_marks else ()
     return (
         n.figure,
         n.dots,
@@ -161,7 +204,7 @@ def _attrs(n: Note, starts: set[int]) -> tuple:
         n.trill_end,
         n.trill_acc,
         n.print_small,
-    )
+    ) + marks
 
 
 def _tuplet_starts(notes: list[Note], anchors: bool = False) -> set[int]:
@@ -182,15 +225,21 @@ def _tuplet_starts(notes: list[Note], anchors: bool = False) -> set[int]:
 
 
 def _hand_text(
-    notes: list[Note], clef: str | None, beam_no: dict[int, int], starts: set[int], end_text=None
+    notes: list[Note],
+    clef: str | None,
+    beam_no: dict[int, int],
+    starts: set[int],
+    end_text=None,
+    printed_marks: bool = False,
 ) -> str:
     parts = [f"clef={CLEF_NAMES.get(clef, clef)}"] if clef else []
     opened: set[int] = set()
-    # graces first (in their order), then the main notes, low to high; equal attributes -> one chord
-    ordered = sorted(notes, key=lambda n: (0 if n.grace else 1, n.gslot, n.midi))
+    # graces first (in their order), then the main notes, low to high, the second stems (``stem2``) after the heads;
+    # equal attributes -> one chord
+    ordered = sorted(notes, key=lambda n: (0 if n.grace else 1, n.gslot, printed_marks and n.stem2, n.midi))
     group: list[Note] = []
     for n in ordered + [None]:
-        if group and (n is None or _attrs(n, starts) != _attrs(group[0], starts)):
+        if group and (n is None or _attrs(n, starts, printed_marks) != _attrs(group[0], starts, printed_marks)):
             first = id(group[0]) in starts and group[0].tgroup not in opened
             if first:
                 opened.add(group[0].tgroup)
@@ -201,6 +250,7 @@ def _hand_text(
                     beam_no,
                     first,
                     end_text,
+                    printed_marks,
                 )
             )
             group = []
@@ -236,13 +286,16 @@ def _line(
     beam_no,
     starts,
     end_text=None,
+    printed_marks: bool = False,
 ) -> str:
     hands = []
-    for staff in (2, 1, 0):  # left hand first, as in the prompt's example
+    for staff in (2, 1, 3, 0):  # left hand first, as in the prompt's example; the pentagrama extra after the hands
         if by_staff.get(staff) or clefs.get(staff):
             hands.append(
                 f"{HAND[staff]}: "
-                + _hand_text(by_staff.get(staff, []), clefs.get(staff), beam_no, starts, end_text)
+                + _hand_text(
+                    by_staff.get(staff, []), clefs.get(staff), beam_no, starts, end_text, printed_marks
+                )
             )
     return f"{lead:<{14 if ' f' in lead else 8}} " + "  ".join(hands)
 
@@ -337,7 +390,10 @@ def _write_frames(sheet: Sheet) -> str:
     for f, staff, clef in sheet.clef_changes:
         clef_at.setdefault(f, {})[staff] = clef
     key_at = dict(sheet.key_changes)
-    frames = sorted(set(slices) | set(clef_at) | set(key_at))
+    bars_at: dict[int, list[str]] = {}
+    for f, kind in sheet.bar_lines:
+        bars_at.setdefault(f, []).append(kind)
+    frames = sorted(set(slices) | set(clef_at) | set(key_at) | set(bars_at))
     head = "F1 frames frameMs=40"
     if sheet.quarter_ms is not None:
         head += f" quarterMs={round(sheet.quarter_ms, 1):g}"
@@ -347,20 +403,26 @@ def _write_frames(sheet: Sheet) -> str:
         head += f" lineSpace={round(sheet.line_space, 2):g}"
     if sheet.printed:
         head += " printed=1"
-    lines = [
-        head,
+    clefs = (
         f"key={key_text(sheet.key or 0)} clefs: R={CLEF_NAMES.get(sheet.clefs.get(1), sheet.clefs.get(1))} "
-        f"L={CLEF_NAMES.get(sheet.clefs.get(2), sheet.clefs.get(2))}",
-    ]
+        f"L={CLEF_NAMES.get(sheet.clefs.get(2), sheet.clefs.get(2))}"
+    )
+    if 3 in sheet.clefs:  # the pentagrama extra (implementation 08, Phase 2)
+        clefs += f" X={CLEF_NAMES.get(sheet.clefs[3], sheet.clefs[3])}"
+    lines = [head, clefs]
     lines += _extras_lines(sheet)
     prev = -1
     for f in frames:
         if f - prev - 1 > 0:
             lines.append(f"[]x{f - prev - 1}")
+        for kind in bars_at.get(f, []):  # a bar line stands before its column
+            lines.append(f"f{f} bar" if kind == "normal" else f"f{f} bar={kind}")
         if f in key_at:
             lines.append(f"f{f} key={key_text(key_at[f])}")
         if slices.get(f) or clef_at.get(f):
-            lines.append(_line(f"f{f}", slices.get(f, {}), clef_at.get(f, {}), beam_no, starts))
+            lines.append(
+                _line(f"f{f}", slices.get(f, {}), clef_at.get(f, {}), beam_no, starts, printed_marks=True)
+            )
         prev = f
     return "\n".join(lines) + "\n"
 
@@ -384,6 +446,8 @@ def _extras_lines(sheet: Sheet) -> list[str]:
         for name in TITLE_FIELDS
         if sheet.titles.get(name)
     ]
+    if sheet.extra_staff is not None:  # after the title lines, so that ``with_titles`` keeps the order
+        out.append(_extra_text(sheet.extra_staff))
     for lyric in sorted(sheet.lyrics, key=lambda one: (one.start, one.end)):
         line = f"lyric f{lyric.start} f{lyric.end} {json.dumps(lyric.text, ensure_ascii=False)}"
         if lyric.size is not None:
@@ -407,11 +471,40 @@ def _extras_lines(sheet: Sheet) -> list[str]:
     return out
 
 
+def _extra_text(extra: ExtraStaff) -> str:
+    """``extra X=above``, ``extra X=below,small,hand=R``: the pentagrama extra (``hand`` only when it is not the
+    default of its place)."""
+    text = f"extra X={extra.place}"
+    if extra.small:
+        text += ",small"
+    if extra.hand != ExtraStaff(place=extra.place).hand:
+        text += f",hand={HAND.get(extra.hand, extra.hand)}"
+    return text
+
+
+def _read_extra(line: str) -> ExtraStaff:
+    words = line.split()
+    if len(words) != 2 or not words[1].startswith("X="):
+        raise F1Error("an extra line is: extra X=above|between|below[,small][,hand=R|L]")
+    place, *flags = words[1][2:].split(",")
+    if place not in EXTRA_PLACES:
+        raise F1Error(f"unknown place of the pentagrama extra {place!r}")
+    extra = ExtraStaff(place=place)
+    for flag in flags:
+        if flag == "small":
+            extra.small = True
+        elif flag in ("hand=R", "hand=L"):
+            extra.hand = STAFF[flag[5:]]
+        else:
+            raise F1Error(f"unknown field of the pentagrama extra {flag!r}")
+    return extra
+
+
 # ------------------------------------------------------------------ reading
 
 _LYRIC = re.compile(r'^lyric f(\d+) f(\d+) ("(?:[^"\\]|\\.)*")((?: [a-z]+=\S+)*)$')
 
-_HAND_SPLIT = re.compile(r"(?:(?<=\s)|^)([LR?]):")
+_HAND_SPLIT = re.compile(r"(?:(?<=\s)|^)([LRX?]):")
 _POS = re.compile(r"^\d+(\+\d+/\d+)?$")
 
 
@@ -466,6 +559,9 @@ def read(text: str) -> Sheet:
             if word == "clefset":
                 sheet.user_clefs.append(_read_clefset(s))
                 continue
+            if word == "extra":
+                sheet.extra_staff = _read_extra(s)
+                continue
             if s.startswith("bar "):
                 words = s.split()
                 label = words[1]
@@ -499,6 +595,10 @@ def read(text: str) -> Sheet:
                 time, frame = None, int(lead[1:])
                 if rest.strip().startswith("key="):
                     sheet.key_changes.append((frame, parse_key(rest.strip()[4:])))
+                    continue
+                bar_line = re.fullmatch(r"bar(?:=(\S+))?", rest.strip())
+                if bar_line:  # a bar line before this column (implementation 08, Phase 2)
+                    sheet.bar_lines.append((frame, bar_line[1] or "normal"))
                     continue
             else:
                 if bar is None:
@@ -680,6 +780,15 @@ def _tuplet_groups(notes: list[Note], starts: dict[int, int]) -> None:
 def _apply_tag(n: Note, tok: str) -> None:
     if re.fullmatch(r"b\d+", tok):
         n.beam = int(tok[1:])
+    elif _BEAM_COUNTS.fullmatch(tok):  # b3=2/1: the group and the beam lines on the left and the right of the stem
+        m = _BEAM_COUNTS.fullmatch(tok)
+        n.beam, n.beam_counts = int(m[1]), (int(m[2]), int(m[3]))
+    elif tok in _STEM_CODES:
+        n.stem = _STEM_CODES[tok]
+    elif tok == "stem2":
+        n.stem2 = True
+    elif tok == "after":
+        n.grace_after = True
     elif tok == "t3":
         n.tuplet = "3/2"
     elif re.fullmatch(r"t\d+:\d+", tok):

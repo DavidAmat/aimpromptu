@@ -10,6 +10,7 @@ a note's ``loc`` is its staff step (0 = bottom line, as ``Head.pos``).
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 VU = 180  # Verovio drawing units per staff space (unit 9, x10)
@@ -500,6 +501,38 @@ def grace_stem(x: int, locs: list[int]) -> Stem:
     return Stem(x + _cue(ANCHOR_UP[0]) - STEM_W // 2, start, max(ys) + base)
 
 
+def small_stem(x: int, locs: list[int], up: bool, figure: int, head: int = 4) -> Stem:
+    """Stem of a chord of small notes played in time (``Note.print_small``; the frames engine): the cue size of the
+    free length of :func:`unbeamed_stem`, as a grace note's (:func:`grace_stem`), never extended to the middle line. It
+    stands where a normal head's stem stands: the small head stands against it."""
+    ys = [note_y(l) for l in locs]
+    flagged = dur_index(figure) >= D8
+    third = UNIT // 3
+    if up:
+        free = _cue(stem_len_thirds(max(locs), True, flagged) * third)
+        return Stem(x + ANCHOR_UP[0] - STEM_W // 2, min(ys) + _cue(ANCHOR_UP[1]), max(ys) + free)
+    ax, ay = ANCHOR_DOWN.get(head, ANCHOR_DOWN[4])
+    free = _cue(stem_len_thirds(min(locs), False, flagged) * third)
+    return Stem(x + ax + STEM_W // 2, max(ys) + _cue(ay), min(ys) - free)
+
+
+@contextmanager
+def small_sizes(on: bool = True):
+    """The beam lines of a group of small notes (``Note.print_small``; the frames engine): thickness, distance and
+    short lines at the cue size, as a group of grace notes (``beam(cue=True)``). ``on`` False: the normal sizes."""
+    global BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W
+    if not on:
+        yield
+        return
+    saved = BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W
+    BEAM_BLACK, BEAM_WHITE, HEAD_W = _cue(90), _cue(45), _cue(226)
+    BEAM_W = BEAM_BLACK + BEAM_WHITE
+    try:
+        yield
+    finally:
+        BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W = saved
+
+
 def beam_overlap(b: Beam, obstacles: list[tuple[int, int, int, int]]) -> int:
     """``AdjustBeamsFunctor::VisitLayerElement``: how far to move a one-staff beam away from the notes so that it
     clears ``obstacles`` (left, right, top, bottom; Y up) under it: grace notes, accidentals, the other voice. The
@@ -523,12 +556,21 @@ def beam_overlap(b: Beam, obstacles: list[tuple[int, int, int, int]]) -> int:
 
 
 def beam(
-    coords: list[Coord], forced_above: bool | None = None, cue: bool = False, overlap: int = 0
+    coords: list[Coord],
+    forced_above: bool | None = None,
+    cue: bool = False,
+    overlap: int = 0,
+    small: bool = False,
 ) -> Beam:
     """Place, slope and stems of a one-staff beam (``BeamSegment::CalcBeam`` for ``above`` / ``below``), and its
     polygons (``View::DrawBeamSegment``), all in Verovio units. ``cue``: grace notes (sizes x 0.75, always above,
-    stems not extended to the middle line)."""
+    stems not extended to the middle line). ``small``: a group of small notes played in time (``Note.print_small``;
+    the frames engine): the sizes and stems of ``cue`` on the stem side it is given, clear of ``overlap``; the stems
+    stand where a normal head's stand (the small heads stand against them)."""
     global BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W
+    if small and not cue:
+        with small_sizes():
+            return _beam(coords, forced_above, False, overlap, small=True)
     if cue:
         saved = BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W
         BEAM_BLACK, BEAM_WHITE, HEAD_W = _cue(90), _cue(45), _cue(226)
@@ -540,7 +582,9 @@ def beam(
     return _beam(coords, forced_above, False, overlap)
 
 
-def _beam(coords: list[Coord], forced_above: bool | None, cue: bool, overlap: int = 0) -> Beam:
+def _beam(
+    coords: list[Coord], forced_above: bool | None, cue: bool, overlap: int = 0, small: bool = False
+) -> Beam:
     above = _place(coords, forced_above)
     shortest = max(c.dur for c in coords)
     for c in coords:
@@ -555,12 +599,16 @@ def _beam(coords: list[Coord], forced_above: bool | None, cue: bool, overlap: in
         ln = _stem_length(c, above, horizontal, preferred if preferred is not None else c.dur)
         if c.closest == note_loc:
             uniform = ln
-    if cue:
+    if cue or small:
         uniform = int(uniform * CUE)
     seg = _Seg(coords, above, shortest)
-    aup = (_cue(ANCHOR_UP[0]), _cue(ANCHOR_UP[1])) if cue else ANCHOR_UP
+    aup = (
+        (_cue(ANCHOR_UP[0]), _cue(ANCHOR_UP[1]))
+        if cue
+        else (ANCHOR_UP[0], _cue(ANCHOR_UP[1])) if small else ANCHOR_UP
+    )
     for c in coords:
-        c.centered = uniform % 2 != 0 or cue
+        c.centered = uniform % 2 != 0 or cue or small
         if above:
             c.x += aup[0] - STEM_W // 2
         else:
@@ -568,7 +616,7 @@ def _beam(coords: list[Coord], forced_above: bool | None, cue: bool, overlap: in
         c.y_beam = note_y(c.closest) + uniform * UNIT // 2
         if cue:
             continue
-        if (above and c.y_beam <= CENTER) or (not above and CENTER <= c.y_beam):
+        if not small and ((above and c.y_beam <= CENTER) or (not above and CENTER <= c.y_beam)):
             c.y_beam = CENTER
             c.centered = False
         c.y_beam += overlap
@@ -588,7 +636,8 @@ def _beam(coords: list[Coord], forced_above: bool | None, cue: bool, overlap: in
             c.stem_start = min(ys) + aup[1]
             c.stem_end = c.y_beam - STEM_W
         else:
-            c.stem_start = max(ys) + ANCHOR_DOWN.get(c.head, ANCHOR_DOWN[4])[1]
+            ay = ANCHOR_DOWN.get(c.head, ANCHOR_DOWN[4])[1]
+            c.stem_start = max(ys) + (_cue(ay) if small else ay)
             c.stem_end = c.y_beam + STEM_W
     b = Beam(above, coords, seg.slope, shortest)
     b.polys = _polygons(seg)
@@ -597,6 +646,39 @@ def _beam(coords: list[Coord], forced_above: bool | None, cue: bool, overlap: in
 
 def _poly(x1: int, y1: int, x2: int, y2: int, h: int) -> list[tuple[int, int]]:
     return [(x1, y1), (x2, y2), (x2, y2 + h), (x1, y1 + h)]
+
+
+def _partials(durs: list[int], shortest: int) -> dict[tuple[int, int], str]:
+    """Verovio's secondary beams of a group (``View::DrawBeamSegment``): for each note ``i`` and duration index
+    ``test`` (16th = 4 ...), ``"through"`` (the line runs on to the next note), ``"right"`` / ``"left"`` (a short line
+    on that side) or ``""``."""
+    n = len(durs)
+    partial: dict[tuple[int, int], str] = {}
+    for test in range(4, shortest + 1):
+        start = True
+        for i in range(n - 1):
+            partial[(i, test)] = ""
+            if durs[i] >= test:
+                if durs[i + 1] >= test:
+                    partial[(i, test)] = "through"
+                else:
+                    if start:
+                        partial[(i, test)] = "right"
+                    elif durs[i - 1] < test:
+                        if test == 4:
+                            partial[(i, test)] = "left"
+                        elif partial.get((i - 1, test - 1)) == "through":
+                            partial[(i, test)] = "left"
+                        elif partial.get((i, test - 1)) != "left":
+                            partial[(i, test)] = "right"
+                        else:
+                            partial[(i, test)] = "left"
+            start = False
+        i = n - 1
+        partial[(i, test)] = ""
+        if durs[i] >= test and (n == 1 or durs[i - 1] < test or start):
+            partial[(i, test)] = "left"
+    return partial
 
 
 def _polygons(seg: _Seg) -> list[list[tuple[int, int]]]:
@@ -611,32 +693,9 @@ def _polygons(seg: _Seg) -> list[list[tuple[int, int]]]:
     fx, fy = xs[0], ys[0]
     n = len(cs)
     bar_y = 0
-    partial: dict[tuple[int, int], str] = {}
+    partial = _partials([c.dur for c in cs], seg.shortest)
     for test in range(4, seg.shortest + 1):
         bar_y += BEAM_W
-        start = True
-        for i in range(n - 1):
-            partial[(i, test)] = ""
-            if cs[i].dur >= test:
-                if cs[i + 1].dur >= test:
-                    partial[(i, test)] = "through"
-                else:
-                    if start:
-                        partial[(i, test)] = "right"
-                    elif cs[i - 1].dur < test:
-                        if test == 4:
-                            partial[(i, test)] = "left"
-                        elif partial.get((i - 1, test - 1)) == "through":
-                            partial[(i, test)] = "left"
-                        elif partial.get((i, test - 1)) != "left":
-                            partial[(i, test)] = "right"
-                        else:
-                            partial[(i, test)] = "left"
-            start = False
-        i = n - 1
-        partial[(i, test)] = ""
-        if cs[i].dur >= test and (n == 1 or cs[i - 1].dur < test or start):
-            partial[(i, test)] = "left"
         pos = shift * bar_y
         for i in range(n):
             kind = partial[(i, test)]
@@ -652,6 +711,106 @@ def _polygons(seg: _Seg) -> list[list[tuple[int, int]]]:
                 out.append(
                     _poly(x1, math.floor(fy + pos + seg.slope * (x1 - fx)), xs[i], ys[i] + pos, h)
                 )
+    return out
+
+
+# ------------------------------------------------------------------ the beam lines of a sheet read as printed
+
+
+def derived_counts(durs: list[int]) -> list[tuple[int, int]]:
+    """The beam lines (left, right) that Verovio's rule (:func:`_partials`) gives each note of a group, counted as
+    ``Note.beam_counts`` counts them: what a note of a printed group without counts takes."""
+    n = len(durs)
+    left = [1 if i else 0 for i in range(n)]
+    right = [1 if i < n - 1 else 0 for i in range(n)]
+    for (i, test), kind in _partials(durs, max(durs, default=D8)).items():
+        lines = test - D8 + 1
+        if kind == "through":
+            right[i] = max(right[i], lines)
+            left[i + 1] = max(left[i + 1], lines)
+        elif kind == "right":
+            right[i] = max(right[i], lines)
+        elif kind == "left":
+            left[i] = max(left[i], lines)
+    return list(zip(left, right))
+
+
+STUB_SHARE = 0.6  # a short line takes at most this share of the distance to the next stem
+STUB_FACING = 0.4  # and this share when the next stem has a short line towards it on the same level
+
+
+def count_polygons(
+    b: Beam, counts: list[tuple[int, int]], ups: list[bool], mixed: bool
+) -> list[tuple[int, list[tuple[int, int]]]]:
+    """The beam lines of a printed group as ``(level, polygon)`` (level 1: the primary line), from the lines of each
+    note (``Note.beam_counts``, implementation 08, Phase 2, spec section 5.1): between two notes next to each other
+    ``min(right of the first, left of the second)`` lines join them; the rest of each side are short lines on that
+    side, ``HEAD_W`` long (less when the stems stand close). The geometry is that of :func:`beam` (``mixed`` False:
+    one stem side, the levels stack towards the notes as in :func:`_polygons`) or of :func:`mixed_beam` (stems up and
+    down, or two staves: the primary hangs under ``y_beam``; the lines of a run of notes joined by a second line go
+    on the side of most of its stems, the first note's on a tie; a short line outside such a run goes towards its
+    own head). A mixed group's ``stem_end`` is set again, so that each stem reaches its lines."""
+    cs = b.coords
+    n = len(cs)
+    xs = [c.x for c in cs]
+    xs[0] -= STEM_W // 2
+    xs[-1] += STEM_W // 2
+    ys = [c.y_beam for c in cs]
+    fx, fy = xs[0], ys[0]
+    join = [min(counts[i][1], counts[i + 1][0]) for i in range(n - 1)]
+    if mixed:
+        h = -BEAM_BLACK
+        side = [-1 if up else 1 for up in ups]  # Y up: +1 above the primary line
+        i = 0
+        while i < n:
+            j = i
+            while j < n - 1 and join[j] >= 2:
+                j += 1
+            run = side[i : j + 1]
+            if j > i:
+                ab, be = run.count(1), run.count(-1)
+                side[i : j + 1] = [1 if ab > be else -1 if be > ab else run[0]] * len(run)
+            i = j + 1
+    else:
+        s = -1 if b.above else 1
+        h = BEAM_BLACK * s
+        side = [s] * n
+
+    def y_at(x: int, off: int) -> int:
+        return math.floor(fy + off + b.slope * (x - fx))
+
+    def stub(i: int, d: int, level: int) -> int:
+        k = i + d
+        if not 0 <= k < n:
+            return HEAD_W
+        facing = counts[k][0 if d > 0 else 1] >= level and join[min(i, k)] < level
+        return min(HEAD_W, int(abs(cs[k].x - cs[i].x) * (STUB_FACING if facing else STUB_SHARE)))
+
+    out = []
+    for level in range(1, max((max(c) for c in counts), default=1) + 1):
+        i = 0
+        while i < n - 1:
+            if join[i] < level:
+                i += 1
+                continue
+            j = i
+            while j < n - 1 and join[j] >= level:
+                j += 1
+            off = side[i] * (level - 1) * BEAM_W
+            out.append((level, _poly(xs[i], ys[i] + off, xs[j], ys[j] + off, h)))
+            i = j
+        for i, (left, right) in enumerate(counts):
+            off = side[i] * (level - 1) * BEAM_W
+            if right >= level and (i == n - 1 or join[i] < level):
+                x2 = xs[i] + stub(i, 1, level)
+                out.append((level, _poly(xs[i], ys[i] + off, x2, y_at(x2, off), h)))
+            if left >= level and (i == 0 or join[i - 1] < level):
+                x1 = xs[i] - stub(i, -1, level)
+                out.append((level, _poly(x1, y_at(x1, off), xs[i], ys[i] + off, h)))
+    if mixed:
+        for c, up, s, lines in zip(cs, ups, side, counts):
+            extra = (max(lines) - 1) * BEAM_W if max(lines) > 1 and s == (1 if up else -1) else 0
+            c.stem_end = c.y_beam + extra if up else c.y_beam - BEAM_BLACK - extra
     return out
 
 

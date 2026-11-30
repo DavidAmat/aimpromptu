@@ -23,15 +23,15 @@ The route then adds each note's end frame.
 
 ## 2. The modules
 
-Paths are under `aitu-backend/src/aitu_backend/sheet/engrave/`. The line counts are from the code of implementation 07, Phase 5.
+Paths are under `aitu-backend/src/aitu_backend/sheet/engrave/`. The line counts are from the code of implementation 08, Phase 2.
 
 | File | Lines | What it does for the new sheet |
 |---|---|---|
-| `frames.py` | 1,174 | The engine of the new sheet: the columns, the spacing, the line breaks, the drawing of each line, the frame marks, the lyrics, the render step (`render_frames`) and the pages (`render_pages`). Its docstring names the rules. |
-| `layout.py` | 2,806 | The drawing rules of the notes, from the bars engine: chords, stems, beams, accidentals, clefs, armaduras, grace notes, ottavas, the brace. `frames.py` calls about thirty of its functions (`L._draw_chord`, `L._draw_beam_group`, `L._draw_key`, ...). Its `STYLES` set the look; `set_style` runs when the module loads, with `"verovio"` as the default. |
-| `vrv.py` | 1,196 | Verovio's drawing rules: beam places and slopes, stem lengths, the ledger lines, the rests, the dots, the accidentals. Used through `layout.py` while the style is `"verovio"` (`_vrv()`). |
+| `frames.py` | 1,991 | The engine of the new sheet: the columns, the spacing, the line breaks, the drawing of each line, the frame marks, the lyrics, the render step (`render_frames`) and the pages (`render_pages`). Its docstring names the rules. |
+| `layout.py` | 2,995 | The drawing rules of the notes, from the bars engine: chords, stems, beams, accidentals, clefs, armaduras, grace notes, ottavas, the brace. `frames.py` calls about thirty of its functions (`L._draw_chord`, `L._draw_beam_group`, `L._draw_key`, ...). Its `STYLES` set the look; `set_style` runs when the module loads, with `"verovio"` as the default. |
+| `vrv.py` | 1,306 | Verovio's drawing rules: beam places and slopes, stem lengths, the ledger lines, the rests, the dots, the accidentals. Used through `layout.py` while the style is `"verovio"` (`_vrv()`). |
 | `glyphs.py` | 279 | The music font as SVG paths: `box(name)` (the metrics of a glyph) and `path_d(name)` (its outline). The font is Leipzig (section 5). |
-| `svg.py` | 172 | `to_svg`: the SVG text of an `Engraving`. |
+| `svg.py` | 220 | `to_svg`: the SVG text of an `Engraving`, with the colours of the diff drawing (section 8). |
 | `spacing.py` | 72 | `SpacingModel` and `load()`: the measured spacing (section 3). |
 | `lyric_text.py` | 69 | `text_width` and `wrap`: how wide the words of a lyrics block are and where they wrap (section 6). |
 | `cursor.py` | 119 | `render_song`: the render step of the **bars** sheet (the research viewer's sheet, with compases). Not used by the app; `scripts/draw_sheet.py` calls it. |
@@ -57,10 +57,13 @@ The files the page reads in `frames.py` are `FRAME_MS` (40 ms per frame) and `LY
 3. **Clef and armadura changes.** A clef change is drawn before the first column of its hand at or after the change.
    When grace notes sound before the change, the clef goes between them and their note. Changes where a hand plays
    nothing meet before its next chord: only the last one is drawn, and none when it gives back the clef in force. An
-   armadura change draws the cancelling becuadros and the new armadura before its column.
+   armadura change draws the cancelling becuadros and the new armadura before its column (a printed sheet: section
+   5c).
 4. **Gaps.** `_gap` gives the natural gap after each column from the time to the next column in either hand. The
    reference figure is `Options.quarter_ms`, else `sheet.space_ms`, else `sheet.quarter_ms`, else 500 ms. Figures
-   are not read.
+   are not read. Some places add room: a bar line, the groups of a printed sheet, grace notes after a note (section
+   5c), the strokes of an octava line (section 5d), and the clef of the pentagrama extra where a stretch starts
+   (section 5e).
 5. **Line breaks.** `_break_lines`, greedy, from the start of each line (section 4).
 
 ### The spacing
@@ -96,12 +99,13 @@ steps between -10 and 60 staff spaces) so that the line is `Options.width` wide.
 1. The **header**: the G and F clefs of both staves (`L._draw_key` for the armadura at the start).
 2. The **columns**: each chord (`L._draw_chord`), its grace notes (`L._draw_graces`), its stems (`L._draw_unbeamed_stem`
    or the beam groups `L._draw_beam_group` and `L._draw_cross_beam` across the hands), its ornaments, its fingers,
-   the wavy lines of trills (`_trill_waves`) and the ottavas (`L._ottavas`). Ledger lines and the brace come from
-   `L._vrv_ledgers` and `L._vrv_brace`.
+   the wavy lines of trills (`_trill_waves`) and the octava lines (`_octava_lines`, section 5d). Ledger lines and the
+   brace come from `L._vrv_ledgers` and `L._vrv_brace`.
 3. The **armadura and clef changes** inside the line, and `Options.key_line` (a thin double line before an
    armadura change, off by default).
 4. The **frame marks** (`_frame_marks`, section 7).
 5. The **lyrics** (`_lyrics`, section 6). They come after the frame marks so that the words clear the numbers.
+6. The **bar lines** (`_bar_lines`, section 5c), once the space between the staves is known.
 
 The systems are then stacked from the top. The gap between two lines is `Sheet.line_space` (when the sheet sets it)
 or `Options.system_gap` (5.0). The margin of the whole drawing is 3.0 staff spaces.
@@ -134,12 +138,91 @@ figure per chord and none of the marks of a printed sheet, so for it only rules 
 | 5 | Two voices in one hand: the notes of a column with another figure and no beam group, or on another beam group, are a voice; the highest has its stems up, the others down; a second between voices puts the heads side by side | `frames._voices`, `sheet/sheet/frames.py` `voices_of`; `L._voice_shifts`, `L._column_accidentals_vrv` in `plan` |
 | 6 | A hollow head (blanca, redonda) in a chord of black heads or on a beam group keeps its shape on the stem of the chord, whose figure is that of its black heads (or of its beam group) | `frames._hollow_stems`, `sheet/sheet/frames.py` `stem_figures`; `layout._draw_chord` |
 | 9 | Trills: the short trill sign (`shorttrill`) where the letters "tr" would stand, the accidental above either sign (`Note.trill_acc`, 0.65 of its size), and the wavy line (`wiggleTrill`) from the letters, or from the head when there are none, to `Note.trill_end`, a column that may fall between two drawn columns (`_x_of`), on into the next lines. A line that goes on into the next line starts after its header, just above the ink under it. The lines are drawn before the frame numbers and the lyrics, which clear them | `layout._trill_marks` (called by `_ornaments`), `frames._trill_waves`, `_wiggles` |
-| 10 | Small print played in time (`Note.print_small`): the head at the size of a grace note (`GRACE_SCALE`), against its stem; its stem, flags and beams keep their size | `layout._draw_chord` |
+| 10 | Small print played in time (`Note.print_small`): the head at the size of a grace note (`GRACE_SCALE`), against its stem; its stem, flags and beams keep their size in the bars engine (the frames engine makes them small too: section 5c) | `layout._draw_chord` |
 
 Rules 7 and 8 of the research (the times of grace notes and of tuplets of a printed sheet) are part of the reader's
 conversion to notes and frames (`aitu_backend.omr.app`): an audio piece has measured onsets and no tuplets.
 `tests/test_sheet_drawing_fixes.py` tests each rule on made-up sheets; the app's engine draws the reader's 30 made-up
 golden pages exactly as the research drew them with its patches (Phase 5 report).
+
+## 5c. A sheet read as printed (implementation 08, Phase 2)
+
+The OCR of printed sheets writes a frames sheet with `printed=1` and the fields of [sheet-f1.md](sheet-f1.md)
+section 2. These fields are never set on another sheet, so another sheet draws as before. The spec is
+`context/implementations/08-ocr-best/phase-2/f1-printed-spec.md`, section 5.
+
+| What | How it is drawn | Code |
+|---|---|---|
+| Stem side (`Note.stem`) | The stem goes where the print has it, over the engine's own choice | `frames._printed_stems` |
+| Voices by stem and puntillo | Notes of one hand and column with no beam group are voices apart when their stem side (`up`, `dn`) or their puntillos differ, besides their figure (section 5b, rule 5): each has its own stem and its own dots (a `B3:4.` down under a `G4:4` up: two stems, one dot). `frames.check` uses the same rule. A sheet without `printed` keeps the voices of today | `sheet/sheet/frames.py` `voices_of(printed=True)`, `frames._voices` |
+| Beam lines (`Note.beam_counts`) | Between two notes next to each other, `min(right of the first, left of the second)` lines join them; the rest are short lines on their side. A group can hold stems up and down, and can cross the staves | `layout._draw_printed_beam`, `vrv.count_polygons` |
+| Second stem (`Note.stem2`) | A chord of its own that draws no head: its stem starts at the head of the same pitch. It has no `data-note` | `frames._second_stems` |
+| Puntillos, tuplets | The dots, and one number per tuplet group (none on a group across the staves) | `layout._vrv_dots`, `layout._tuplet_marks_vrv` |
+| Double signs | The doble sostenido and the doble bemol | `layout.ACC_GLYPH` |
+| Bar lines (`Sheet.bar_lines`) | Before the first column at or after their frame, through both staves. Six kinds: `normal` (thin), `double` (two thin), `final` (thin, thick), `repeat-start`, `repeat-end`, `repeat-both` (with two dots in the middle spaces of each staff). A bar line adds its width and `BAR_PAD` (1 staff space) on each side. At a line break, the line ends with the closing part and the next line starts with the repeat-start after its header. A bar line after the last column is drawn at the end. The cursor keeps one row per column, so it crosses the extra space faster | `frames._bar_places`, `_bar_lines`, `_draw_bar_line` |
+| Space between groups | Before a beam group that follows another note of its hand: `GROUP_PAD` (0.4). Where the lines of a group break into sub-grupos: `SUBGROUP_PAD` (0.25) | `frames._group_pads` |
+| Armadura change | Only the new armadura (no cancelling becuadros), after the bar line with no more room. A change to no signs keeps its becuadros, else nothing would show it | `frames._cancels` |
+| Slashed grace notes | A group of `grace/` notes gets one slash across its first stem | `layout._draw_graces_vrv` (`Chord.grace_slash`) |
+| Small notes (`Note.print_small`; every frames sheet) | A chord whose notes are all small (`Chord.small`): a stem `STEM_W` × `GRACE_SCALE` wide, its free length at the cue size (`vrv.CUE`, 0.75) and never stretched to the middle line, and the flag at `GRACE_SCALE`; the stem stands where a normal head's would. A beam group whose chords are all small: beam lines 0.75 as thick and as far apart, short lines 0.75 as long, stems at the cue length (`vrv.beam(small=True)`, `vrv.small_sizes`). A group that mixes small and normal notes keeps normal lines, each chord its own stem | `layout._stem_size`, `_draw_unbeamed_stem`, `_draw_vrv_beam`, `_draw_printed_beam`; `vrv.small_stem` |
+| Grace notes after a note (`Note.grace_after`) | They go with the chord before them in their hand, not with the next one. They stand at the end of that note: before the next column of their hand, or the bar line before it. The wavy line of a trill ends before them | `frames._chords`, `_after_target`, `_place_graces_after`; `layout._draw_graces_after` |
+
+## 5d. The octava line (implementation 08, Phase 2)
+
+The user asked for an octava line that shows exactly where the passage starts and ends. The frames engine draws it
+for every piece (`frames._octava_lines`); the bars engine keeps its old line (`layout._ottavas`) and its golden files.
+
+- A run is the columns of one staff in a row whose chords have one octava. The octava of a column of one staff is
+  that of its lowest note (`Chord.ottava`, set on every voice of the column by `frames._chords`): a column with a
+  voice in 8va over a voice without has no line.
+- Every head stands where its column's octava puts it: written octave = sounding octave − the octava of its column,
+  not of the note (`layout.pos_of(n, clef, ottava)`). A note with `8va` in a column with no line stands at its
+  sounding place; a note with none under a line stands an octave lower. Grace notes follow the column of the chord
+  they are drawn with, and the line starts before them. So every head reads right. The bars engine keeps the note's
+  own octava.
+- A stroke towards the notes stands `OCT_BEFORE` (0.6 staff spaces) left of the first ink of the run: its head, its
+  sign, or its grace notes. A dashed line runs to `OCT_AFTER` (0.5) right of the last head, and a stroke stands there.
+  The strokes are `OCT_STROKE` (0.7) long; the line and strokes are `OCT_W` (0.1) wide. The dash is 0.45 long; the
+  gap (about 0.3) is fitted so that the line ends on a dash.
+- The line stands `OCT_CLEAR` (0.9) above the ink under it, and at least `OCT_OUT` (1.5) above the staff. The number
+  (`8` or `15`, at 0.75 of the glyph) stands 0.2 above the line, 0.25 right of the start stroke.
+- For `8vb` and `15mb` the line is under the staff, the strokes go up, and the number is under the line.
+- The spacing gives the strokes their room (`plan` adds the two lengths to the least gaps beside the run). Close to a
+  neighbour, a stroke stands half way between the two.
+- A run that goes on into the next line ends at the end of the line with no stroke. It goes on after the next line's
+  header, with its number and no stroke. So the strokes show only where the run starts and ends.
+
+## 5e. The pentagrama extra (implementation 08, Phase 2)
+
+Some prints have a third pentagrama in a line: an ossia over the upper one, or (Chopin, Variations Op. 2) a smaller
+one under the lower one with another left hand. The OCR writes it as `Sheet.extra_staff` (`place`, `small`, `hand`)
+and its notes as `staff=3` ([sheet-f1.md](sheet-f1.md) section 2). The frames engine draws it; a sheet with no
+`extra_staff` draws as before.
+
+- **Place.** `above`: over the upper staff's ink; the frame numbers and the lyrics go over it. `between`: the space
+  between the two staves holds it. `below`: under the lower staff's ink. It stands at least `EXTRA_MIN_GAP` (5.0
+  staff spaces) from the next staff's lines and `EXTRA_CLEAR` (1.5) from its ink. The brace stays on the two staves.
+- **Size.** `small`: `EXTRA_SMALL` (0.7) of the size: heads, stems, beam lines, signs, dots, clefs, the space and the
+  width of its lines. It is drawn in its own staff spaces with the rules of the hands' staves, then scaled
+  (`frames._draw_extra`, `_transform`). Its primitives are staff 3; `svg.to_svg` places them at `System.extra_top`.
+- **Columns.** Its chords are in the columns of the hands: the centre of a head stands on the centre of the heads of
+  its column (a small head is moved right by `HEAD_W` × 0.15, `_extra_dx`). Its room counts in the spacing, scaled.
+  Its beam groups are its own (`Layout.extra_beams`), never joined to a hand's group.
+- **Stretches.** It is drawn only over the whole compases that hold its notes (from `Sheet.bar_lines`); compases next
+  to each other are one stretch (`_stretches`, `Layout.stretches`). Its lines start and end at the ink of the bar
+  lines, and the bar lines there and inside go through it (`_extra_bars`, at the x and width of the hands' bar
+  lines). A stretch over a line break ends at the end of the line and goes on from the start of the next one. With
+  no bar lines, it goes on each line from its first to its last column (`EXTRA_END_PAD`, 1.0, after it).
+- **Clef and armadura.** At the start of each stretch, its own clef and armadura: at the start of a line, where the
+  hands have theirs; after a bar line, `EXTRA_CLEF_PAD` (0.5) after it, with room made before the notes. Its clef
+  changes, armadura changes, ledger lines, grace notes, dots, tuplets, ornaments, trills and octava lines are drawn as
+  on the hands' staves.
+- **Joins.** A stretch at the start of a line: the system-start line goes on to it. Inside a line: a thin line from
+  the staff it stands next to, at its first bar line (for `between`, the bar line already crosses it).
+- **Lines without it** have their usual height and drawing. A line with it is taller by the stretch and its gap.
+
+In the rows of `render_frames` (section 8), `staff_top` and `staff_bottom` stay the top line of the upper staff and
+the bottom line of the lower one (the page draws the hands' staves from them); `top` and `bottom` take in the
+pentagrama extra, and a line that draws it adds `extra_top` and `extra_bottom` (the y of its top and bottom lines).
 
 ## 6. The lyrics
 
@@ -178,11 +261,22 @@ drawing is scaled by `px_per_space` in the page. The SVG marks:
 - `data-note="<frame>:<midi>"` on each notehead, the grace notes too (a merged unison lists all its pitches);
 - `<text class="lyric" data-lyric data-start data-end>` for each lyrics piece, with `data-base`, `data-width`,
   `data-part`, `font-weight` and `font-style` when they are set, and one `tspan` per line;
-- the frame marks as in section 7.
+- the frame marks as in section 7;
+- `class="bar-line"` on the bar lines, `class="ottava"` on the octava lines and numbers;
+- the classes of the diff drawing, only when they are set: `nh <Note.mark>` and `grace <Note.mark>` on a head;
+  `stem <Note.stem_mark>` on a stem (and the slash of a grace note), `flag <mark>` on a flag, `beam <mark>` on a beam
+  line. When one note of a beam group has a `stem_mark`, every line of the group takes it.
+
+`render_frames(..., colors={...})` passes a style per class to `to_svg`: `{"wrong-place": {"fill": "#000",
+"stroke": "#d00", "stroke-width": 0.16}, "missing": {"fill": "#d00"}, "wrong-grupo": {"fill": "#d00"}}`. A plain
+string is a fill, as before. The style goes in a `style` attribute (it wins over the drawing's own colour); a
+glyph's stroke width is turned into font units. So a head can have a red outline and a black inside. With no mark
+and no `colors`, the SVG is the same as before.
 
 `render_frames` also returns the rows that the page uses (the same keys as `GET /sheet/{audio_uuid}` in section 9):
 `columns` (one row for each drawn column: `system`, `frame`, `x` in SVG units with the margin, `ms` = frame × 40),
-`systems` (`index`, `first` and `last` frame, `top`, `bottom`, `staff_top`, `staff_bottom`, `left`, `right`), `width`,
+`systems` (`index`, `first` and `last` frame, `top`, `bottom`, `staff_top`, `staff_bottom`, `left`, `right`; and
+`extra_top`, `extra_bottom` on a line with the pentagrama extra, section 5e), `width`,
 `height`, `lines` (the systems of the whole song) and `timings` (`parse_ms`, `plan_ms`, `draw_ms`, `svg_ms`,
 `cursor_ms`, `total_ms`).
 
@@ -224,6 +318,11 @@ The listing of the frozen files is in [`sheet/README.md`](../../../aitu-backend/
   frame marks and their numbers.
 - `aitu-backend/tests/test_sheet_drawing_fixes.py`: the rules of section 5b, each on made-up sheets (the cases of the
   research's tests).
+- `aitu-backend/tests/test_sheet_printed_engine.py` and `test_sheet_printed_engine2.py`: section 5c (stems, beam
+  lines, second stems, dots, tuplets, double signs; bar lines, spaces, armadura change, grace notes), section 5d (the
+  octava line) and the classes and colours of the diff drawing. `test_sheet_printed_engine3.py`: section 5e (the
+  three places, the size, the stretches, a line break, no bar lines, shared columns, beam groups and a clef change,
+  and a sheet without it drawn as before).
 - `aitu-backend/tests/test_sheet_toolbox.py`: the lyrics blocks (the format, the wrapping, the drawing, a piece over a
   line break) and the route of the sheet's settings.
 - `aitu-backend/scripts/draw_frames.py`: draws the parts of the app (or a layer) with the new engine, checks each note

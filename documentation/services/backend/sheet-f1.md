@@ -56,7 +56,8 @@ f13      L: C2:2 8va
 - **Empty columns**: a run of empty columns is `[]x<count>`.
 - **Key and clef changes** come on their own line at their column: `f<column> key=...`, `f<column> clef=...`.
 - **Note**: `<pitch>:<figure>`, for example `C#4:16`. A figure is `1` to `64` (1 redonda, 2 blanca, 4 negra, 8 corchea,
-  16 semicorchea, 32 fusa, 64 semifusa). No dots and no tuplets in the new sheet.
+  16 semicorchea, 32 fusa, 64 semifusa). The text can hold dots (`C5:4.`) and tuplets (`t3` on each note, `(t3` on
+  the first note of a group, `t5:4` for 5 in the time of 4). `frames.check` allows them only in a printed sheet.
 - **Tags** after a note (`_apply_tag`): `b<n>` beam group; `grace` or `grace/` (a grace note, slashed or not);
   `arp`, `tr`, `trem`, `ferm`, `mord`, `turn` (ornaments); `8va` and `8vb` (written an octave up or down); `fg<n>`
   (finger); `fix` (the figure was set by the user); `asgrace` and `nograce` (the grace note switch the user set);
@@ -70,6 +71,33 @@ f13      L: C2:2 8va
   small print played in time, `Note.print_small`: not a decoration note, its head is drawn small). The bars view of
   the reader writes the end of a line as a position, `~>2+5/6` in the note's bar or `~>250:1+1/2` in a later bar.
   Notes of one hand and column with another trill end or size are written as two chords.
+- **What a sheet "as printed" says** (implementation 08, Phase 2; frames view only; `printed=1` only, the other
+  sheets never have it). The text is written only when the field is set, so the text of an older sheet does not
+  change. Notes that differ in one of these fields are written as two chords.
+  - `up`, `dn`: the stem goes up or down, as printed (`Note.stem`).
+  - `b3=2/1`: beam group 3, with 2 beam lines on the left of the stem and 1 on the right (`Note.beam_counts`). A short
+    line counts on the side where it points. The plain `b3` stays: the engine then takes the lines from the figures.
+  - `stem2`: not a head, but a second stem on the head of the same pitch in the same hand and column, with its own
+    figure, beam group and stem side (`Note.stem2`). It never sounds: counts of notes and the matrix skip it.
+  - `after` (with `grace` or `grace/`): a grace note drawn after the note before it, the end of a trill
+    (`Note.grace_after`).
+  - A line `f80 bar`, or `f80 bar=double` (also `final`, `repeat-start`, `repeat-end`, `repeat-both`): a bar line
+    just before column 80 (`Sheet.bar_lines`). The last bar line of a piece may stand after the last note.
+  - The pentagrama extra (`Sheet.extra_staff`): its notes are the hand `X:` (`staff=3`); its clef is `X=treble` in
+    the clefs line; a line `extra X=above` (or `between`, `below`; then `,small`, and `,hand=R` or `,hand=L` when it
+    is not the default: R for `above`, else L) comes after the clefs line and the title lines; `clef=` inside `X:`
+    changes its clef.
+
+  ```text
+  F1 frames frameMs=40 quarterMs=500 printed=1
+  key=0 clefs: R=treble L=bass X=treble
+  extra X=above,small
+  f0       L: C3:4  R: C5:8 b1=0/1 up E5:16 b2=0/2 dn  X: E6:4
+  f1       R: G5:8 b1=1/0 up G5:16 b2=2/0 dn stem2
+  []x10
+  f12 bar=double
+  f12      R: D5:16 grace after
+  ```
 - **Title and lyrics lines** (frames view only, after the clefs line): `title "..."`, `artist "..."`, and
   `lyric f356 f373 "Me ve" size=1.6 lift=0.5`. A block moved by hand has `at=f412 dx=... dy=... width=...` and its font
   look. The words are a JSON string.
@@ -103,14 +131,27 @@ every later change of the notes or the hands. Only a new transcription (new note
 
 `sheet/sheet/data.py` holds the two classes the code works in.
 
-- **`Note`**: `time` (`None` in a frames sheet), `staff` (1 right hand, 2 left hand), `step`, `alter`, `octave` (the
+- **`Note`**: `time` (`None` in a frames sheet), `staff` (1 right hand, 2 left hand, 3 the pentagrama extra of a
+  printed sheet), `step`, `alter`, `octave` (the
   sounding octave), `figure`, `dots`, `tuplet`, `beam`, `grace` (`acc` or `unacc`), `gslot`, `ornaments`, `ottava`,
   `frame` (the 40 ms column), the marks `fixed`, `grace_rule`, `spelled`, `finger`, and the marks of a printed sheet
-  `trill_end`, `trill_acc`, `print_small` (section 2). `on_ms` and `len_ms` are measured
+  `trill_end`, `trill_acc`, `print_small` (section 2), and what a sheet "as printed" says: `stem`, `beam_counts`,
+  `stem2`, `grace_after` (section 2) and `stem_mark` (the class of the stem, the flag and the beam lines in the diff
+  drawing; like `mark`, never in the text). `on_ms` and `len_ms` are measured
   from the notes and are not written in the text. `covered` is the `orn` tag. `midi` is the sounding pitch.
 - **`Sheet`**: `notes`, `clefs` (the first clef of each staff), `clef_changes` (`(frame, staff, clef)`), `key` and
-  `key_changes` (`(frame, key)`), `quarter_ms`, `titles`, `lyrics` (`Lyric` pieces), `space_ms`, `line_space`. `bars` is
-  empty in a frames sheet. `Sheet.sort()` puts the notes in order.
+  `key_changes` (`(frame, key)`), `quarter_ms`, `titles`, `lyrics` (`Lyric` pieces), `space_ms`, `line_space`,
+  `printed`, and for a printed sheet `bar_lines` (`(frame, kind)`, kinds in `BAR_KINDS`) and `extra_staff` (an
+  `ExtraStaff`: `place`, `small`, `hand`). `bars` is empty in a frames sheet. `Sheet.sort()` puts the notes in order,
+  a `stem2` entry right after its head.
+
+**`frames.check` and a printed sheet.** A sheet with `printed` may hold dots, tuplets, beam groups of any length, bar
+lines, the pentagrama extra and the fields above, and its names are not compared with the spelling rules (it keeps
+the printed names, also a doble sostenido). It asks: a `stem2` entry has a head of its pitch, hand and column;
+`beam_counts` only on a note of a beam group, and as many lines as the figure has (`max(left, right)`: 1 a corchea,
+2 a semicorchea...); a known kind of bar line; notes of staff 3 only with `extra_staff`; `after` only on a grace
+note, with a note before it. In a sheet without `printed` every one of these is a problem, and the rest of the check
+is as before.
 
 ## 5. From the notes to the sheet: the algorithm
 
@@ -178,7 +219,12 @@ black key leaves the height of a neighbour that is another key (`apart_heights`:
 user spelled (`Note.spelled`, `sp`) keeps its name and its chord names around it. The reader of PDF sheets names its
 notes by the same rules.
 
-`sign(step, alter, key)` gives the printed sign or `None`; `printed_signs(sheet)` what the engine prints: rule 7 of
+`sign(step, alter, key)` gives the printed sign or `None`: `#`, `b`, `n` (becuadro), `##` and `bb` (doble sostenido
+and doble bemol, which only a printed sheet has). `printed_signs(sheet)` gives what the engine prints. A printed
+sheet: a note outside the armadura prints its sign every time; a note that agrees with the armadura prints its sign
+(its sostenido or bemol, or a becuadro) the first time it comes back after the same letter and octave in the same
+staff was altered, when it comes back in the same compás or the next one (compases from `bar_lines`; with no bar
+lines, in the same beam group or as the next note); nothing else. Any other sheet: rule 7 of
 plan section 3.4 (after a becuadro, the first return of the note prints its sign again when it is in the same beam
 group or the next note) and the reminder becuadro (07, Phase 5: after a note with an alteration outside the armadura,
 the same note in the next column of the hand with no alteration prints a becuadro). `check_rules()` proves the
@@ -227,6 +273,8 @@ figure) is `build.reading_of`, which reads `sheet.json` through `pipeline.load_r
 - `tests/test_sheet_core_golden.py`: the bars path of the research (the golden files are frozen).
 - `tests/test_sheet_f1_marks.py`: the tags of a printed sheet (trills and small print) in both views, and what
   `frames.check` asks of them (an accidental needs a trill sign; a wavy line ends after its note).
+- `tests/test_sheet_printed_f1.py`: what a sheet "as printed" says (implementation 08, Phase 2): the text of the new
+  fields, what `frames.check` asks of a printed sheet, and its signs.
 - `tests/test_sheet_drawing_fixes.py`: the drawing fixes of implementation 07 (the spelling of the whole sheet, the
   reminder becuadro, two voices and hollow heads in `frames.check` and the engine; see [sheet-drawing.md](sheet-drawing.md)
   section 5b).

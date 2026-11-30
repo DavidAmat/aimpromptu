@@ -28,7 +28,10 @@ from typing import Any, Iterable
 from aitu_backend.sheet.sheet.pitch import STEPS, pitch_to_midi  # noqa: F401 (re-exported)
 
 __all__ = [
+    "BAR_KINDS",
     "Bar",
+    "EXTRA_PLACES",
+    "ExtraStaff",
     "LYRIC_FONTS",
     "LYRIC_MAX",
     "LYRIC_MIN",
@@ -59,7 +62,7 @@ CLEF_CODES = {v: k for k, v in CLEF_NAMES.items()}
 @dataclass
 class Note:
     time: Fraction | None  # quarters from the start (None in a frames sheet)
-    staff: int  # 1 right hand (upper staff), 2 left hand (lower staff)
+    staff: int  # 1 right hand (upper staff), 2 left hand (lower staff), 3 the pentagrama extra (``Sheet.extra_staff``)
     step: str
     alter: int
     octave: int  # sounding octave (written octave + ottava)
@@ -118,6 +121,19 @@ class Note:
     # is not a decoration note (Chopin's fioriture: a run in the time of the bar). Its head is drawn at the size of a
     # decoration note; it plays as any other note.
     print_small: bool = False
+    # What a sheet read "as printed" says of its stems and beams (implementation 08, Phase 2; F1 frames view, a
+    # ``printed`` sheet only; ``None`` / ``False``: the engine decides, as before). ``stem``: 1 up, -1 down (``up``,
+    # ``dn``). ``beam_counts``: the beam lines that touch this note's stem on its left and on its right, a short one
+    # counted on the side where it points (``b3=2/1``). ``stem2``: this entry is not a head but a second stem on the
+    # head of the note with the same pitch, staff and frame, with its own figure, beam, counts and stem; it never
+    # sounds, so every count of notes and every conversion to the matrix skips it (``stem2``). ``grace_after``: a grace
+    # note drawn after the note before it in its hand, the end of a trill (``after``). ``stem_mark``: the class of the
+    # stem, the flag and the beam lines this note owns (the diff drawing; like ``mark``, never in F1).
+    stem: int | None = None
+    beam_counts: tuple[int, int] | None = None
+    stem2: bool = False
+    grace_after: bool = False
+    stem_mark: str | None = field(default=None, compare=False)
 
     @property
     def midi(self) -> int:
@@ -177,6 +193,26 @@ class Lyric:
 #: The title lines of the new sheet (implementation 03, Phase 8).
 TITLE_FIELDS = ("title", "subtitle", "artist")
 
+#: The kinds of a bar line of a printed sheet (``Sheet.bar_lines``; implementation 08, Phase 2).
+BAR_KINDS = ("normal", "double", "final", "repeat-start", "repeat-end", "repeat-both")
+#: Where the pentagrama extra stands (``ExtraStaff.place``).
+EXTRA_PLACES = ("above", "between", "below")
+
+
+@dataclass
+class ExtraStaff:
+    """The pentagrama extra of a printed sheet (implementation 08, Phase 2; its notes are ``staff=3``, F1 hand ``X:``):
+    ``place`` ``above`` (over the upper pentagrama), ``between`` or ``below`` (under the lower one); ``small`` drawn
+    smaller; ``hand`` the hand it is an alternative of (1 right, 2 left; ``None``: 1 for ``above``, else 2)."""
+
+    place: str = "above"
+    small: bool = False
+    hand: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.hand is None:
+            self.hand = 1 if self.place == "above" else 2
+
 
 @dataclass
 class Sheet:
@@ -207,6 +243,12 @@ class Sheet:
     # laid again on the notes keeps every note it can match whole; only the notes an edit brings take the rules
     # (``part_sheet.printed``). The AI does not write it.
     printed: bool = False
+    # What a printed sheet says beyond its notes (implementation 08, Phase 2; F1 frames view): its bar lines,
+    # ``(frame, kind)``, each standing just before the column ``frame`` (the first column of the next compás; the
+    # last one of a piece may stand after the last note), ``kind`` one of ``BAR_KINDS`` (F1 ``f80 bar=double``); and
+    # its pentagrama extra (F1 ``extra X=above,small``).
+    bar_lines: list[tuple[int, str]] = field(default_factory=list)
+    extra_staff: ExtraStaff | None = None
 
     def sort(self) -> "Sheet":
         self.notes.sort(key=note_order)
@@ -215,13 +257,15 @@ class Sheet:
 
 def carry_extras(source: Sheet, target: Sheet) -> Sheet:
     """``target`` with what the user wrote about the whole of ``source`` (its titles, lyrics, the reference figure
-    of the spacing and the space between lines) and whether it was read from a print: a sheet laid again on the
-    notes, or written again by the AI, keeps them."""
+    of the spacing and the space between lines) and whether it was read from a print, with the print's bar lines and
+    pentagrama extra: a sheet laid again on the notes, or written again by the AI, keeps them."""
     target.titles = dict(source.titles)
     target.lyrics = [replace(lyric) for lyric in source.lyrics]
     target.space_ms = source.space_ms
     target.line_space = source.line_space
     target.printed = source.printed
+    target.bar_lines = list(source.bar_lines)
+    target.extra_staff = replace(source.extra_staff) if source.extra_staff else None
     return target
 
 
@@ -245,8 +289,9 @@ def cut_clef_marks(
 
 
 def note_order(n: Note) -> tuple:
+    """A second stem (``stem2``) comes right after the head it stands on."""
     t = n.time if n.time is not None else Fraction(n.frame or 0)
-    return (t, n.staff, 0 if n.grace else 1, n.gslot, n.midi, n.figure or 0)
+    return (t, n.staff, 0 if n.grace else 1, n.gslot, n.midi, n.stem2, n.figure or 0)
 
 
 # ------------------------------------------------------------------ meters and beat positions
@@ -381,6 +426,9 @@ def compare(
     """Agreement of ``got`` with ``ref`` (the IR sheet): notes, each field, beam and tuplet groups,
     bars and clefs. Notes are matched by (time or frame, staff, midi, grace) with their order."""
     fields = tuple(fields)
+    # a second stem (``stem2``) is not a note: it is left out on both sides
+    ref = replace(ref, notes=[n for n in ref.notes if not n.stem2])
+    got = replace(got, notes=[n for n in got.notes if not n.stem2])
     buckets: dict[tuple, list[Note]] = defaultdict(list)
     for n in got.notes:
         buckets[_key(n, by_frame)].append(n)

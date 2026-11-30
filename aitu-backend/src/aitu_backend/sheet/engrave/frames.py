@@ -28,6 +28,15 @@ lines, clefs, armaduras, the brace: Verovio's drawing rules and the Leipzig glyp
   The text carries ``data-lyric`` (its place in the sheet's lyrics, by start), so a page can pick and light it.
 * **The sheet's own settings** (Phase 8): ``Sheet.space_ms`` is the reference figure of the spacing when Transpose
   figures renamed the figures (the page keeps its widths), ``Sheet.line_space`` the space between lines.
+* **A sheet read as printed** (implementation 08, Phase 2, spec section 5, items 1 to 4; the fields are never set on
+  another sheet, which draws as before): the stem side of the print (``Note.stem``); the beam lines of each stem
+  (``Note.beam_counts``: sub-grupos, short lines on the side the counts say, stems up and down around one beam, groups
+  across the staves; ``layout._draw_printed_beam``, ``vrv.count_polygons``); a second stem on one head
+  (``Note.stem2``: a chord of its own that draws no head, never merged, no ``data-note``); puntillos and one tuplet
+  number per tuplet group (``layout._vrv_dots``, ``layout._tuplet_marks_vrv``; none on a group across the staves);
+  doble sostenido and doble bemol. The pentagrama extra (``Sheet.extra_staff``, ``staff=3``; spec item 11): at its
+  place, at ``EXTRA_SMALL`` of the size when small, on the hands' columns, only over the whole compases that hold its
+  notes (``_stretches``, ``_extra_segments``, ``_draw_extra``).
 * **Line breaks** only where no beam group is cut; from the columns that fill a line to at least ``Options.fill``,
   the one after the longest pause (time between two columns). A line starts at a pause again when a change moved
   the lines before it, so a changed segment moves the rest of the sheet little (Phase 5 redraws one segment).
@@ -44,6 +53,7 @@ from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from aitu_backend.sheet.engrave import layout as L
+from aitu_backend.sheet.engrave import vrv
 from aitu_backend.sheet.engrave.glyphs import box
 from aitu_backend.sheet.engrave.layout import Chord, Engraving, Head, Pen, System
 from aitu_backend.sheet.engrave.lyric_text import text_width, wrap
@@ -64,7 +74,7 @@ __all__ = [
     "render_pages",
 ]
 
-SIGN_ALTER = {"#": 1, "b": -1, "n": 0}
+SIGN_ALTER = {"#": 1, "b": -1, "n": 0, "##": 2, "bb": -2}
 KEY_PAD = (
     1.5  # staff spaces before an armadura change inside a line: it must not read as an accidental
 )
@@ -88,6 +98,52 @@ FRAME_LINE_TOP = 0.35  # the dashed line starts this far under its number's base
 FRAME_LINE_BELOW = 2.0  # and ends this far under the lower staff
 FRAME_LINE_W = 0.09
 FRAME_LINE_DASH = (0.45, 0.35)
+# Bar lines (``Sheet.bar_lines``; implementation 08, Phase 2, spec 5.5), in staff spaces: the parts of each kind from
+# left to right, the widths of a thin and a thick line, the room between two lines and between a line and the dots
+# of a repetition, the radius of a dot, and the extra space on each side of a bar line.
+BAR_PARTS = {
+    "normal": ("thin",),
+    "double": ("thin", "thin"),
+    "final": ("thin", "thick"),
+    "repeat-start": ("thick", "thin", "dots"),
+    "repeat-end": ("dots", "thin", "thick"),
+    "repeat-both": ("dots", "thin", "thick", "thin", "dots"),
+}
+BAR_THIN = L.BAR_W
+BAR_THICK = 0.5
+BAR_SEP = 0.35
+BAR_DOT_SEP = 0.3
+BAR_DOT_R = 0.2
+BAR_PAD = 1.0
+BAR_START = 0.5  # a repeat-start at the start of a line: this far after the header
+# The space between groups of a printed sheet (spec 5.6): before a beam group that follows another note of its hand,
+# and where the lines of a group break into sub-grupos.
+GROUP_PAD = 0.4
+SUBGROUP_PAD = 0.25
+# The octava line of the frames engine (spec 5.8; the user's brief of implementation 08): a stroke towards the notes
+# a little before the first head of the run (or its sign or grace notes), a dashed line to a little after its last
+# head, a stroke there, and the number above the line near its start (under it for 8vb and 15mb).
+OCT_BEFORE = 0.6  # the start stroke, left of the first ink of the run
+OCT_AFTER = 0.5  # the end stroke, right of the last head of the run
+OCT_CLEAR = 0.9  # the line, this far from the ink under it (over it for 8vb)
+OCT_OUT = 1.5  # and at least this far out of the staff
+OCT_STROKE = 0.7  # the length of a stroke
+OCT_W = 0.1  # the width of the line and the strokes
+OCT_DASH = (0.45, 0.3)  # on, off: the off part is fitted so that the line ends on a dash
+OCT_SCALE = 0.75  # the number, at this size of the glyph
+OCT_NUM_X = 0.25  # the number starts this far right of the start stroke
+OCT_NUM_GAP = 0.2  # and stands this far from the line
+# The pentagrama extra (``Sheet.extra_staff``, its notes ``staff=3``; spec 5.11): its size when ``small``, the least
+# space between its lines and the next pentagrama's and the least paper between their inks, the room between the
+# bar line where a stretch starts and its clef, the gaps after its clef and before its notes (its own staff spaces), and
+# (a sheet with no bar lines) how far its lines go on after its last column of a line.
+EXTRA_SMALL = 0.7
+EXTRA_MIN_GAP = 5.0
+EXTRA_CLEAR = 1.5
+EXTRA_CLEF_PAD = 0.5
+EXTRA_HEAD_GAP = 0.6
+EXTRA_HEAD_END = 1.0
+EXTRA_END_PAD = 1.0
 
 
 @dataclass
@@ -125,6 +181,7 @@ class Column:
     )  # per staff, the clef drawn before the column
     key_change: tuple[int, int] | None = None  # (old, new) armadura drawn before the column
     key_w: float = 0.0
+    key_pad: float = KEY_PAD  # the room before an armadura change (after a bar line: the bar line's own)
     accidental: bool = False
     x: float = 0.0
 
@@ -158,6 +215,13 @@ class Layout:
     parts: dict | None = (
         None  # the lyrics parts of each line (lyric_parts), made when the first line is drawn
     )
+    # bar lines (spec 5.5): the kind of the bar line before a column, and the one after the last column
+    bar_at: dict[int, str] = field(default_factory=dict)
+    end_bar: str | None = None
+    # the pentagrama extra (spec 5.11): the beam groups of staff 3, and its stretches as column ranges [a, b) of
+    # whole compases (None: a sheet with no bar lines, where each line draws it from its first to its last column)
+    extra_beams: dict[int, list[Chord]] = field(default_factory=dict)
+    stretches: list[tuple[int, int]] | None = None
 
 
 # ------------------------------------------------------------------ the chords
@@ -165,27 +229,55 @@ class Layout:
 
 def merge_unisons(sheet: Sheet) -> Sheet:
     """One notehead for one pitch in one column of one hand (the user's rule, research phase 11): the note of the
-    larger beam group is kept, else the shorter figure. Grace notes and ``orn`` notes stay as they are.
+    larger beam group is kept, else the shorter figure. Grace notes, ``orn`` notes and second stems (``stem2``: not
+    heads, they stand on the head that is kept) stay as they are.
     """
     size = Counter(n.beam for n in sheet.notes if n.beam is not None)
     best: dict[tuple, tuple] = {}
     for i, n in enumerate(sheet.notes):
-        if n.grace or n.covered:
+        if n.grace or n.covered or n.stem2:
             continue
         k = (n.frame, n.staff, n.midi)
         rank = (size.get(n.beam, 0), n.figure or 0)
         if k not in best or rank > best[k][0]:
             best[k] = (rank, i)
     keep = {i for _, i in best.values()}
-    drop = [i for i, n in enumerate(sheet.notes) if not (n.grace or n.covered) and i not in keep]
+    drop = [
+        i
+        for i, n in enumerate(sheet.notes)
+        if not (n.grace or n.covered or n.stem2) and i not in keep
+    ]
     if not drop:
         return sheet
     dropped = set(drop)
     return replace(sheet, notes=[n for i, n in enumerate(sheet.notes) if i not in dropped])
 
 
+def _staves(sheet: Sheet) -> tuple[int, ...]:
+    """The staves the engine draws: the two hands, and the pentagrama extra (staff 3) when the sheet has one."""
+    return (1, 2, 3) if sheet.extra_staff is not None else (1, 2)
+
+
+def _first_clef(sheet: Sheet, staff: int) -> str:
+    if staff == 3:  # the pentagrama extra: its own clef, else the clef of the hand it is an alternative of
+        hand = sheet.extra_staff.hand if sheet.extra_staff is not None else 2
+        return sheet.clefs.get(3) or L.DEFAULT_CLEF.get(hand, "F4")
+    return sheet.clefs.get(staff, L.DEFAULT_CLEF[staff])
+
+
+def _extra_k(sheet: Sheet) -> float:
+    """The size of the pentagrama extra: its staff space, in staff spaces of the hands' pentagramas."""
+    return EXTRA_SMALL if sheet.extra_staff is not None and sheet.extra_staff.small else 1.0
+
+
+def _extra_dx(k: float) -> float:
+    """A smaller head of the pentagrama extra stands this far right of its column's x: the centres of the heads of a
+    column are on one vertical line."""
+    return L.HEAD_W * (1.0 - k) / 2
+
+
 def _clef_timeline(sheet: Sheet) -> dict[int, list[tuple[int, str]]]:
-    tl = {s: [(-(10**9), sheet.clefs.get(s, L.DEFAULT_CLEF[s]))] for s in (1, 2)}
+    tl = {s: [(-(10**9), _first_clef(sheet, s))] for s in _staves(sheet)}
     for f, s, c in sorted(sheet.clef_changes, key=lambda c: c[0]):
         if s in tl:
             tl[s].append((int(f), c))
@@ -203,15 +295,25 @@ def _clef_at(tl: dict[int, list[tuple[int, str]]], staff: int, frame: int) -> st
 
 
 def _chords(sheet: Sheet, signs: dict[int, str], tl) -> list[Chord]:
-    """One chord per hand and drawn column; grace notes join the next chord of their hand (one slot per column)."""
+    """One chord per hand and drawn column; grace notes join the next chord of their hand (one slot per column), a
+    grace note after a note (``Note.grace_after``) the chord before it.
+
+    The octava of a column of one staff is that of its lowest note (``Chord.ottava``, on every voice of the column);
+    every head of the column, and the grace notes drawn with its chord, stand where that octava puts them (written
+    octave = sounding octave - the column's octava), so that each head reads right under the line its column has, or
+    without one (implementation 08, Phase 2)."""
     out: list[Chord] = []
-    for staff in (1, 2):
+    for staff in _staves(sheet):
         mains: dict[int, list[Note]] = defaultdict(list)
         graces: dict[int, list[Note]] = defaultdict(list)
+        after: dict[int, list[Note]] = defaultdict(list)
         for n in sheet.notes:
             if n.staff != staff or n.covered or n.frame is None:
                 continue
-            (graces if n.grace else mains)[n.frame].append(n)
+            (after if n.grace and n.grace_after else graces if n.grace else mains)[n.frame].append(n)
+        for g in sorted(after):  # no note before it in its hand: it goes with the next one, as a grace note
+            if not any(f < g for f in mains):
+                graces[g] += after.pop(g)
         last = max(mains, default=None)
         for g in sorted(graces):  # a grace note with no note after it is drawn as a note
             if last is None or g > last:
@@ -220,6 +322,7 @@ def _chords(sheet: Sheet, signs: dict[int, str], tl) -> list[Chord]:
         chords: dict[int, Chord] = {}
         for f in order:
             notes = sorted(mains[f], key=lambda n: n.midi)
+            ottava = next((n.ottava for n in notes if not n.stem2), notes[0].ottava) or 0
             figs = Counter(n.figure or 4 for n in notes)
             fig = min(figs, key=lambda k: (-figs[k], k))
             beam = next((n.beam for n in notes if n.beam is not None), None) if fig >= 8 else None
@@ -233,36 +336,60 @@ def _chords(sheet: Sheet, signs: dict[int, str], tl) -> list[Chord]:
                 Fraction(f),
                 Fraction(1),
                 fig,
-                0,
-                None,
+                max((n.dots for n in notes if (n.figure or 4) == fig), default=0),
+                _tuplet_of(notes),
                 beam,
-                None,
+                _tgroup_of(notes),
                 notes,
                 clef=_clef_at(tl, staff, f),
                 ornaments=orn,
-                ottava=notes[0].ottava or 0,
+                ottava=ottava,
+                counts=_counts_of(notes),
+                stem2=all(n.stem2 for n in notes),
+                grace_slash=sheet.printed,
+                small=all(n.print_small for n in notes),
             )
-            c.heads = [_head(n, c.clef, signs) for n in notes]
+            # a second stem stands on its head: the head's place on the staff, no sign
+            heads = {n.midi: n for n in notes if not n.stem2}
+            c.heads = [
+                (
+                    Head(n, L.pos_of(heads.get(n.midi, n), c.clef, ottava))
+                    if n.stem2
+                    else _head(n, c.clef, signs, ottava)
+                )
+                for n in notes
+            ]
             chords[f] = c
         for g in sorted(graces):
             target = next(f for f in order if f > g)
             c = chords[target]
             slot = sorted(graces[g], key=lambda n: n.midi)
             c.graces.append(slot)
-            c.grace_heads.append([_head(n, _clef_at(tl, staff, g), signs) for n in slot])
+            c.grace_heads.append([_head(n, _clef_at(tl, staff, g), signs, c.ottava) for n in slot])
             c.grace_frames = getattr(c, "grace_frames", []) + [g]
+        for g in sorted(after):
+            c = chords[max(f for f in order if f < g)]
+            slot = sorted(after[g], key=lambda n: n.midi)
+            c.graces_after.append(slot)
+            c.after_heads.append([_head(n, _clef_at(tl, staff, g), signs, c.ottava) for n in slot])
         out += chords.values()
-    out = [d for c in out for d in _voices(c)]
+    out = [d for c in out for d in _voices(c, sheet.printed)]
     _hollow_stems(sheet, out)
     return out
 
 
-def _voices(c: Chord) -> list[Chord]:
+def _voices(c: Chord, printed: bool = False) -> list[Chord]:
     """A chord of a hand and column as one chord per voice (``frames.voices_of``, the user's rule of 2026-11-06;
     implementation 07, Phase 5, fix 5): the highest voice has its stems up, the others down, each follows its own
     beam group. The grace notes go with the first voice. The voices of a column know each other (``column``), so their
-    signs are placed together."""
-    parts = frames_mod.voices_of(c.notes)
+    signs are placed together. The second stems of a column (``Note.stem2``) are voices of their own, after the
+    voices of the heads. In a printed sheet, notes with another stem side or other puntillos are voices too
+    (``voices_of(printed=True)``). Every voice keeps the octava of its column (``Chord.ottava``, :func:`_chords`)."""
+    heads = [n for n in c.notes if not n.stem2]
+    stems2 = [n for n in c.notes if n.stem2]
+    parts = frames_mod.voices_of(heads, printed=printed) + (
+        frames_mod.voices_of(stems2, printed=printed) if stems2 else []
+    )
     if len(parts) == 1:
         return [c]
     out = []
@@ -274,13 +401,21 @@ def _voices(c: Chord) -> list[Chord]:
                 voice=v,
                 nvoices=len(parts),
                 figure=notes[0].figure or 4,
+                dots=max(n.dots for n in notes),
+                tuplet=_tuplet_of(notes),
                 beam=notes[0].beam,
+                tgroup=_tgroup_of(notes),
                 notes=notes,
                 heads=[h for h in c.heads if id(h.note) in mine],
                 ornaments={o for n in notes for o in n.ornaments},
-                ottava=notes[0].ottava or 0,
+                ottava=c.ottava,
                 graces=c.graces if not v else [],
                 grace_heads=c.grace_heads if not v else [],
+                graces_after=c.graces_after if not v else [],
+                after_heads=c.after_heads if not v else [],
+                counts=_counts_of(notes),
+                stem2=notes[0].stem2,
+                small=all(n.print_small for n in notes),
             )
         )
     out[0].grace_frames = getattr(c, "grace_frames", [])
@@ -328,9 +463,63 @@ def _clef_w(clef: str) -> float:
     return box("gClefChange" if clef != "F4" else "fClefChange").width + CLEF_PAD + CLEF_AFTER
 
 
-def _head(n: Note, clef: str, signs: dict[int, str]) -> Head:
+def _head(n: Note, clef: str, signs: dict[int, str], ottava: int | None = None) -> Head:
+    """A head with its sign, placed by the octava of its column (``ottava``) when it is given."""
     s = signs.get(id(n))
-    return Head(n, L.pos_of(n, clef), acc=SIGN_ALTER[s] if s else None)
+    return Head(n, L.pos_of(n, clef, ottava), acc=SIGN_ALTER[s] if s else None)
+
+
+def _tuplet_of(notes: list[Note]) -> str | None:
+    return next((n.tuplet for n in notes if n.tuplet), None)
+
+
+def _tgroup_of(notes: list[Note]) -> int | None:
+    return next((n.tgroup for n in notes if n.tgroup is not None), None)
+
+
+def _counts_of(notes: list[Note]) -> tuple[int, int] | None:
+    return next((n.beam_counts for n in notes if n.beam_counts is not None), None)
+
+
+# ------------------------------------------------------------------ a sheet read as printed: stems and beam lines
+
+
+def _printed_stems(chords: list[Chord]) -> None:
+    """The stem side of the print (``Note.stem``; implementation 08, Phase 2, spec section 5.1) over the engine's own
+    (``layout._stems``), on every chord with a stem; heads a second apart take their sides again.
+    """
+    for c in chords:
+        side = next((n.stem for n in c.notes if n.stem), None)
+        if side and c.stem:
+            c.stem = side
+            L._sides(c.heads, side)
+
+
+def _printed_group(members: list[Chord]) -> bool:
+    """A beam group drawn by ``layout._draw_printed_beam``: it has beam lines of the print, or stems the engine's
+    own beam does not draw (up and down in one staff; across the staves, other than right hand down and left hand
+    up). Every other group, an old sheet's always, is drawn as before."""
+    if any(c.counts is not None for c in members):
+        return True
+    if not any(n.stem for c in members for n in c.notes):
+        return False
+    if members[0].cross:
+        return any(c.stem != (-1 if c.staff == 1 else 1) for c in members)
+    return len({c.stem for c in members}) > 1
+
+
+def _second_stems(chords: list[Chord]) -> None:
+    """A chord of second stems (``Chord.stem2``) stands where its head is drawn (the head's voice shift and side), and
+    a dot of a second stem is drawn by its head."""
+    for c in chords:
+        if not c.stem2:
+            continue
+        for o in getattr(c, "column", None) or []:
+            h = next((h for h in o.heads if not o.stem2 and h.note.midi == c.notes[0].midi), None)
+            if h is not None:
+                c.shift = o.shift + L._head_dx(o, h)
+                o.dots, c.dots = max(o.dots, c.dots), 0
+                break
 
 
 # ------------------------------------------------------------------ armadura changes
@@ -343,23 +532,33 @@ def _key_steps(fifths: int) -> list[str]:
     return list(L.SHARP_ORDER[::-1][:-fifths]) if fifths < 0 else []
 
 
-def _cancelled(old: int, new: int) -> list[str]:
+def _cancels(sheet: Sheet, new: int) -> bool:
+    """An armadura change prints the cancelling becuadros, except in a printed sheet (spec 5.7: only the new
+    armadura), where it prints them only when the new armadura has no sign (else nothing would show the change)."""
+    return not sheet.printed or new == 0
+
+
+def _cancelled(old: int, new: int, cancel: bool = True) -> list[str]:
     """The steps of the old armadura that the new one does not alter the same way: they print a becuadro."""
+    if not cancel:
+        return []
     keep = L.key_alters(new)
     sign = 1 if old > 0 else -1
     return [s for s in _key_steps(old) if keep[s] != sign]
 
 
-def _key_change_width(old: int, new: int) -> float:
+def _key_change_width(old: int, new: int, cancel: bool = True, pad: float = KEY_PAD) -> float:
     nat = box("accidentalNatural").width + 0.2
-    return len(_cancelled(old, new)) * nat + L._key_sig_width(new) + KEY_PAD + KEY_AFTER
+    return len(_cancelled(old, new, cancel)) * nat + L._key_sig_width(new) + pad + KEY_AFTER
 
 
-def _draw_key_change(pen: Pen, staff: int, clef: str, old: int, new: int, x: float) -> None:
+def _draw_key_change(
+    pen: Pen, staff: int, clef: str, old: int, new: int, x: float, cancel: bool = True
+) -> None:
     shift = -2 if clef == "F4" else 0
     old_pos = L.SHARP_POS if old > 0 else L.FLAT_POS
     steps = _key_steps(old)
-    for s in _cancelled(old, new):
+    for s in _cancelled(old, new, cancel):
         pen.g(staff, "accidentalNatural", x, L.y_of(old_pos[steps.index(s)] + shift))
         x += box("accidentalNatural").width + 0.2
     L._draw_key(pen, staff, clef, new, x)
@@ -383,14 +582,21 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
     tl = _clef_timeline(sheet)
     key_at = frames_mod.key_at(sheet)
     chords = _chords(sheet, signs, tl)
+    staves = _staves(sheet)
     by_staff: dict[tuple[int, int], list[Chord]] = {(0, 1): [], (0, 2): []}
+    # the pentagrama extra (spec 5.11) has beam groups of its own, never joined to the hands' groups
+    extra_by: dict[tuple[int, int], list[Chord]] = {(0, 3): []}
     for c in chords:
-        by_staff[(0, c.staff)].append(c)
-    for cs in by_staff.values():
+        (extra_by if c.staff == 3 else by_staff)[(0, c.staff)].append(c)
+    for cs in [*by_staff.values(), *extra_by.values()]:
         cs.sort(key=lambda c: c.time)
     beams = L._stems(by_staff)
-    for cs in by_staff.values():
-        L._voice_shifts(cs)  # a second between two voices of a column: the heads stand side by side
+    extra_beams = L._stems(extra_by) if extra_by[(0, 3)] else {}
+    _printed_stems(chords)
+    for cs in [*by_staff.values(), *extra_by.values()]:
+        if cs:  # a second between two voices of a column: the heads stand side by side
+            L._voice_shifts([c for c in cs if not c.stem2])
+    _second_stems(chords)
     for c in chords:
         L._extents(c)
     for column in {id(c.column): c.column for c in chords if getattr(c, "column", None)}.values():
@@ -398,12 +604,19 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
     cols_of: dict[int, list[Chord]] = defaultdict(list)
     for c in chords:
         cols_of[int(c.time)].append(c)
+    # the pentagrama extra is drawn in its own staff spaces: its room, in the hands' staff spaces, from its column's x
+    k3 = _extra_k(sheet)
+    dx3 = _extra_dx(k3)
     columns = []
     for f in sorted(cols_of):
         col = Column(f, cols_of[f])
         for c in col.chords:
-            col.note_left[c.staff] = max(col.note_left.get(c.staff, 0.0), c.left - c.shift)
-            col.rights[c.staff] = max(col.rights.get(c.staff, 0.0), c.right + c.shift)
+            if c.staff == 3:
+                left, right = (c.left - c.shift) * k3 - dx3, (c.right + c.shift) * k3 + dx3
+            else:
+                left, right = c.left - c.shift, c.right + c.shift
+            col.note_left[c.staff] = max(col.note_left.get(c.staff, 0.0), left)
+            col.rights[c.staff] = max(col.rights.get(c.staff, 0.0), right)
         col.accidental = any(h.acc is not None for c in col.chords for h in c.heads)
         columns.append(col)
     frames = [col.frame for col in columns]
@@ -428,16 +641,16 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
         {
             s: next(
                 (c.clef for c in columns[0].chords if c.staff == s),
-                sheet.clefs.get(s, L.DEFAULT_CLEF[s]),
+                _first_clef(sheet, s),
             )
-            for s in (1, 2)
+            for s in staves
         }
         if columns
         else {}
     )
     for k, col in enumerate(columns):
         col.clef_in = dict(now)
-        for s in (1, 2):
+        for s in staves:
             before, inner = placed.get((k, s), ([], []))
             if before and before[-1] != now[s]:
                 col.clef_changes.append((s, before[-1]))
@@ -451,40 +664,206 @@ def plan(sheet: Sheet, opts: Options | None = None) -> Layout:
                 col.clef_changes.append((s, inner[-1]))
             if inner:
                 now[s] = inner[-1]
-    # armadura changes: before the first column at or after the change
+    # bar lines (spec 5.5): before the first column at or after their frame
+    bar_at, end_bar = _bar_places(sheet, columns)
+    # armadura changes: before the first column at or after the change (after its bar line, with no more room)
     for f, k in sorted(sheet.key_changes):
         target = next((col for col in columns if col.frame >= f), None)
         old = key_at(f - 1)
         if target is not None and target is not columns[0] and k != old:
             target.key_change = (old, k)
-            target.key_w = _key_change_width(old, k)
-    for col in columns:
+            if columns.index(target) in bar_at:
+                target.key_pad = 0.0
+            target.key_w = _key_change_width(old, k, _cancels(sheet, k), target.key_pad)
+    # the pentagrama extra (spec 5.11): its stretches of whole compases; one that starts after a bar line has room for
+    # its clef and armadura between the bar line and its notes
+    stretches = _stretches(columns, bar_at) if sheet.extra_staff is not None and sheet.bar_lines else None
+    starts = {a for a, _ in stretches or [] if a in bar_at}
+    for idx, col in enumerate(columns):
         note_left = max(col.note_left.values(), default=0.0)
-        for s in (1, 2):
+        for s in staves:
             base = col.note_left.get(s, 0.0)
             if col.key_change:
                 base = note_left + col.key_w
             # every clef change of the hand at this column: two when a grace note sounds in one clef and its
             # note in another (one before the grace notes, one between them and their note)
-            base += sum(_clef_w(c) for st, c in col.clef_changes if st == s)
+            if s == 3:
+                base += sum(_clef_w(c) for st, c in col.clef_changes if st == s) * k3
+                if idx in starts:
+                    head = _extra_head(col, tl, key_at)[2] * k3
+                    base += max(0.0, EXTRA_CLEF_PAD + head - BAR_PAD)
+            else:
+                base += sum(_clef_w(c) for st, c in col.clef_changes if st == s)
             if base or s in col.note_left:
                 col.lefts[s] = base
+    # in a printed sheet, the space between groups (spec 5.6)
+    pads = _group_pads(columns, beams, extra_beams) if sheet.printed else {}
     # the gaps: the time to the next column in either hand (figures are not read); a long gap is shortened
     nat, mins, ends = [], [], []
     for i, col in enumerate(columns):
         nxt = columns[i + 1] if i + 1 < len(columns) else None
         g = _gap(model, ((nxt.ms - col.ms) if nxt else quarter) / quarter, opts.silence)
         ends.append((model.to_barline * g + L.HEAD_W / 2, col.right + 0.6))
+        closing = bar_at.get(i + 1) if nxt is not None else end_bar
+        if closing:  # a bar line at the end of a line stands at its end, after the column
+            w = _bar_width(_line_end_kind(closing))
+            ends[-1] = (ends[-1][0] + w, col.right + BAR_PAD + w)
         if nxt is not None:
-            need = max(col.rights.get(s, 0.0) + nxt.lefts.get(s, 0.0) for s in (1, 2))
+            need = max(col.rights.get(s, 0.0) + nxt.lefts.get(s, 0.0) for s in staves)
             nat.append(g + (model.accidental if nxt.accidental else 0.0))
             mins.append(max(need, L.HEAD_W) + clearance)
+            if closing:  # the bar line and a little space on each side of it
+                w = _bar_width(closing) + 2 * BAR_PAD
+                nat[-1] += w
+                mins[-1] = max(
+                    mins[-1], max(col.rights.values(), default=0.0) + w + nxt.left
+                )
+            elif pads.get(i + 1):
+                nat[-1] += pads[i + 1]
+                mins[-1] += pads[i + 1]
         else:
             nat.append(ends[-1][0])
             mins.append(ends[-1][1])
-    lay = Layout(sheet, columns, nat, mins, ends, [], beams, tl, key_at, opts)
+    # grace notes after a note (spec 5.9) stand at its end, before the next column of its hand or the bar line
+    # before it: room for them in the gap before that column (or after the last column)
+    for k, col in enumerate(columns):
+        for c in col.chords:
+            if not c.after_heads:
+                continue
+            t = _after_target(columns, bar_at, k, c.staff)
+            room = c.after_w + 2 * L.GRACE_GAP
+            if t is None:
+                ends[-1] = (ends[-1][0] + room, ends[-1][1] + room)
+                nat[-1], mins[-1] = ends[-1]
+            else:
+                mins[t - 1] += room
+                nat[t - 1] = max(nat[t - 1], mins[t - 1])
+    # the strokes of an octava line need room beside the run: before its first column and after its last (spec 5.8)
+    for staff in staves:
+        seq = _octava_seq(columns, staff)
+        for n, (k, o, _) in enumerate(seq):
+            if o and n and seq[n - 1][1] != o and k:
+                mins[k - 1] += OCT_BEFORE
+            if o and n + 1 < len(seq) and seq[n + 1][1] != o:
+                mins[k] += OCT_AFTER
+    lay = Layout(sheet, columns, nat, mins, ends, [], beams, tl, key_at, opts, None, bar_at, end_bar)
+    lay.extra_beams, lay.stretches = extra_beams, stretches
     lay.lines = _break_lines(lay, frames)
     return lay
+
+
+def _stretches(columns: list[Column], bar_at: dict[int, str]) -> list[tuple[int, int]]:
+    """The stretches of the pentagrama extra (spec 5.11), as column ranges [a, b): the whole compases (from the bar
+    lines) that hold a column with a chord of staff 3; compases next to each other are one stretch."""
+    cuts = sorted(set(bar_at) | {0, len(columns)})
+    out: list[tuple[int, int]] = []
+    for k, col in enumerate(columns):
+        if not any(c.staff == 3 for c in col.chords):
+            continue
+        a = max(c for c in cuts if c <= k)
+        b = min(c for c in cuts if c > k)
+        if out and a <= out[-1][1]:
+            out[-1] = (out[-1][0], max(b, out[-1][1]))
+        else:
+            out.append((a, b))
+    return out
+
+
+def _extra_head(col: Column, tl, key_at) -> tuple[str, int | None, float]:
+    """The clef and armadura of the pentagrama extra where a stretch starts at ``col``, and their width in its own
+    staff spaces (an armadura change at the column draws the new armadura itself: no armadura here)."""
+    clef = next((c.clef for c in col.chords if c.staff == 3), None) or col.clef_in.get(3)
+    clef = clef or _clef_at(tl, 3, col.frame)
+    key = None if col.key_change else key_at(col.frame)
+    w = box("fClef" if clef == "F4" else "gClef").width + EXTRA_HEAD_END
+    if key:
+        w += EXTRA_HEAD_GAP + L._key_sig_width(key)
+    return clef, key, w
+
+
+def _bar_places(sheet: Sheet, columns: list[Column]) -> tuple[dict[int, str], str | None]:
+    """Where each bar line of ``Sheet.bar_lines`` stands: before the first column at or after its frame (several on
+    one place: the last one), or after the last column."""
+    at: dict[int, str] = {}
+    end = None
+    for f, kind in sorted(sheet.bar_lines):
+        k = next((k for k, col in enumerate(columns) if col.frame >= f), None)
+        if kind not in BAR_PARTS:
+            kind = "normal"
+        if k is None:
+            end = kind
+        else:
+            at[k] = kind
+    return at, end
+
+
+def _bar_width(kind: str) -> float:
+    parts = BAR_PARTS[kind]
+    w = sum(BAR_THIN if p == "thin" else BAR_THICK if p == "thick" else 2 * BAR_DOT_R for p in parts)
+    for a, b in zip(parts, parts[1:]):
+        w += BAR_DOT_SEP if "dots" in (a, b) else BAR_SEP
+    return w
+
+
+def _line_end_kind(kind: str) -> str:
+    """A bar line at a line break: the end of the line draws its closing part (a repetition that starts there
+    starts at the start of the next line)."""
+    return {"repeat-start": "normal", "repeat-both": "repeat-end"}.get(kind, kind)
+
+
+def _draw_bar_line(
+    pen: Pen,
+    kind: str,
+    x: float,
+    bottom: float,
+    bass_top: float | None,
+    *,
+    staff: int = 0,
+    space: float = 1.0,
+) -> None:
+    """A bar line whose ink starts at ``x``, through both staves (system y from the top line to ``bottom``), with
+    the dots of a repetition in the two middle spaces of each staff. The pentagrama extra (spec 5.11): ``staff`` 3,
+    ``bass_top`` None (one staff, from its top line to ``bottom``) and ``space`` its staff space."""
+    parts = BAR_PARTS[kind]
+    for i, part in enumerate(parts):
+        if i:
+            x += BAR_DOT_SEP if "dots" in (part, parts[i - 1]) else BAR_SEP
+        if part == "dots":
+            for top in (0.0, bass_top) if bass_top is not None else (0.0,):
+                for y in (1.5, 2.5):
+                    pen.e(staff, x + BAR_DOT_R, top + y * space, BAR_DOT_R * space, cls="bar-line")
+            x += 2 * BAR_DOT_R
+            continue
+        w = BAR_THIN if part == "thin" else BAR_THICK
+        pen.l(staff, x + w / 2, 0.0, x + w / 2, bottom, w, cls="bar-line")
+        x += w
+
+
+def _group_pads(
+    columns: list[Column],
+    beams: dict[int, list[Chord]],
+    extra: dict[int, list[Chord]] | None = None,
+) -> dict[int, float]:
+    """The extra space before a column of a printed sheet (spec 5.6): before the first note of a beam group that
+    follows another note of its hand, and where the lines of a group break into sub-grupos (fewer lines join two
+    notes next to each other than both have). ``extra``: the groups of the pentagrama extra."""
+    index = {col.frame: k for k, col in enumerate(columns)}
+    first: dict[int, int] = {}
+    for k, col in enumerate(columns):
+        for c in col.chords:
+            first.setdefault(c.staff, k)
+    pads: dict[int, float] = {}
+    for members in [*beams.values(), *(extra or {}).values()]:
+        ks = [index[int(c.time)] for c in members]
+        if first.get(members[0].staff, ks[0]) < ks[0]:
+            pads[ks[0]] = max(pads.get(ks[0], 0.0), GROUP_PAD)
+        derived = vrv.derived_counts([vrv.dur_index(c.figure) for c in members])
+        counts = [c.counts or d for c, d in zip(members, derived)]
+        for i in range(len(members) - 1):
+            a, b = counts[i], counts[i + 1]
+            if ks[i + 1] > ks[i] and min(a[1], b[0]) < min(max(a), max(b)):
+                pads[ks[i + 1]] = max(pads.get(ks[i + 1], 0.0), SUBGROUP_PAD)
+    return pads
 
 
 def _gap(model: SpacingModel, quarters: float, silence: float) -> float:
@@ -504,9 +883,19 @@ def _first_lead(col: Column) -> float:
     return max(1.2, max(col.note_left.values(), default=0.0) + 0.8)
 
 
+def _lead(lay: Layout, i: int) -> float:
+    """The room from the header to the x of the line's first column: a repeat-start bar line there stands after the
+    header (spec 5.5)."""
+    col = lay.columns[i]
+    if lay.bar_at.get(i) in ("repeat-start", "repeat-both"):
+        w = _bar_width("repeat-start")
+        return BAR_START + w + BAR_PAD + max(col.note_left.values(), default=0.0)
+    return _first_lead(col)
+
+
 def _line_width(lay: Layout, i: int, j: int, e: float = 0.0) -> float:
     """Width of the line of columns [i, j): header, lead, the gaps inside, the room after its last column."""
-    w = _header(lay, i) + _first_lead(lay.columns[i])
+    w = _header(lay, i) + _lead(lay, i)
     for k in range(i, j - 1):
         w += max(lay.nat[k] + e, lay.mins[k])
     end_nat, end_min = lay.ends[j - 1]
@@ -520,7 +909,7 @@ def _break_lines(lay: Layout, frames: list[int]) -> list[tuple[int, int, float]]
     index = {f: i for i, f in enumerate(frames)}
     # a break before column j: (beam groups it cuts, of which with a part of one note)
     cost = [[0, 0] for _ in range(n + 1)]
-    for members in lay.beams.values():
+    for members in [*lay.beams.values(), *lay.extra_beams.values()]:
         idx = sorted({index[int(c.time)] for c in members})
         for k, j in enumerate(idx[1:], start=1):
             for jj in range(idx[k - 1] + 1, j + 1):
@@ -532,7 +921,7 @@ def _break_lines(lay: Layout, frames: list[int]) -> list[tuple[int, int, float]]
     out = []
     i = 0
     while i < n:
-        start = _header(lay, i) + _first_lead(lay.columns[i])
+        start = _header(lay, i) + _lead(lay, i)
         widths = {i + 1: start + end[i]}  # line [i, k) -> natural width
         inner = start
         j = i + 1
@@ -595,12 +984,15 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
             pen.g(staff, "gClef", 0.8, L.y_of(2))
         L._draw_key(pen, staff, clef, key, 0.8 + box("gClef").width + 0.8)
     xs, end_x = _column_xs(lay, si)
+    k3 = _extra_k(lay.sheet)
+    dx3 = _extra_dx(k3)
     for col, x in zip(cols, xs):
         col.x = x
         for c in col.chords:
-            c.x = x
+            # the pentagrama extra is drawn in its own staff spaces, scaled by k3 at the end (spec 5.11)
+            c.x = x if c.staff != 3 else (x + dx3) / k3
     sysm.width = end_x
-    sys_chords = [c for col in cols for c in col.chords]
+    sys_chords = [c for col in cols for c in col.chords if c.staff != 3]
     # armadura and clef changes inside the line
     key_lines = []
     for col in cols[1:]:
@@ -610,11 +1002,19 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
             for staff in (1, 2):
                 clef = _clef_at(lay.clefs_at, staff, col.frame)
                 _draw_key_change(
-                    pen, staff, clef, old, new, col.x - note_left - col.key_w + KEY_PAD
+                    pen,
+                    staff,
+                    clef,
+                    old,
+                    new,
+                    col.x - note_left - col.key_w + col.key_pad,
+                    _cancels(lay.sheet, new),
                 )
             if opts.key_line:
                 key_lines.append(col.x - note_left - col.key_w + 0.3)
         for s, clef in col.clef_changes:
+            if s == 3:  # the pentagrama extra: _draw_extra
+                continue
             name = "gClefChange" if clef != "F4" else "fClefChange"
             inner = next(
                 (c for c in col.chords if c.staff == s and getattr(c, "inner_clef", None)), None
@@ -632,7 +1032,119 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
                 col.x - left - box(name).width - CLEF_AFTER,
                 L.y_of(2 if clef != "F4" else 6),
             )
-    for c in sys_chords:
+    _place_graces_after(lay, si, end_x)
+    drawn, cross_groups = _draw_chords(pen, sys_chords, lay.beams)
+    _trill_waves(lay, si, cols, end_x, pen, cross=False)
+    # one number per tuplet group (cross-staff groups: none)
+    if any(c.tgroup is not None for c in sys_chords):
+        L._tuplet_marks_vrv(pen, [c for c in sys_chords if not c.cross])
+    _octava_lines(lay, si, end_x, pen)
+    # the pentagrama extra (spec 5.11): its stretches on this line, drawn apart and scaled to the hands' staff spaces
+    segs = _extra_segments(lay, si, end_x) if lay.sheet.extra_staff is not None else []
+    extra = _draw_extra(lay, si, end_x, segs) if segs else []
+    place = lay.sheet.extra_staff.place if segs else None
+    lo3, hi3 = _y_span(extra, 4 * k3)
+    extra_top = None
+    more: list[L.Prim] = []
+    if place == "above":  # over the upper staff's ink; the frame numbers and the lyrics go over it
+        top1 = min([0.0] + [L._prim_yrange(p)[0] for p in pen.prims if p.staff == 1])
+        extra_top = -(4 * k3 + max(EXTRA_MIN_GAP, (hi3 - 4 * k3) - top1 + EXTRA_CLEAR))
+        more = [_transform(p, dy=extra_top, staff=1) for p in extra]
+    marks = _frame_marks(lay, si, cols, end_x, pen, more)
+    _lyrics(lay, si, cols, end_x, pen, more)
+    below, above = 4.0, 0.0
+    for p in pen.prims:
+        lo, hi = L._prim_yrange(p)
+        if p.staff == 1:
+            below = max(below, hi)
+        elif p.staff == 2:
+            above = min(above, lo)
+    gap = max(opts.min_staff_gap, (below - 4.0) + (-above) + 2.0)
+    if place == "between":  # between the two staves: the space between them holds it
+        gap_a = max(EXTRA_MIN_GAP, (below - 4.0) - lo3 + EXTRA_CLEAR)
+        gap_b = max(EXTRA_MIN_GAP, (hi3 - 4 * k3) - above + EXTRA_CLEAR)
+        gap = max(gap, gap_a + 4 * k3 + gap_b)
+        extra_top = 4.0 + gap_a
+    for members in cross_groups:
+        gap = max(gap, L._cross_need(members))
+    sysm.gap = gap
+    for members in cross_groups:
+        if _printed_group(members):
+            L._draw_printed_beam(pen, members, bass_top=4 + gap)
+        else:
+            L._draw_cross_beam(pen, members, 4 + gap, lambda c: None)
+    for c in drawn:
+        if c.cross:
+            L._ornaments(pen, c)
+            L._fingers(pen, c)
+    _trill_waves(lay, si, cols, end_x, pen, cross=True)
+    bass_bottom = 4 + gap + 4
+    if place == "below":  # under the lower staff's ink
+        bottom2 = max([4.0] + [L._prim_yrange(p)[1] for p in pen.prims if p.staff == 2])
+        extra_top = bass_bottom + max(EXTRA_MIN_GAP, (bottom2 - 4.0) - lo3 + EXTRA_CLEAR)
+    for staff in (1, 2):
+        for k in range(5):
+            pen.l(staff, 0.0, k * 1.0, end_x + L.BAR_W / 2, k * 1.0, L.STAFF_LINE_W)
+    _bar_lines(lay, si, header, end_x, pen, bass_bottom, 4 + gap)
+    top, low = 0.0, bass_bottom  # the system y of the highest and the lowest staff line
+    if extra_top is not None:
+        top, low = min(top, extra_top), max(low, extra_top + 4 * k3)
+        extra += _extra_bars(lay, si, header, end_x, segs, k3)
+        extra_pen = Pen()
+        for s0, _, x0, _, _ in segs:
+            # a stretch joins the line: the system-start line at the line's start, else a thin line from the
+            # pentagrama it stands next to (the bar line where it starts goes through the staves between them)
+            if s0 == lay.lines[si][0]:
+                continue
+            x = x0 + BAR_THIN / 2
+            if place == "above":
+                extra_pen.l(0, x, extra_top + 4 * k3, x, 0.0, BAR_THIN)
+            elif place == "below":
+                extra_pen.l(0, x, bass_bottom, x, extra_top, BAR_THIN)
+            elif s0 not in lay.bar_at:
+                extra_pen.l(0, x, 4.0, x, extra_top, BAR_THIN)
+        extra += extra_pen.prims
+    for frame, x, y in reversed(marks):  # first in the drawing: the notes are drawn over the lines
+        pen.prims.insert(
+            0,
+            L.Prim(
+                "l",
+                0,
+                (x, y, x, low + FRAME_LINE_BELOW, FRAME_LINE_W, FRAME_LINE_DASH),
+                "frame-line",
+                str(frame),
+            ),
+        )
+    # the line that joins the staves (and the pentagrama extra when a stretch starts at the line's start)
+    joined = any(s0 == lay.lines[si][0] for s0, *_ in segs)
+    pen.l(0, L.BAR_W / 2, top if joined else 0.0, L.BAR_W / 2, low if joined else bass_bottom, L.BAR_W)
+    for kx in key_lines:
+        for dx in (0.0, 0.45):
+            pen.l(0, kx + dx, 0.0, kx + dx, bass_bottom, L.BAR_W * 0.6)
+    L._vrv_brace(pen, bass_bottom)
+    pen.prims += extra
+    sysm.prims = pen.prims
+    sysm.extra_top, sysm.extra_space = extra_top, k3
+    ys = []
+    for p in pen.prims:
+        lo, hi = L._prim_yrange(p)
+        off = 4 + gap if p.staff == 2 else extra_top if p.staff == 3 else 0.0
+        ys += [lo + off, hi + off]
+    sysm.ymin, sysm.ymax = min(ys + [0.0]), max(ys + [bass_bottom])
+    rows = [{"system": si, "frame": col.frame, "x": col.x, "ms": col.ms} for col in cols]
+    return sysm, rows
+
+
+def _draw_chords(
+    pen: Pen, chords: list[Chord], beams: dict[int, list[Chord]]
+) -> tuple[list[Chord], list[list[Chord]]]:
+    """The chords of a line with their dots, grace notes, stems, ledger lines, beam groups (those across the staves
+    are returned, to be drawn once the space between the staves is known), ornaments and fingers."""
+    # a chord of second stems draws no head, sign, dot or mark
+    drawn = [c for c in chords if not c.stem2]
+    if L._vrv():
+        L._vrv_dots(drawn)
+    for c in chords:
         if getattr(c, "inner_clef", None) and c.graces:
             graces, heads = c.graces, c.grace_heads
             c.graces, c.grace_heads = [], []
@@ -642,15 +1154,17 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
             c.x -= _clef_w(c.inner_clef) + 0.3
             L._draw_graces(pen, c)
             c.x = x
-        else:
+        elif not c.stem2:
             L._draw_chord(pen, c)
+        if c.after_heads:
+            L._draw_graces_after(pen, c)
         if not c.beamed:
             L._draw_unbeamed_stem(pen, c)
-    L._vrv_ledgers(pen, sys_chords)
-    here = {id(c) for c in sys_chords}
+    L._vrv_ledgers(pen, drawn)
+    here = {id(c) for c in chords}
     cross_groups = []
-    for bid in sorted({c.beam for c in sys_chords if c.beamed}):
-        members = [c for c in lay.beams.get(bid, []) if id(c) in here]
+    for bid in sorted({c.beam for c in chords if c.beamed}):
+        members = [c for c in beams.get(bid, []) if id(c) in here]
         if len(members) < 2:
             for c in members:
                 c.beamed = False
@@ -659,77 +1173,368 @@ def _draw_system(lay: Layout, si: int) -> tuple[System, list[dict]]:
             continue
         if members[0].cross:
             cross_groups.append(members)
-            continue
-        L._draw_beam_group(pen, members, lambda c: None, [])
-    for c in sys_chords:
+        elif _printed_group(members):
+            L._draw_printed_beam(pen, members)
+        else:
+            L._draw_beam_group(pen, members, lambda c: None, [])
+    for c in drawn:
         if not c.cross:
             L._ornaments(pen, c)
             L._fingers(pen, c)
-    _trill_waves(lay, si, cols, end_x, pen, cross=False)
-    L._ottavas(pen, sys_chords)
-    marks = _frame_marks(lay, si, cols, end_x, pen)
-    _lyrics(lay, si, cols, end_x, pen)
-    below, above = 4.0, 0.0
-    for p in pen.prims:
-        lo, hi = L._prim_yrange(p)
-        if p.staff == 1:
-            below = max(below, hi)
-        elif p.staff == 2:
-            above = min(above, lo)
-    gap = max(opts.min_staff_gap, (below - 4.0) + (-above) + 2.0)
-    for members in cross_groups:
-        gap = max(gap, L._cross_need(members))
-    sysm.gap = gap
-    for members in cross_groups:
-        L._draw_cross_beam(pen, members, 4 + gap, lambda c: None)
-    for c in sys_chords:
-        if c.cross:
-            L._ornaments(pen, c)
-            L._fingers(pen, c)
-    _trill_waves(lay, si, cols, end_x, pen, cross=True)
-    for staff in (1, 2):
-        for k in range(5):
-            pen.l(staff, 0.0, k * 1.0, end_x + L.BAR_W / 2, k * 1.0, L.STAFF_LINE_W)
-    bass_bottom = 4 + gap + 4
-    for frame, x, top in reversed(marks):  # first in the drawing: the notes are drawn over the lines
-        pen.prims.insert(
-            0,
-            L.Prim(
-                "l",
-                0,
-                (x, top, x, bass_bottom + FRAME_LINE_BELOW, FRAME_LINE_W, FRAME_LINE_DASH),
-                "frame-line",
-                str(frame),
+    return drawn, cross_groups
+
+
+# ------------------------------------------------------------------ the pentagrama extra (spec 5.11)
+
+
+def _extra_segments(
+    lay: Layout, si: int, end_x: float
+) -> list[tuple[int, int, float, float, float | None]]:
+    """The stretches of the pentagrama extra on a line: (first column, end column, x where its lines start, x where
+    they end, x of its clef; None: the clef of the line's header). With bar lines, a stretch starts and ends at its
+    bar lines (at the line's start when it starts there or goes on from the line before; at the line's end when it
+    goes on). With none, it is drawn from its first to its last column of the line, its clef just before."""
+    i, j, _ = lay.lines[si]
+    cols = lay.columns
+    k3 = _extra_k(lay.sheet)
+    if lay.stretches is not None:
+        spans = [(max(a, i), min(b, j)) for a, b in lay.stretches if max(a, i) < min(b, j)]
+    else:
+        has = [k for k in range(i, j) if any(c.staff == 3 for c in cols[k].chords)]
+        spans = [(has[0], has[-1] + 1)] if has else []
+    out = []
+    for s0, s1 in spans:
+        col = cols[s0]
+        if s0 == i:
+            x0, head = 0.0, None
+        elif s0 in lay.bar_at:
+            w = _bar_width(lay.bar_at[s0])
+            x0 = col.x - col.left - BAR_PAD - w
+            head = x0 + w + EXTRA_CLEF_PAD
+        else:
+            head = col.x - col.lefts.get(3, 0.0) - _extra_head(col, lay.clefs_at, lay.key_at)[2] * k3
+            x0 = head - EXTRA_CLEF_PAD
+        if s1 == j:
+            x1 = end_x + L.BAR_W / 2
+        elif s1 in lay.bar_at:
+            x1 = cols[s1].x - cols[s1].left - BAR_PAD
+        else:
+            x1 = cols[s1 - 1].x + cols[s1 - 1].rights.get(3, L.HEAD_W) + EXTRA_END_PAD
+        out.append((s0, s1, x0, x1, head))
+    return out
+
+
+def _draw_extra(
+    lay: Layout, si: int, end_x: float, segs: list[tuple[int, int, float, float, float | None]]
+) -> list[L.Prim]:
+    """The pentagrama extra of a line (spec 5.11), drawn in its own staff spaces as the hands' staves are (its chords
+    stand at their column's x over ``k3``) and then scaled by ``k3``: its notes, beam groups, ledger lines, dots,
+    grace notes, ornaments, octava lines, clef and armadura changes, and over each stretch its five lines with its
+    clef and armadura at the start. Staff 3 primitives, in the hands' staff spaces, y from its top line."""
+    i, j, _ = lay.lines[si]
+    k3 = _extra_k(lay.sheet)
+    dx3 = _extra_dx(k3)
+    cols = lay.columns[i:j]
+    chords = [c for col in cols for c in col.chords if c.staff == 3]
+    pen = Pen()
+    _place_graces_after(lay, si, end_x, k3)
+    _draw_chords(pen, chords, lay.extra_beams)
+    _trill_waves(lay, si, cols, end_x, pen, cross=False, k3=k3)
+    if any(c.tgroup is not None for c in chords):
+        L._tuplet_marks_vrv(pen, chords)
+    _octava_lines(lay, si, end_x / k3, pen, staves=(3,))
+    firsts = {s0 for s0, *_ in segs}
+    inside = {k for s0, s1, *_ in segs for k in range(s0, s1)}
+    for k in range(i + 1, j):  # armadura and clef changes inside the line
+        col = lay.columns[k]
+        if k not in inside:
+            continue
+        note_left = max(col.note_left.values(), default=0.0)
+        if col.key_change:
+            old, new = col.key_change
+            x = (col.x - note_left - col.key_w + col.key_pad) / k3
+            clef = _clef_at(lay.clefs_at, 3, col.frame)
+            _draw_key_change(pen, 3, clef, old, new, x, _cancels(lay.sheet, new))
+        if k in firsts:  # the clef where a stretch starts is its own
+            continue
+        cx = (col.x + dx3) / k3  # the x of its chords
+        for s, clef in col.clef_changes:
+            if s != 3:
+                continue
+            name = "gClefChange" if clef != "F4" else "fClefChange"
+            inner = next((c for c in col.chords if c.staff == 3 and getattr(c, "inner_clef", None)), None)
+            last = [c for st, c in col.clef_changes if st == 3][-1] == clef
+            if inner is not None and last:
+                left = inner.main_left
+            elif inner is not None:
+                left = (col.note_left.get(3, 0.0) + dx3) / k3 + _clef_w(inner.inner_clef) + 0.3
+            else:
+                left = (note_left + col.key_w if col.key_change else col.note_left.get(3, 0.0)) + dx3
+                left /= k3
+            pen.g(3, name, cx - left - box(name).width - CLEF_AFTER, L.y_of(2 if clef != "F4" else 6))
+    for s0, _, x0, x1, head in segs:
+        clef, key, _ = _extra_head(lay.columns[s0], lay.clefs_at, lay.key_at)
+        name = "fClef" if clef == "F4" else "gClef"
+        if head is None:  # at the line's start: as the header of the hands' staves
+            key = lay.key_at(lay.columns[i].frame)
+            cx, kx = 0.8, 0.8 + box("gClef").width + 0.8
+        else:
+            cx = head / k3
+            kx = cx + box(name).width + EXTRA_HEAD_GAP
+        pen.g(3, name, cx, L.y_of(6 if clef == "F4" else 2))
+        if key:
+            L._draw_key(pen, 3, clef, key, kx)
+        for n in range(5):
+            pen.l(3, x0 / k3, n * 1.0, x1 / k3, n * 1.0, L.STAFF_LINE_W)
+    return [_transform(p, k3) for p in pen.prims]
+
+
+def _extra_bars(
+    lay: Layout,
+    si: int,
+    header: float,
+    end_x: float,
+    segs: list[tuple[int, int, float, float, float | None]],
+    k3: float,
+) -> list[L.Prim]:
+    """The bar lines of the line that stand on a stretch of the pentagrama extra, through it (at the x of the hands'
+    bar lines, with their widths; staff 3 primitives)."""
+    pen = Pen()
+    for kind, x in _bar_spots(lay, si, header, end_x):
+        if any(x0 - 1e-6 <= x and x + _bar_width(kind) <= x1 + 1e-6 for _, _, x0, x1, _ in segs):
+            _draw_bar_line(pen, kind, x, 4 * k3, None, staff=3, space=k3)
+    return pen.prims
+
+
+def _transform(p: L.Prim, k: float = 1.0, dy: float = 0.0, staff: int | None = None) -> L.Prim:
+    """A primitive scaled by ``k`` (from x = 0 and its staff's top line), moved down by ``dy``, on ``staff``."""
+    d = p.data
+    if p.kind == "g":
+        name, x, y, s, rot = d
+        data = (name, x * k, y * k + dy, s * k, rot)
+    elif p.kind == "l":
+        x1, y1, x2, y2, w, dash = d
+        data = (x1 * k, y1 * k + dy, x2 * k, y2 * k + dy, w * k, tuple(v * k for v in dash) if dash else dash)
+    elif p.kind == "p":
+        data = tuple((x * k, y * k + dy) for x, y in d)
+    elif p.kind == "e":
+        data = (d[0] * k, d[1] * k + dy, d[2] * k)
+    elif p.kind == "z":
+        segs, w = d
+        data = (
+            tuple(
+                (seg[0], *(v * k + (dy if n % 2 else 0.0) for n, v in enumerate(seg[1:])))
+                for seg in segs
             ),
+            w * k,
         )
-    pen.l(0, L.BAR_W / 2, 0.0, L.BAR_W / 2, bass_bottom, L.BAR_W)  # the line that joins the staves
-    for kx in key_lines:
-        for dx in (0.0, 0.45):
-            pen.l(0, kx + dx, 0.0, kx + dx, bass_bottom, L.BAR_W * 0.6)
-    L._vrv_brace(pen, bass_bottom)
-    sysm.prims = pen.prims
-    ys = []
-    for p in pen.prims:
-        lo, hi = L._prim_yrange(p)
-        off = 4 + gap if p.staff == 2 else 0.0
-        ys += [lo + off, hi + off]
-    sysm.ymin, sysm.ymax = min(ys + [0.0]), max(ys + [bass_bottom])
-    rows = [{"system": si, "frame": col.frame, "x": col.x, "ms": col.ms} for col in cols]
-    return sysm, rows
+    elif p.kind == "n":
+        x, y, text, s, frame = d
+        data = (x * k, y * k + dy, text, s * k, frame)
+    else:
+        data = d
+    return L.Prim(p.kind, p.staff if staff is None else staff, data, p.cls, p.ref)
+
+
+def _y_span(prims: list[L.Prim], bottom: float) -> tuple[float, float]:
+    """The highest and the lowest ink of some primitives, with a staff from 0 to ``bottom`` at least."""
+    ys = [y for p in prims for y in L._prim_yrange(p)]
+    return min(ys + [0.0]), max(ys + [bottom])
+
+
+def _after_target(
+    columns: list[Column], bar_at: dict[int, str], k: int, staff: int
+) -> int | None:
+    """The column before which the grace notes after a chord of column ``k`` stand: the next column with a chord of
+    its staff, or the first bar line before it (None: the end of the piece)."""
+    for t in range(k + 1, len(columns)):
+        if t in bar_at or any(c.staff == staff for c in columns[t].chords):
+            return t
+    return None
+
+
+def _place_graces_after(lay: Layout, si: int, end_x: float, k3: float | None = None) -> None:
+    """The grace notes after a note (``Note.grace_after``, the end of a trill; spec 5.9) stand at the end of the
+    note: just before the next column (before its bar line), or before the end of the line; never left of the
+    note's own ink. The wavy line of the trill ends before them. ``k3``: those of the pentagrama extra, in its own
+    staff spaces (else those of the hands)."""
+    i, j, _ = lay.lines[si]
+    for k in range(i, j):
+        for c in lay.columns[k].chords:
+            if not c.after_heads or (c.staff == 3) != (k3 is not None):
+                continue
+            t = _after_target(lay.columns, lay.bar_at, k, c.staff)
+            if t is not None and t < j:
+                nxt = lay.columns[t]
+                kind = lay.bar_at.get(t)
+                limit = nxt.x - nxt.left - (BAR_PAD + _bar_width(kind) if kind else 0.3)
+            else:
+                closing = lay.bar_at.get(j) if j < len(lay.columns) else lay.end_bar
+                limit = end_x - (BAR_PAD + _bar_width(_line_end_kind(closing)) if closing else 0.3)
+            if k3 is not None:
+                limit /= k3
+            own = c.x + c.shift + c.after_x + L.GRACE_GAP
+            c.after_left = max(own, limit - L.GRACE_GAP - c.after_w)
+
+
+def _bar_lines(
+    lay: Layout,
+    si: int,
+    header: float,
+    end_x: float,
+    pen: L.Pen,
+    bottom: float,
+    bass_top: float,
+) -> None:
+    """The bar lines of a line (spec 5.5): before their columns, ``BAR_PAD`` left of the column's ink; the one
+    before the next line's first column (or after the last column) at the end of the line; a repetition that starts
+    at the line's first column after the header."""
+    for kind, x in _bar_spots(lay, si, header, end_x):
+        _draw_bar_line(pen, kind, x, bottom, bass_top)
+
+
+def _bar_spots(lay: Layout, si: int, header: float, end_x: float) -> list[tuple[str, float]]:
+    """(kind, x where its ink starts) of each bar line of a line, in the order :func:`_bar_lines` draws them."""
+    i, j, _ = lay.lines[si]
+    out = []
+    for k in range(i + 1, j):
+        kind = lay.bar_at.get(k)
+        if kind:
+            col = lay.columns[k]
+            out.append((kind, col.x - col.left - BAR_PAD - _bar_width(kind)))
+    closing = lay.bar_at.get(j) if j < len(lay.columns) else lay.end_bar
+    if closing:
+        kind = _line_end_kind(closing)
+        out.append((kind, end_x + L.BAR_W / 2 - _bar_width(kind)))
+    if lay.bar_at.get(i) in ("repeat-start", "repeat-both"):
+        out.append(("repeat-start", header + BAR_START))
+    return out
+
+
+def _ink_left(c: Chord) -> float:
+    """The left edge of a chord's heads and signs, and of its grace notes (they stand under its column's octava)."""
+    x = c.x + c.shift
+    left = min(x + L._head_dx(c, h) for h in c.heads)
+    left = min([left] + [x - h.acc_off for h in c.heads if h.acc is not None])
+    if c.grace_heads:
+        for gx, heads in zip(L._grace_positions(c), c.grace_heads):
+            left = min([left, gx] + [gx - h.acc_off for h in heads if h.acc is not None])
+    return left
+
+
+def _ink_right(c: Chord) -> float:
+    """The right edge of a chord's heads, and of the grace notes after it."""
+    x = c.x + c.shift
+    right = max(x + L._head_dx(c, h) + c.head_w for h in c.heads)
+    if c.after_heads:
+        for gx, _ in zip(L._after_positions(c, L._after_left(c)), c.after_heads):
+            right = max(right, gx + L.HEAD_W * L.GRACE_SCALE)
+    return right
+
+
+def _octava_seq(columns: list[Column], staff: int) -> list[tuple[int, int, list[Chord]]]:
+    """(column index, octava, chords) of every column where a staff has a drawn chord, in order. The octava of a
+    column is that of the lowest note of the staff there (``Chord.ottava``, the same on every voice; :func:`_chords`)."""
+    seq = []
+    for k, col in enumerate(columns):
+        cs = [c for c in col.chords if c.staff == staff and c.notes and not c.stem2]
+        if cs:
+            seq.append((k, cs[0].ottava, cs))
+    return seq
+
+
+def _octava_lines(
+    lay: Layout, si: int, end_x: float, pen: L.Pen, staves: tuple[int, ...] = (1, 2)
+) -> None:
+    """The octava lines of a line (spec 5.8, the user's brief of implementation 08; the bars engine keeps
+    ``layout._ottavas``). A run is the columns of one staff in a row whose chords have one octava (``Chord.ottava``):
+    a stroke towards the notes ``OCT_BEFORE`` left of the first ink of the run (its heads, signs and grace notes),
+    a dashed line ``OCT_CLEAR`` clear of the ink under it to ``OCT_AFTER`` right of its last head, a stroke there, and
+    the number (8 or 15) above the line near its start. For 8vb and 15mb the line is under the staff, the strokes go
+    up and the number is under the line. Close to a neighbour column, a stroke stands half way between the two. A run
+    that goes on into the next line ends at the end of this line with no stroke, and goes on after the next line's
+    header, with its number and no stroke, so that the strokes show only where the run starts and ends. The pentagrama
+    extra (``staves`` (3,)) is drawn in its own staff spaces (``end_x`` in them too)."""
+    i, j, _ = lay.lines[si]
+    header = _header(lay, i)
+    for staff in staves:
+        seq = _octava_seq(lay.columns, staff)
+        n = 0
+        while n < len(seq):
+            k, o, _ = seq[n]
+            if not o or not i <= k < j:
+                n += 1
+                continue
+            m = n
+            while m + 1 < len(seq) and seq[m + 1][1] == o and seq[m + 1][0] < j:
+                m += 1
+            before = n > 0 and seq[n - 1][1] == o  # the run started in an earlier line
+            after = m + 1 < len(seq) and seq[m + 1][1] == o  # and goes on in the next line
+            if before:
+                x0 = header + 0.2
+            else:
+                left = min(_ink_left(c) for c in seq[n][2])
+                x0 = left - OCT_BEFORE
+                if n > 0 and seq[n - 1][0] >= i:
+                    x0 = max(x0, (max(_ink_right(c) for c in seq[n - 1][2]) + left) / 2)
+            if after:
+                x1 = end_x
+            else:
+                right = max(_ink_right(c) for c in seq[m][2])
+                x1 = right + OCT_AFTER
+                if m + 1 < len(seq) and seq[m + 1][0] < j:
+                    x1 = min(x1, (right + min(_ink_left(c) for c in seq[m + 1][2])) / 2)
+            _octava_line(pen, staff, o, x0, x1, not before, not after)
+            n = m + 1
+
+
+def _octava_line(
+    pen: L.Pen, staff: int, o: int, x0: float, x1: float, start: bool, end: bool
+) -> None:
+    above = o > 0
+    edge = L._ink_edge(pen, staff, x0, x1, above)
+    y = min(edge - OCT_CLEAR, -OCT_OUT) if above else max(edge + OCT_CLEAR, 4 + OCT_OUT)
+    d = 1 if above else -1  # the strokes go towards the notes
+    length = x1 - x0
+    on, off = OCT_DASH
+    count = max(1, round((length + off) / (on + off)))
+    while count > 1 and (length - count * on) / (count - 1) < 0.15:
+        count -= 1
+    gap = (length - count * on) / (count - 1) if count > 1 else 0.0
+    dash = (on, gap) if count > 1 and length > on else None
+    pen.l(staff, x0, y, x1, y, OCT_W, dash=dash, cls="ottava")
+    for x, keep in ((x0 + OCT_W / 2, start), (x1 - OCT_W / 2, end)):
+        if keep:
+            pen.l(staff, x, y - d * OCT_W / 2, x, y + d * OCT_STROKE, OCT_W, cls="ottava")
+    name = "ottava" if abs(o) == 1 else "quindicesima"
+    g = box(name)
+    if above:
+        gy = y - OCT_W / 2 - OCT_NUM_GAP + g.bottom * OCT_SCALE
+    else:
+        gy = y + OCT_W / 2 + OCT_NUM_GAP + g.top * OCT_SCALE
+    pen.g(staff, name, x0 + OCT_NUM_X, gy, OCT_SCALE, cls="ottava")
 
 
 def _trill_waves(
-    lay: Layout, si: int, cols: list[Column], end_x: float, pen: L.Pen, *, cross: bool
+    lay: Layout,
+    si: int,
+    cols: list[Column],
+    end_x: float,
+    pen: L.Pen,
+    *,
+    cross: bool,
+    k3: float | None = None,
 ) -> None:
     """The wavy lines of the trills that reach this line (implementation 07, Phase 5, fix 9): from the start the
     chord's ornaments chose (``Chord.trill_wave``: after the letters "tr", or over the head) to ``Note.trill_end``, a
     column that may fall between two drawn columns (``_x_of``: the cursor's rule), on to the next lines when it goes
     on. A line that goes on from the line before starts after this line's header, just above the ink under it. The
-    lines are drawn before the frame numbers and the lyrics, which clear them."""
+    lines are drawn before the frame numbers and the lyrics, which clear them. ``k3``: the trills of the pentagrama
+    extra, in its own staff spaces (else those of the hands)."""
     i, j, _ = lay.lines[si]
     for k in range(j):
         for c in lay.columns[k].chords:
-            if c.cross != cross or c.rest:
+            if c.cross != cross or c.rest or (c.staff == 3) != (k3 is not None):
                 continue
             end = next((n.trill_end for n in c.notes if n.trill_end is not None), None)
             if end is None:
@@ -738,6 +1543,10 @@ def _trill_waves(
             if not start <= si <= last:
                 continue
             x1 = _x_of(lay, si, cols, end_x, end) if last == si else end_x
+            if k3 is not None:
+                x1 /= k3
+            if c.after_heads and last == si:  # the grace notes after the trill end it (spec 5.9)
+                x1 = min(x1, L._after_left(c) - 0.1)
             if si == start:
                 if c.trill_wave is None:
                     continue
@@ -762,7 +1571,7 @@ def _wiggles(pen: L.Pen, staff: int, x0: float, x1: float, y: float) -> None:
 def _column_xs(lay: Layout, si: int) -> tuple[list[float], float]:
     """The x of each column of a line and the x where the line ends, without drawing it."""
     i, j, e = lay.lines[si]
-    x = _header(lay, i) + _first_lead(lay.columns[i])
+    x = _header(lay, i) + _lead(lay, i)
     xs = []
     for k in range(i, j):
         xs.append(x)
@@ -806,11 +1615,17 @@ def _ink_x(p: L.Prim) -> tuple[float, float] | None:
 
 
 def _frame_marks(
-    lay: Layout, si: int, cols: list[Column], end_x: float, pen: L.Pen
+    lay: Layout,
+    si: int,
+    cols: list[Column],
+    end_x: float,
+    pen: L.Pen,
+    more: list[L.Prim] = (),
 ) -> list[tuple[int, float, float]]:
     """The frame marks of this line (module notes): the numbers are drawn now, before the lyrics so that the words
     clear them; the dashed lines once the space between the staves is known. A line holds the frames from its first
     column to the next line's first column (the last line: to its last column). Returns (frame, x, top of the line).
+    ``more``: other ink above the upper staff, in its y (the pentagrama extra ``above``).
     """
     if not lay.opts.frame_numbers:
         return []
@@ -818,7 +1633,7 @@ def _frame_marks(
     a = cols[0].frame
     b = lay.columns[j].frame if j < len(lay.columns) else cols[-1].frame + 1
     inks = []
-    for p in pen.prims:
+    for p in [*pen.prims, *more]:
         span = _ink_x(p) if p.staff == 1 else None
         if span is not None:
             inks.append((span[0], span[1], L._prim_yrange(p)[0]))
@@ -957,10 +1772,18 @@ def lyric_parts(lay: Layout) -> dict[int, list[_LyricPart]]:
     return out
 
 
-def _lyrics(lay: Layout, si: int, cols: list[Column], end_x: float, pen: L.Pen) -> None:
+def _lyrics(
+    lay: Layout,
+    si: int,
+    cols: list[Column],
+    end_x: float,
+    pen: L.Pen,
+    more: list[L.Prim] = (),
+) -> None:
     """The lyrics of this line, above the upper staff (module notes): the pieces in the line of words share one
     baseline above the ink under them; a block moved by hand sits where it was put (``Lyric.at``, ``dx``, ``dy``).
     A block with a width has its words wrapped to it (:mod:`lyric_text`); no block passes the end of its line.
+    ``more``: other ink above the upper staff, in its y (the pentagrama extra ``above``).
     """
     if not lay.sheet.lyrics:
         return
@@ -987,7 +1810,7 @@ def _lyrics(lay: Layout, si: int, cols: list[Column], end_x: float, pen: L.Pen) 
         placed.append((p, size, tuple(lines), x, x + wide))
     tops = []
     in_line = [(x, right) for p, _, _, x, right in placed if not p.piece.free]
-    for prim in pen.prims:
+    for prim in [*pen.prims, *more]:
         if prim.staff != 1:
             continue
         span = _ink_x(prim)
@@ -1058,9 +1881,12 @@ def render_frames(
     segment: tuple[int, int] | None = None,
     px_per_space: float = 10.0,
     note_ids: bool = True,
+    colors: dict | None = None,
 ) -> Rendered:
     """F1 frames text (or its sheet) -> :class:`Rendered`. ``segment=(a, b)``: only the systems that hold a column
     in [a, b), with the line breaks of the whole song, so that they replace the same systems of a page.
+    ``colors``: a style per class for the diff drawing (``svg.to_svg``): the heads carry ``Note.mark``, the stems,
+    flags and beam lines ``Note.stem_mark`` (the beam lines of a group: the first mark of its notes).
     """
     t0 = time.perf_counter()
     sheet = f1.read(text) if isinstance(text, str) else text
@@ -1077,13 +1903,14 @@ def render_frames(
         ]
     eng = draw(lay, picked)
     t3 = time.perf_counter()
-    svg = to_svg(eng, px_per_space=px_per_space, note_ids=note_ids)
+    svg = to_svg(eng, px_per_space=px_per_space, note_ids=note_ids, colors=colors)
     t4 = time.perf_counter()
     m = eng.margin
     cols = [{**r, "x": round(r["x"] + m, 3), "ms": round(r["ms"], 1)} for r in eng.columns]
     indices = list(range(len(lay.lines))) if picked is None else picked
-    systems = [
-        {
+    systems = []
+    for si, s in zip(indices, eng.systems):
+        row = {
             "index": si,
             "first": lay.columns[lay.lines[si][0]].frame,
             "last": lay.columns[lay.lines[si][1] - 1].frame,
@@ -1094,8 +1921,10 @@ def render_frames(
             "left": round(m, 3),
             "right": round(m + s.width, 3),
         }
-        for si, s in zip(indices, eng.systems)
-    ]
+        if s.extra_top is not None:  # a line that draws the pentagrama extra: its top and bottom lines
+            row["extra_top"] = round(s.top + s.extra_top, 3)
+            row["extra_bottom"] = round(s.top + s.extra_top + 4 * s.extra_space, 3)
+        systems.append(row)
     t5 = time.perf_counter()
     ms = {
         "parse_ms": (t1 - t0) * 1e3,

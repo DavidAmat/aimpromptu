@@ -28,16 +28,49 @@ def _f(v: float) -> str:
     return f"{v:.3f}".rstrip("0").rstrip(".")
 
 
+Style = dict[str, object]
+
+
+def _style_of(colors: dict[str, str | Style] | None, cls: str) -> Style | None:
+    """The style of a primitive from ``colors``: that of the last word of its class found in the map. A plain string
+    is a fill (as before)."""
+    if not colors or not cls:
+        return None
+    for word in reversed(cls.split()):
+        if word in colors:
+            v = colors[word]
+            return {"fill": v} if isinstance(v, str) else dict(v)
+    return None
+
+
+def _style_attr(style: Style, unit: float = 1.0) -> str:
+    """A ``style`` attribute (it wins over the drawing's own fill and stroke); ``unit``: staff spaces per unit of the
+    element (a glyph's stroke is in font units)."""
+    out = []
+    for k in ("fill", "stroke"):
+        if style.get(k) is not None:
+            out.append(f"{k}:{style[k]}")
+    if style.get("stroke-width") is not None:
+        out.append(f"stroke-width:{_f(float(style['stroke-width']) / unit)}")
+    if style.get("stroke") is not None:
+        out.append("stroke-linejoin:round")
+    return f' style="{";".join(out)}"' if out else ""
+
+
 def to_svg(
     eng: Engraving,
     *,
     px_per_space: float = 10.0,
     color: str = "#000",
-    colors: dict[str, str] | None = None,
+    colors: dict[str, str | Style] | None = None,
     id_prefix: str = "",
     note_ids: bool = False,
 ) -> str:
-    """``colors``: fill per class (the last word of a primitive's class), e.g. ``{"bad": "#c00"}``. ``id_prefix``:
+    """``colors``: a style per class, for the diff drawing: ``{"wrong-place": {"fill": "#000", "stroke": "#d00",
+    "stroke-width": 0.14}, "missing": {"fill": "#d00"}}`` (``fill``, ``stroke``, ``stroke-width`` in staff spaces;
+    a plain string is a fill, ``{"bad": "#c00"}``). A primitive takes the style of the last word of its class found
+    in the map: heads (``nh <Note.mark>``, ``grace <Note.mark>``), stems and their slashes (``stem <Note.stem_mark>``),
+    flags (``flag <mark>``), beam lines (``beam <mark>``). ``id_prefix``:
     prefix of the glyph ids, so that several sheets can sit inline in one HTML page. ``note_ids``: every notehead
     (graces too) carries ``data-note="<frame>:<midi>"`` of its note (notes with a frame anchor), so that a player
     can light the notes it plays (a head that stands for merged unisons lists them all: ``[data-note~="31:82"]``).
@@ -48,6 +81,8 @@ def to_svg(
     for sysm in eng.systems:
         top = sysm.top
         off = {0: top, 1: top, 2: top + sysm.bass_top}
+        if sysm.extra_top is not None:  # the pentagrama extra (staff 3) of the frames engine
+            off[3] = top + sysm.extra_top
         body.append('<g class="system">')
         for p in sysm.prims:
             dy = off[p.staff]
@@ -59,8 +94,11 @@ def to_svg(
                 if rot:
                     tr += f" rotate({_f(rot)})"
                 cls = f' class="{p.cls}"' if p.cls else ""
-                fill = (colors or {}).get(p.cls.split()[-1]) if p.cls else None
-                cls += f' fill="{fill}"' if fill else ""
+                style = _style_of(colors, p.cls)
+                if style and set(style) == {"fill"}:
+                    cls += f' fill="{style["fill"]}"'
+                elif style:
+                    cls += _style_attr(style, k)
                 cls += f' data-note="{p.ref}"' if note_ids and p.ref else ""
                 body.append(
                     f'<use xlink:href="#{id_prefix}{name}" transform="{tr} scale({k:.6f})"{cls}/>'
@@ -70,6 +108,12 @@ def to_svg(
                 d = f' stroke-dasharray="{_f(dash[0])} {_f(dash[1])}"' if dash else ""
                 if p.cls == "frame-line":
                     d += f' class="frame-line" data-frame="{p.ref}" stroke="{FRAME_LINE_COLOR}"'
+                elif p.cls:
+                    d += f' class="{p.cls}"'
+                    style = _style_of(colors, p.cls)
+                    if style:  # a line is drawn by its stroke: a fill colours it too
+                        style.setdefault("stroke", style.get("fill"))
+                        d += _style_attr({k: v for k, v in style.items() if k != "fill"})
                 body.append(
                     f'<line x1="{_f(x1 + m)}" y1="{_f(y1 + dy)}" x2="{_f(x2 + m)}" y2="{_f(y2 + dy)}" '
                     f'stroke-width="{_f(w)}"{d}/>'
@@ -77,6 +121,10 @@ def to_svg(
             elif p.kind == "p":
                 pts = " ".join(f"{_f(x + m)},{_f(y + dy)}" for x, y in p.data)
                 cls = f' class="{p.cls}"' if p.cls else ""
+                style = _style_of(colors, p.cls)
+                if style:  # a beam line: its fill, and the stroke of the style (none by default)
+                    style.setdefault("fill", style.get("stroke"))
+                    cls += _style_attr(style)
                 body.append(f'<polygon points="{pts}"{cls}/>')
             elif p.kind == "e":
                 x, y, r = p.data
