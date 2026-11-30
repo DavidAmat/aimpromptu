@@ -183,16 +183,16 @@ and task 1.4 checks other pages only.
 - Gallery: 30 pages of round-c, one or two per print, at http://192.168.0.112:8099/08/segmenter/index.html (`lab/segment_gallery.py`).
 
 ### Context fields on round-c (seg-5), measured on crops of the start of each línea
-- 1 097 crops (every línea of the 200 round-c pages) answered blind by 20 Sonnet 5.5 checkers; 3 batches (165 crops) also by Opus 5.5.
+- 1 097 crops (every línea of the 200 round-c pages) answered blind by 20 Sonnet 5.5 checkers; 4 batches (220 crops) also by Opus 5.5.
 
-| Field | seg-5 right vs Opus (165 líneas) | seg-5 right vs Sonnet (1 097 líneas) |
+| Field | seg-5 right vs Opus (220 líneas) | seg-5 right vs Sonnet (1 097 líneas) |
 |---|---|---|
-| clefs (per pentagrama with a printed clef) | 325/331 (98.2 %) | 2159/2206 (97.9 %) |
-| key | 158/165 (95.8 %) | 1000/1097 (91.2 %) |
-| time signature present | 164/165 (99.4 %) | 1086/1097 (99.0 %) |
-| zone end right | 162/165 (98.2 %) | 1059/1097 (96.5 %) |
+| clefs (per pentagrama with a printed clef) | 432/439 (98.4 %) | 2159/2206 (97.9 %) |
+| key | 208/220 (94.5 %) | 1000/1097 (91.2 %) |
+| time signature present | 219/220 (99.5 %) | 1086/1097 (99.0 %) |
+| zone end right | 210/220 (95.5 %) | 1059/1097 (96.5 %) |
 
-- **Sonnet agrees with Opus** on 159/165 keys, 162/165 clefs, 161/165 zones, 164/165 time signatures: on a small task with one crop and a
+- **Sonnet agrees with Opus** on 211/220 keys, 217/220 clefs, 215/220 zones, 219/220 time signatures: on a small task with one crop and a
   forced answer per item, **Sonnet is good enough** (unlike the whole-page check). Part of the gap between the two columns is Sonnet's own
   error (about 4 % on keys).
 - The key is the weakest field: faint Augener Beethoven prints, blotted sharps, long armaduras. Phase 3 should give the transcribers the
@@ -203,7 +203,8 @@ and task 1.4 checks other pages only.
 - **Weak prints**: the old Liszt rhapsodies print (`unknown-04`, hair-thin bar lines) has about 96 % compases right; Augener Beethoven
   (`beethoven__sonatas_32`, 8 px staff space, faint) has the most wrong keys. Phase 3 may weight these prints less or check their crops more.
 - **Not flagged**: handwritten Chopin autograph facsimile pages inside the Paderewski volumes (some give líneas); suspect pages are listed by
-  hand in `dataset/segments/suspect-pages.csv` (19), not detected by code.
+  hand in `dataset/segments/suspect-pages.csv` (19), not detected by code. Also an illustration in an oval frame on beethoven__variations
+  p28 is taken as línea 4 (found by the context audit).
 - **Known misses on fresh pages**: missed thin bar lines (about 0.3 % of compases), open ends where a faint end bar is printed, a few courtesy
   signs after a double bar made into a compás, false bars from aligned stems or arpeggios; a small ossia over one compás is left out.
 - **Time**: median 0.47 s per page on one core (0.50 s with 6 processes in parallel), p95 0.70 s: the 0.5 s target holds for the median only.
