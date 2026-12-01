@@ -48,10 +48,10 @@ class Row:
 
 
 class App:
-    def __init__(self, datasets: list[Dataset], reviews: Path, cache: Path):
+    def __init__(self, datasets: list[Dataset], reviews: Path, cache: Path, backup: Path | None = None):
         self.datasets = datasets
         self.by_name = {d.name: d for d in datasets}
-        self.reviews = Reviews(reviews)
+        self.reviews = Reviews(reviews, backup)
         self.drawer = Drawer(cache)
         self.sizes: dict[tuple[str, int], tuple[int, int]] = {}
 
@@ -175,6 +175,11 @@ def totals_line(c: dict[str, int]) -> str:
     return " · ".join(parts)
 
 
+def page_count(rows: list[Row]) -> str:
+    done = sum(r.status in ("bien", "mal", "cambiado") for r in rows)
+    return f'<p class="pagecount" id="pagecount">En esta página: {done} revisados de {len(rows)}</p>'
+
+
 def sub_url(section: str, sub: str) -> str:
     return f"/s/{quote(section, safe='')}/{quote(sub, safe='')}"
 
@@ -268,11 +273,12 @@ def subs_html(group: CropGroup, q: str) -> str:
 
 def verdict_html(row: Row) -> str:
     r, st = row.review, row.status
-    when = ""
+    when, hhmm = "", ""
     if r:
         t = str(r.get("time", ""))
         m = re.match(r"\d{4}-(\d\d)-(\d\d)T(\d\d:\d\d)", t)
         when = f"{m[2]}/{m[1]} {m[3]}" if m else t
+        hhmm = m[3] if m else t
     if st == "sin-revisar":
         head = '<span class="chip">sin revisar</span>'
     elif st == "cambiado":
@@ -280,7 +286,8 @@ def verdict_html(row: Row) -> str:
         head = (f'<span class="chip cambiado">cambiado desde la revisión</span> '
                 f'<span class="when">era {esc(was)}, {esc(when)}</span>')
     else:
-        head = f'<span class="chip {st}">{esc(st)}</span> <span class="when">{esc(when)}</span>'
+        head = (f'<span class="chip {st}">{esc(st)}</span> '
+                f'<span class="saved" title="{esc(when)}">Guardado ✓ {esc(hhmm)}</span>')
     note = r.get("note", "") if r else ""
     note_html = f'<p class="note">{esc(note)}</p>' if note else ""
     return f'<div class="verdict-state">{head}{note_html}</div>'
@@ -425,7 +432,7 @@ def create(app_data: App) -> FastAPI:
             f'{f"<p class=def>{esc(definition)}</p>" if definition else ""}'
             f'<p class="totals">{totals_line(counts(here))}</p></header>'
             f'{filters(app_data, ds, estado, split, sub_url(section, sub))}'
-            f'<p class="hint">{esc(SIGNS_LINE)}</p>{cards}'
+            f'{page_count(shown)}<p class="hint">{esc(SIGNS_LINE)}</p>{cards}'
             f'<nav class="crumbs bottom"><a href="/{q}">Índice</a> · {link(prev, "← anterior")} · '
             f'{link(nxt, "siguiente →")}</nav>'
         )
@@ -449,8 +456,10 @@ def create(app_data: App) -> FastAPI:
             return f'<nav class="crumbs{label}"><a href="/{q}">Índice</a> · {prev} · página {p} de {pages} · {nxt}</nav>'
 
         version = data.engine_version()
-        cards = "".join(card(app_data, g.row, version, group=g, sub_q=sub_q)
-                        for g in shown[(p - 1) * PER_PAGE: p * PER_PAGE])
+        page_groups = shown[(p - 1) * PER_PAGE: p * PER_PAGE]
+        cards = "".join(card(app_data, g.row, version, group=g, sub_q=sub_q) for g in page_groups)
+        rest_button = ('<p class="rest"><button type="button" id="bien-rest">'
+                       'Marcar como bien los no revisados de esta página</button></p>')
         if not shown:
             cards = '<p class="empty-state">Ningún compás con estos filtros.</p>'
         c = {"n": len(groups), "rev": sum(g.row.status != "sin-revisar" for g in groups),
@@ -459,7 +468,8 @@ def create(app_data: App) -> FastAPI:
             f'<header class="top">{nav("")}<h1>Revisar por compás</h1>'
             f'<p class="totals">{c["n"]} compases · {c["rev"]} revisados · {c["mal"]} mal</p></header>'
             f'{filters(app_data, ds, estado, split, "/compases")}{warnings_html(warnings)}'
-            f'<p class="hint">{esc(SIGNS_LINE)}</p>{cards}{nav(" bottom")}'
+            f'{page_count([g.row for g in page_groups])}<p class="hint">{esc(SIGNS_LINE)}</p>{cards}'
+            f'{rest_button if page_groups else ""}{nav(" bottom")}'
         )
         return page("Revisar por compás", body)
 
@@ -519,6 +529,11 @@ def create(app_data: App) -> FastAPI:
         row = Row(mine[0].sample, mine[0].ds, mine[0].crop, mine[0].ann, mine[0].sha, latest_review(mine),
                   crop_status(mine), mine[0].split)
         return JSONResponse({"status": row.status, "html": verdict_html(row)})
+
+    @api.get("/api/reviews")
+    def reviews_json(dataset: str = "") -> JSONResponse:
+        out = [o for (d, _), o in app_data.reviews.latest().items() if not dataset or d == dataset]
+        return JSONResponse(sorted(out, key=lambda o: str(o.get("time", ""))))
 
     @api.get("/static/{name}")
     def static(name: str) -> FileResponse:

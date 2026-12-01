@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8100)
     ap.add_argument("--reviews", type=Path, default=data.REVIEWS, help="the verdicts file (JSON lines)")
+    ap.add_argument("--backup", type=Path, default=data.BACKUP, help="a copy of every verdict line (appended)")
     ap.add_argument("--cache", type=Path, default=data.RUNS / "cache", help="the drawings cache")
     args = ap.parse_args(argv)
     names = [d.name for d in args.dataset]
@@ -45,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from .server import App, create
 
-    app_data = App(args.dataset, args.reviews.resolve(), args.cache)
+    app_data = App(args.dataset, args.reviews.resolve(), args.cache, args.backup.resolve())
     atexit.register(app_data.drawer.close)
     uvicorn.run(create(app_data), host=args.host, port=args.port, log_level="info")
     return 0

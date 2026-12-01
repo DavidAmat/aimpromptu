@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import logging
 import os
 import selectors
 import shutil
@@ -24,6 +25,7 @@ BACKEND = OCR.parent
 ONTOLOGY = OCR / "dataset" / "ontology.yaml"
 REVIEWS = OCR / "dataset" / "reviews.jsonl"
 RUNS = Path("/mnt/ssd2/aimpromptu/ocr/runs/review")
+BACKUP = RUNS / "reviews-backup.jsonl"
 #: The code a drawing depends on: a change of any of its mtimes is a new version (the cache key).
 ENGINE_CODE = (
     OCR / "aitu_ocr" / "second_pass",
@@ -193,8 +195,9 @@ def ontology() -> Ontology:
 class Reviews:
     """The verdicts of ``reviews.jsonl``: the latest line per (dataset, sample) wins."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, backup: Path | None = None):
         self.path = path
+        self.backup = backup  # every line is appended here too (a copy; never read)
         self.lock = threading.Lock()
         self._key = -1
         self._latest: dict[tuple[str, str], dict] = {}
@@ -229,6 +232,15 @@ class Reviews:
                 f.write(json.dumps(line, ensure_ascii=False) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
+            if self.backup is not None:
+                try:
+                    self.backup.parent.mkdir(parents=True, exist_ok=True)
+                    with self.backup.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps(line, ensure_ascii=False) + "\n")
+                        f.flush()
+                        os.fsync(f.fileno())
+                except OSError:
+                    logging.getLogger("uvicorn.error").exception("reviews backup failed")
         return line
 
 

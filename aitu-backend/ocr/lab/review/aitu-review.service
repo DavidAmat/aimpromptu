@@ -1,0 +1,16 @@
+[Unit]
+Description=aimpromptu OCR dataset review page (port 8100)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/david/Documents/projects/music/aimpromptu/aitu-backend
+Environment=CUDA_VISIBLE_DEVICES= PYTHONPATH=ocr:src OMP_NUM_THREADS=2
+ExecStart=/usr/bin/taskset -c 16-31 /home/david/Documents/projects/music/aimpromptu/aitu-backend/.venv/bin/python -m lab.review --dataset dataset=ocr/dataset/samples:/mnt/ssd2/aimpromptu/ocr/crops/dataset --dataset examples=ocr/dataset/examples:/mnt/ssd2/aimpromptu/ocr/crops/phase2-examples --port 8100
+Restart=always
+RestartSec=3
+StandardOutput=append:/mnt/ssd2/aimpromptu/ocr/runs/review/server.log
+StandardError=append:/mnt/ssd2/aimpromptu/ocr/runs/review/server.log
+
+[Install]
+WantedBy=default.target

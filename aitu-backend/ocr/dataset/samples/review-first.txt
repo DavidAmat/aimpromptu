@@ -1,3 +1,43 @@
+beethoven__piano_compositions_ii__p0272__l2__c1	dudas del comprobador
+chopin__archive__fantasia-berceuse-barcarolle__p0034__l1__c2	dudas del comprobador
+chopin__archive__rondeaus__p0079__l5__c5	dudas del comprobador
+chopin__archive__sonatas__p0072__l3__c2	dudas del comprobador
+chopin__archive__sonatas__p0072__l5__c5	dudas del comprobador
+chopin__preludes__prelude_op28_no21__p0001__l1__c2	dudas del comprobador
+debussy__full_works__p0205__l3__c1	dudas del comprobador
+liszt__dances_for_piano_i__p0006__l6__c8	dudas del comprobador
+mozart__klavierstucke__p0170__l2__c4	dudas del comprobador
+mozart__piano_concerto_no9__p0003__l5__c1	dudas del comprobador
+mozart__sonatas__p0220__l4__c1	revisado en la página 1
+schubert__impromptus_moments_musicals__p0046__l5__c6	dudas del comprobador
+schubert__impromptus_moments_musicals__p0046__l6__c1	dudas del comprobador
+beethoven__piano-compositions-ii__p0165__l2__c1	corregido por el comprobador
+beethoven__sonatas_32__p0023__l4__c2	corregido por el comprobador
+beethoven__sonatas_32__p0146__l3__c3	corregido por el comprobador
+beethoven__sonatas_32__p0148__l4__c7	corregido por el comprobador
+chopin__archive__chopin_op2_variations__p0002__l4__c3	corregido por el comprobador
+chopin__archive__polonaises__p0054__l1__c4	corregido por el comprobador
+chopin__archive__sonatas__p0023__l3__c4	corregido por el comprobador
+chopin__archive__sonatas__p0066__l2__c3	corregido por el comprobador
+debussy__full_works__p0103__l5__c2	corregido por el comprobador
+debussy__full_works__p0311__l4__c1	corregido por el comprobador
+debussy__full_works__p0458__l5__c8	corregido por el comprobador
+mozart__piano_concerto_21__p0005__l2__c2	clave o armadura distinta del segmentador (U=treble L=bass key=0 / U=treble L=treble key=0)
+mozart__sonatas__p0194__l6__c5	corregido por el comprobador
+schubert__klavierstucke_i__p0131__l3__c2	corregido por el comprobador
+schubert__klavierstucke_ii__p0043__l1__c5	corregido por el comprobador
+schubert__klavierstucke_ii__p0045__l2__c5	corregido por el comprobador
+schumman__piano_works_4__p0071__l4__c2	corregido por el comprobador
+beethoven__piano-compositions-i__p0083__l6__c7	las dos lecturas no coincidían
+beethoven__piano-compositions-i__p0090__l5__c6	las dos lecturas no coincidían
+beethoven__piano-compositions-i__p0095__l2__c3	las dos lecturas no coincidían
+beethoven__piano-compositions-i__p0137__l3__c3	las dos lecturas no coincidían
+beethoven__piano-compositions-i__p0148__l2__c3	las dos lecturas no coincidían
+beethoven__piano-compositions-i__p0164__l5__c4	las dos lecturas no coincidían
+beethoven__piano-compositions-ii__p0065__l1__c2	las dos lecturas no coincidían
+beethoven__piano-compositions-ii__p0065__l2__c3	las dos lecturas no coincidían
+beethoven__piano-compositions-ii__p0068__l1__c4	las dos lecturas no coincidían
+beethoven__piano-compositions-ii__p0110__l4__c1	las dos lecturas no coincidían
 chopin__archive__piano_concerto_1__p0043__l4__c6	alturas corregidas (líneas del pentagrama)
 chopin__archive__variations__p0038__l1__c3	alturas corregidas (líneas del pentagrama)
 chopin__archive__sonatas__p0051__l4__c4-5	alturas corregidas (líneas del pentagrama)
@@ -21,7 +61,6 @@ chopin__archive__piano_concerto_1__p0025__l5__c3	clave o armadura distinta del s
 chopin__archive__variations__p0037__l6__c2	clave o armadura distinta del segmentador (U=treble L=bass key=2b / U=treble L=treble key=2b)
 debussy__full_works__p0027__l1__c3	clave o armadura distinta del segmentador (U=bass L=bass key=2b / U=treble L=bass key=2b)
 liszt__rhapsodies_ii__p0055__l5__c3	clave o armadura distinta del segmentador (U=treble L=bass key=0 / U=treble L=treble key=0)
-mozart__piano_concerto_21__p0005__l2__c2	clave o armadura distinta del segmentador (U=treble L=bass key=0 / U=treble L=treble key=0)
 mozart__piano_concerto_no9__p0002__l3__c2	clave o armadura distinta del segmentador (U=treble L=bass key=3b / U=treble L=treble key=3b)
 mozart__sonatas__p0227__l6__c3-4	clave o armadura distinta del segmentador (U=treble L=treble key=2# / U=treble L=bass key=2#)
 mozart__sonatas__p0306__l2__c7	clave o armadura distinta del segmentador (U=treble L=treble key=2b / U=treble L=bass key=2b)
@@ -41,56 +80,18 @@ liszt__rhapsodies__p0109__l2__c2	clave o armadura distinta del segmentador (U=tr
 rachmaninoff__preludes__p0066__l4__c3	clave o armadura distinta del segmentador (U=treble L=bass key=4# / U=bass L=bass key=4#)
 rachmaninoff__sonatas__p0127__l1__c2	clave o armadura distinta del segmentador (U=bass L=bass key=0 / U=treble L=bass key=0)
 schumman__piano_works_2__p0060__l4__c5-6	clave o armadura distinta del segmentador (U=bass L=bass key=2b / U=treble L=treble key=2b)
-beethoven__piano_compositions_ii__p0272__l2__c1	dudas del comprobador
-chopin__archive__fantasia-berceuse-barcarolle__p0034__l1__c2	dudas del comprobador
-chopin__archive__rondeaus__p0079__l5__c5	dudas del comprobador
-chopin__archive__sonatas__p0072__l3__c2	dudas del comprobador
-chopin__archive__sonatas__p0072__l5__c5	dudas del comprobador
-chopin__preludes__prelude_op28_no21__p0001__l1__c2	dudas del comprobador
-debussy__full_works__p0205__l3__c1	dudas del comprobador
-liszt__dances_for_piano_i__p0006__l6__c8	dudas del comprobador
-mozart__klavierstucke__p0170__l2__c4	dudas del comprobador
-mozart__piano_concerto_no9__p0003__l5__c1	dudas del comprobador
-schubert__impromptus_moments_musicals__p0046__l5__c6	dudas del comprobador
-schubert__impromptus_moments_musicals__p0046__l6__c1	dudas del comprobador
 beethoven__piano-compositions-i__p0147__l4__c1	corregido por el comprobador
-beethoven__piano-compositions-ii__p0165__l2__c1	corregido por el comprobador
-beethoven__sonatas_32__p0023__l4__c2	corregido por el comprobador
 beethoven__sonatas_32__p0092__l2__c1-2	corregido por el comprobador
-beethoven__sonatas_32__p0146__l3__c3	corregido por el comprobador
-beethoven__sonatas_32__p0148__l4__c7	corregido por el comprobador
 brahms__works_1__p0174__l2__c3	corregido por el comprobador
-chopin__archive__chopin_op2_variations__p0002__l4__c3	corregido por el comprobador
-chopin__archive__polonaises__p0054__l1__c4	corregido por el comprobador
-chopin__archive__sonatas__p0023__l3__c4	corregido por el comprobador
-chopin__archive__sonatas__p0066__l2__c3	corregido por el comprobador
-debussy__full_works__p0103__l5__c2	corregido por el comprobador
 debussy__full_works__p0198__l2__c3	corregido por el comprobador
 debussy__full_works__p0207__l3__c1	corregido por el comprobador
-debussy__full_works__p0311__l4__c1	corregido por el comprobador
 debussy__full_works__p0382__l1__c2	corregido por el comprobador
-debussy__full_works__p0458__l5__c8	corregido por el comprobador
 liszt__rhapsodies_ii__p0039__l1__c2	corregido por el comprobador
-mozart__sonatas__p0194__l6__c5	corregido por el comprobador
 rachmaninoff__variation_theme_paganini__p0001__l4__c2	corregido por el comprobador
-schubert__klavierstucke_i__p0131__l3__c2	corregido por el comprobador
-schubert__klavierstucke_ii__p0043__l1__c5	corregido por el comprobador
-schubert__klavierstucke_ii__p0045__l2__c5	corregido por el comprobador
 schumman__piano_works_2__p0128__l1__c5	corregido por el comprobador
-schumman__piano_works_4__p0071__l4__c2	corregido por el comprobador
 beethoven__piano-compositions-i__p0050__l5__c5	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0083__l6__c7	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0090__l5__c6	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0095__l2__c3	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0137__l3__c3	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0148__l2__c3	las dos lecturas no coincidían
-beethoven__piano-compositions-i__p0164__l5__c4	las dos lecturas no coincidían
 beethoven__piano-compositions-ii__p0037__l4__c1	las dos lecturas no coincidían
 beethoven__piano-compositions-ii__p0037__l4__c1-2	las dos lecturas no coincidían
-beethoven__piano-compositions-ii__p0065__l1__c2	las dos lecturas no coincidían
-beethoven__piano-compositions-ii__p0065__l2__c3	las dos lecturas no coincidían
-beethoven__piano-compositions-ii__p0068__l1__c4	las dos lecturas no coincidían
-beethoven__piano-compositions-ii__p0110__l4__c1	las dos lecturas no coincidían
 beethoven__piano-compositions-ii__p0129__l3__c3	las dos lecturas no coincidían
 beethoven__piano-compositions-ii__p0167__l5__c1	las dos lecturas no coincidían
 beethoven__piano_compositions_ii__p0038__l4__c2-3	las dos lecturas no coincidían

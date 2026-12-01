@@ -43,6 +43,11 @@ ocr/lab/review/run.sh restart \
   <sha1 of the .ann>.json` (the last 3 versions kept). A drawing that fails shows its error; the second pass's
   problems are listed under the drawing.
 
+Every line is also appended to a backup, `/mnt/ssd2/aimpromptu/ocr/runs/review/reviews-backup.jsonl` (`--backup`).
+`reviews.jsonl` is only appended to. `GET /api/reviews` returns the latest verdict per sample as JSON. In the page,
+the notes of open "Mal" forms are kept in localStorage until the server confirms the save; "Guardar todo" (bottom
+right) saves every open form.
+
 Read the verdicts:
 
 ```python
@@ -52,3 +57,9 @@ for line in open("ocr/dataset/reviews.jsonl"):
     o = json.loads(line); latest[(o["dataset"], o["sample"])] = o
 mal = [o for o in latest.values() if o["verdict"] == "mal"]
 ```
+
+## Always on (systemd user service)
+
+The live page runs as `~/.config/systemd/user/aitu-review.service` (copy in this folder): `Restart=always`, started at boot
+(linger is on). `systemctl --user restart aitu-review.service` after a change; `run.sh` is for other ports and tests.
+Every click is appended to `reviews.jsonl` (fsync) before the page answers, and to `/mnt/ssd2/aimpromptu/ocr/runs/review/reviews-backup.jsonl`.

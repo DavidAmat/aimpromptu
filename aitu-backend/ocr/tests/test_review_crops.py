@@ -18,6 +18,9 @@ class FakeDrawer:
         return None
 
 
+env_backup = [None]
+
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "ONTOLOGY", tmp_path / "ontology.yaml")
@@ -36,8 +39,10 @@ def env(tmp_path, monkeypatch):
     (folder / "crops.jsonl").write_text("".join(json.dumps(o) + "\n" for o in crops))
     (folder / "samples.jsonl").write_text("".join(json.dumps(o) + "\n" for o in samples))
     reviews = tmp_path / "reviews.jsonl"
-    app = server.App([data.Dataset("t", folder, images)], reviews, tmp_path / "cache")
+    backup = tmp_path / "backup" / "reviews-backup.jsonl"
+    app = server.App([data.Dataset("t", folder, images)], reviews, tmp_path / "cache", backup)
     app.drawer = FakeDrawer()
+    env_backup[0] = backup
     return TestClient(server.create(app)), folder, reviews
 
 
@@ -89,3 +94,48 @@ def test_bad_crop_verdict(env):
     assert client.post("/api/verdict-crop", json={"dataset": "t", "crop": "pdf__p1__l1__c1",
                                                   "verdict": "x"}).status_code == 400
     assert lines(reviews) == []
+
+
+def test_backup_gets_every_line_and_reviews_is_only_appended(env):
+    client, _, reviews = env
+    crop = "pdf__p1__l1__c5"
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": crop, "verdict": "mal", "note": "uno"})
+    before = reviews.read_text()
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": "pdf__p1__l1__c6", "verdict": "bien"})
+    assert reviews.read_text().startswith(before)
+    assert env_backup[0].read_text() == reviews.read_text()
+    assert len(lines(env_backup[0])) == 4
+
+
+def test_saved_verdict_shows_when_the_page_is_opened_again(env):
+    client, _, _ = env
+    crop = "pdf__p1__l1__c7"
+    note = "la blanca está en el compás equivocado\ny falta la ligadura"
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": crop, "verdict": "mal", "note": note})
+    text = client.get("/compases?estado=mal").text
+    assert "Guardado ✓" in text and "la blanca está en el compás equivocado" in text
+    assert 'data-status="mal"' in text
+    # the form is pre-filled with the note to edit it
+    assert f'<textarea rows="3">{note}</textarea>' in text
+    assert "En esta página: 1 revisados de 1" in text
+    # a "bien" is recorded and shown
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": "pdf__p1__l1__c8", "verdict": "bien"})
+    assert "En esta página: 2 revisados de 40" in client.get("/compases").text
+
+
+def test_rest_button_and_save_all_hooks(env):
+    client, _, _ = env
+    text = client.get("/compases").text
+    assert "Marcar como bien los no revisados de esta página" in text and 'id="bien-rest"' in text
+    js = client.get("/static/review.js").text
+    assert "Guardar todo" in js and "localStorage" in js
+
+
+def test_api_reviews_returns_latest(env):
+    client, _, _ = env
+    assert client.get("/api/reviews").json() == []
+    crop = "pdf__p1__l1__c9"
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": crop, "verdict": "mal", "note": "a"})
+    client.post("/api/verdict-crop", json={"dataset": "t", "crop": crop, "verdict": "mal", "note": "b"})
+    got = client.get("/api/reviews").json()
+    assert len(got) == 2 and {o["note"] for o in got} == {"b"} and {o["crop"] for o in got} == {crop}
