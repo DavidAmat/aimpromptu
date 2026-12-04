@@ -368,3 +368,33 @@ small notes in time keep full-size stems, columns with mixed octavas.
 - Phase 1 calibration: Sonnet and Haiku checkers miss many errors with a whole-page brief; a cheap checker needs one strip or one item per
   question with a forced answer. Use it for the render-and-compare check of 3.6.
 - Phase 2 fact: two Opus transcriptions of 8 hard crops agreed fully in 2 of 8 (`accuracy (notas)` 0.83 to 1.00); give transcribers a zoom tool.
+
+## 5. Review round 2 (2026-12-04, orchestrator Opus 5.5, session `aimpromptu-27`)
+
+Prompt: `08-phase3-prompt.md`. Files: `phase-3/review2/` (README = shared brief, one report per group, `prompt-merge.md`), the list of
+crops `aitu-backend/ocr/dataset/review2.csv` (crop, group, time, note), work files `/mnt/ssd2/aimpromptu/ocr/runs/phase3/review2/<group>/`,
+merges `.../review2/merge/` (`merge3.py` three-way merge of a group fix with the current truth; `s.sh` runs `lab.samples`). Review page
+`http://192.168.0.112:8100/errores` (`?g=<group>`), with badges corregido / sin cambios / quitado and the old annotation as a diff.
+
+- 59 crops marked "mal" (8 already fixed in round 1) + 4 named in the prompt, in 10 groups; one Opus 5.5 agent per group (the user's
+  instruction), at most 6 Opus at once; truth agents never ran `accept`/`reject` (race on `samples.jsonl`): the orchestrator merged and
+  accepted serially. Engine agents one at a time: render-espaciado, then render-colisiones, then tres-pentagramas (engine part).
+- Truths accepted (`gt` "user review 2 ..."): columnas 2, adorno-tamano 10, armaduras 127 (4 marked + 123 found by `detect_keys.py`:
+  9.1 % of truths had a wrong armadura, all from the Sonnet finder's ctx, segmenter key right in 3 of 4 disagreements), acordes 6,
+  notas-duplicadas 14 (3 + 11 found), numeros 23 (8 fingering read as number/octava + 15 by the user's rule "no `t` tag without
+  línea gruesa"), figuras-y-alteraciones 5, tres-pentagramas 5. Removed: 2 crops (`quitar`). Samples rejected where the subsection
+  vanished; crops left with no sample were re-tagged from `runs/phase3/derive.py`.
+- Engine (printed sheets only unless said): spacing near the print (engine width 0.854 -> 0.918 of the print, within-línea spread
+  0.121 -> 0.110), notas de adorno at 0.6 size close to their note, order adorno, sign, note; facing stems 1 space apart; printed signs
+  always drawn (`Note.sign_printed`, `C4!` in F1 text), the app rule only adds signs; signs at 0.7 in dense chords and grupos;
+  overlap check `aitu_ocr.drawing --overlaps` (all 1 425 crops: 25 strict overlaps -> 2); segundas up-right for every sheet; tests
+  1 581 engine + 682 OCR passed.
+- Prompt merge: `transcriber.md` 3 369 -> 4 715 words; `find_lines` from rows over 80 % dark (one line off 86 -> 30 of 1 425 crops);
+  `KEY HINT` from the segmenter; `check_proposals` key check; `gold check` warnings `number-no-grupo`, `number-count`, `key-start`;
+  validator warnings `staff-order`, `grupo-ossia`; `pentagrama_names` U L X top to bottom. Workflows need a `key_hint` field in
+  `todo.txt` / `finder-batches.txt` before the next run.
+- Risk of the 1 184 crops not reviewed (`review2/risk/summary.md`): 468 flagged, about 107 expected wrong; tier A (p >= 0.5) 99 crops,
+  318 samples, about 77 wrong; tier B 23 crops; tier C 346 crops, about 26 wrong. Not re-run yet: waits for the user.
+- Kept on purpose: plan rule "a note outside the armadura shows its sign every time" (the user's brief), so the drawing has more signs
+  than the print. Open: E3 (a `gr` grupo across U and L at a column with no note of its pentagrama), an ossia printed at normal size,
+  a bracket "6" over a negra and a beamed pair.

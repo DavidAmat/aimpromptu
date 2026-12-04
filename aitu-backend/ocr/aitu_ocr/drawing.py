@@ -3,9 +3,11 @@
 - `draw(annotations, width=None, colors=None) -> Drawing` (`.svg`, `.problems`, `.error`; never raises);
 - `render(sheet, width=None, colors=None) -> Drawing`: the same for an app `Sheet`;
 - `to_png(svg, scale=3) -> bytes`;
-- `pair(crop_png, svg, height=None) -> bytes`: the crop above, the drawing below, at one staff space.
+- `pair(crop_png, svg, height=None) -> bytes`: the crop above, the drawing below, at one staff space;
+- `overlaps(engraving(sheet))`: the signs, heads and stems that share ink (review 2).
 
-Command: ``python -m aitu_ocr.drawing a.ann [b.ann ...] [--svg F] [--png F] [--pair CROP.png OUT.png] [--width N]``.
+Command: ``python -m aitu_ocr.drawing a.ann [b.ann ...] [--svg F] [--png F] [--pair CROP.png OUT.png] [--width N]
+[--overlaps]``.
 """
 
 from __future__ import annotations
@@ -27,8 +29,9 @@ from aitu_ocr.second_pass import Problem, second_pass
 PX_PER_SPACE = 10.0
 #: A drawing wider than this (staff spaces) breaks into lines.
 MAX_WIDTH = 400.0
-#: Room added to the natural width of the one line, in staff spaces.
-SLACK = 2.0
+#: Room added to the natural width of the one line, in staff spaces: only enough for the rounding of the line
+#: break (review 2: two staff spaces shared among the gaps made a short crop look wider than its print).
+SLACK = 0.01
 
 
 @dataclass
@@ -210,6 +213,157 @@ def pair(crop_png_path: str | Path, svg: str, *, height: int | None = None) -> b
     return buf.getvalue()
 
 
+# ------------------------------------------------------------------ overlaps (review 2, render-colisiones)
+
+#: The kinds of ink the overlap check looks at: a sign (accidental), a head, a stem, a ledger line.
+SIGN, HEAD, STEM, LEDGER = "sign", "head", "stem", "ledger"
+#: The grid of the overlap check, in staff spaces, and the least shared ink that counts as an overlap.
+OVERLAP_STEP = 0.04
+OVERLAP_AREA = {
+    (SIGN, SIGN): 0.02,
+    (HEAD, SIGN): 0.02,
+    (SIGN, STEM): 0.02,
+    (HEAD, HEAD): 0.05,
+    (LEDGER, SIGN): 0.01,
+}
+#: A stem cuts a head when it passes this far inside the head's sides (a stem stands on the side of its own heads).
+STEM_INSIDE = 0.2
+
+
+@dataclass
+class Ink:
+    """One drawn element in system coordinates (staff spaces, y down): its box and its shape."""
+
+    kind: str
+    system: int
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    cuts: tuple = ()  # a sign: the corners cut out of its box, (x side, y side, x, y) with sides -1 / +1
+
+    def inside(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        ok = (x >= self.x0) & (x <= self.x1) & (y >= self.y0) & (y <= self.y1)
+        if self.kind == HEAD:  # the ellipse in its box
+            cx, cy = (self.x0 + self.x1) / 2, (self.y0 + self.y1) / 2
+            rx, ry = (self.x1 - self.x0) / 2, (self.y1 - self.y0) / 2
+            ok &= ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0
+        for sx, sy, cx, cy in self.cuts:
+            ok &= ~(((x - cx) * sx > 0) & ((y - cy) * sy > 0))
+        return ok
+
+
+def _inks(eng) -> list[Ink]:
+    """The signs, heads and stems of an engraving (`frames.draw`)."""
+    from aitu_backend.sheet.engrave import vrv
+    from aitu_backend.sheet.engrave.glyphs import box
+
+    out: list[Ink] = []
+    for si, sysm in enumerate(eng.systems):
+        off = {0: sysm.top, 1: sysm.top, 2: sysm.top + sysm.bass_top}
+        if sysm.extra_top is not None:
+            off[3] = sysm.top + sysm.extra_top
+        for p in sysm.prims:
+            dy = off.get(p.staff)
+            if dy is None:
+                continue
+            if p.kind == "g":
+                name, x, y, s, rot = p.data
+                if rot or not (name.startswith("accidental") or name.startswith("notehead")):
+                    continue
+                b = box(name)
+                x0, x1 = x + b.left * s, x + b.right * s
+                y0, y1 = y + dy - b.top * s, y + dy - b.bottom * s
+                cuts = []
+                if name.startswith("accidental"):
+                    # Verovio's cut-out corners (staff spaces, y up from the glyph's origin): the corner beyond the
+                    # anchor is empty
+                    for a, (ax, ay) in (vrv.ACC_DATA.get(name, (None, {}))[1]).items():
+                        sx = 1 if a[1] == "E" else -1
+                        sy = -1 if a[0] == "N" else 1  # y down: north is smaller y
+                        cuts.append((sx, sy, x + ax * s, y + dy - ay * s))
+                out.append(Ink(SIGN if name.startswith("accidental") else HEAD, si, x0, y0, x1, y1, tuple(cuts)))
+            elif p.kind == "l" and p.cls not in ("bar-line", "frame-line"):
+                x1, y1, x2, y2, w, dash = p.data
+                if dash or w > 0.2:
+                    continue
+                if abs(y1 - y2) < 1e-6 and abs(x2 - x1) < 3.0:  # a ledger line
+                    out.append(Ink(LEDGER, si, min(x1, x2), y1 + dy - w / 2, max(x1, x2), y1 + dy + w / 2))
+                elif abs(x1 - x2) < 1e-6 and w <= 0.15 and abs(y2 - y1) >= 0.3:
+                    out.append(Ink(STEM, si, x1 - w / 2, min(y1, y2) + dy, x1 + w / 2, max(y1, y2) + dy))
+    return out
+
+
+def _shared(a: Ink, b: Ink) -> float:
+    """The ink two elements share, in square staff spaces (on the grid `OVERLAP_STEP`)."""
+    x0, x1 = max(a.x0, b.x0), min(a.x1, b.x1)
+    y0, y1 = max(a.y0, b.y0), min(a.y1, b.y1)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    xs = np.arange(x0 + OVERLAP_STEP / 2, x1, OVERLAP_STEP)
+    ys = np.arange(y0 + OVERLAP_STEP / 2, y1, OVERLAP_STEP)
+    if not len(xs) or not len(ys):  # thinner than the grid: a stem
+        xs = np.array([(x0 + x1) / 2]) if not len(xs) else xs
+        ys = np.array([(y0 + y1) / 2]) if not len(ys) else ys
+        cell = (x1 - x0 if len(xs) == 1 else OVERLAP_STEP) * (y1 - y0 if len(ys) == 1 else OVERLAP_STEP)
+    else:
+        cell = OVERLAP_STEP**2
+    gx, gy = np.meshgrid(xs, ys)
+    return float((a.inside(gx, gy) & b.inside(gx, gy)).sum() * cell)
+
+
+def _cuts_head(stem: Ink, head: Ink) -> bool:
+    """A stem through a head (not on its side, where a stem stands on its own heads)."""
+    x = (stem.x0 + stem.x1) / 2
+    inside = head.x0 + STEM_INSIDE < x < head.x1 - STEM_INSIDE
+    return inside and min(stem.y1, head.y1) - max(stem.y0, head.y0) > STEM_INSIDE
+
+
+def overlaps(eng, white: float = 0.0) -> list[tuple[str, int, float, float]]:
+    """The overlaps of signs with signs, heads, stems and ledger lines, of stems through heads, and of heads with heads,
+    in an engraving: (``"sign-head"`` ..., system, x, y) of each. Every drawn element is a box (a sign's box with Verovio's
+    cut-out corners, a head's ellipse, a stem's line); two elements overlap when they share ink. ``white`` > 0: a sign
+    also overlaps a head, a stem or a ledger line that stands less than this far from it (a sign that touches)."""
+    inks = _inks(eng)
+    if white:
+        grown = []
+        for a in inks:
+            if a.kind == SIGN:
+                cuts = tuple((sx, sy, cx + sx * white, cy + sy * white) for sx, sy, cx, cy in a.cuts)
+                a = Ink(a.kind, a.system, a.x0 - white, a.y0 - white, a.x1 + white, a.y1 + white, cuts)
+            grown.append(a)
+        inks = grown
+    found = []
+    for i, a in enumerate(inks):
+        for b in inks[i + 1 :]:
+            if a.system != b.system or a.x1 <= b.x0 or b.x1 <= a.x0 or a.y1 <= b.y0 or b.y1 <= a.y0:
+                continue
+            kinds = tuple(sorted((a.kind, b.kind)))
+            if kinds not in OVERLAP_AREA and kinds != (HEAD, STEM):
+                continue
+            if white and (SIGN not in kinds or kinds == (SIGN, SIGN)):
+                continue
+            if kinds == (HEAD, STEM):
+                stem, head = (a, b) if a.kind == STEM else (b, a)
+                hit = _cuts_head(stem, head)
+            else:
+                hit = _shared(a, b) >= OVERLAP_AREA[kinds]
+            if hit:
+                x, y = (max(a.x0, b.x0) + min(a.x1, b.x1)) / 2, (max(a.y0, b.y0) + min(a.y1, b.y1)) / 2
+                found.append((f"{kinds[0]}-{kinds[1]}", a.system, round(x, 2), round(y, 2)))
+    return found
+
+
+def engraving(sheet, width: float | None = None):
+    """The engraving (`frames.draw`) of an app `Sheet`, at the width `render` uses."""
+    from aitu_backend.sheet.engrave import frames as E
+
+    if width is None:
+        width = min(MAX_WIDTH, natural_width(sheet) + SLACK)
+    lay = E.plan(sheet, E.Options(width=width, frame_numbers=False))
+    return E.draw(lay)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="python -m aitu_ocr.drawing", description="The drawing of annotations"
@@ -219,6 +373,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--png", type=Path)
     ap.add_argument("--pair", nargs=2, type=Path, metavar=("CROP.png", "OUT.png"))
     ap.add_argument("--width", type=float, help="staff width in staff spaces (default: one line)")
+    ap.add_argument("--overlaps", action="store_true", help="list the overlaps of signs, heads and stems")
+    ap.add_argument("--white", type=float, default=0.0, help="--overlaps: a sign closer than this to ink overlaps it")
     args = ap.parse_args(argv)
     d = draw([p.read_text(encoding="utf-8") for p in args.ann], width=args.width)
     for p in d.problems:
@@ -233,6 +389,11 @@ def main(argv: list[str] | None = None) -> int:
         args.png.write_bytes(to_png(d.svg))
     if args.pair:
         args.pair[1].write_bytes(pair(args.pair[0], d.svg))
+    if args.overlaps:
+        found = overlaps(engraving(d.sheet, d.width), args.white)
+        print(f"overlaps {len(found)}")
+        for o in found:
+            print(" ", *o)
     return 0
 
 

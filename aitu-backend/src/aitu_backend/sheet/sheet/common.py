@@ -50,6 +50,9 @@ def spn(step: str, alter: int, octave: int) -> str:
 
 
 def parse_spn(text: str) -> tuple[str, int, int]:
+    """``"C#4"`` -> ("C", 1, 4). A ``!`` at the end (a printed sign, ``Note.sign_printed``; F1 frames view) is read
+    past: :func:`f1.read` reads it itself."""
+    text = text.removesuffix("!")
     step = text[0]
     rest = text[1:]
     i = 0

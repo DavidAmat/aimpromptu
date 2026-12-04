@@ -185,7 +185,10 @@ def test_space_before_a_group_and_between_sub_grupos_in_a_printed_sheet():
         ),
         engine.Options(width=60),
     )
-    extra = [round(a - b, 3) for a, b in zip(printed.nat, plain.nat)]
+    # the room of a column is by its figure (a compact corchea or semicorchea room), the same all along the run
+    base = printed.nat[0]
+    assert base == pytest.approx(engine.BEAMED_ROOM[16])
+    extra = [round(a - base, 3) for a in printed.nat[:-1]]
     # gap 3: before group 2; gap 7: before group 3; gap 10: the break of group 3 into 3 + 3
     want = [0.0] * len(extra)
     want[3], want[7], want[10] = engine.GROUP_PAD, engine.GROUP_PAD, engine.SUBGROUP_PAD

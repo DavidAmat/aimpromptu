@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass X=bass,small key=3b
+ctx U=treble L=bass X=bass,small key=0
 clef U treble
 clef L bass
 clef X bass

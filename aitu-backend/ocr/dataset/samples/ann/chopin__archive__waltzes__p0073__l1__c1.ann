@@ -1,21 +1,21 @@
 ann 1
-ctx U=treble L=bass key=3b
+ctx U=treble L=bass key=4b
 clef U treble
 clef L bass
-key 3b
-U: nA4:8 up b1 t1=13 L: bE3:2. dn
-U: B4:8 up b1 t1=13
-U: A4:8 up b1 t1=13
-U: #G4:8 up b1 t1=13
-U: A4:8 up b1 t1=13
-U: B4:8 up b1 t1=13
-U: nB4:8 up b1 t1=13 L: bG3,C4:4 up
-U: C5:8 up b1 t1=13
-U: D5:8 up b1 t1=13
-U: nD5:8 up b1 t1=13
-U: E5:8 up b1 t1=13
-U: nE5:8 up b1 t1=13
-U: F5:8 up b1 t1=13
+key 4b
+U: nA4:8 up b1 t1=13 sm L: bE3:2. dn
+U: B4:8 up b1 t1=13 sm
+U: A4:8 up b1 t1=13 sm
+U: #G4:8 up b1 t1=13 sm
+U: A4:8 up b1 t1=13 sm
+U: B4:8 up b1 t1=13 sm
+U: nB4:8 up b1 t1=13 sm L: bG3,C4:4 up
+U: C5:8 up b1 t1=13 sm
+U: D5:8 up b1 t1=13 sm
+U: nD5:8 up b1 t1=13 sm
+U: E5:8 up b1 t1=13 sm
+U: nE5:8 up b1 t1=13 sm
+U: F5:8 up b1 t1=13 sm
 U: bG5:8 dn b2=0/1 L: G3,C4:4 up
 U: A4:16 dn b2=2/0
 bar

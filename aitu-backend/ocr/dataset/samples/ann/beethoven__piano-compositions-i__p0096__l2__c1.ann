@@ -1,8 +1,8 @@
 ann 1
-ctx U=bass L=bass key=6b
+ctx U=bass L=bass key=7b
 clef U bass
 clef L bass
-key 6b
+key 7b
 U: #F3,nB3,nD4,#F4:4 dn L: nB2:1 nB1:2 dn
 U: F3,B3,D4,F4:8. dn b1
 U: F3,B3,D4,F4:16 dn b1

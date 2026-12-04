@@ -41,7 +41,7 @@ def second_pass(annotations: list[Annotation | str], *, quarter_ms: float = 500.
     for message in frames.check(sheet):
         problems.append(Problem("check", ERROR, None, None, message))
     sounding = sounding_of(walk, note_of)
-    pmn = pmn_of(sounding, problems)
+    pmn = pmn_of(sounding, problems, walk.extra)
     return Result(
         sheet=sheet, f1_text=text, sounding=sounding, pmn=pmn, problems=problems, note_of=note_of
     )

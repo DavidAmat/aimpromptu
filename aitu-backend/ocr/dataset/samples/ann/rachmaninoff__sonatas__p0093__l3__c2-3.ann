@@ -3,8 +3,8 @@ ctx U=treble L=bass key=0
 U: G3,C4,E4:2. up L: C2,G2,C3:2. up
 bar double
 key 2b
-U: F5,F6:4 dn t1=3 L: F1,F2:4 up t2=3
-U: B4,B5:8 dn t1=3 L: B3:8 dn t2=3
+U: F5,F6:4 dn L: F1,F2:4 up
+U: B4,B5:8 dn L: B3:8 dn
 U: G5:8 dn b1 L: G3,#C4,nE4,G4:2 dn
 U: nE5:8 dn b1
 U: #C5:8 dn b1

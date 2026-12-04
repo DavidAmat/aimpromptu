@@ -168,6 +168,40 @@ section 2. These fields are never set on another sheet, so another sheet draws a
 | Grace notes after a note (`Note.grace_after`) | They go with the chord before them in their hand, not with the next one. They stand at the end of that note: before the next column of their hand, or the bar line before it. The wavy line of a trill ends before them | `frames._chords`, `_after_target`, `_place_graces_after`; `layout._draw_graces_after` |
 | Grace notes with their figures (`Chord.grace_figures`, step E5) | A lone grace note has the flags of its figure: 8 one, 16 two, 32 three (the stem goes on to the top of a fusa's flag); a negra has a stem and no flag, a blanca a hollow head and a stem; the slash only on `grace/`. A group of grace notes, before a note or after one, has the beam lines of its figures, at the cue size; a group that holds a negra or a longer figure is not beamed (each note alone). A sheet without `printed` draws every grace note as a corchea, as before | `layout._grace_alone`, `_grace_flag`, `_grace_head`, `_draw_lone_grace`, `_grace_tail`, `_after_tail` |
 | Clef change after the last chord of its hand (step E5) | The print shows it at the end of the compás, for the next one: it is drawn small on its staff, `CLEF_PAD` before the bar line at the end of that compás (or before the next column, or at the end of the line), with its room in the gap; grace notes after a note stand left of it. Only the last such change of a hand, and none that gives back the clef in force. A sheet without `printed` drops it, as before | `frames._tail_clefs`, `_draw_tail_clefs`, `Layout.tail_clefs` |
+| Room of a column (step E6) | In a printed sheet the room of a column is what is printed in it, not the time to the next column. Each note asks, from its column to the next column of its voice (the first of its hand that starts when the note ends), a room by figure: for a note of a beam group `BEAMED_ROOM` (corchea 2.3, semicorchea 1.9, fusa 1.6 staff spaces, `BEAMED_DOT` more for each puntillo), for any other note the spacing model's gap for its length. Columns that start while the note sounds (the other hand, a second voice) take only the room of their own heads and signs (a column of the other hand needs about half a head), and the missing room is shared among the gaps in between by their time. So the notes of a grupo are equally spaced, a small grupo gives a small drawing, and the two hands line up only in the columns the annotation makes (one frame = one x). `Options.print_room=False` gives the old room by time. Sheets without `printed` are not touched | `frames._printed_gaps`, `_printed_width`, `_hand_widths` |
+| Second voice next to its column (step E6) | A second voice on its own column after a column of its hand stands right after that column's head and dot (the least room the glyphs need). Its notes between the notes of a beam group do not break the group in `frames.check` when their stem side is the other one. The second pass puts a second voice that starts with the column before, inside a grupo of that column that goes on, a little (`VOICE_LAG`, 1/100 negra) after it | `sheet/sheet/frames.py` `_check_hand`, `aitu_ocr/second_pass/timing.py` `_onset` |
+| Grupo across the staves with every stem on one side (step E6) | One beam outside both staves: below the lowest head when every stem is down, above the highest when every stem is up, over both pentagramas, with the stems of the usual least length (the stem of a note of the far staff is long). No room is made between the staves for it (their space stays whole steps). A grupo with stems up and down (right hand down, left hand up) keeps its beam between the staves | `layout._draw_printed_beam`, `frames._outside` |
+
+**Review 2 of the OCR dataset (implementation 08, Phase 3, group `render-espaciado`).** On a printed sheet only
+(`Sheet.printed`; the room rules also need `Options.print_room`): a note asks its room (`_printed_width`) up to the
+next column of **any** hand that starts when it ends, so a grupo that goes from one hand to the other keeps one step
+per note; the signs and grace notes of that column stand in the white after the note (`SIGN_WHITE` 0.3, before
+grace notes `GRACE_WHITE` 1.0), and the grace notes' room (`_grace_room`) comes on top of the note's room. In one
+grupo across the hands, a stem up and the stem down of the next column stand `FACING_STEMS` (1.0) apart
+(`_facing_stems`). The last grace note stands `layout.PRINT_GRACE_GAP` (0.15) from its note's signs. Grace notes after
+a note stand by their time (`_after_span`, `_after_room`): before the next column of any hand, with room only when the
+gaps there are too short, and on the x of a column of the other hand whose line they are written on; they keep their
+own octava. The first column of a line stands at least 2.2 staff spaces after the header (`PRINT_LEAD`). Small notes
+(grace notes and `sm`), their signs, stems and beam lines are drawn at `PRINT_CUE` (0.6) of a normal head (`_sizes`
+sets `layout.GRACE_SCALE` and `vrv.CUE` while a printed sheet is planned and drawn, under a lock); grace notes `dn`
+have their stems and beam below. The second pass guesses that a voice whose note ended before the column before comes
+back after a silencio of that note's figure (`timing._rested`). `aitu_ocr.drawing` draws at the natural width
+(`SLACK` 0.01). Tests: `tests/test_sheet_printed_engine7.py`, `ocr/tests/test_second_pass_rest_guess.py`.
+
+**Review 2, group `render-colisiones`.** On a printed sheet only: every sign printed before a head is drawn
+(`Note.sign_printed`, set by the second pass from the annotation, F1 `C4!` in the frames view; a courtesy sign too);
+the rules of `_printed_sheet_signs` only add signs to the print's. The signs of a beam group with a chord whose signs
+stack (heads less than `STACK_STEPS` 6 steps apart), and of a chord with `DENSE_SIGNS` (3) signs or more, are drawn at
+`SIGN_SMALL` (0.7; `Chord.sign_scale`, `vrv.place_accidentals(scale=)`, the white beside them kept whole), with
+`DENSE_WHITE` (0.6) before them. The least gap keeps the ink of two notes of one staff apart also across columns of
+another staff (`_staff_room`); a sign stands `LEDGER_ROOM` (0.3) further from a head on ledger lines on its side of
+the staff (`_ledger_room`), and clears the ledger lines of every head of its column (`place_accidentals(ledgers=True)`).
+A second stem and new heads of one unit of the print (`=D4,E4:8 up`) are one voice with one stem (`_shared_stems`; the
+second stem's note draws no head). A note hanging in a grupo with its stem on the side of the grupo's note, beyond
+that note's head, stands `HANG_SHIFT` (half a head) aside with its own stem (`_same_side_shifts`). For every sheet:
+the upper head of a segunda on a redonda (no stem) stands on the right, as with a stem up (`layout._right_side`).
+`aitu_ocr.drawing.overlaps` counts the signs, heads, stems and ledger lines that share ink (`--overlaps`, `--white`).
+Tests: `tests/test_sheet_printed_engine8.py`, `ocr/tests/test_drawing_overlaps.py`.
 
 ## 5d. The octava line (implementation 08, Phase 2)
 
@@ -321,6 +355,8 @@ The listing of the frozen files is in [`sheet/README.md`](../../../aitu-backend/
   frame marks and their numbers.
 - `aitu-backend/tests/test_sheet_drawing_fixes.py`: the rules of section 5b, each on made-up sheets (the cases of the
   research's tests).
+- `aitu-backend/tests/test_sheet_printed_engine6.py`: step E6 of section 5c (a grupo across the staves with every stem
+  on one side, the room of a column by what is printed, a second voice next to its column).
 - `aitu-backend/tests/test_sheet_printed_engine.py` and `test_sheet_printed_engine2.py`: section 5c (stems, beam
   lines, second stems, dots, tuplets, double signs; bar lines, spaces, armadura change, grace notes), section 5d (the
   octava line) and the classes and colours of the diff drawing. `test_sheet_printed_engine3.py`: section 5e (the

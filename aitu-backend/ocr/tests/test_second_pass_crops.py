@@ -237,9 +237,11 @@ def test_the_dataset_examples_run_and_read_back(path):
 
 def test_a_second_pentagrama_extra_is_left_out_and_listed():
     r = second_pass(
-        [ann("U: C5:4 L: C3:4 X: E3:4 Y: G3:4\nbar", "U=treble L=bass X=bass Y=bass key=0")]
+        [ann("U: C5:4 L: C3:4 X: E3:4 Y: G3:4\nbar", "U=treble L=bass X=bass Y=bass,small key=0")]
     )
-    assert [p.kind for p in r.problems] == ["staff-dropped", "extra-not-in-pmn"]
+    # X of normal size below L is the third pentagrama of the piano: played, so in notes.pmn (format section 3)
+    assert [p.kind for p in r.problems] == ["staff-dropped"]
+    assert len(r.pmn["key"]) == 3
     assert sorted(k[2] for k in r.note_of) == ["L", "U", "X"]
     assert frames.check(r.sheet) == []
 

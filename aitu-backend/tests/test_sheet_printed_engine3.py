@@ -189,7 +189,9 @@ def test_a_line_break_inside_a_stretch():
 def test_a_sheet_with_no_bar_lines_draws_it_from_its_first_to_its_last_column_of_each_line():
     t = (
         HEAD
-        + "key=0 clefs: R=treble L=bass X=bass\nextra X=below\n"
+        # small: a pentagrama extra below at the hands' size is a third pentagrama of the piano, drawn over the whole
+        # line (test_sheet_printed_engine9)
+        + "key=0 clefs: R=treble L=bass X=bass\nextra X=below,small\n"
         + "".join(
             f"f{f}       R: C5:8  L: C3:8" + ("  X: G3:8" if 24 <= f <= 48 else "") + "\n" for f in range(0, 96, 6)
         )
@@ -282,6 +284,8 @@ OLD = {
 @pytest.mark.parametrize("name", sorted(OLD))
 def test_a_sheet_with_no_extra_staff_draws_as_before(name):
     t, digest = OLD[name]
-    r = engine.render_frames(t, engine.Options(width=60))
+    # the room of a printed sheet's columns is by what is printed in them now (test_sheet_printed_engine6): this pins the
+    # rest of the drawing, with the room by time as it was
+    r = engine.render_frames(t, engine.Options(width=60, print_room=False))
     assert hashlib.sha256(r.svg.encode()).hexdigest() == digest
     assert all("extra_top" not in row for row in r.systems)

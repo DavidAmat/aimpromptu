@@ -3,8 +3,7 @@ ctx U=treble L=bass key=2b
 clef U treble
 clef L bass
 key 2b
-L: ~F3:1
-U: nB4:16 dn b1 L: F3:4 up
+U: nB4:16 dn b1 L: ~F3:4 up
 U: E4:16 dn b1
 U: F4:16 dn b1
 U: E4:16 dn b1

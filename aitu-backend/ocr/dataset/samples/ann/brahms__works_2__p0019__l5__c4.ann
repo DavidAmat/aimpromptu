@@ -1,11 +1,11 @@
 ann 1
 ctx U=treble L=bass key=2b
-U: #E4,nG4:16 up b1 L: B2:8 dn b3=0/1
-U: F4,A4:16 up b1
-U: F4,A4:16 up b1 L: B3:16 dn b3=1/2
-U: bE4,bC5:16 up b1 L: F3:16 dn b3=2/0
-U: E4,C5:16 up b2 L: E2:8 up b4=0/1
-U: D4,bB4:16 up b2
-U: D4,B4:16 up b2 L: E3:16 up b4=1/2
-U: bB3,bG4:16 up b2 L: B2:16 up b4=2/0
+U: #C4,nE4:16 up b1 L: B2:8 dn b3=0/1
+U: D4,F4:16 up b1
+U: D4,F4:16 up b1 L: B3:16 dn b3=1/2
+U: bC4,bA4:16 up b1 L: F3:16 dn b3=2/0
+U: C4,A4:16 up b2 L: E2:8 up b4=0/1
+U: B3,bG4:16 up b2
+U: B3,G4:16 up b2 L: E3:16 up b4=1/2
+U: bG3,bE4:16 up b2 L: B2:16 up b4=2/0
 bar

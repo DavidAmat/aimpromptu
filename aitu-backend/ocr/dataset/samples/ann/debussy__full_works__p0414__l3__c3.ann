@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=treble X=bass key=3#
+ctx U=treble L=treble X=bass key=0
 # unsure: both grupos print 5 lineas gruesas (128); written as 64 because the format stops at 64
 key 3#
 U: C6:64 dn b1 X: G1:2 up

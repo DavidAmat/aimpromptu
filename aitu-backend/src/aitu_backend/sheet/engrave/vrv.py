@@ -576,7 +576,8 @@ def beam(
         BEAM_BLACK, BEAM_WHITE, HEAD_W = _cue(90), _cue(45), _cue(226)
         BEAM_W = BEAM_BLACK + BEAM_WHITE
         try:
-            return _beam(coords, True, True)
+            # always above, unless a printed sheet asks for a beam below (its grace notes with stems down; review 2)
+            return _beam(coords, True if forced_above is None else forced_above, True)
         finally:
             BEAM_BLACK, BEAM_WHITE, BEAM_W, HEAD_W = saved
     return _beam(coords, forced_above, False, overlap)
@@ -637,7 +638,7 @@ def _beam(
             c.stem_end = c.y_beam - STEM_W
         else:
             ay = ANCHOR_DOWN.get(c.head, ANCHOR_DOWN[4])[1]
-            c.stem_start = max(ys) + (_cue(ay) if small else ay)
+            c.stem_start = max(ys) + (_cue(ay) if small or cue else ay)
             c.stem_end = c.y_beam + STEM_W
     b = Beam(above, coords, seg.slope, shortest)
     b.polys = _polygons(seg)
@@ -846,12 +847,23 @@ class _Box:
     """A glyph or stem box in drawing units (Y up) with Verovio's cut-out rectangles."""
 
     def __init__(
-        self, kind: str, x: int, y: int, glyph: str | None = None, rect=None, ledger: bool = False
+        self,
+        kind: str,
+        x: int,
+        y: int,
+        glyph: str | None = None,
+        rect=None,
+        ledger: bool = False,
+        scale: float = 1.0,
     ):
         self.kind, self.x, self.y, self.glyph, self.ledger = kind, x, y, glyph, ledger
         if glyph is not None:
             (gx, gy, gw, gh), self.anchors = ACC_DATA.get(glyph) or HEAD_DATA[glyph]
             self.gx, self.gy, self.gw, self.gh = _fu(gx), _fu(gy), _fu(gw), _fu(gh)
+            if scale != 1.0:  # a small sign (review 2 of 08): its box and cut-outs about its origin
+                self.gx, self.gy = round(self.gx * scale), round(self.gy * scale)
+                self.gw, self.gh = round(self.gw * scale), round(self.gh * scale)
+                self.anchors = {a: (ax * scale, ay * scale) for a, (ax, ay) in self.anchors.items()}
         else:
             self.anchors = {}
             l, b, r, t = rect
@@ -914,11 +926,18 @@ class _Box:
 
 
 def place_accidentals(
-    heads: list[tuple], stem=None, head_glyph: str = "noteheadBlack"
+    heads: list[tuple],
+    stem=None,
+    head_glyph: str = "noteheadBlack",
+    scale: float = 1.0,
+    ledgers: bool = False,
 ) -> list[int | None]:
     """``AdjustAccidXFunctor`` for one column of one staff (all voices). ``heads``: (x of the head, loc, accidental
     glyph or None[, head glyph]) per note; ``stem``: (x centre, Y start, Y end), a list of them, or None. Returns the
-    left edge X of each accidental."""
+    left edge X of each accidental. ``scale``: the size of the signs (a printed sheet draws the signs of a dense
+    grupo or chord small; review 2 of 08); the white beside them stays whole. ``ledgers`` (a printed sheet, review 2):
+    the ledger lines of every head of the column are boxes the signs clear too (Verovio only clears a head's own ledger
+    lines, and a sign of another head ran into them)."""
     heads = [h if len(h) == 4 else (*h, head_glyph) for h in heads]
     notes = [
         _Box("note", x, note_y(loc), hg, ledger=any(ledger_lines(loc))) for x, loc, _, hg in heads
@@ -931,12 +950,18 @@ def place_accidentals(
                 "stem", sx, y0, rect=(sx - STEM_W // 2, min(y0, y1), sx + STEM_W // 2, max(y0, y1))
             )
         )
+    if ledgers:
+        for x, loc, _, hg in heads:
+            w = _fu(HEAD_DATA.get(hg, HEAD_DATA["noteheadBlack"])[0][2])
+            for p in [*range(10, loc + 1, 2), *range(-2, loc - 1, -2)]:
+                y = note_y(p)
+                elements.append(_Box("ledger", x, y, rect=(x - LEDGER_EXT, y - 8, x + w + LEDGER_EXT, y + 8)))
     accs = []
     x0 = min(x for x, _, _, _ in heads)
     heads3 = [(x, loc, g) for x, loc, g, _ in heads]
     for (x, loc, g), nb in zip(heads3, notes):
         if g is not None:
-            a = _Box("accid", x0 if x >= x0 else x, note_y(loc), g)
+            a = _Box("accid", x0 if x >= x0 else x, note_y(loc), g, scale=scale)
             a.note = nb
             accs.append(a)
     elements += accs
@@ -946,7 +971,7 @@ def place_accidentals(
     def adjust_x(a: _Box, e: _Box, left_accs: list[_Box]) -> None:
         if a is e:
             return
-        m = ACC_MARGIN
+        m = ACC_MARGIN  # the white beside a small sign stays whole
         if e.kind == "accid":
             m = int(m * 0.66)
         elif e.kind == "note" and e.ledger:
@@ -962,7 +987,9 @@ def place_accidentals(
                 return
             if id(e) not in done:
                 return
-        shift = (a.right - e.left + m) if e.kind == "stem" else a.right_overlap(e, m, vm)
+        if e.kind == "ledger":
+            m = vm
+        shift = (a.right - e.left + m) if e.kind in ("stem", "ledger") else a.right_overlap(e, m, vm)
         if shift > 0:
             a.x -= shift
             done.add(id(a))

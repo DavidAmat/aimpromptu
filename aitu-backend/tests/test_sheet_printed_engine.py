@@ -297,4 +297,8 @@ def test_printed_flag_alone_changes_no_drawing(monkeypatch):
     printed = plain.replace("quarterMs=500", "quarterMs=500 printed=1")
     monkeypatch.setattr(engine, "GROUP_PAD", 0.0)
     monkeypatch.setattr(engine, "SUBGROUP_PAD", 0.0)
-    assert engine.render_frames(plain).svg == engine.render_frames(printed).svg
+    # the small notes of a printed sheet at their printed size, close to their note (review 2): set to the style's
+    monkeypatch.setattr(engine, "PRINT_CUE", layout.GRACE_SCALE)
+    monkeypatch.setattr(layout, "PRINT_GRACE_GAP", layout.GRACE_GAP)
+    # the room of the columns by time, as before (a printed sheet's own room: test_sheet_printed_engine6)
+    assert engine.render_frames(plain).svg == engine.render_frames(printed, engine.Options(print_room=False)).svg

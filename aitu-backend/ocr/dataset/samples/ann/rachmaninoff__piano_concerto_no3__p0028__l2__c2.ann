@@ -33,7 +33,7 @@ U: B3:16 dn b7 t3=7
 U: E4:16 dn b7 t3=7
 U: F4:16 dn b7 t3=7
 clef L treble
-U: D4,F4:8 up t4=3 L: A3,B4:4 up
-U: E4:8 up t4=3
+U: D4,F4:8 up L: A3,B4:4 up
+U: E4:8 up
 clef L bass
 bar

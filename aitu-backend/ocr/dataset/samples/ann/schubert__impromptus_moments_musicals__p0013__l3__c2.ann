@@ -9,8 +9,8 @@ L: G3:8 dn b2
 L: G3:8 dn b3
 L: G3:8 dn b3
 L: G3:8 dn b3
-U: D4,G4,B4:8. up b4 t4=3 L: G3:8 dn b3
+U: D4,G4,B4:8. up b4 L: G3:8 dn b3
 L: G3:8 dn b3
 L: G3:8 dn b3
-U: E4,G4,C5:16 up b4 t4=3
+U: E4,G4,C5:16 up b4
 bar

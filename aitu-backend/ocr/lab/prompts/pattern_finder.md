@@ -17,6 +17,10 @@ clef; **nota de adorno** = grace note; **puntillo** = the dot after a head; **pi
   disagree with the printed bar lines; when a tick is clearly not on a bar line, or a printed bar line has no tick,
   say so in `"note"` and propose nothing that touches it.
 - The línea id, its pentagramas (`U` mano derecha, `L` mano izquierda, `X` a pentagrama extra), the number of compases.
+  The pentagramas given are the segmenter's guess: name them from the image. The piano's pentagramas (normal size) are
+  `U L`, or `U L X` when there are three, top to bottom, whatever their clefs; a small one (an ossia) is `X` (then `Y`)
+  with `,small`. Count the five-line sets; never name a línea gruesa or a row of ledger lines.
+- `KEY HINT`: the armadura at the start of the línea as the segmenter counted it (may be missing; sometimes wrong).
 - The ontology: one line `section/slug: what the crop must show` per subsection. `[rare]` marks a rare case.
 - Optional `WANTED`: the subsections that still need samples. When it is given, propose only those, plus any `[rare]`
   subsection you see.
@@ -54,6 +58,18 @@ Read the clefs and the armadura at the start of the línea and write the context
 `0`, `1#` to `7#`, `1b` to `7b`; a small pentagrama extra is `X=treble,small`). When a clef or the armadura changes
 inside the línea before the first compás of a proposal, give that proposal its own `"ctx"`: the clefs and armadura in
 force at the left edge of its first compás (a change printed at the end of the compás before counts).
+
+**Count the armadura** one sign at a time at the start of both pentagramas: sostenidos F C G D A E B, bemoles
+B E A D G C F, alternating high and low; the counts of both hands agree. A sign right before the first note, at its
+height, is that note's; a number or a letter is text. Signs that continue the pattern right of the yellow zone are
+still armadura (the zone can end too early). When your count differs from `KEY HINT`, look again; if you keep yours,
+write in `note`: `key: counted 3b (B E A in both pentagramas), KEY HINT 4b` (the checker refuses the difference
+without it).
+
+**A change of armadura** in the middle of the línea (new signs after a bar line, often a double one, often after
+becuadros) holds to the end of the línea for both hands: a proposal whose first compás comes after the change gets its
+own `ctx` with the new armadura; a proposal whose first compás prints the change keeps the old armadura in its `ctx`
+(the transcriber writes the change as a mark).
 
 ## Output
 

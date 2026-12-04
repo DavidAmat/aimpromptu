@@ -3,7 +3,7 @@ ctx U=bass L=bass key=0
 clef U bass
 clef L bass
 L: F2:16 up b1
-L: F2:1 C3:16 up b1
+L: C3:16 up b1
 L: D3:16 up b1
 L: E3:16 up b1
 U: F3:16 dn b1

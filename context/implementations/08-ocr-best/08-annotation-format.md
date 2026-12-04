@@ -49,12 +49,18 @@ Empty lines are allowed. A comment starts with `# ` (a `#` and a space) at the s
 
 - It names the pentagramas of the crop **from top to bottom**, each with the clef in force at the left edge of the crop: `treble` (clave de sol)
   or `bass` (clave de fa). `alto` and `tenor` exist for other prints.
-- `U` is the main pentagrama of the mano derecha, `L` the main pentagrama of the mano izquierda. A pentagrama extra is `X` (a second one, `Y`):
-  an ossia or a third pentagrama. A small one says so: `ctx U=treble L=bass X=bass,small key=2b`. The notes of a small pentagrama are small
-  because their pentagrama is small: they get no `sm` tag.
-- `key=` is the armadura in force at the left edge of the crop: `0`, `1#` to `7#`, `1b` to `7b`.
-- The context is **given** with the crop (it comes from the start of the línea and from the changes before the crop). The transcriber copies it.
-  It is needed to read the notes: the clef turns a place on the pentagrama into a note name.
+- `U` is the main pentagrama of the mano derecha, `L` the main pentagrama of the mano izquierda. A línea of **three pentagramas of one size**
+  (the piano on three pentagramas, as Debussy writes it) names them `U`, `L`, `X` from top to bottom, whatever their clefs (two claves de fa
+  do not make a pentagrama extra); all three are played, and a column or a grupo may hold units of any of them. A **small** pentagrama is an
+  ossia or the part of another instrument, `X` (a second one, `Y`), above or below; it is not played and has its own grupos. It says so:
+  `ctx U=treble L=bass X=bass,small key=2b`. The notes of a small pentagrama are small because their pentagrama is small: they get no `sm`
+  tag. Count the five-line sets of the línea: a línea gruesa or a row of ledger lines is never a pentagrama.
+- `key=` is the armadura in force at the left edge of the crop: `0`, `1#` to `7#`, `1b` to `7b`. A change of armadura printed at the start
+  of the crop is not in force at its left edge: the ctx keeps the old one and the crop starts with a `key` mark (section 7).
+- The context is **given** with the crop (it comes from the start of the línea and from the changes before the crop). The transcriber checks
+  it before writing it: the clefs against the whole línea (a clef printed earlier in the línea is in force until another cancels it), the
+  armadura counted sign by sign in both pentagramas (sostenidos F C G D A E B, bemoles B E A D G C F; a sign right before the first note, at
+  its height, is that note's). It is needed to read the notes: the clef turns a place on the pentagrama into a note name.
 
 ## 4. A column
 
@@ -64,15 +70,31 @@ Empty lines are allowed. A comment starts with `# ` (a `#` and a space) at the s
   this column is left out. A hand that rests gives no line: silencios are never written.
 - A part holds one or more **units**. A unit is the noteheads that share one stem (one note, or a chord), or the redondas of one chord.
   Two voices in one pentagrama are two units: `U: C5:2 up E4:8 dn b1`.
-- Heads on neighbouring places (a second apart: Re and Mi) that are printed side by side, touching, are **one column**: one unit when they
-  share a stem, two units when each has its own stem (two voices).
-- **The same vertical line.** In every other case, two heads of different pentagramas, or of two voices, are one column when they overlap
-  sideways by more than half the width of a head. When they overlap less, they are two columns, in their left to right order (a grupo of 10 notes against 6: only the notes
-  that really stand above each other share a column). Decide it on the image, not from the rhythm: take the width of each head without its
-  stem, and compare the overlap with half of the narrower head; an overlap of half or less means two columns.
-- A nota de adorno has a column of its own, just before the note it leans on (or after it, at the end of a trino), also when the print puts it
-  on the vertical line of a note of the same pentagrama, and also when its head overlaps a head of the other pentagrama (its column then comes
-  after that column).
+- **One column or two.** Decide it on the image, not from the rhythm, with these tests in this order:
+  1. Heads on neighbouring places (a second apart: Re and Mi) that are printed side by side, touching, are **one column**, also when they
+     overlap by less than half a head (they stand on a diagonal): one unit when they share a stem, two units when each has its own stem (two
+     voices, one up and one down: `U: C6:8 up B5:16 dn b1`).
+  2. **The same vertical line.** Otherwise two heads of different pentagramas, or of two voices, are one column when they overlap sideways by
+     more than half the width of the narrower head (the width without its stem). An overlap of half or less means two columns, in their left
+     to right order (a grupo of 10 notes against 6: only the notes that really stand above each other share a column). A head with a clear
+     gap to every head of the other pentagrama is a column of its own, also when the other hand plays just after it.
+  3. **A nota colgando** (a head with its own stem that is not on the grupo, printed between two columns of a grupo: a blanca or a negra held
+     inside a grupo of corcheas) goes to the **nearer** of the two columns when the centres of the heads are at most one head width apart.
+     Only when both are farther is it a column of its own.
+  4. A nota de adorno has a column of its own, just before the note it leans on (or after it, at the end of a trino), also when the print
+     puts it on the vertical line of a note of the same pentagrama. When its head overlaps a head of **another pentagrama** by more than half
+     of the narrower head (often the first small note of a grupo of adorno over a note of the mano izquierda), it is in that column:
+     `U: #G5:16 up b2 gr L: C4:4 up`.
+- Filled heads and hollow heads printed on two stems of one vertical line (negras with the stem up, blancas with the stem down, heads on
+  either side of the stems) are one column with two units: `U: C4,C5:4. up G4,B4:2. dn`, not two columns.
+- **The same note printed twice.** Two heads at the same height side by side, touching or almost (often a redonda or a blanca beside a negra,
+  a corchea or a semicorchea), are **one note**: write it once, with the **shorter** figure (a negra over a blanca or a redonda; the note of a
+  grupo over a note that is not in one). It keeps the stem side and the grupo of the shorter one, and the `~` and the trino of either; a
+  puntillo of the longer one is dropped. The pair is one column: a head of the other pentagrama under either head of the pair is in that
+  column. Not merged: two heads that are both in a grupo (repeated notes), and two heads with a gap between them (a note and a later one,
+  often joined by a ligadura).
+- Heads on the same side of a stem are always a third or more apart: a segunda always puts one head on the other side of the stem. A chord
+  with seconds on one side of its stem has an invented head.
 - A redonda printed in a chord that has a stem (a wider hollow head, also when it touches the stem) is a unit of its own with the figure `1`: a
   stem never holds a redonda.
 
@@ -118,7 +140,7 @@ Examples: `C4:4`, `#F4,A4,D5:8 up b3`, `E5:2.`, `bB3:8 gr/`.
 | a stem with 1, 2, 3 or 4 ganchos, no grupo | `8`, `16`, `32`, `64` |
 | the stem ends on a grupo | the figure of its líneas gruesas (section 5), **also when the head is hollow** |
 | a stem to a grupo and another stem with a gancho, or with nothing (a negra or a blanca held under the grupo) | the figure of the grupo; the other stem is ignored |
-| two stems, none on a grupo (two voices that share one head) | written once, with the shorter of the two figures |
+| two stems, none on a grupo (two voices that share one head), or two heads of one note side by side (section 4) | written once, with the shorter of the two figures |
 
 When a head takes the figure of its grupo and its other stem is ignored, a puntillo that belongs to the ignored stem is not written (a blanca or
 negra con puntillo held under a grupo of corcheas is a corchea with no puntillo). A puntillo of the grupo itself is written (the next note of the
@@ -148,7 +170,12 @@ or a short group of at most 8, squeezed before or after a normal note and not co
 normal notes (they stand on their own vertical lines with the other pentagrama, their figures fill the compás), and for a long free run of more than
 8 small notes. The figure of a small note is the printed one. Judge the size against the normal heads of the línea (the image of the whole
 línea), not only of the crop: when a whole passage is printed small (the orchestra before the piano starts), every unit of it, in both
-pentagramas, gets `sm`, hollow heads too.
+pentagramas, gets `sm`, hollow heads too. **Measure, do not guess**: a small head is 0.75 of the width of the normal heads or less (normal
+heads are 25 to 34 px wide at 24 px per staff space, small ones 12 to 20 px); 0.85 or more is normal. A head printed small is small also
+when the ctx names no small pentagrama. Notes left over when the normal notes already fill the compás are notas de adorno. A nota de adorno
+is **clearly** small: a head of normal size is never `gr`, also when it is slanted, half hidden by a ligadura or printed just left of a
+chord (with its own stem by a note of its pentagrama it is a second voice of that column). A silencio (a slanted stroke with round hooks),
+a becuadro, a sostenido or a bemol is never a small head.
 
 A crossed stem needs a small head to be `gr/`. **An accent `>` or a `^` printed above a stem is not a gancho and not a crossing line**: a normal
 head with a short stem and an accent above it is a normal note.
@@ -156,7 +183,12 @@ head with a short stem and an accent above it is a normal note.
 ## 5. Grupos
 
 A grupo is the notes joined by líneas gruesas. Every unit of the grupo has the same `b<id>`; the ids are whole numbers, free, one per grupo of
-the annotation. A grupo may hold units of two pentagramas (a grupo between the two manos) and units with `up` and with `dn`.
+the annotation. A grupo may hold units of two or three pentagramas (a grupo between the two manos, or across the three pentagramas of
+section 3) and units with `up` and with `dn`; each unit is written in the part of the pentagrama its head is on. A small pentagrama has its
+own grupos.
+
+A **short línea gruesa** is never a head: it is a thick straight bar at the free end of a stem, slanted like the other líneas gruesas of the
+grupo; it makes its unit one figure shorter.
 
 ### 5.1 The count of líneas gruesas
 
@@ -226,12 +258,14 @@ new Fa). Each head that is there again gets its own `=`: `=B4,=D5:8 up b2`.
 `=` is only for two grupos. A head on a grupo that also has a stem with a gancho, or a plain stem (a negra or a blanca that is held), is written
 once, as a note of the grupo: a note has one figure, the one of its grupo.
 
-Two heads printed side by side at the same height (two voices that meet on one note) are two heads: write the note in two units with no `=`.
+Two heads of one note printed side by side at the same height are one note (section 4, "The same note printed twice"), never written with
+`=`.
 
 ## 6. Tresillos and grupos with a number
 
-`t<id>=<n>` on every unit that the printed number covers: the units of the grupo under the number, or the units under the bracket. `<n>` is the
-printed number (3, 5, 6, 7, 10, 22...). The ids are free, one per printed number.
+`t<id>=<n>` on every unit that the printed number covers: the units of the grupo under the number. `<n>` is the printed number (3, 5, 6, 7,
+10, 22...). The ids are free, one per printed number. The tag is written only on notes joined by líneas gruesas: a number or a bracket over
+notes with no línea gruesa (negras, blancas, corcheas with a gancho) is not written.
 
 ```text
 U: C5:8 up b1 t1=3
@@ -240,6 +274,11 @@ U: G5:8 up b1 t1=3
 ```
 
 Write the tag **only when a number is printed**. Three corcheas in the place of two with no printed number have no `t` tag.
+
+**Fingering is never a tuplet number.** Fingering digits (1 to 5) are small and upright, each just above or below one head, and the línea has
+more of them; a tuplet number is italic, centred on the línea gruesa of its grupo or on a bracket, and repeats on the like grupos. `<n>`
+normally equals the units under it: a 3 over 2 notes, a 4 or a 5 over 3, or a 3 over one head is fingering, unless a silencio, a puntillo or
+a bracket over whole grupos explains the difference.
 
 ## 7. Marks
 
@@ -250,14 +289,18 @@ One mark per line, at its place between the column lines.
 | `bar` | A bar line. `bar double` two thin lines; `bar final` a thin and a thick line; `bar repeat-start`, `bar repeat-end`, `bar repeat-both` a bar line with the two dots of a repetition after it, before it, or on both sides |
 | `clef U bass` | A clef printed on that pentagrama: at the start of a línea or as a change. The notes of that pentagrama after it are read with it |
 | `key 2#` | An armadura printed in the crop: at the start of a línea or as a change. Write only the new armadura; the becuadros that cancel the old one are ignored. A change to no armadura is `key 0` |
-| `8va U start`, `8va U end` | An octava line starts before the next column of that pentagrama, or ends after the column before. Kinds: `8va` (above, one octave up), `8vb` (below, one octave down), `15ma`, `15mb`. A line that starts or ends outside the crop has only the mark that the crop shows |
+| `8va U start`, `8va U end` | An octava line starts before the next column of that pentagrama, or ends after the column before. Kinds: `8va` (above, one octave up), `8vb` (below, one octave down), `15ma`, `15mb`. A line that starts or ends outside the crop has only the mark that the crop shows. An octava is the text (8, 8va, 15, 15ma, 8a bassa) **followed by a dashed or dotted line** or a bracket end; a "15" or "1 5" with no line after it (often with a small arc) is fingering: a change of fingers on one note |
 | `zzend U` | The wavy line of a trino of that pentagrama ends here (section 8) |
 
 - **Which bar lines.** A compás owns the bar line that closes it. Write every bar line from the first note of the crop to the bar line that
   closes the last compás of the crop. The bar line at the left edge, which closes the compás before, is not written. A sign printed after the
   clefs at the start of a línea (a repeat start) is written.
 - **The first compás of a línea** shows the clefs and the armadura: write them as marks, top pentagrama first, then the armadura
-  (`clef U treble`, `clef L bass`, `key 3b`). The numbers of the compás (3/4, C) are ignored.
+  (`clef U treble`, `clef L bass`, `key 3b`). The `key` mark equals the `key=` of the context line; with no armadura printed, `key=0` and no
+  `key` mark. The numbers of the compás (3/4, C) are ignored.
+- **A change of armadura** is printed after a bar line (often a double one), in both pentagramas, often after becuadros that cancel the old
+  one; it holds to the end of the línea. Printed at the start of the crop, the context keeps the old armadura and the first mark is
+  `key <new>`. Printed after the last bar line of the crop, it is not in the crop.
 - A clef change printed at the end of a compás, before its bar line, is written there, before `bar`.
 - A mark may carry `@...` extra fields at its end.
 
@@ -290,7 +333,8 @@ bar
 
 ## 9. What is never written
 
-Silencios; ligaduras (except the `~` of section 4.1); dynamics (f, p, cresc.); the signs < and >; picados and accents; fingering numbers; every
+Silencios; ligaduras (except the `~` of section 4.1); dynamics (f, p, cresc.); the signs < and >; picados and accents; fingering numbers
+(small upright digits at a head: never a `t` tag and never an octava, section 6); every
 word and number of text (tempo, "1 negra = 190", numbers of compás, of page and of line, titles); the numbers of the compás (3/4); pedal marks;
 arpegio signs; calderones; grupetos; the brackets and numbers of a first and a second ending ("1.", "2."); brackets and parentheses around
 notes. **A letter "o" or a number "0" of a text is never a head.**
@@ -301,13 +345,18 @@ continue, also when it is nearer the other pentagrama or its stem points away.
 
 ## 10. Check list for a transcriber
 
-1. Copy the context line. Read each note with the clef in force.
-2. Go left to right. One line per vertical line of heads. Check which heads of the two pentagramas stand on the same vertical line.
-3. For each head: is a sign printed just before it? If not, write none.
-4. For each stem: where does it end? On a grupo (count the líneas gruesas on its left and on its right), on ganchos, or on nothing.
-5. Small heads: `gr`, `gr/` or `sm`.
-6. Marks: bar lines and their kind, clefs, armaduras, octava lines, wavy lines.
-7. Read the text again against the crop, column by column.
+1. Check the context line: the pentagramas named `U L X` top to bottom (small ones `X`, `Y`), the clefs that the línea shows before the
+   crop, the armadura counted in both pentagramas. Read each note with the clef in force.
+2. Go left to right. One line per vertical line of heads. Which heads stand on the same vertical line: segundas first, then an overlap of
+   more than half the narrower head, a nota colgando in the nearer column, a nota de adorno over a note of another pentagrama in its column;
+   the same note printed twice is one note.
+3. For each chord: the heads counted one by one; no two heads on one side of a stem a second apart.
+4. For each head: is a sign printed just before it (told by its strokes)? If not, write none.
+5. For each stem: where does it end? On a grupo (count the líneas gruesas on its left and on its right), on ganchos, or on nothing.
+6. Small heads, measured against the normal ones: `gr`, `gr/` or `sm`; no silencio or alteración written as a nota de adorno.
+7. Marks: bar lines and their kind, clefs, armaduras, octava lines (only with their dashed line), wavy lines; printed numbers only on
+   grupos, never fingering.
+8. Read the text again against the crop, column by column.
 
 ## 11. How two annotations are compared
 

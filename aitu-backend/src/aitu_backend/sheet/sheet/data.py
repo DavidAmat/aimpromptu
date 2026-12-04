@@ -134,6 +134,10 @@ class Note:
     stem2: bool = False
     grace_after: bool = False
     stem_mark: str | None = field(default=None, compare=False)
+    # A sheet read "as printed" (review 2 of implementation 08): the print has a sign before this head (a courtesy
+    # sign included); the drawing shows it whatever the sign rules say (``frames.printed_signs``). F1: a ``!`` after
+    # the pitch, frames view only (``C4!``).
+    sign_printed: bool = False
 
     @property
     def midi(self) -> int:
@@ -203,7 +207,9 @@ EXTRA_PLACES = ("above", "between", "below")
 class ExtraStaff:
     """The pentagrama extra of a printed sheet (implementation 08, Phase 2; its notes are ``staff=3``, F1 hand ``X:``):
     ``place`` ``above`` (over the upper pentagrama), ``between`` or ``below`` (under the lower one); ``small`` drawn
-    smaller; ``hand`` the hand it is an alternative of (1 right, 2 left; ``None``: 1 for ``above``, else 2)."""
+    smaller; ``hand`` the hand it is an alternative of (1 right, 2 left; ``None``: 1 for ``above``, else 2). ``below``
+    and not small: a third pentagrama of the piano, played by ``hand`` (implementation 08, Phase 3, review 2), drawn
+    over every line with beam groups that may join the hands' (``engrave.frames._third``)."""
 
     place: str = "above"
     small: bool = False

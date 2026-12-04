@@ -5,7 +5,7 @@ clef L treble
 clef X bass
 key 1b
 U: bC5,bD5:2 dn F4,F5:32 up b1 X: G1:32 up b2
-X: G1:2 dn G2:32 up b2
+X: G2:32 up b2
 X: bD3:32 up b2
 X: bE3:32 up b2
 U: C5,bC6:16. up b1 X: F3:32 up b2

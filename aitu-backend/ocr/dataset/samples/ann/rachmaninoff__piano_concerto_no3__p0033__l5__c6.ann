@@ -1,12 +1,12 @@
 ann 1
 ctx U=treble L=bass key=1b
 U: A3,#C4,F4,A4:4 up L: G1,G2:1
-L: #C3,F3:4 up t1=3
+L: #C3,F3:4 up
 U: B3,C4,F4,B4:4 up
-L: C3,F3,B3:4 up t1=3
+L: C3,F3,B3:4 up
 U: C4,F4,B4,#C5:4 up
-L: F3,B3,#C4:4 up t2=3
+L: F3,B3,#C4:4 up
 # unsure: column of this U chord; its heads overlap the second-displaced heads of the L chords before and after
 U: F4,B4,C5,F5:4 up
-L: B3,C4,F4:4 up t2=3
+L: B3,C4,F4:4 up
 bar

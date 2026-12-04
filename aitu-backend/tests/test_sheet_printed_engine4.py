@@ -148,7 +148,7 @@ def test_small_printed_group_with_beam_counts():
     _, sysm = drawing(t)
     polys = sorted(beams(sysm), key=lambda p: p.data[0][0])
     assert len(polys) == 4
-    assert all(abs(thickness(p) - int(90 * vrv.CUE) / vrv.VU) < 1e-9 for p in polys[:2])
+    assert all(abs(thickness(p) - int(90 * engine.PRINT_CUE) / vrv.VU) < 1e-9 for p in polys[:2])
     assert all(abs(thickness(p) - 90 / vrv.VU) < 1e-9 for p in polys[2:])
 
 

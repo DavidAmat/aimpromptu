@@ -1,9 +1,9 @@
 ann 1
-ctx U=treble L=bass X=bass key=7#
+ctx U=treble L=bass X=bass key=6#
 clef U treble
 clef L bass
 clef X bass
-key 7#
+key 6#
 # unsure: the sharps and the exact heads of the two chords of the mano derecha (very dense print)
 X: #F2:32 dn b4
 L: A3:32 dn b1 X: C3:32 dn b4

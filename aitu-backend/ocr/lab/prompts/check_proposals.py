@@ -8,7 +8,9 @@ Run from ``aitu-backend``::
 Checks: the JSON parses (a ```json fence around it is accepted); the línea id names a stored page and línea; the
 ctx lines parse and name the pentagramas of the línea; each proposal has 1 to 3 consecutive compases that exist in
 the línea; every subsection is a slug of ``dataset/ontology.yaml``; with ``--wanted``, every subsection is wanted or
-rare; at most 8 proposals (a warning above). Prints one line per problem (``error ...`` or ``warning ...``) and
+rare; at most 8 proposals (a warning above); the ``key=`` of the línea ctx equals the segmenter's armadura of the línea
+(its ``key``, stored since seg-3: the finder's KEY HINT), else an error, a warning when the finder's ``note`` says
+``key: counted <its key> ...`` (a recount: the segmenter is wrong on about a quarter of the disagreements). Prints one line per problem (``error ...`` or ``warning ...``) and
 ``ok: N proposals, M samples``; exit code 1 when there is an error. ``--samples`` writes one JSON line per sample
 (crop id, subsection, ctx, where) for the orchestrator, only when there is no error.
 """
@@ -34,9 +36,15 @@ def _load_json(text: str):
     return json.loads(t)
 
 
+def ctx_key(ctx: str) -> str | None:
+    """The `key=` value of a ctx line."""
+    m = re.search(r"\bkey=(\S+)", ctx)
+    return m.group(1) if m else None
+
+
 def check(data, wanted: set[str] | None = None) -> tuple[list[str], list[dict]]:
     """(problems, samples) of a finder's answer. A problem starts with ``error`` or ``warning``."""
-    from lab.prompts.images import ToolError, check_ctx, load, ontology_slugs, pentagrama_names
+    from lab.prompts.images import ToolError, check_ctx, key_hint, load, ontology_slugs, pentagrama_names
 
     errs: list[str] = []
     samples: list[dict] = []
@@ -64,6 +72,18 @@ def check(data, wanted: set[str] | None = None) -> tuple[list[str], list[dict]]:
     except ToolError as exc:
         errs.append(f"error: línea ctx: {exc}")
         base_ctx = None
+    hint = key_hint(ln)
+    if base_ctx and hint is not None:
+        key = ctx_key(base_ctx)
+        if key != hint:
+            note = data.get("note") if isinstance(data.get("note"), str) else ""
+            recount = re.search(rf"\bkey:\s*counted\s+{re.escape(key)}(?![#b\d])", note) is not None
+            errs.append(
+                f"{'warning' if recount else 'error'}: the línea ctx says key={key}, the segmenter counted {hint} (KEY HINT): "
+                "zoom on the start of both pentagramas and count the armadura sign by sign (sostenidos F C G D A E B, "
+                "bemoles B E A D G C F); a sign right before the first note is that note's. When your count stays "
+                f"{key}, write in `note`: `key: counted {key} (the signs you saw), KEY HINT {hint}`"
+            )
     slugs = ontology_slugs()
     props = data.get("proposals")
     if not isinstance(props, list):

@@ -1,8 +1,8 @@
 ann 1
-ctx U=treble L=bass key=5b
+ctx U=treble L=bass key=6b
 clef U treble
 clef L bass
-key 5b
+key 6b
 # unsure: the flats of the first chord are tangled with the tie arcs (bbE4, bbE2 and bbB2 are clear; bC4 is the best reading, G3 and G4 have no sign)
 U: ~G4:4. up ~G3,~bC4,~bbE4:4 dn L: ~G3:4 up ~bbE2,~bbB2:4 dn
 U: nA3:8 up b1

@@ -201,20 +201,29 @@ class Reviews:
         self.lock = threading.Lock()
         self._key = -1
         self._latest: dict[tuple[str, str], dict] = {}
+        self._lines: list[dict] = []
+
+    def history(self) -> list[dict]:
+        """Every verdict line of the file, oldest first (the latest per sample is ``latest()``)."""
+        self.latest()
+        with self.lock:
+            return list(self._lines)
 
     def latest(self) -> dict[tuple[str, str], dict]:
         with self.lock:
             key = mtime(self.path)
             if key != self._key:
                 latest: dict[tuple[str, str], dict] = {}
+                lines: list[dict] = []
                 if self.path.is_file():
                     for line in self.path.read_text(encoding="utf-8").splitlines():
                         try:
                             o = json.loads(line)
                             latest[(o["dataset"], o["sample"])] = o
+                            lines.append(o)
                         except (json.JSONDecodeError, KeyError, TypeError):
                             continue
-                self._latest, self._key = latest, key
+                self._latest, self._lines, self._key = latest, lines, key
             return dict(self._latest)
 
     def add(self, dataset: str, sample: str, crop: str, ann_sha1: str, verdict: str, note: str) -> dict:

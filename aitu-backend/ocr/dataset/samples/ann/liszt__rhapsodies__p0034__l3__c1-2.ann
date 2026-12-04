@@ -1,10 +1,10 @@
 ann 1
-ctx X=treble,small U=treble L=bass Y=treble,small key=5#
+ctx X=treble,small U=treble L=bass Y=treble,small key=6#
 clef X treble
 clef U treble
 clef L bass
 clef Y treble
-key 5#
+key 6#
 X: nA4:16 dn b1 U: nA4:16 dn b2 L: C4,nE4:8 up nA3:8 dn b4 Y: nA4:16 dn b3
 X: B4:16 dn b1 U: B4:16 dn b2 Y: B4:16 dn b3
 X: C5:16 dn b1 U: C5:16 dn b2 Y: C5:16 dn b3

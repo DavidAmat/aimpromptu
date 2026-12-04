@@ -5,7 +5,7 @@ L: C4:4 up
 U: G5:16 up b1 gr
 U: bA5:16 up b1 gr
 U: nA5:2 dn trzz L: nA3,bG4:4 up bE3:2 dn
-L: C4:4 up
-U: #G5:16 up b2 gr
+# the first nota de adorno (head centre x 362) stands on the vertical of the Do of the mano izquierda (centre 360): one column
+U: #G5:16 up b2 gr L: C4:4 up
 U: A5:16 up b2 gr
 bar

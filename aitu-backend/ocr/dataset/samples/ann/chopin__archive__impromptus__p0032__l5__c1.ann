@@ -7,8 +7,7 @@ U: A4:2. up L: D2:8 up b1
 L: A3,D4,G4:8 dn b1
 L: A3,D4,G4:8 dn b1
 L: A3,D4,G4:4. dn
-U: nC5:8 dn b2 t2=4 L: D3:8 dn b3
-L: A3:4 up gr
+U: nC5:8 dn b2 t2=4 L: D3:8 dn b3 A3:4 up
 U: D5:8 dn b2 t2=4
 L: bC4,F4:8 dn b3
 U: C5:8 dn b2 t2=4

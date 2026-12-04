@@ -12,7 +12,7 @@ Commands (``--root`` before the command overrides the data root ``/mnt/ssd2/aimp
     cut <pdf_id> <page> <linea> <a[-b]> --finder N --section S --subsection SUB --ctx "ctx U=.. L=.. key=.."
         --shows "..." [--also SUB2 ...]        cut a crop and its línea, append a proposal
     merge                                      proposals/*.jsonl -> dataset/gold/crops.jsonl, samples.jsonl
-    check <file.ann> [...]                     parse errors and validator problems
+    check <file.ann> [...]                     parse errors, validator problems and the review warnings (lab_warnings)
     diff <a.ann> <b.ann>                       compare (a = truth): agree, or the metrics and the differences
     canon <in.ann> <out.ann>                   write the canonical text
     score --truth DIR --read DIR [--samples F] [--name N]   the three metrics, global / section / subsection
@@ -440,6 +440,72 @@ def _read(path: str) -> str:
         raise GoldError(f"cannot read {path}: {exc.strerror}") from None
 
 
+def lab_warnings(ann) -> list:
+    """Warnings of the dataset review (round 2) that the validator does not give: a printed number on notes with no
+    línea gruesa, a printed number whose count differs from the notes under it (often fingering), and an armadura mark
+    at the start of a línea that differs from the ctx `key=`."""
+    from aitu_ocr.annotation import Problem
+    from aitu_ocr.annotation.model import Column, Mark
+
+    out: list = []
+    cols = ann.columns
+    first: dict[int, tuple[int, int | None]] = {}  # number id -> (columns with the tag, line of its first unit)
+    count: dict[int, int] = {}
+    grupos_of: dict[int, set[int]] = {}
+    nobeam: dict[int, int | None] = {}
+    for col in cols:
+        ids = set()
+        for units in col.parts.values():
+            for u in units:
+                if u.number is None:
+                    continue
+                nid, n = u.number
+                ids.add(nid)
+                first.setdefault(nid, (n, col.line))
+                if u.grupo is None:
+                    nobeam.setdefault(nid, col.line)
+                else:
+                    grupos_of.setdefault(nid, set()).add(u.grupo)
+        for nid in ids:
+            count[nid] = count.get(nid, 0) + 1
+    for nid, line in nobeam.items():
+        out.append(Problem(line, "warning", "number-no-grupo",
+                           f"`t{nid}={first[nid][0]}` on a unit with no `b` tag: a printed number is written only on notes "
+                           "joined by líneas gruesas; a number or bracket over negras, blancas or corcheas with a gancho gets "
+                           "no `t` tag, and a small upright digit at one head is fingering"))
+    # grupos that go on outside the crop (a count above 0 at an open end): their number may cover notes not in the crop
+    units_of: dict[int, list] = {}
+    for col in cols:
+        for units in col.parts.values():
+            for u in units:
+                if u.grupo is not None:
+                    units_of.setdefault(u.grupo, []).append(u)
+    open_ = {g for g, us in units_of.items()
+             if (us[0].counts and us[0].counts[0] > 0) or (us[-1].counts and us[-1].counts[1] > 0)}
+    for nid, (n, line) in first.items():
+        k = count[nid]
+        if k > 1 and k != n and not (grupos_of.get(nid, set()) & open_):
+            out.append(Problem(line, "warning", "number-count",
+                               f"`t{nid}={n}` is on {k} columns: a printed number normally equals the notes under it. A "
+                               "digit over fewer or more notes is often fingering (write no `t` tag), unless a silencio, a "
+                               "puntillo or a bracket over whole grupos explains it"))
+    lead = []
+    for x in ann.lines:
+        if isinstance(x, Column):
+            break
+        lead.append(x)
+    clefs = {m.staff for m in lead if isinstance(m, Mark) and m.kind == "clef"}
+    if ann.staves and clefs >= {s.name for s in ann.staves}:
+        keys = [m for m in lead if isinstance(m, Mark) and m.kind == "key"]
+        mark = keys[0].value if keys else "0"
+        if mark != ann.key:
+            out.append(Problem(keys[0].line if keys else 2, "warning", "key-start",
+                               f"the crop starts a línea with armadura `{'key ' + mark if keys else 'none'}` but the ctx says "
+                               f"`key={ann.key}`: count the signs of the armadura one by one in both pentagramas and write the "
+                               "same count in both places (no armadura printed: `key=0` and no `key` line)"))
+    return out
+
+
 def check_lines(paths: list[str]) -> tuple[list[str], bool]:
     from aitu_ocr.annotation import parse_all, validate
 
@@ -459,7 +525,7 @@ def check_lines(paths: list[str]) -> tuple[list[str], bool]:
             if ann is not None:
                 out.append(f"{path}: validator not run: fix the lines above first")
             continue
-        problems = validate(ann)
+        problems = sorted(validate(ann) + lab_warnings(ann), key=lambda p: (p.line is None, p.line or 0))
         for p in problems:
             out.append(f"{path}:{p.line if p.line is not None else '?'}: {p.level} {p.code}: {p.message}")
             failed = failed or p.level == "error"

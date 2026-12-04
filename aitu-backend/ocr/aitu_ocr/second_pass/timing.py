@@ -13,6 +13,10 @@ from aitu_backend.sheet.sheet.data import FRAME_MS, GRACE_MS
 from .model import INFO, WARNING, ColRec, Problem, UnitRec
 
 
+#: A second voice on its own line that starts with the column before follows it by this much (negras).
+VOICE_LAG = Fraction(1, 100)
+
+
 def _candidates(
     u: UnitRec, earlier: list[ColRec], grupo_stems
 ) -> tuple[Fraction | None, list[Fraction]]:
@@ -46,6 +50,24 @@ def _candidates(
     return None, bounds
 
 
+def _rested(u: UnitRec, earlier: list[ColRec], prev: Fraction) -> Fraction | None:
+    """When the last earlier unit of the pentagrama of ``u`` with its stem side (its voice) ends at or before the
+    column before (``prev``): ``prev`` plus that unit's length (the guess of a silencio of its figure), else None."""
+    if u.unit.stem is None:
+        return None
+    for c in reversed(earlier):
+        same = [v for v in c.units if v.staff == u.staff and not v.grace and v.unit.stem == u.unit.stem]
+        if same:
+            v = min(same, key=lambda v: v.end)
+            return prev + v.dur if v.end <= prev and v.dur > 0 else None
+    return None
+
+
+def _goes_on(v: UnitRec, grupo_stems) -> bool:
+    """The unit stands in a grupo that has a later stem: its voice is not done."""
+    return v.beam is not None and not any(v in stem for stem in grupo_stems[v.beam][-1:])
+
+
 def onsets(
     cols: list[ColRec], compases: int, grupo_stems, problems: list[Problem]
 ) -> list[Fraction]:
@@ -77,10 +99,27 @@ def _onset(c: ColRec, earlier: list[ColRec], grupo_stems, problems: list[Problem
         if u.grace:
             continue
         t, bounds = _candidates(u, earlier, grupo_stems)
+        if (
+            t is None
+            and bounds
+            and bounds[0] == prev
+            and any(
+                v.staff == u.staff and not v.grace and _goes_on(v, grupo_stems) for v in earlier[-1].units
+            )
+        ):
+            # a second voice of the same pentagrama that starts with the column before (its own voice ends there) and
+            # stands inside a grupo of the voice of that column, which goes on: on its own line, so a little after it
+            bounds = [prev + VOICE_LAG, *bounds[1:]]
         if t is not None:
             tight.append(t)
         elif bounds:  # the first predecessor that ends after the column before, else the first one
-            bound.append(next((b for b in bounds if b > prev), bounds[0]))
+            b = next((b for b in bounds if b > prev), bounds[0])
+            rest = _rested(u, earlier, prev)
+            if rest is not None and b > rest:
+                # its own voice ended at or before the column before (a silencio, not written): it comes back after a
+                # silencio of the figure of the note before it, not when a note of another voice ends (review 2)
+                b = rest
+            bound.append(b)
     later = [v.end for e in earlier for v in e.units if not v.grace and v.end > prev]
     nxt = min(later, default=prev + Fraction(1, 4))
     tight_after = sorted({e for e in tight if e > prev})

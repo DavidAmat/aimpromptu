@@ -14,7 +14,7 @@ Your crop is given in line ${k + 1} of ${B}/todo.txt (read only that line, for e
 CROP: ${IMG}/C.png
 CONTEXT: ${IMG}/C.ctx.png
 LINEA: ${IMG}/C.linea.png
-CTX: the ctx of that line. FIRST: the first of that line.
+CTX: the ctx of that line. KEY HINT: the key_hint of that line (none when missing). FIRST: the first of that line.
 OUT: ${B}/read/${label}/C.ann
 WORK: ${B}/work/${label}/C
 Command prefix for every tool command of the prompt: ${T}

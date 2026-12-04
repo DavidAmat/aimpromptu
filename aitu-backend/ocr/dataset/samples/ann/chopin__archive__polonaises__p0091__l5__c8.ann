@@ -1,4 +1,4 @@
 ann 1
 ctx U=treble L=treble key=4b
-U: A5,A6:2. dn L: C4,D4,E4,F4,A4,C5:2. up
+U: A5,A6:2. dn L: C4,E4,A4,C5:2. up
 bar final

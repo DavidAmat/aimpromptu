@@ -227,3 +227,25 @@ def test_compases_follow_each_other_and_their_columns_keep_the_order():
     """)])
     assert column_ms(r) == [0, 1000, 1250]
     assert r.sheet.bar_lines == [(25, "normal"), (38, "normal")]  # 1500 ms = 37.5 columns
+
+
+def test_second_voice_on_its_own_line_starts_with_the_column_before():
+    """A second voice of a pentagrama that follows a line of its pentagrama and starts when its own voice's last note
+    ended (the column before's time) is put a little after that column, not where the column before ends: the
+    grupo after it needs no conflict (the Schubert crop that gave `time-conflict` and `beam group broken`)."""
+    r = second_pass(
+        [
+            ann(
+                """
+                U: #C5:2 up
+                U: D5:8. dn b1
+                U: B4:4 up
+                U: #C5:16 dn b1
+                """
+            )
+        ]
+    )
+    assert "time-conflict" not in kinds(r) and "time-guess" not in kinds(r)
+    ms = column_ms(r)
+    assert ms[1] == 1000 and 1000 < ms[2] < 1040 and ms[3] == 1375
+    assert not [p for p in r.problems if p.kind == "check"]

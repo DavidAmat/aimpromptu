@@ -58,6 +58,13 @@ for line in open("ocr/dataset/reviews.jsonl"):
 mal = [o for o in latest.values() if o["verdict"] == "mal"]
 ```
 
+## /errores
+
+`/errores` (link in the index header) lists again the crops of `ocr/dataset/review2.csv` (crop, group, time, note; read again when it changes), by group
+(`?g=<group>` filters one): the user's earlier note, a badge (corregido / sin cambios when the `.ann` sha1 differs from / equals that of the latest "mal" verdict;
+quitado; "revisado de nuevo" after the csv time), the card of `/compases` (same verdict endpoint, one line per sample into `reviews.jsonl`) and, if
+`/mnt/ssd2/aimpromptu/ocr/runs/phase3/review2/<group>/before/<crop>.ann` exists, a collapsed diff "Anotación anterior".
+
 ## Always on (systemd user service)
 
 The live page runs as `~/.config/systemd/user/aitu-review.service` (copy in this folder): `Restart=always`, started at boot

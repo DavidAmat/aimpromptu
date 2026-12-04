@@ -1,6 +1,5 @@
 ann 1
 ctx U=treble L=bass key=4#
-15ma L start
 L: nC2,nC3:2 up
 U: #C4:16 up b1
 U: nD4:16 up b1

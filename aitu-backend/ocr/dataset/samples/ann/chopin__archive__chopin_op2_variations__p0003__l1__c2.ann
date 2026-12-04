@@ -2,8 +2,8 @@ ann 1
 ctx U=treble L=bass key=2b
 U: nE5:4 up sm ~B4:4 dn sm G4:4 dn sm L: ~C3,C4:4 dn sm
 U: E5:8. up b1 sm G4:8. dn b2 sm L: C3,C4:2 dn sm
-U: B4:2. dn sm
-U: F5:16 up b1 sm F4:16 dn b2 sm
+# the blanca B4 hangs inside the two grupos: its head (x 192-213) is nearest the second notes (centres 220), not the first (156)
+U: F5:16 up b1 sm B4:2. dn sm F4:16 dn b2 sm
 U: G5:4 up sm nE4:4 dn sm
 U: G5:8. up b3 sm F4:4 dn sm L: bD3,bD4:4 dn sm
 U: F5:16 up b3 sm

@@ -3,6 +3,8 @@ sample: the crop, the drawing of its ground truth, the annotation, and the verdi
 
 from __future__ import annotations
 
+import csv
+import difflib
 import html
 import re
 from dataclasses import dataclass
@@ -17,6 +19,23 @@ from . import data
 from .data import Dataset, Drawer, Reviews, Sample
 
 STATIC = Path(__file__).parent / "static"
+ERRORES_CSV = data.OCR / "dataset" / "review2.csv"
+ERRORES_BEFORE = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review2")  # <group>/before/<crop>.ann
+ERRORES_GROUPS = {
+    "render-espaciado": "Espaciado y notas de adorno (dibujo)",
+    "render-colisiones": "Colisiones: alteraciones, palos, segundas (dibujo)",
+    "adorno-tamano": "Notas pequeñas y notas de adorno",
+    "armaduras": "Armaduras",
+    "tres-pentagramas": "Líneas de tres pentagramas",
+    "columnas": "Alineación vertical",
+    "acordes": "Acordes y alturas",
+    "figuras-y-alteraciones": "Figuras y alteraciones",
+    "numeros": "Números de digitación leídos como tresillo u octava",
+    "notas-duplicadas": "Dos cabezas de la misma nota",
+    "quitar": "Muestras quitadas",
+    "ronda-1": "Corregidas en la primera revisión",
+    "armaduras-detectadas": "Armaduras corregidas en otros compases (no marcados por ti)",
+}
 STATUS_LABEL = {
     "sin-revisar": "sin revisar",
     "bien": "bien",
@@ -54,8 +73,22 @@ class App:
         self.reviews = Reviews(reviews, backup)
         self.drawer = Drawer(cache)
         self.sizes: dict[tuple[str, int], tuple[int, int]] = {}
+        self.errores_csv = ERRORES_CSV
+        self.errores_before = ERRORES_BEFORE
+        self._errores: tuple[int, list[dict]] = (-1, [])
 
     # --- the data ---
+
+    def errores(self) -> list[dict]:
+        """The rows of review2.csv (crop, group, time, note), read again when the file changes."""
+        key = data.mtime(self.errores_csv)
+        if key != self._errores[0]:
+            out: list[dict] = []
+            if key:
+                with self.errores_csv.open(encoding="utf-8", newline="") as f:
+                    out = [r for r in csv.DictReader(f) if (r.get("crop") or "").strip() and r.get("group")]
+            self._errores = (key, out)
+        return self._errores[1]
 
     def rows(self, ds_name: str = "", split: str = "") -> tuple[list[Row], list[str]]:
         onto = data.ontology()
@@ -338,6 +371,49 @@ def svg_size(svg: str) -> tuple[float, float] | None:
     return (float(w[1]), float(h[1])) if w and h else None
 
 
+# --- the page of the errors of the review (/errores) --------------------------------------------------------------
+
+
+def errores_state(app: App, item: dict, group: CropGroup | None) -> tuple[str, str]:
+    """The badge of a crop of review2.csv: (class, text), plus the verdict given after the csv's time."""
+    crop = item["crop"]
+    hist = [o for o in app.reviews.history() if o.get("crop") == crop]
+    mal = max((o for o in hist if o.get("verdict") == "mal"), key=lambda o: str(o.get("time", "")), default=None)
+    sha = group.row.sha if group else None
+    if group is None or sha is None or all(r.sample.extra.get("status") == "rejected" for r in group.samples):
+        state = ("quitado", "quitado")
+    elif mal is None:
+        state = ("", "sin veredicto previo")
+    elif mal.get("ann_sha1") != sha:
+        state = ("corregido", "corregido")
+    else:
+        state = ("sin-cambios", "sin cambios")
+    last = max(hist, key=lambda o: str(o.get("time", "")), default=None)
+    again = ""
+    # the csv's time is the verdict's own, cut to the minute (or just a date): compare by minutes
+    since = (item.get("time", "") + "T00:00")[:16] if len(item.get("time", "")) == 10 else item.get("time", "")[:16]
+    if last and str(last.get("time", ""))[:16] > since:
+        again = f' <span class="chip {esc(last["verdict"])}">revisado de nuevo: {esc(last["verdict"])}</span>'
+    return state[0], f'<span class="chip {state[0]}">{esc(state[1])}</span>{again}'
+
+
+def before_html(app: App, group: str, crop: str, now: str | None) -> str:
+    """A collapsed unified diff between the .ann before the fix (``<group>/before/<crop>.ann``) and the current one."""
+    path = app.errores_before / group / "before" / f"{crop}.ann"
+    try:
+        old = path.read_text(encoding="utf-8")
+    except (FileNotFoundError, NotADirectoryError):
+        return ""
+    diff = list(difflib.unified_diff(old.splitlines(), (now or "").splitlines(), "antes", "ahora", lineterm="", n=2))
+    if not diff:
+        body = "<p>Sin diferencias con la anotación actual.</p>"
+    else:
+        kind = {"+": "add", "-": "del", "@": "hunk"}
+        body = "<pre>" + "".join(
+            f'<span class="diff-{kind.get(line[:1], "ctx")}">{esc(line)}</span>' for line in diff) + "</pre>"
+    return f'<details class="ann before"><summary>Anotación anterior</summary>{body}</details>'
+
+
 # --- the app ------------------------------------------------------------------------------------------------------
 
 
@@ -386,7 +462,7 @@ def create(app_data: App) -> FastAPI:
             )
         body = (
             f'<header class="top"><nav class="crumbs"><a href="/compases{query(ds, estado, split)}">'
-            f'Revisar por compás</a></nav><h1>Revisión del dataset</h1><p class="totals">{totals_line(counts(rows))}</p>'
+            f'Revisar por compás</a> · <a href="/errores">Errores de la revisión</a></nav><h1>Revisión del dataset</h1><p class="totals">{totals_line(counts(rows))}</p>'
             f'</header>{filters(app_data, ds, estado, split, "/")}{warnings_html(warnings)}'
             + "".join(sections_html)
         )
@@ -472,6 +548,48 @@ def create(app_data: App) -> FastAPI:
             f'{rest_button if page_groups else ""}{nav(" bottom")}'
         )
         return page("Revisar por compás", body)
+
+    @api.get("/errores", response_class=HTMLResponse)
+    def errores(g: str = "") -> HTMLResponse:
+        items = app_data.errores()
+        rows, warnings = app_data.rows()
+        groups = {(k.row.ds.name, k.row.sample.crop): k for k in crop_groups(app_data, rows)}
+        by_crop = {k.row.sample.crop: k for k in groups.values()}
+        names = [k for k in ERRORES_GROUPS if any(i["group"] == k for i in items)]
+        names += sorted({i["group"] for i in items} - set(ERRORES_GROUPS))
+        links = " · ".join(
+            f'<a href="?g={esc(quote(n))}"{" aria-current=true" if n == g else ""}>'
+            f'{esc(ERRORES_GROUPS.get(n, n))} ({sum(i["group"] == n for i in items)})</a>' for n in names)
+        if g:
+            links = f'<a href="/errores">todos</a> · {links}'
+        version = data.engine_version()
+        sections = []
+        for n in names:
+            if g and n != g:
+                continue
+            cards = []
+            for item in (i for i in items if i["group"] == n):
+                grp = by_crop.get(item["crop"])
+                cls, badge = errores_state(app_data, item, grp)
+                note = item.get("note") or ""
+                head = (f'<div class="errhead"><p class="sid">{esc(item["crop"])}</p> {badge}'
+                        f'<div class="note"><b>Tu nota</b><br>{esc(note) if note else "(sin nota)"}</div></div>')
+                if grp is None:
+                    cards.append(f'<div class="errcrop">{head}<p class="error-text">'
+                                 'Este crop ya no está en el dataset.</p></div>')
+                    continue
+                before = before_html(app_data, n, item["crop"], grp.row.ann)
+                cards.append(f'<div class="errcrop" data-badge="{esc(cls)}">{head}'
+                             f'{card(app_data, grp.row, version, group=grp)}{before}</div>')
+            sections.append(f'<section class="errgroup" id="{esc(n)}"><h2>{esc(ERRORES_GROUPS.get(n, n))} '
+                            f'<span class="count">{len(cards)} crops</span></h2>{"".join(cards)}</section>')
+        body = (
+            '<header class="top"><nav class="crumbs"><a href="/">Índice</a> · <a href="/compases">Revisar por compás</a>'
+            f'</nav><h1>Errores de la revisión</h1><p class="totals">{len(items)} crops · {links}</p></header>'
+            f'{warnings_html(warnings)}<p class="hint">{esc(SIGNS_LINE)}</p>'
+            + ("".join(sections) or '<p class="empty-state">Ningún crop en review2.csv.</p>')
+        )
+        return page("Errores de la revisión", body)
 
     @api.get("/img/{ds}/{name:path}")
     def image(ds: str, name: str) -> FileResponse:

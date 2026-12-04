@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass key=3b
+ctx U=treble L=bass key=4b
 # unsure: a long slur from the first chord of the previous compas ends under this chord (over a different chord); read as a phrase slur, no ~
 U: nE4,G4:2 up L: C3,C4:2 dn
 bar

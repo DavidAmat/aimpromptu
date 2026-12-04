@@ -2,10 +2,10 @@ ann 1
 ctx U=treble L=bass key=0
 clef U treble
 clef L bass
-U: ~G5:1 trzz L: C3:4 up t1=3
-L: G3:4 dn t1=3
-L: C4:4 dn t1=3
-U: G6:2 up L: E4:4 dn t2=3
-L: C4:4 dn t2=3
-L: E4:4 dn t2=3
+U: ~G5:1 trzz L: C3:4 up
+L: G3:4 dn
+L: C4:4 dn
+U: G6:2 up L: E4:4 dn
+L: C4:4 dn
+L: E4:4 dn
 bar

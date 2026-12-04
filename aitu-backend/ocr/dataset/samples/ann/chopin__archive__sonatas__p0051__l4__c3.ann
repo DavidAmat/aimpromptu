@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass key=5b
+ctx U=treble L=bass key=6b
 # note: the CTX of the brief said U=bass, but the treble clef printed in compas 1 of the linea stays in force (no later clef); only the treble reading agrees with the mano izquierda chords
 U: #G3,nD4,#F4,#G4:4 up L: nB1,nB2:4 up
 U: G4,nD5,#F5,#G5:8 dn b1 L: B2,#F3,#G3,nD4:4 dn

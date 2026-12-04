@@ -1,40 +1,40 @@
 ann 1
-ctx X=treble U=treble L=bass key=0
-# note: the given ctx said U=bass key=4#; the print shows U in treble at the left edge (treble clef at the end of the previous compas, no armadura at the start of the linea); the new armadura printed at the start of this compas is 6#
+ctx U=treble L=treble X=bass key=0
+# note: three pentagramas of the piano (U treble, L treble from the clef change of compas 1, X bass); the given ctx said X=treble U=bass L=bass key=4#: no armadura at the start of the linea, the new armadura printed at the start of this compas is 6#
 # note: the three grupos carry five lineas gruesas (128th); the format stops at 64, so they are written as 64 with the plain form
 key 6#
-X: D6:64 dn b1 t1=3
-L: E1:4. up
-X: C6:64 dn b1 t1=3
-X: B5:64 dn b1 t1=3
-X: G5:64 dn b1 t1=3
-X: C5:64 dn b1 t1=3
-8va X end
-U: B5:64 up b1 t1=3
-U: D5:64 up b1 t1=3
-U: C5:64 up b1 t1=3
-U: B4:64 up b1 t1=3
-X: D6:64 dn b2 t1=3
-X: C6:64 dn b2 t1=3
-X: B5:64 dn b2 t1=3
-X: G5:64 dn b2 t1=3
-X: C5:64 dn b2 t1=3
-U: B4:64 up b2 t1=3
-U: D4:64 up b2 t1=3
-U: C4:64 up b2 t1=3
-U: B3:64 up b2 t1=3
-X: D5:64 dn b3 t1=3
-X: C5:64 dn b3 t1=3
-X: B4:64 dn b3 t1=3
-clef U bass
-X: G4:64 dn b3 t1=3
-X: C4:64 dn b3 t1=3
-U: B3:64 up b3 t1=3
-U: D3:64 up b3 t1=3
-U: C3:64 up b3 t1=3
-U: B2:64 up b3 t1=3
-U: C4:32 up
-X: G4,G5:4 dn
-L: B1:8 up
-clef U treble
+U: D6:64 dn b1 t1=3
+X: E1:4. up
+U: C6:64 dn b1 t1=3
+U: B5:64 dn b1 t1=3
+U: G5:64 dn b1 t1=3
+U: C5:64 dn b1 t1=3
+8va U end
+L: B5:64 up b1 t1=3
+L: D5:64 up b1 t1=3
+L: C5:64 up b1 t1=3
+L: B4:64 up b1 t1=3
+U: D6:64 dn b2 t1=3
+U: C6:64 dn b2 t1=3
+U: B5:64 dn b2 t1=3
+U: G5:64 dn b2 t1=3
+U: C5:64 dn b2 t1=3
+L: B4:64 up b2 t1=3
+L: D4:64 up b2 t1=3
+L: C4:64 up b2 t1=3
+L: B3:64 up b2 t1=3
+U: D5:64 dn b3 t1=3
+U: C5:64 dn b3 t1=3
+U: B4:64 dn b3 t1=3
+clef L bass
+U: G4:64 dn b3 t1=3
+U: C4:64 dn b3 t1=3
+L: B3:64 up b3 t1=3
+L: D3:64 up b3 t1=3
+L: C3:64 up b3 t1=3
+L: B2:64 up b3 t1=3
+L: C4:32 up
+U: G4,G5:4 dn
+X: B1:8 up
+clef L treble
 bar

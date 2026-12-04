@@ -1,7 +1,6 @@
 ann 1
 ctx U=treble L=treble key=5b
-U: D6:1 trzz
-U: D6:4 dn L: B4,D6:4 dn
+U: D6:4 dn trzz L: B4,D6:4 dn
 U: D6:4 dn L: B4,D6:4 dn
 bar
 U: D6:1

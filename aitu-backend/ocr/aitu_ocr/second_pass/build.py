@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 import numpy as np
@@ -9,7 +10,7 @@ import numpy as np
 from aitu_backend.pmn.columns import encode_hands
 from aitu_backend.pmn.notes import Notes
 from aitu_backend.sheet.sheet.common import renumber_beams
-from aitu_backend.sheet.sheet.data import Note, Sheet
+from aitu_backend.sheet.sheet.data import ExtraStaff, Note, Sheet
 from aitu_backend.sheet.sheet.frames import printed_columns
 from aitu_backend.sheet.sheet.pitch import pitch_to_midi
 
@@ -98,6 +99,7 @@ def build_sheet(
             beam_counts=u.counts if u.beam is not None else None,
             stem2=r.of is not None,
             grace_after=u.grace and u.grace_after,
+            sign_printed=_sign_printed(r),
         )
         notes.append(n)
         note_of[r.key] = n
@@ -131,6 +133,12 @@ def build_sheet(
     sheet.sort()
     _canonical_numbers(sheet)
     return sheet, note_of
+
+
+def _sign_printed(r) -> bool:
+    """The print has a sign before this head (review 2, render-colisiones): the drawing shows it, a courtesy sign
+    too (``Note.sign_printed``). A second stem (``=``) is not a head."""
+    return r.of is None and r.head.sign is not None
 
 
 def _real_changes(at: dict[tuple[int, int], object], first: dict[int, object]) -> list:
@@ -181,12 +189,24 @@ def sounding_of(walk: Walk, note_of: dict[HeadKey, Note]) -> list[Sounding]:
     return out
 
 
-def pmn_of(sounding: list[Sounding], problems: list[Problem]) -> dict[str, Any]:
-    """The body of `notes.pmn` (07's `pmn_body`): the notes of the pentagramas U and L; two heads of one hand, key
-    and onset are one note (the longer)."""
+def played_extra(extra: ExtraStaff | None) -> bool:
+    """The pentagrama X is the third pentagrama of the piano (format section 3: `U`, `L`, `X` of one size, from top
+    to bottom), so its notes are played; else it is an ossia or an orchestra part (small, or not below L)."""
+    return extra is not None and not extra.small and extra.place == "below"
+
+
+def pmn_of(
+    sounding: list[Sounding], problems: list[Problem], extra_staff: ExtraStaff | None = None
+) -> dict[str, Any]:
+    """The body of `notes.pmn` (07's `pmn_body`): the notes of the pentagramas U and L, and of X when it is the third
+    pentagrama of the piano (`played_extra`; with the hand of `ExtraStaff.hand`, the mano izquierda below L); two
+    heads of one hand, key and onset are one note (the longer)."""
+    third = played_extra(extra_staff)
     best: dict[tuple, Sounding] = {}
     extra = 0
     for s in sounding:
+        if s.hand == 3 and third:
+            s = replace(s, hand=extra_staff.hand or 2)
         if s.hand not in (1, 2):
             extra += 1
             continue

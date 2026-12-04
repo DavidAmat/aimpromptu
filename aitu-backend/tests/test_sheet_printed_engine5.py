@@ -139,7 +139,7 @@ def test_grace_notes_after_a_note_stand_left_of_the_clef_at_the_end():
     (g,) = glyphs(sysm, 2, "fClefChange")
     heads = grace_heads(sysm, 2)
     assert len(heads) == 2
-    assert max(h.data[1] for h in heads) + layout.HEAD_W * layout.GRACE_SCALE < g.data[1]
+    assert max(h.data[1] for h in heads) + layout.HEAD_W * engine.PRINT_CUE < g.data[1]
 
 
 # ------------------------------------------------------------------ 2. grace notes in their own grupo
@@ -157,12 +157,12 @@ def test_a_grupo_of_grace_notes_before_a_note_has_the_lines_of_its_figures(figur
     _, eng = drawing(t)
     sysm = eng.systems[0]
     heads = grace_heads(sysm)
-    assert len(heads) == 2 and all(h.data[3] == layout.GRACE_SCALE for h in heads)
+    assert len(heads) == 2 and all(h.data[3] == engine.PRINT_CUE for h in heads)
     polys = beams(sysm)
     assert len(polys) == lines
     # the lines of a group of grace notes: Verovio's cue thickness
     thick = polys[0].data[3][1] - polys[0].data[0][1]
-    assert thick == pytest.approx(vrv._cue(vrv.BEAM_BLACK) / vrv.VU, abs=1e-3)
+    assert thick == pytest.approx(int(vrv.BEAM_BLACK * engine.PRINT_CUE) / vrv.VU, abs=1e-3)
     assert not glyphs(sysm, 1, "flag")
 
 
@@ -179,7 +179,7 @@ def test_a_grupo_of_grace_notes_after_a_note_is_small_with_two_lines():
     _, eng = drawing(t)
     sysm = eng.systems[0]
     heads = grace_heads(sysm, 2)
-    assert len(heads) == 2 and all(h.data[3] == layout.GRACE_SCALE for h in heads)
+    assert len(heads) == 2 and all(h.data[3] == engine.PRINT_CUE for h in heads)
     assert len(beams(sysm, 2)) == 2
     assert not glyphs(sysm, 2, "flag")
     for h in heads:  # each head has its stem on its right
@@ -199,7 +199,7 @@ def test_a_lone_grace_note_is_drawn_with_its_own_figure(fig, flag):
     sysm = eng.systems[0]
     (h,) = grace_heads(sysm)
     assert h.data[0] == ("noteheadHalf" if fig == 2 else "noteheadBlack")
-    assert h.data[3] == layout.GRACE_SCALE
+    assert h.data[3] == engine.PRINT_CUE
     flags = glyphs(sysm, 1, "flag")
     assert [f.data[0] for f in flags] == ([flag] if flag else [])
     assert stems_near(sysm, 1, h.data[1], h.data[1] + 1.0)  # a stem on its right
@@ -216,10 +216,10 @@ def test_the_flags_of_a_lone_grace_note_hang_from_its_stem():
         b = layout.box(f.data[0])
         (stem,) = stems_near(sysm, 1, h.data[1], h.data[1] + 1.0)
         # the lowest ink of the flag (y grows down) stays above the head's centre, right of the stem
-        assert f.data[2] - b.bottom * layout.GRACE_SCALE < h.data[2]
+        assert f.data[2] - b.bottom * engine.PRINT_CUE < h.data[2]
         assert f.data[1] >= stem.data[0] - layout.STEM_W
         # the stem reaches the top of the flag (a fusa's flag reaches above its anchor)
-        assert min(stem.data[1], stem.data[3]) == pytest.approx(f.data[2] - max(0.0, b.top) * layout.GRACE_SCALE, abs=0.01)
+        assert min(stem.data[1], stem.data[3]) == pytest.approx(f.data[2] - max(0.0, b.top) * engine.PRINT_CUE, abs=0.01)
 
 
 def test_the_slash_only_for_a_slashed_grace_note():
@@ -243,8 +243,8 @@ def test_grace_negras_in_a_row_are_not_beamed():
     assert not beams(sysm) and not glyphs(sysm, 1, "flag")
     xs = sorted(h.data[1] for h in heads)
     for x in xs:
-        assert len(stems_near(sysm, 1, x, x + 1.0)) == 1
-    assert xs[1] - xs[0] > layout.HEAD_W * layout.GRACE_SCALE  # apart, not on each other
+        assert len(stems_near(sysm, 1, x, x + layout.HEAD_W * engine.PRINT_CUE + 0.05)) == 1
+    assert xs[1] - xs[0] > layout.HEAD_W * engine.PRINT_CUE  # apart, not on each other
 
 
 def test_a_lone_grace_note_after_a_note_has_its_own_figure():

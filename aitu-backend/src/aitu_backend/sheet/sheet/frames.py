@@ -264,6 +264,9 @@ def compas_of(sheet: Sheet):
     return lambda frame: bisect_right(starts, frame)
 
 
+_SIGN_OF = {1: "#", -1: "b", 0: "n", 2: "##", -2: "bb"}
+
+
 def _printed_sheet_signs(sheet: Sheet) -> dict[int, str]:
     """The signs of a sheet read "as printed" (implementation 08, Phase 2; the old rules 7 and 8 do not run on it):
 
@@ -274,7 +277,9 @@ def _printed_sheet_signs(sheet: Sheet) -> dict[int, str]:
        altered outside the armadura, when it comes back in the same compás or in the next one (:func:`compas_of`);
        in a sheet with no bar lines, only when it comes back in the same beam group as that note or as the next
        note (column) of the staff;
-    3. nothing else prints a sign."""
+    3. a sign printed before a head (``Note.sign_printed``, a courtesy sign included: review 2 of implementation 08)
+       is always drawn; rules 1 and 2 only add signs to the print's;
+    4. nothing else prints a sign."""
     at = key_at(sheet)
     compas = compas_of(sheet)
     out: dict[int, str] = {}
@@ -291,8 +296,10 @@ def _printed_sheet_signs(sheet: Sheet) -> dict[int, str]:
                 s = sign(n.step, n.alter, key)
                 if s:
                     out[id(n)] = s
+                elif n.sign_printed:
+                    out[id(n)] = _SIGN_OF[n.alter]
             for n in ns:
-                if id(n) in out:
+                if id(n) in out and not n.sign_printed:
                     continue
                 seen = altered.pop((n.step, n.octave), None)  # only the first return counts
                 if seen is None:
@@ -304,7 +311,7 @@ def _printed_sheet_signs(sheet: Sheet) -> dict[int, str]:
                     else (n.beam is not None and n.beam in beams) or ci == cj + 1
                 )
                 if near:
-                    out[id(n)] = {1: "#", -1: "b", 0: "n"}[n.alter]
+                    out[id(n)] = _SIGN_OF[n.alter]
             here: dict[tuple[str, int], set] = {}
             for n in ns:
                 if n.alter != key_alter(key, n.step):
@@ -548,7 +555,16 @@ def _check_hand(
                 f"f{frames[idx[0]]} {hand}: beam group of {len(idx)} notes (at most {MAX_BEAM})"
             )
         inside = range(idx[0], idx[-1] + 1)
-        gaps = [i for i in inside if i not in idx and any(not n.grace for n in cols[frames[i]])]
+        sides = {n.stem for i in idx for n in cols[frames[i]] if n.beam == b and n.stem}
+
+        def other_voice(i: int) -> bool:  # a printed sheet: only notes with the other stem side stand there
+            return printed and all(n.grace or (n.stem and n.stem not in sides) for n in cols[frames[i]])
+
+        gaps = [
+            i
+            for i in inside
+            if i not in idx and any(not n.grace for n in cols[frames[i]]) and not other_voice(i)
+        ]
         # another voice stands on a column of this group: what stands between its stems is that voice
         voices = any(
             n.beam != b and not n.grace and not n.covered for i in idx for n in cols[frames[i]]

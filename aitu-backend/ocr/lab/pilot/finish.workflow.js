@@ -6,6 +6,7 @@ export const meta = {
 // args: { B, images, ra, rb, judge: [k...], check: [k...], agreedChecker: 'sonnet'|'opus', judgedChecker: 'opus', pool: 6 }
 // $B/todo.txt line k+1 = JSON {cid, ctx, first, subs}. Readings in $B/read/<ra|rb>/C.ann. Truth in $B/truth/C.ann.
 const B = args.B, IMG = args.images, RA = args.ra, RB = args.rb
+const DECIDE = 'Decide chords and columns by the structural tests of transcriber.md, not by the number of heads or by the `lines` numbers: heads on one side of a stem are never a second apart (a segunda puts one head on the other side), every puntillo has its head, the five staff lines are the long ones across the crop, the clef in force comes from LINEA. Where both readings agree (or the truth is in doubt), change the text only when a zoom at scale 6 to 8 shows the error beyond doubt, and write in hard what you saw; never change a sign without naming the stroke that decides it (the descending right stroke of a becuadro, the round belly of a bemol). A short línea gruesa is never a head; a silencio or an alteración is never a nota de adorno; a digit by one head is fingering, never a t tag; an octava needs its dashed line.'
 const PROMPTS = '/home/david/Documents/projects/music/aimpromptu/aitu-backend/ocr/lab/prompts'
 const T = `cd /home/david/Documents/projects/music/aimpromptu/aitu-backend && AITU_SEGMENTS_DIR=${B}/segments PYTHONPATH=ocr:src CUDA_VISIBLE_DEVICES= taskset -c 16-31 .venv/bin/python`
 const LINE = k => `line ${k + 1} of ${B}/todo.txt (read only that line, for example: sed -n '${k + 1}p' ${B}/todo.txt; JSON with cid = crop id C, ctx, first, subs)`
@@ -22,9 +23,9 @@ function judgePrompt(k) {
 Your crop: ${LINE(k)}. With C = its cid: CROP ${IMG}/C.png, CONTEXT strip ${IMG}/C.ctx.png, LINEA ${IMG}/C.linea.png.
 Two independent readings: A = ${B}/read/${RA}/C.ann and B = ${B}/read/${RB}/C.ann (one may be missing or invalid: then read that side yourself).
 1. Run: ${T} ocr/lab/gold.py diff A B (each difference in words).
-2. Decide EVERY difference from the print, zoomed at scale 6 to 8, never by trusting either reading; neither is the better one by default.
+2. Decide EVERY difference from the print, zoomed at scale 6 to 8, never by trusting either reading; neither is the better one by default. ${DECIDE}
 3. Also check the risky items where they agree: heads on ledger lines (count the lines), heads of chords with two stems (zoom 8x), small heads (sm / gr against the normal heads of the LINEA image), líneas gruesas counts left and right of every stem, puntillos against picado dots, ~ ties into the first heads, every sign given to the head at the height of its centre.
-4. Check the ctx line against the CONTEXT strip.
+4. Check the ctx line: the clefs against LINEA, the armadura counted sign by sign in both pentagramas (KEY HINT: the key_hint of that line, when present).
 5. Write the final annotation to ${B}/truth/C.ann (mkdir -p ${B}/truth), validate with ${T} ocr/lab/gold.py check ${B}/truth/C.ann and fix every error.
 Return the counts (differences, decided for A, for B, for neither), ctx_ok, valid, and hard = one line on the hardest point.`
 }
@@ -48,7 +49,7 @@ function fixPrompt(k, diffs) {
 Your crop: ${LINE(k)}. With C = its cid: Crop ${IMG}/C.png, context strip ${IMG}/C.ctx.png, línea ${IMG}/C.linea.png, ground truth ${B}/truth/C.ann, its drawing under the crop ${B}/pairs/C.pair.png.
 A checker who compared the crop with the drawing reported:
 ${diffs.map(d => '- ' + d).join('\n')}
-The drawing leaves out silencios, ligaduras, dynamics and fingering on purpose, prints signs by its own rule (the count of signs may differ), draws hollow heads on a grupo filled, draws a held note of a grupo once, and draws small notes at about three quarters size. For each reported difference zoom on the crop (scale 6 to 8) and decide from the print whether it is real. When real, first copy the old file to ${B}/truth-before-check/C.ann (mkdir -p), then correct ${B}/truth/C.ann and validate: ${T} ocr/lab/gold.py check ${B}/truth/C.ann, fixing every error. If the drawing failed, find the cause in the annotation. Return how many were real and not real, whether you changed the file, whether it is valid, and a one-line summary.`
+The drawing leaves out silencios, ligaduras, dynamics and fingering on purpose, prints signs by its own rule (the count of signs may differ), draws hollow heads on a grupo filled, draws a held note of a grupo once, and draws small notes at about three quarters size. For each reported difference zoom on the crop (scale 6 to 8) and decide from the print whether it is real. ${DECIDE} When real, first copy the old file to ${B}/truth-before-check/C.ann (mkdir -p), then correct ${B}/truth/C.ann and validate: ${T} ocr/lab/gold.py check ${B}/truth/C.ann, fixing every error. If the drawing failed, find the cause in the annotation. Return how many were real and not real, whether you changed the file, whether it is valid, and a one-line summary.`
 }
 async function one(item) {
   const [k, judged] = item

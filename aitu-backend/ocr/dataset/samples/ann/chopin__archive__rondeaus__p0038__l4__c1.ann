@@ -5,7 +5,7 @@ clef L bass
 key 1b
 U: A4:8 up gr/
 U: E5:8 dn b1 L: E3,C4,E4:8 dn
-U: D4,A4:8 dn b1
+U: A4:16 dn b1
 U: nB4:4 up zz L: E3,nD4,E4:4 dn
 U: #G4:8 up b2 L: E3,D4,E4:8 dn
 U: E4:8 up b2

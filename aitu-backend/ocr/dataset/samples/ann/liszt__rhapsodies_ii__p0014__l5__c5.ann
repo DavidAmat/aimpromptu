@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass key=7#
+ctx U=treble L=bass key=6#
 8va U start
 U: A4,F5,A5:8 dn b1 L: C3,C4:8 dn b2
 U: B4,G5,B5:8 dn b1 L: F3,F4:8 dn b2

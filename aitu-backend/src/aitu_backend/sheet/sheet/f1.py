@@ -41,7 +41,8 @@ defaults). Phase 8A++ adds a block moved by hand and its style, also left out at
 per stretch whose clef the user set by hand (``Sheet.user_clefs``), ``clefset L f1998 f2033 treble``.
 
 Implementation 08, Phase 2 adds what a sheet read "as printed" says (frames view; ``data.Note`` and ``data.Sheet``
-hold the meanings; written only when set, so the text of an older sheet does not change): ``up`` / ``dn`` the stem
+hold the meanings; written only when set, so the text of an older sheet does not change): ``C4!`` a sign printed
+before the head (review 2: drawn whatever the sign rules say, ``Note.sign_printed``), ``up`` / ``dn`` the stem
 side, ``b3=2/1`` the beam group with the beam lines on the left and the right of the stem, ``stem2`` a second stem on
 the head of the same pitch (not a head), ``after`` a grace note drawn after the note before it; a line
 ``f80 bar`` or ``f80 bar=double`` (also ``final``, ``repeat-start``, ``repeat-end``, ``repeat-both``), a bar line just
@@ -245,7 +246,7 @@ def _hand_text(
                 opened.add(group[0].tgroup)
             parts.append(
                 _note_text(
-                    [spn(m.step, m.alter, m.octave) for m in group],
+                    [spn(m.step, m.alter, m.octave) + ("!" if printed_marks and m.sign_printed else "") for m in group],
                     group[0],
                     beam_no,
                     first,
@@ -712,6 +713,7 @@ def _read_hands(
                 for p in head.split(","):
                     step, alter, octave = parse_spn(p)
                     n = Note(
+                        sign_printed=p.endswith("!"),
                         time=time,
                         staff=staff,
                         step=step,

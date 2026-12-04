@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass key=4#
+ctx U=treble L=bass key=5#
 clef U treble
 clef L bass
 # unsure: the ctx says 4# but five sharps are printed in both pentagramas

@@ -126,7 +126,39 @@ def _values(ann: Annotation, out: list[Problem]) -> None:
                     bad(line.line, f"`{_txt(unit)}`: {m}")
 
 
+PIANO_NAMES = ("U", "L", "X")
+
+
+def _normal_names(ann: Annotation) -> list[str]:
+    return [s.name for s in ann.staves if not s.small]
+
+
+def third_staff(ann: Annotation) -> bool:
+    """A línea of three pentagramas of the piano (format section 3): `U`, `L`, `X` of one size, from top to bottom.
+    The notes of `X` are then played; a small pentagrama (an ossia) is not."""
+    return _normal_names(ann)[:3] == list(PIANO_NAMES)
+
+
+def _staff_names(ann: Annotation, out: list[Problem]) -> None:
+    """The pentagramas of the piano (the ones of normal size) are `U`, `L` and a third `X`, from top to bottom; a
+    small pentagrama takes `X`, else `Y`. A warning: the context is given with the crop."""
+    normal = _normal_names(ann)
+    if normal != list(PIANO_NAMES[: len(normal)]):
+        out.append(
+            Problem(
+                2,
+                WARNING,
+                "staff-order",
+                f"the context names the pentagramas of normal size `{' '.join(normal)}`: they are `U`, `L` and a third "
+                "`X`, from top to bottom, whatever their clefs (two: `ctx U=treble L=bass key=0`; three: `ctx "
+                "U=treble L=bass X=bass key=0`). A small pentagrama (an ossia) is `X` or `Y` with `,small`. Count "
+                "the five-line sets of the crop before you name them",
+            )
+        )
+
+
 def _staves(ann: Annotation, out: list[Problem]) -> None:
+    _staff_names(ann, out)
     order = {name: i for i, name in enumerate(ann.staff_names)}
     named = " ".join(ann.staff_names)
     for line in ann.lines:
@@ -254,7 +286,21 @@ def _heads(ann: Annotation, out: list[Problem]) -> None:
 
 
 def _grupos(ann: Annotation, out: list[Problem]) -> None:
+    small_staves = {s.name for s in ann.staves if s.small}
     for gid, positions in grupo_positions(ann).items():
+        staves = {staff for pos in positions for staff, _ in pos.units}
+        if staves & small_staves and staves - small_staves:
+            small = " ".join(sorted(staves & small_staves))
+            out.append(
+                Problem(
+                    positions[0].line,
+                    WARNING,
+                    "grupo-ossia",
+                    f"the grupo b{gid} joins the small pentagrama {small} to a pentagrama of the piano: a small "
+                    "pentagrama (an ossia) has its own grupos. A grupo may join any of the pentagramas U, L and X of "
+                    "the same size",
+                )
+            )
         shorts = short_counts(positions)
         single = len(positions) == 1
         sizes = set()

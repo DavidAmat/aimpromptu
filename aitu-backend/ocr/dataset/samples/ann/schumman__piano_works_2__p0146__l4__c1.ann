@@ -5,7 +5,7 @@ clef L bass
 key 3#
 U: A3:8 up b1 L: ~nF2,~nC3,~nF3:4 up
 U: nC4:8 up b1
-U: B3:8 up b2 L: G2,D3:8 dn b3
+U: B3:8 up b2 L: nG2,D3:8 dn b3
 U: D4:8 up b2 L: nF3:8 dn b3
 U: nF4:8 up b2 L: nG3:8 dn b3
 U: nF5:8 up b2 L: B3:8 dn b3

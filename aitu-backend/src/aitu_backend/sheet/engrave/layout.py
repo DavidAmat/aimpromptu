@@ -260,6 +260,9 @@ class Chord:
     # figure (a lone one: 8 one flag, 16 two, 32 three; 4 no flag; 2 a hollow head), and grace notes of a negra or
     # longer are never beamed (implementation 08, Phase 2, e5). False: every grace note as a corchea, as before.
     grace_figures: bool = False
+    # ``sign_scale``: the size of the signs of the chord's heads (a printed sheet: small in a dense grupo or chord, set
+    # by the frames engine; review 2 of 08). 1.0: as before.
+    sign_scale: float = 1.0
 
     @property
     def rest(self) -> bool:
@@ -767,10 +770,11 @@ def _stems(chords: dict[tuple[int, int], list[Chord]]) -> dict[int, list[Chord]]
         staves = {c.staff for c in members}
         for c in members:
             c.beamed = True
-        if len(staves) == 2:
+        if len(staves) >= 2:  # across the staves (three: a third pentagrama of the piano, implementation 08)
+            top = min(staves)
             for c in members:
                 c.cross = True
-                c.stem = -1 if c.staff == 1 else 1
+                c.stem = -1 if c.staff == top else 1
             continue
         multi = [c for c in members if c.nvoices > 1]
         if multi and _vrv():
@@ -846,9 +850,16 @@ def _plan_accidentals(heads: list[Head], scale: float = 1.0) -> float:
     return sum(widths) + ACC_GAP * scale * len(widths)
 
 
+def _right_side(c: Chord) -> bool:
+    """The head on the other side of the stem (a second) stands right of the others: a stem up, or no stem (a
+    redonda: :func:`_sides` orders it as a stem up). Review 2 of 08: the upper head of a segunda is always the right
+    one, on the diagonal up-right of the print; a redonda's went left."""
+    return c.stem > 0 or c.stem == 0
+
+
 def _head_dx(c: Chord, h: Head) -> float:
     """x of a head relative to the chord x (a head on the other side of the stem: a second in a chord)."""
-    return (c.head_w - STEM_W if c.stem > 0 else -(c.head_w - STEM_W)) * h.side
+    return (c.head_w - STEM_W if _right_side(c) else -(c.head_w - STEM_W)) * h.side
 
 
 def _column_accidentals_vrv(cs: list[Chord], aligned: bool = False) -> None:
@@ -895,7 +906,10 @@ def _column_accidentals_vrv(cs: list[Chord], aligned: bool = False) -> None:
                 else:
                     sx = round((c.shift + c.head_w) * k) - vrv.STEM_W // 2
                     stems.append((sx, vrv.note_y(min(locs)) + 28, vrv.note_y(max(locs)) + 630))
-        for (c, h), lx in zip(owner, vrv.place_accidentals(heads, stems)):
+        scale = min(c.sign_scale for c in group)
+        for c in group:  # the signs of one column, one size
+            c.sign_scale = scale
+        for (c, h), lx in zip(owner, vrv.place_accidentals(heads, stems, scale=scale, ledgers=any(c.grace_figures for c in group))):
             if lx is not None:
                 h.acc_off = (c.shift * k - lx) / k
                 c.left = max(c.left, h.acc_off)
@@ -931,7 +945,7 @@ def _plan_accidentals_vrv(c: Chord) -> float:
     if c.stem < 0 and c.figure >= 2:
         locs = [h.pos for h in c.heads]
         stem = (vrv.STEM_W // 2, vrv.note_y(max(locs)) - 28, vrv.note_y(min(locs)) - 630)
-    lefts = vrv.place_accidentals(heads, stem, glyph)
+    lefts = vrv.place_accidentals(heads, stem, glyph, c.sign_scale, ledgers=c.grace_figures)
     out = 0.0
     for h, lx in zip(c.heads, lefts):
         if lx is not None:
@@ -943,6 +957,12 @@ def _plan_accidentals_vrv(c: Chord) -> float:
 ARPEGGIO_ROOM = 1.2  # the room for an arpeggio, in staff spaces
 GRACE_GAP = 0.4  # between a grace note and what stands on its right
 GRACE_SIGN_GAP = 0.5  # between a grace note and the signs of the one after it
+# a printed sheet (``Chord.grace_figures``; review 2 of 08): the grace notes almost touch their note, as printed
+PRINT_GRACE_GAP = 0.15  # between the ink of the last grace note and the signs or head of its note
+
+
+def _grace_gap(c: Chord) -> float:
+    return PRINT_GRACE_GAP if c.grace_figures else GRACE_GAP
 
 
 def _sign_room(c: Chord) -> float:
@@ -1008,7 +1028,7 @@ def _grace_positions(c: Chord) -> list[float]:
     """x of the head of each grace note of a chord, in time order. Each grace note takes all its ink: on its right
     the stem, the flag and the slash; then the head; on its left its own signs (the engines placed a grace note by
     its head only, and its flag ran into the sign or the head of its note)."""
-    right = c.x + c.shift - _room_of_note(c) - GRACE_GAP - _grace_tail(c)
+    right = c.x + c.shift - _room_of_note(c) - _grace_gap(c) - _grace_tail(c)
     xs = []
     for heads in reversed(c.grace_heads):
         x = right - HEAD_W * GRACE_SCALE
@@ -1076,8 +1096,10 @@ def _extents(c: Chord) -> None:
     for slot in c.grace_heads:
         acc = _plan_accidentals(slot, GRACE_SCALE)
         left += HEAD_W * GRACE_SCALE + 0.5 + acc
+    if c.grace_heads and c.grace_figures:  # a printed sheet: the last grace note close to its note
+        left -= GRACE_GAP - PRINT_GRACE_GAP
     c.left = left + _grace_tail(c)
-    right = hw + (hw if c.stem > 0 and any(h.side for h in c.heads) else 0)
+    right = hw + (hw if _right_side(c) and any(h.side for h in c.heads) else 0)
     if c.dots:
         right += DOT_GAP + 0.4 + 0.5 * (c.dots - 1)
     if c.stem > 0 and not c.beamed and c.figure >= 8:
@@ -1103,6 +1125,10 @@ def _voice_shifts(cs: list[Chord]) -> None:
         group.sort(key=lambda c: c.voice)
         up = group[0]
         for other in group[1:]:
+            if any(  # a printed sheet: the upper voice's stem starts on the other voice's head (a second stem)
+                h.note.stem2 and any(g.note.midi == h.note.midi for g in other.heads) for h in up.heads
+            ):
+                continue
             lo = min(h.pos for h in up.heads)
             hi = max(h.pos for h in other.heads)
             if lo - hi <= 1:
@@ -1500,7 +1526,7 @@ def _draw_chord(pen: Pen, c: Chord, cls: str = "") -> None:
     )
     # ledger lines (Verovio style: per measure and staff, ``_vrv_ledgers``)
     for h in ([] if _vrv() else c.heads):
-        hx = x + (hw - STEM_W if c.stem > 0 else -(hw - STEM_W)) * h.side
+        hx = x + (hw - STEM_W if _right_side(c) else -(hw - STEM_W)) * h.side
         if h.pos <= -2:
             for p in range(-2, h.pos - 1, -2):
                 pen.l(staff, hx - LEDGER_EXT, y_of(p), hx + hw + LEDGER_EXT, y_of(p), LEDGER_W)
@@ -1509,7 +1535,7 @@ def _draw_chord(pen: Pen, c: Chord, cls: str = "") -> None:
                 pen.l(staff, hx - LEDGER_EXT, y_of(p), hx + hw + LEDGER_EXT, y_of(p), LEDGER_W)
     rightmost = x + hw
     for h in c.heads:
-        hx = x + (hw - STEM_W if c.stem > 0 else -(hw - STEM_W)) * h.side
+        hx = x + (hw - STEM_W if _right_side(c) else -(hw - STEM_W)) * h.side
         rightmost = max(rightmost, hx + hw)
         name, gx, scale = head, hx, 1.0
         figure = h.note.figure
@@ -1517,6 +1543,8 @@ def _draw_chord(pen: Pen, c: Chord, cls: str = "") -> None:
             # A hollow head on the stem of a chord or a beam group keeps its shape (fix 6 of implementation 07)
             name = "noteheadHalf" if figure == HOLLOW else "noteheadWhole"
             gx += (HEAD_W - box(name).width) / 2
+        if h.note.stem2:  # a printed sheet: a second stem's note in a chord of heads; its head is another voice's
+            continue
         if h.note.print_small:
             # Small print played in time: the head at the size of a grace note, against its stem (fix 10)
             scale = GRACE_SCALE
@@ -1532,8 +1560,13 @@ def _draw_chord(pen: Pen, c: Chord, cls: str = "") -> None:
             ref=note_ref(h.note),
         )
         if h.acc is not None:
-            if _vrv():
-                pen.g(staff, ACC_GLYPH[h.acc], x - h.acc_off, y_of(h.pos))
+            if _vrv() and h.note.print_small and c.grace_figures:
+                # a printed sheet (review 2): the sign of a small note is small too, against its head
+                k = GRACE_SCALE
+                ax = x - h.acc_off + (1 - k) * box(ACC_GLYPH[h.acc]).width
+                pen.g(staff, ACC_GLYPH[h.acc], ax, y_of(h.pos), k)
+            elif _vrv():
+                pen.g(staff, ACC_GLYPH[h.acc], x - h.acc_off, y_of(h.pos), c.sign_scale)
             else:
                 pen.g(
                     staff,
@@ -1748,7 +1781,7 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
         vrv.Coord(round(x * k), [h.pos for h in heads], vrv.dur_index(f))
         for (x, heads), f in zip(xs, figs)
     ]
-    b = vrv.beam(coords, True, cue=True)
+    b = vrv.beam(coords, not _graces_down(c), cue=True)
     group = next((m for m in marks if m), None)
     for poly in b.polys:
         pen.p(c.staff, [(px / k, -py / k) for px, py in poly], cls=_cls("beam", group, "beam"))
@@ -1771,6 +1804,11 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
             (-py / k for poly in b.polys for px, py in poly if abs(px - co.x) <= vrv.STEM_W * 2),
             default=-co.stem_end / k,
         )
+        if not b.above:  # stems down: the beam is under the heads
+            under = min(
+                (-py / k for poly in b.polys for px, py in poly if abs(px - co.x) <= vrv.STEM_W * 2),
+                default=-co.stem_end / k,
+            )
         y = (under - co.stem_start / k) / 2 - 0.1
         pen.l(
             c.staff,
@@ -1783,6 +1821,13 @@ def _draw_graces_vrv(pen: Pen, c: Chord, xs: list[tuple[float, list[Head]]]) -> 
         )
 
 
+def _graces_down(c: Chord, slots: list[list[Note]] | None = None) -> bool:
+    """A printed sheet (``Chord.grace_figures``): the grace notes have their stems down when the print has them so
+    (every one ``dn``; review 2). Other sheets: always up."""
+    slots = c.graces if slots is None else slots
+    return bool(c.grace_figures and slots and all(n.stem == -1 for slot in slots for n in slot))
+
+
 def _draw_lone_grace(
     pen: Pen, c: Chord, x: float, heads: list[Head], slot: list[Note], mark: str | None
 ) -> list[tuple[int, int, int, int]]:
@@ -1793,6 +1838,8 @@ def _draw_lone_grace(
     s, k = GRACE_SCALE, vrv.VU
     if _grace_fig(slot) <= 1:
         return []
+    if _graces_down(c, [slot]):
+        return _draw_lone_grace_down(pen, c, x, heads, slot, mark)
     st = vrv.grace_stem(0, [h.pos for h in heads])
     name = _grace_flag(c, slot)
     fb = box(name) if name else None
@@ -1813,6 +1860,29 @@ def _draw_lone_grace(
         )
     if slot and slot[0].grace == "acc":  # Verovio's slash (MEI grace="unacc"), measured on its SVG
         pen.l(c.staff, sx - 67 / k, at + 268 / k, sx + 134 / k, at + 67 / k, 21 / k, cls=_cls("stem", mark))
+    return boxes
+
+
+def _draw_lone_grace_down(
+    pen: Pen, c: Chord, x: float, heads: list[Head], slot: list[Note], mark: str | None
+) -> list[tuple[int, int, int, int]]:
+    """:func:`_draw_lone_grace` with the stem down (a printed sheet, ``dn``): the stem on the left of the head at the
+    cue length, the flag of its figure hanging under its end, the slash across it."""
+    s, k = GRACE_SCALE, vrv.VU
+    fig = max(_grace_fig(slot), 4)
+    st = vrv.small_stem(0, [h.pos for h in heads], False, fig)
+    sx, at = x + st.x / k, -st.y_end / k
+    pen.l(c.staff, sx, -st.y_start / k, sx, at, STEM_W, cls=_cls("stem", mark))
+    X = round(sx * k)
+    boxes = [(X - vrv.STEM_W // 2, X + vrv.STEM_W // 2, st.y_start, st.y_end)]
+    name = _grace_flag(c, slot)
+    if name:
+        name = name.replace("Up", "Down")
+        fb = box(name)
+        pen.g(c.staff, name, sx - STEM_W / 2, at, s, cls=_cls("flag", mark))
+        boxes.append((X - vrv.STEM_W // 2, X + round(fb.width * s * k), st.y_end + round(fb.top * s * k), st.y_end))
+    if slot and slot[0].grace == "acc":
+        pen.l(c.staff, sx - 67 / k, at - 268 / k, sx + 134 / k, at - 67 / k, 21 / k, cls=_cls("stem", mark))
     return boxes
 
 
@@ -2065,39 +2135,64 @@ def _draw_vrv_beam(
     return xc / k, -(f.y_beam + b.slope * (xc - f.x)) / k
 
 
+def _lift(base: float, v: float) -> float:
+    """System y of a y down from ``base`` (a staff's top line); exactly ``-v`` when ``base`` is 0 (an old sheet's
+    numbers stay as they were, -0.0 too)."""
+    return base - v if base else -v
+
+
 def _draw_printed_beam(
-    pen: Pen, members: list[Chord], others: list[Chord] | None = None, bass_top: float | None = None
+    pen: Pen,
+    members: list[Chord],
+    others: list[Chord] | None = None,
+    bass_top: float | None = None,
+    tops: dict[int, float] | None = None,
 ) -> None:
     """A beam group of a sheet read as printed (the frames engine; implementation 08, Phase 2, spec section 5.1): the
     stems on the sides the chords have (``Note.stem``) and the beam lines of ``Chord.counts`` (``Note.beam_counts``;
     a member without counts takes Verovio's, ``vrv.derived_counts``), drawn by ``vrv.count_polygons``. One stem side
     in one staff: Verovio's one-staff beam, clear of ``others``, signs, grace notes and clef changes as in
-    :func:`_draw_vrv_beam`. Stems up and down, or two staves (``bass_top``: the lines are in system y): Verovio's
-    mixed beam (``vrv.mixed_beam``)."""
+    :func:`_draw_vrv_beam`. Stems up and down: Verovio's mixed beam (``vrv.mixed_beam``). Two staves (``bass_top``:
+    the lines are in system y) with every stem on one side: one beam outside both staves, below its lowest head (stems
+    down) or above its highest (stems up), the notes of the lower staff placed under the upper one's. ``tops``: the
+    system y of the top line of each staff (three staves: a third pentagrama of the piano), else ``{1: 0, 2: bass_top}``.
+    """
     k = vrv.VU
+    if tops is None and bass_top is not None:
+        tops = {1: 0.0, 2: bass_top}
     derived = vrv.derived_counts([vrv.dur_index(c.figure) for c in members])
     counts = [c.counts or d for c, d in zip(members, derived)]
     # the stems grow with the lines, as with the figures
     durs = [vrv.D8 - 1 + max(1, *n) for n in counts]
 
+    cross = tops is not None
+    ups = [c.stem > 0 for c in members]
+    mixed = len(set(ups)) > 1
+    # the group is placed in the y of its upper staff (Verovio's rules read the steps of one staff: a group of the
+    # two lower staves of three is not drawn up to the middle line of the upper one), then moved by its top line
+    base = tops[min(c.staff for c in members)] if cross else 0.0
+    # one side only across the staves: the lower staves' steps are put under the upper one's (half spaces)
+    steps = {s: round((t - base) * 2) for s, t in tops.items()} if cross and not mixed else {}
+
     def coords():
         return [
-            vrv.Coord(round((c.x + c.shift) * k), [h.pos for h in c.heads], d)
+            vrv.Coord(
+                round((c.x + c.shift) * k),
+                [h.pos - steps.get(c.staff, 0) for h in c.heads],
+                d,
+            )
             for c, d in zip(members, durs)
         ]
 
-    ups = [c.stem > 0 for c in members]
-    cross = bass_top is not None
-    mixed = cross or len(set(ups)) > 1
     # a group of small notes only (``Chord.small``): thinner and closer lines, as grace notes
     small = all(c.small for c in members)
     if mixed:
-        tops = [-round(bass_top * k) if cross and c.staff == 2 else 0 for c in members]
+        ys = [-round((tops[c.staff] - base) * k) if cross else 0 for c in members]
         with vrv.small_sizes(small):
-            b = vrv.mixed_beam(coords(), tops, ups)
+            b = vrv.mixed_beam(coords(), ys, ups)
     else:
         b = vrv.beam(coords(), ups[0], small=small)
-        obstacles = _beam_obstacles(members, others or []) + _clef_boxes(pen, members)
+        obstacles = [] if cross else _beam_obstacles(members, others or []) + _clef_boxes(pen, members)
         with vrv.small_sizes(small):
             lift = vrv.beam_overlap(b, obstacles) if obstacles else 0
         if lift:
@@ -2107,16 +2202,16 @@ def _draw_printed_beam(
     with vrv.small_sizes(small):
         polys = vrv.count_polygons(b, counts, ups, mixed)
     for _, poly in polys:
-        pen.p(staff, [(x / k, -y / k) for x, y in poly], cls=_cls("beam", group, "beam"))
+        pen.p(staff, [(x / k, _lift(base, y / k)) for x, y in poly], cls=_cls("beam", group, "beam"))
     for c, co in zip(members, b.coords):
         sx = co.x / k
-        end = -co.stem_end / k
+        end = _lift(base, co.stem_end / k)
         w = _stem_size(c)[0]
-        pen.l(staff, sx, -co.stem_start / k, sx, end, w, cls=_cls("stem", _mark_of(c.notes)))
-        c.stem_end = end if mixed else -co.y_beam / k
+        pen.l(staff, sx, _lift(base, co.stem_start / k), sx, end, w, cls=_cls("stem", _mark_of(c.notes)))
+        c.stem_end = end if mixed else _lift(base, co.y_beam / k)
         if not cross:
             _draw_tremolo(pen, c, sx, (end + _stem_tip_head(c)) / 2)
-    if not mixed:
+    if not mixed and not cross:
         f = b.coords[0]
         line = ((f.x - vrv.STEM_W // 2) / k, -f.y_beam / k, -b.slope, b.above)
         for c in members:
@@ -2142,42 +2237,48 @@ def _draw_beam_group(
     return xc, y0 + k * (xc - x0)
 
 
-def _draw_cross_beam_vrv(pen: Pen, members: list[Chord], bass_top: float) -> tuple[float, float]:
-    """Beam between the staves by Verovio's mixed-beam rules (``vrv.mixed_beam``), system y."""
+def _draw_cross_beam_vrv(
+    pen: Pen, members: list[Chord], bass_top: float, tops: dict[int, float] | None = None
+) -> tuple[float, float]:
+    """Beam between the staves by Verovio's mixed-beam rules (``vrv.mixed_beam``), system y: the stems of the upper
+    staff down to it, the others up. ``tops``: the system y of each staff's top line (default ``{1: 0, 2: bass_top}``)."""
     k = vrv.VU
+    tops = tops or {1: 0.0, 2: bass_top}
+    upper = min(c.staff for c in members)
+    base = tops[upper]  # placed in the y of its upper staff, then moved by its top line
     coords = [
         vrv.Coord(round((c.x + c.shift) * k), [h.pos for h in c.heads], vrv.dur_index(c.figure))
         for c in members
     ]
-    tops = [0 if c.staff == 1 else -round(bass_top * k) for c in members]
+    ys = [-round((tops[c.staff] - base) * k) for c in members]
     with vrv.small_sizes(all(c.small for c in members)):
-        b = vrv.mixed_beam(coords, tops, [c.staff == 2 for c in members])
+        b = vrv.mixed_beam(coords, ys, [c.staff != upper for c in members])
     group = _group_mark(members)
     for poly in b.polys:
-        pen.p(0, [(x / k, -y / k) for x, y in poly], cls=_cls("beam", group, "beam"))
+        pen.p(0, [(x / k, _lift(base, y / k)) for x, y in poly], cls=_cls("beam", group, "beam"))
     for c, co in zip(members, b.coords):
         pen.l(
             0,
             co.x / k,
-            -co.stem_start / k,
+            _lift(base, co.stem_start / k),
             co.x / k,
-            -co.stem_end / k,
+            _lift(base, co.stem_end / k),
             _stem_size(c)[0],
             cls=_cls("stem", _mark_of(c.notes)),
         )
-        c.stem_end = -co.stem_end / k
+        c.stem_end = _lift(base, co.stem_end / k)
     f, l = b.coords[0], b.coords[-1]
     xc = (f.x + l.x) / 2
-    return xc / k, -(f.y_beam + b.slope * (xc - f.x)) / k
+    return xc / k, _lift(base, (f.y_beam + b.slope * (xc - f.x)) / k)
 
 
 def _draw_cross_beam(
-    pen: Pen, members: list[Chord], bass_top: float, beat_of
+    pen: Pen, members: list[Chord], bass_top: float, beat_of, tops: dict[int, float] | None = None
 ) -> tuple[float, float]:
     """Beam between the staves: right-hand stems down to it, left-hand stems up (system y)."""
     if _vrv():
-        return _draw_cross_beam_vrv(pen, members, bass_top)
-    off = {1: 0.0, 2: bass_top}
+        return _draw_cross_beam_vrv(pen, members, bass_top, tops)
+    off = tops or {1: 0.0, 2: bass_top}
     xs = [_stem_x(c) for c in members]
     tips = [_stem_tip_head(c) + off[c.staff] for c in members]
     levels = max(c.levels for c in members)
@@ -3083,11 +3184,11 @@ def _vrv_brace(pen: Pen, bottom: float) -> None:
         )
 
 
-def _cross_need(members: list[Chord]) -> float:
-    """Staff gap a cross-staff beam needs: right-hand notes above, left-hand notes below, stems of at
-    least 2.5 staff spaces on both sides of the beam."""
-    rh = [_stem_tip_head(c) for c in members if c.staff == 1]
-    lh = [_stem_tip_head(c) for c in members if c.staff == 2]
+def _cross_need(members: list[Chord], upper: int = 1, lower: int = 2) -> float:
+    """Staff gap a cross-staff beam needs between ``upper`` and ``lower``: the upper staff's notes above, the lower
+    staff's notes below, stems of at least 2.5 staff spaces on both sides of the beam."""
+    rh = [_stem_tip_head(c) for c in members if c.staff == upper]
+    lh = [_stem_tip_head(c) for c in members if c.staff == lower]
     if not rh or not lh:
         return 0.0
     levels = max(c.levels for c in members)

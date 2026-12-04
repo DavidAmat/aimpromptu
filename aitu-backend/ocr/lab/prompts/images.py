@@ -9,10 +9,11 @@ Commands:
 
     linea <pdf_id> <page> <linea> <out.png> [--space 13] [--max-width 1800]
         the whole línea, compás numbers above the left end of each compás, a tick at each bar line found,
-        the context zone tinted yellow
+        the context zone tinted yellow; `key_hint` = the segmenter's armadura of the línea (the finder's KEY HINT)
     crop <pdf_id> <page> <linea> <A>[-<B>] <out.png> [--space 24] [--margin 1.0] [--context CTX.png]
          [--linea-image LINEA.png] [--ctx "ctx ..."]
-        a compás or a pack (at most 3), its context strip (clefs and armadura at the start of the línea) and the
+        a compás or a pack (at most 3), its context strip (clefs and armadura at the start of the línea, plus 3 staff
+        spaces so a long armadura is not cut) and the
         whole línea with the crop framed in green (to compare head sizes with the normal heads of the línea)
     zoom <image.png> <x0> <y0> <x1> <y1> <out.png> [--scale 3]
         a piece of an image enlarged; x0 y0 x1 y1 are pixels of the input image
@@ -49,7 +50,6 @@ LINEA_MAX_WIDTH = 1800
 CROP_SPACE_PX = 24.0
 BAND_PX = 30  # the band above a línea image that holds the compás numbers
 MAX_PACK = 3
-HAND_NAMES = {"upper": "U", "lower": "L", "single": "U"}
 EXTRA_NAMES = ("X", "Y")
 TINT = np.array([200, 245, 255], np.float32) / 255.0  # BGR pale yellow, multiplied: black stays black
 
@@ -96,23 +96,31 @@ def linea_of(seg, index: int):
 
 
 def pentagrama_names(ln) -> list[str]:
-    """The names of the ctx line, top to bottom: U, L, then X, Y for pentagramas extra."""
-    names, extras = [], 0
+    """The names of the ctx line, top to bottom (format section 3): the pentagramas of the piano (not small) are U, L,
+    X from top to bottom whatever their segmenter role (Debussy writes the piano on three); a small one (an ossia) takes
+    the next free name of X, Y."""
+    piano = iter(("U", "L", "X", "Y"))  # a fourth one of the same size (rare: a misread) gets Y
+    names: list[str] = []
     for p in ln.pentagramas:
-        if p.role == "extra":
-            names.append(EXTRA_NAMES[extras] if extras < len(EXTRA_NAMES) else f"extra{extras + 1}")
-            extras += 1
+        if not p.small:
+            names.append(next(piano, None) or f"extra{len(names) + 1}")
+    small = iter(n for n in EXTRA_NAMES if n not in names)
+    out, k = [], 0
+    for p in ln.pentagramas:
+        if p.small:
+            out.append(next(small, None) or f"extra{len(out) + 1}")
         else:
-            names.append(HAND_NAMES.get(p.role, "?"))
-    return names
+            out.append(names[k])
+            k += 1
+    return out
 
 
 def pentagramas_text(ln) -> str:
-    """`U L` or `X(ossia,small) U L`: the names with what an extra pentagrama is."""
+    """`U L`, `U L X` or `X(ossia,small) U L`: the names, and what a small pentagrama is."""
     out = []
     for name, p in zip(pentagrama_names(ln), ln.pentagramas):
-        if p.role == "extra":
-            out.append(f"{name}({p.extra or 'unknown'}{',small' if p.small else ''})")
+        if p.small:
+            out.append(f"{name}({p.extra or 'unknown'},small)")
         else:
             out.append(name)
     return " ".join(out)
@@ -215,6 +223,14 @@ def linea_image(seg, ln, space_px: float = LINEA_SPACE_PX, max_width: int = LINE
     return out, z * seg.space
 
 
+def key_hint(ln) -> str | None:
+    """The segmenter's armadura of a línea as a ctx key (`2b`, `3#`, `0`), or None when it has none (before seg-3)."""
+    k = getattr(ln, "key", None)
+    if k is None:
+        return None
+    return "0" if k == 0 else f"{abs(k)}{'#' if k > 0 else 'b'}"
+
+
 def cmd_linea(args) -> dict:
     seg, fresh = load(args.pdf_id, args.page)
     ln = linea_of(seg, args.linea)
@@ -224,6 +240,8 @@ def cmd_linea(args) -> dict:
     out = {"linea": f"{args.pdf_id}__p{args.page:04d}__l{args.linea}", "image": str(path), "size": [w, h],
            "tokens": tokens(w, h), "px_per_space": round(sp, 1), "compases": len(ln.compases),
            "pentagramas": pentagramas_text(ln), "seg_version": seg.version}
+    if key_hint(ln) is not None:
+        out["key_hint"] = key_hint(ln)
     if ln.flags:
         out["flags"] = ln.flags
     if fresh:
@@ -253,6 +271,8 @@ def cmd_crop(args) -> dict:
            "bars": [cs[0].left.kind] + [c.right.kind for c in cs],
            "box_pt": [round(v, 1) for v in crop_box(seg, args.linea, which, margin=args.margin)],
            "seg_version": seg.version}
+    if key_hint(ln) is not None:
+        out["key_hint"] = key_hint(ln)
     if cs[0].cont_prev:
         out["cont_prev"] = True
     if cs[-1].cont_next:
@@ -261,7 +281,8 @@ def cmd_crop(args) -> dict:
         out["ctx"] = check_ctx(args.ctx, pentagrama_names(ln))
     if args.context:
         cbox = list(crop_box(seg, args.linea, "context", margin=args.margin))
-        cbox[2] = min(seg.width, cbox[2] + 1.5 * seg.space)  # the zone can stop before the last sign of an armadura
+        # the zone can stop before the last signs of a long armadura (seen: 2 of 5 bemoles in the zone)
+        cbox[2] = min(seg.width, cbox[2] + 3.0 * seg.space)
         strip = render_box(seg, cbox, args.space / seg.space)
         cpath = write_png(args.context, strip)
         ch, cw = strip.shape[:2]
@@ -363,31 +384,55 @@ CLEF_LINES = {  # the 5 lines of a pentagrama, top to bottom, and the spaces bet
 }
 
 
-def find_lines(gray: np.ndarray, x0: int = 0, x1: int | None = None) -> tuple[list[tuple[float, int]], list[list[float]]]:
-    """(candidates (y centre, thickness), pentagramas (5 y centres each, top to bottom)) of the horizontal lines that
-    cross most of the columns x0..x1 of a grey image."""
-    band = gray[:, x0:x1] if x1 else gray[:, x0:]
-    dark = (band < 140).mean(axis=1)
-    rows = np.flatnonzero(dark > 0.45)
+def _row_runs(rows: np.ndarray) -> list[list[int]]:
     runs: list[list[int]] = []
     for r in rows:
         if runs and r - runs[-1][-1] <= 1:
             runs[-1].append(int(r))
         else:
             runs.append([int(r)])
-    cands = [(float(np.mean(r)), len(r)) for r in runs]
-    staffs: list[list[float]] = []
-    i = 0
-    while i + 4 < len(cands):
-        ys = [cands[i + k][0] for k in range(5)]
+    return runs
+
+
+def _five_windows(cands: list[tuple[float, int, float]], bonus: float) -> list[tuple[float, list[float]]]:
+    """(score, 5 y) of every 5 consecutive candidates that look like a pentagrama: even gaps, thin lines, and no line
+    much fainter than the others (a row of ledger lines under many heads is fainter than the staff lines)."""
+    out = []
+    for i in range(len(cands) - 4):
+        five = cands[i : i + 5]
+        ys = [c[0] for c in five]
         gaps = np.diff(ys)
-        thick = max(cands[i + k][1] for k in range(5))
-        if gaps.min() > 4 and gaps.max() < 1.25 * gaps.min() and thick <= 0.4 * gaps.mean():
+        peaks = [c[2] for c in five]
+        if (gaps.min() > 4 and gaps.max() < 1.25 * gaps.min() and max(c[1] for c in five) <= 0.4 * gaps.mean()
+                and min(peaks) >= 0.5 * max(peaks)):
+            out.append((bonus + sum(peaks) - 10 * float(gaps.std() / gaps.mean()), ys))
+    return out
+
+
+def find_lines(gray: np.ndarray, x0: int = 0, x1: int | None = None) -> tuple[list[tuple[float, int]], list[list[float]]]:
+    """(candidates (y centre, thickness), pentagramas (5 y centres each, top to bottom)) of the horizontal lines that
+    cross most of the columns x0..x1 of a grey image.
+
+    Staff lines are the peaks of the rows dark over about 80 % of the width: a línea gruesa that touches a staff line
+    then never makes it one thick run (that line was dropped), and a row of ledger lines under many heads (about 60 %)
+    is never one of the five. Faint or slanted prints have no such peaks: then the runs over 45 % are used, and of
+    the sets of five evenly spaced runs the darkest and most even win (not the first from the top)."""
+    band = gray[:, x0:x1] if x1 else gray[:, x0:]
+    dark = (band < 140).mean(axis=1)
+
+    def cand(r: list[int]) -> tuple[float, int, float]:
+        return float(np.mean(r)), len(r), float(dark[r].max())
+
+    strict = [cand(r) for r in _row_runs(np.flatnonzero(dark > 0.80))]
+    loose = [cand(r) for r in _row_runs(np.flatnonzero(dark > 0.45))]
+    merged = sorted(strict + [c for c in loose if not any(abs(c[0] - s[0]) <= c[1] / 2 + 1 for s in strict)])
+    staffs: list[list[float]] = []
+    for _, ys in sorted(_five_windows(strict, 10.0) + _five_windows(merged, 0.0), reverse=True):
+        sp = (ys[-1] - ys[0]) / 4
+        if all(ys[-1] + sp / 2 < s[0] or s[-1] < ys[0] - sp / 2 for s in staffs):
             staffs.append([round(y, 1) for y in ys])
-            i += 5
-        else:
-            i += 1
-    return cands, staffs
+    staffs.sort()
+    return [(y, t) for y, t, _ in loose], staffs
 
 
 def cmd_lines(args) -> dict:

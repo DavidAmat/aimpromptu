@@ -1,20 +1,21 @@
 ann 1
-ctx U=treble L=bass X=treble,small key=2b
-L: F2:8 up
+ctx U=treble L=bass X=treble,small Y=bass,small key=2b
+# X and Y: the small ossia of two pentagramas below ("Ossia piu facile"). Every "3" of this compas is fingering: no t tag
+L: F2:8 up Y: F2:8 up
 U: F5:16 dn b1 X: F5:16 dn b5
-U: F6:16 dn b1 L: F3,C4:4 dn X: F6:16 dn b5
+U: F6:16 dn b1 L: F3,C4:4 dn X: F6:16 dn b5 Y: F3,C4:4 dn
 U: E6:16 dn b1 X: E6:16 dn b5
 U: A5:16 dn b2 X: A5:16 dn b6
-U: F5:16 dn b2 t1=3 X: F5:16 dn b6
-U: bD5:16 dn b2 t1=3 L: B3,bD4:4 dn X: bD5:16 dn b6
-U: B4:16 dn b2 t1=3 X: B4:16 dn b6
-U: F4:16 up b3 t2=3
-U: bD4:16 up b3 t2=3
+U: F5:16 dn b2 X: F5:16 dn b6
+U: bD5:16 dn b2 L: B3,bD4:4 dn X: bD5:16 dn b6 Y: B3,bD4:4 dn
+U: B4:16 dn b2 X: B4:16 dn b6
+U: F4:16 up b3 Y: F4:16 dn b7
+U: bD4:16 up b3 Y: D4:16 dn b7
 clef U bass
-U: B3:16 up b3 t2=3 L: D4,F4:4 dn X: bD4,F4:4 up
-U: F3:16 up b3 t3=3
-U: bD3:16 up b4 t3=3
-U: B2:16 up b4 t3=3
-U: A2:16 up b4 L: C4,E4:8 dn X: C4,E4:8 up
-U: F3:16 up b4
+U: B3:16 up b3 L: D4,F4:4 dn X: bD4,F4:4 up Y: B3:16 dn b7
+U: F3:16 up b3 Y: F3:16 dn b7
+U: bD3:16 up b4 Y: bD3:16 up b8
+U: B2:16 up b4 Y: B2:16 up b8
+U: A2:16 up b4 L: C4,E4:8 dn X: C4,E4:8 up Y: A2:16 up b8
+U: F3:16 up b4 Y: F3:16 up b8
 bar

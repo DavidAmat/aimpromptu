@@ -93,7 +93,7 @@ def test_pair_puts_the_crop_above_the_drawing(tmp_path):
 def test_a_short_crop_is_drawn_on_one_line_at_its_natural_width():
     d = draw(PLAIN)
     assert systems(d.svg) == 1
-    assert 15 < d.width < 60
+    assert 12 < d.width < 60  # the natural width, no slack shared among the gaps (review 2)
 
 
 def test_a_long_crop_is_one_line_and_wider():
