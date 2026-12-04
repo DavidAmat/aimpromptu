@@ -62,7 +62,8 @@ CLEF_CODES = {v: k for k, v in CLEF_NAMES.items()}
 @dataclass
 class Note:
     time: Fraction | None  # quarters from the start (None in a frames sheet)
-    staff: int  # 1 right hand (upper staff), 2 left hand (lower staff), 3 the pentagrama extra (``Sheet.extra_staff``)
+    staff: int  # 1 right hand (upper staff), 2 left hand (lower staff), 3 the pentagrama extra (``Sheet.extra_staff``),
+    # 4 the second pentagrama extra (``Sheet.extra_staff2``)
     step: str
     alter: int
     octave: int  # sounding octave (written octave + ottava)
@@ -255,6 +256,15 @@ class Sheet:
     # its pentagrama extra (F1 ``extra X=above,small``).
     bar_lines: list[tuple[int, str]] = field(default_factory=list)
     extra_staff: ExtraStaff | None = None
+    # The second pentagrama extra of a printed sheet (review 3 of implementation 08: a línea of four pentagramas, such
+    # as an ossia of two small pentagramas under the hands'), its notes ``staff=4`` (F1 hand ``Y:``, ``extra Y=below,
+    # small``). It is never played and is drawn apart as the first one is: next to it when both stand on one side
+    # (``above``: between it and the hands'; ``below``: under it), else on its own side.
+    extra_staff2: ExtraStaff | None = None
+    # The columns of silencios of a printed sheet (review 3 of implementation 08: a vertical line of the print with
+    # silencios and no head), ``(frame, len_ms)``, the length of the shortest silencio. Not a note and not drawn: the
+    # engine leaves the blank space a note of that length takes. Only the OCR's drawing sets it (not in F1).
+    rests: list[tuple[int, float]] = field(default_factory=list)
 
     def sort(self) -> "Sheet":
         self.notes.sort(key=note_order)
@@ -272,6 +282,7 @@ def carry_extras(source: Sheet, target: Sheet) -> Sheet:
     target.printed = source.printed
     target.bar_lines = list(source.bar_lines)
     target.extra_staff = replace(source.extra_staff) if source.extra_staff else None
+    target.extra_staff2 = replace(source.extra_staff2) if source.extra_staff2 else None
     return target
 
 

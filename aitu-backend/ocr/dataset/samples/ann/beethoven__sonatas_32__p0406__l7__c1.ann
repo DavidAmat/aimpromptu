@@ -1,7 +1,8 @@
 ann 1
-ctx U=treble X=treble key=0
+ctx U=treble L=treble key=0
+# ctx fixed: two pentagramas of the piano, both treble: U L (the given ctx said U X)
 clef U treble
-clef X treble
+clef L treble
 U: G5:32 dn b1
 U: A5:32 dn b1
 U: G5:32 dn b1
@@ -11,51 +12,51 @@ U: A5:32 dn b1
 U: B5:32 dn b1
 U: C6:32 dn b1
 U: A5:32 dn b1
-U: B5:32 dn b2 X: G5:32 dn b7
-U: C6:32 dn b2 X: A5:32 dn b7
-U: B5:32 dn b2 X: G5:32 dn b7
-U: A5:32 dn b2 X: #F5:32 dn b7
-U: B5:32 dn b2 X: G5:32 dn b7
-U: C6:32 dn b2 X: A5:32 dn b7
-U: D6:32 dn b2 X: B5:32 dn b7
-U: E6:32 dn b2 X: C6:32 dn b7
-U: C6:32 dn b2 X: A5:32 dn b7
+U: B5:32 dn b2 L: G5:32 dn b7
+U: C6:32 dn b2 L: A5:32 dn b7
+U: B5:32 dn b2 L: G5:32 dn b7
+U: A5:32 dn b2 L: #F5:32 dn b7
+U: B5:32 dn b2 L: G5:32 dn b7
+U: C6:32 dn b2 L: A5:32 dn b7
+U: D6:32 dn b2 L: B5:32 dn b7
+U: E6:32 dn b2 L: C6:32 dn b7
+U: C6:32 dn b2 L: A5:32 dn b7
 8va U start
-U: D5:32 dn b3 X: B5:32 dn b8
-U: E5:32 dn b3 X: C6:32 dn b8
-U: D5:32 dn b3 X: B5:32 dn b8
-U: #C5:32 dn b3 X: #A5:32 dn b8
-U: D5:32 dn b3 X: B5:32 dn b8
-U: E5:32 dn b3 X: C6:32 dn b8
-U: nF5:32 dn b3 X: D6:32 dn b8
-U: G5:32 dn b3 X: E6:32 dn b8
-U: E5:32 dn b3 X: #C6:32 dn b8
+U: D5:32 dn b3 L: B5:32 dn b8
+U: E5:32 dn b3 L: C6:32 dn b8
+U: D5:32 dn b3 L: B5:32 dn b8
+U: #C5:32 dn b3 L: #A5:32 dn b8
+U: D5:32 dn b3 L: B5:32 dn b8
+U: E5:32 dn b3 L: C6:32 dn b8
+U: nF5:32 dn b3 L: D6:32 dn b8
+U: G5:32 dn b3 L: E6:32 dn b8
+U: E5:32 dn b3 L: #C6:32 dn b8
 bar
-U: F5:32 dn b4 X: D6:32 dn b9
-U: G5:32 dn b4 X: E6:32 dn b9
-U: F5:32 dn b4 X: D6:32 dn b9
-U: E5:32 dn b4 X: nC6:32 dn b9
-U: F5:32 dn b4 X: D6:32 dn b9
-U: E5:32 dn b4 X: C6:32 dn b9
-U: D5:32 dn b4 X: B5:32 dn b9
-U: E5:32 dn b4 X: C6:32 dn b9
-U: D5:32 dn b4 X: B5:32 dn b9
-U: nC5:32 dn b5 X: nA5:32 dn b10
-U: D5:32 dn b5 X: B5:32 dn b10
-U: C5:32 dn b5 X: A5:32 dn b10
-U: B4:32 dn b5 X: G5:32 dn b10
-U: C5:32 dn b5 X: A5:32 dn b10
-U: B4:32 dn b5 X: G5:32 dn b10
-U: C5:32 dn b5 X: A5:32 dn b10
-U: D5:32 dn b5 X: B5:32 dn b10
-U: C5:32 dn b5 X: A5:32 dn b10
-U: D5:32 dn b6 X: B5:32 dn b11
-U: E5:32 dn b6 X: C6:32 dn b11
-U: D5:32 dn b6 X: B5:32 dn b11
-U: E5:32 dn b6 X: C6:32 dn b11
-U: F5:32 dn b6 X: D6:32 dn b11
-U: G5:32 dn b6 X: E6:32 dn b11
-U: A5:32 dn b6 X: F6:32 dn b11
-U: G5:32 dn b6 X: E6:32 dn b11
-U: B5:32 dn b6 X: D6:32 dn b11
+U: F5:32 dn b4 L: D6:32 dn b9
+U: G5:32 dn b4 L: E6:32 dn b9
+U: F5:32 dn b4 L: D6:32 dn b9
+U: E5:32 dn b4 L: nC6:32 dn b9
+U: F5:32 dn b4 L: D6:32 dn b9
+U: E5:32 dn b4 L: C6:32 dn b9
+U: D5:32 dn b4 L: B5:32 dn b9
+U: E5:32 dn b4 L: C6:32 dn b9
+U: D5:32 dn b4 L: B5:32 dn b9
+U: nC5:32 dn b5 L: nA5:32 dn b10
+U: D5:32 dn b5 L: B5:32 dn b10
+U: C5:32 dn b5 L: A5:32 dn b10
+U: B4:32 dn b5 L: G5:32 dn b10
+U: C5:32 dn b5 L: A5:32 dn b10
+U: B4:32 dn b5 L: G5:32 dn b10
+U: C5:32 dn b5 L: A5:32 dn b10
+U: D5:32 dn b5 L: B5:32 dn b10
+U: C5:32 dn b5 L: A5:32 dn b10
+U: D5:32 dn b6 L: B5:32 dn b11
+U: E5:32 dn b6 L: C6:32 dn b11
+U: D5:32 dn b6 L: B5:32 dn b11
+U: E5:32 dn b6 L: C6:32 dn b11
+U: F5:32 dn b6 L: D6:32 dn b11
+U: G5:32 dn b6 L: E6:32 dn b11
+U: A5:32 dn b6 L: F6:32 dn b11
+U: G5:32 dn b6 L: E6:32 dn b11
+U: B5:32 dn b6 L: D6:32 dn b11
 bar

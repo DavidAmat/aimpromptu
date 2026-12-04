@@ -46,30 +46,37 @@ out in full in every command: `PYTHONPATH=ocr:src CUDA_VISIBLE_DEVICES= taskset 
    yourself.
 3. **List** for yourself, pentagrama by pentagrama, left to right: every head with its centre (x, y from the grid), its
    place, its stem and where the stem ends; every grupo; every sign, dot, small head, digit, clef, bar line, octava
-   line, trino; and every **silencio**, so that none is read as a note (silencios are not written).
+   line, trino; and every **silencio**, so that none is read as a note (only a column of silencios with no head is
+   written: `rest`).
 4. **Zoom. Fixed step, never skipped.** `RUN -m lab.prompts.images zoom CROP x0 y0 x1 y1 WORK/z1.png --scale 3`
    (pixels of the crop; boxes of 60 to 200 px; several small zooms beat one large one). Zoom at least on:
-   - every head on or near a ledger line: count the ledger lines from the pentagrama outwards, down or up to the edge
-     of the crop (a head on the 3rd or 4th ledger line is still a note of that pentagrama);
+   - every head on or near a ledger line: the zoom box includes the outer line of the pentagrama; count the ledger
+     lines from it outwards (a head on the 3rd or 4th is still a note of that pentagrama). A filled head hides the
+     ledger line through it: only two short stubs show, left and right, at its mid-height: it is on that line. Then
+     check its centre y: one ledger line every space beyond the outer line given by `lines`;
    - **every chord** (scale 4 to 6): count its heads one by one, top to bottom, each named from the lines of its
      pentagrama. Heads on one side of a stem are a third or more apart: a **segunda** always puts one head on the
      other side. Seconds on one side mean an oval counted twice: count again by the thick edges. Hollow heads a third
-     apart touch in a zigzag; a head on a line has the line through its middle. **Never write a head you did not see
-     as its own oval**;
+     apart touch in a zigzag; a head on a line has the line through its middle (in a blurred scan its white shows as
+     two small pieces, above and below the line: one head, not two; pair each white piece just above a line with the one
+     just below it before you count). Any white inside an oval makes it hollow. **Never
+     write a head you did not see as its own oval**;
    - **every grupo, at each stem end** (scale 4): for **every stem** of the grupo write down "left n / right m", the
      líneas gruesas that touch it on each side; look for a cut second línea gruesa (sub-grupo) and short ones. A
      **short línea gruesa is not a head**: a thick straight bar at the free end of a stem, slanted like the others; it
      makes its unit one figure shorter. A línea gruesa along a staff line looks double at one end (two real ones run
-     parallel, white between them, from stem to stem); a staff line across ganchos is not a gancho;
+     parallel, white between them, from stem to stem); a staff line across ganchos is not a gancho, and one meeting a
+     stem under a línea gruesa is not a short línea gruesa (a staff line is thin, level and goes on past the stem);
    - every alteración, clef, trino sign, octava text, and every short stroke at a stem end (an accent `>` is not a
-     gancho). **A sign belongs to the head at the height of its centre** (the hole of a sostenido, the round part of a
-     bemol, the box of a becuadro), measured against the `lines` numbers, even when the music suggests another note.
-     Before two heads a second apart, the sign often stands left of both: give it to the one at its centre's height
-     (a sign on a note of the armadura is still written: a courtesy sign). **Tell signs by their strokes** (scale 6
-     to 8), not by the blob: bemol = one stroke, on the left, over a round belly, nothing below; becuadro = two
-     strokes, the left one up above a small box, the right one down below it; sostenido = two strokes through two
-     slanted bars. Follow a stroke across a staff line or the next sign: a right stroke going on below the box is a
-     becuadro, even when the box looks round;
+     gancho). **A sign belongs to one head only, the one at the height of its centre** (the hole of a sostenido, the round part of a
+     bemol, the box of a becuadro), measured against the `lines` numbers, even when the music or the other pentagrama suggests another note.
+     Look left of every head for its own sign, also where a ligadura starts or a staff line runs (a doble sostenido
+     is a small thick `x`). Before two heads a second apart, the sign often stands left of both: give it to the one at
+     its centre's height. A sign on a note the armadura already alters is most often a becuadro (else a courtesy
+     sign): zoom it. **Tell signs by their strokes** (scale 6 to 8), not by the blob: bemol = one stroke, on the left,
+     over a round belly, nothing below; becuadro = two strokes, the left one up above a small box, the right one down
+     below it; sostenido = two strokes through two slanted bars. Follow a stroke across a staff line or the next sign:
+     a right stroke going on below the box is a becuadro, even when the box looks round;
    - every dot near a head (right of the head = puntillo; above or below = picado);
    - **every chord with two stems and every pair of heads that touch** (scale 6 to 8): which heads does each stem reach?
    - every place where heads of the two pentagramas, or of two voices, may or may not share a vertical line; when it
@@ -83,8 +90,9 @@ out in full in every command: `PYTHONPATH=ocr:src CUDA_VISIBLE_DEVICES= taskset 
 5. **Sizes, measured.** With `extent`, measure two or three normal filled heads (25 to 34 px wide; none in the crop:
    compare with `LINEA`), then every head that may be small: in a run of many notes, an arpeggio or grupo squeezed
    before a note, a pair after a trino, any head lighter or closer to its neighbours. 0.75 of the normal width or less
-   (about 20 px) is small; 0.85 or more is normal. Add up the figures of each pentagrama: notes left over when the
-   normal ones fill the compás are notas de adorno. Printed small is small also when the ctx
+   (about 20 px) is small; 0.85 or more is normal. Every head clearly smaller than the normal heads of the compás is
+   small (`gr`, `gr/` or `sm`), also in a run beamed like normal notes. Add up the figures of each pentagrama: notes
+   left over when the normal ones fill the compás are notas de adorno. Printed small is small also when the ctx
    names no `small` pentagrama. A head of normal size is never `gr`, also when slanted, half hidden by a ligadura or
    just left of a chord: with its own stem by a note of its pentagrama it is a second voice of that column
    (`L: D3:8 dn b3 A3:4 up`).
@@ -118,20 +126,24 @@ by the armadura, so they are written `B2`, `E3`.
 the five-line sets of `LINEA` first**: a línea gruesa far from a pentagrama, a row of ledger lines or a slur is never a
 pentagrama. The pentagramas of the piano (normal size) are `U`, `L` and, when there are three, `X`, **top to bottom,
 whatever their clefs** (two claves de fa do not make a pentagrama extra). A small pentagrama (an ossia, an orchestra
-part) is `X`, a second one `Y`, with `,small`. If `CTX` names them otherwise (the validator warns `staff-order`), write
-the right names with the clefs in force, keep the armadura, and add `# ctx fixed: <what the línea shows>`. A
-pentagrama with no head in this column is left out; silencios are never written.
+part; measure it with `lines`) is `X`, a second one `Y`, with `,small`. Name every pentagrama of the línea, also a
+fourth one cut by the crop's edge; one whose dotted line goes down to the next línea belongs to that línea. If `CTX`
+names them otherwise (the validator warns `staff-order`), write the right names with the clefs in force, keep the
+armadura, and add `# ctx fixed: <what the línea shows>`. A pentagrama with no head in this column is left out; a
+silencio on the vertical line of a head is not written; a vertical line of silencios with no head is a `rest` line
+(Marks).
 
 - **One column or two?** Decide on the image, not from the rhythm, with these tests in this order:
   1. Heads a **segunda** apart (Re and Mi) side by side, touching, are one column even with less than half a head of
      overlap (on a diagonal): one unit on a shared stem, two when each has its own: `U: C6:8 up B5:16 dn b1`.
   2. Else two heads of different pentagramas, or of two voices, are one column when they overlap sideways by **more
      than half of the narrower head** (without the stem; `extent` when close); half or less: two columns, left to
-     right. A head with a clear gap to every head of the other pentagrama is a column of its own, also when the other
-     hand plays just after it.
+     right (but see test 3). A head with a clear gap to every head of the other pentagrama is a column of its own,
+     also when the other hand plays just after it.
   3. A **nota colgando** (its own stem, not on the grupo, printed between two columns of the grupo: a blanca or negra
-     held under corcheas) goes to the **nearer** column when the head centres are at most one head width apart; else
-     it is a column of its own.
+     held under corcheas), or a note of one voice that touches or stands just beside a note of the other voice of its
+     pentagrama (stems opposite ways), goes to the **nearer** column when the head centres are at most one head width
+     apart, never to a column of its own between two columns; farther, it is a column of its own.
   4. A nota de adorno has a column of its own just before the note it leans on (after it at the end of a trino), also
      on the vertical line of a note of its pentagrama; over a head of **another pentagrama** (more than half) it
      shares that column: `U: #G5:16 up b2 gr L: C4:4 up`.
@@ -193,9 +205,10 @@ ledger line or hanging under it = in the space.
 | a stem to a grupo and another stem with a gancho or with nothing | the figure of the grupo; the other stem is ignored |
 | two stems, none on a grupo (two voices share one head), or two heads of one note side by side | written once, the shorter figure |
 
-An ignored stem drops only the stem (and its puntillo): its heads are written once, as notes of the grupo. A melody
-head with a stem up and a gancho that also hangs on a grupo of semicorcheas is only that semicorchea (`bG5:16 dn b1`):
-the melody of corcheas disappears from the text on purpose. Heads that only the ignored stem holds keep it as a unit
+An ignored stem drops only the stem and its puntillo (never given to the grupo's note, nor paid for by an invented
+short línea gruesa): its heads are written once, as notes of the grupo. A melody head with a stem up and a gancho that
+also hangs on a grupo of semicorcheas is only that semicorchea (`bG5:16 dn b1`): the melody of corcheas disappears
+from the text on purpose. Heads that only the ignored stem holds keep it as a unit
 of their own (a chord Do Fa La with a stem up, whose Fa and La also hang on a grupo below, is `C4:4 up` and
 `F3,A3:8 dn b2`).
 
@@ -238,7 +251,8 @@ what is printed:
 
 Inside a grupo: a bar line, clef or armadura is a mark line between the column lines (same id); a silencio is not
 written; notas de adorno are columns of their own with `gr`, not units of the grupo (small notes joined by their own
-líneas gruesas are a grupo of their own); a stem crossing both pentagramas with heads in each is one unit in each part
+líneas gruesas are a grupo of their own, also from one pentagrama to the other: each unit in its pentagrama, in the
+order of the print); a stem crossing both pentagramas with heads in each is one unit in each part
 of the column, same figure and tags.
 
 **A head in two grupos** (a stem up to one grupo, a stem down to another): write it once, and again with `=`:
@@ -255,8 +269,10 @@ one note printed side by side are one note (see Columns), never written with `=`
 ### Printed numbers
 
 `t<id>=<n>` on every unit of the grupo under a printed tuplet number `<n>` (3, 5, 6, 7, 10...), **only on notes
-joined by líneas gruesas**: a number or bracket over negras, blancas or corcheas with a gancho gets no `t` tag, nor do
-three notes in the time of two with no number.
+joined by líneas gruesas**. A number or bracket over figures that are not all the same (two corcheas, a blanca con
+puntillo and a corchea) or over notes that are not one grupo (negras, a corchea with a gancho, a grupo plus such
+notes) is not a grupo: no `t` tag, write them as independent notes. Figures that differ inside one grupo
+(8. 16 8 under a 3) are still a grupo.
 
 **Fingering is never a tuplet number.** Fingering digits (1 to 5) are small and upright, each by one head, and the
 línea has more of them; a tuplet number is italic, centred on the línea
@@ -274,6 +290,7 @@ with no bracket and no grupo under it, is fingering.
 | `key 2#` | an armadura printed in the crop; only the new one (cancelling becuadros ignored); a change to none is `key 0` |
 | `8va U start`, `8va U end` | an octava line starts before the next column of that pentagrama / ends after the column before; also `8vb`, `15ma`, `15mb`; only the ends the crop shows. An octava is the text **followed by a dashed or dotted line** (or a bracket end): a "15" or "1 5" with no line, often with a small arc, is fingering |
 | `zzend U` | the wavy line of a trino ends here |
+| `rest 8` | a column of silencios: a vertical line with silencios and no head in any pentagrama (both manos rest, or one rests beside a held note); the figure and puntillos of its shortest silencio (`rest 16.`); never inside a grupo; no `t` tag |
 
 - **Bar lines**: every bar line from the first note to the bar line that closes the last compás. The bar line at the
   left edge (it closes the compás before) is not written. A repeat sign after the clefs of a línea is written.
@@ -295,9 +312,10 @@ adorno before or after a trino are columns with `gr`.
 
 ### Never written
 
-Silencios; ligaduras (except `~`); dynamics; `<` and `>`; picados and accents; fingering (never a `t` tag, never an
-octava); every word and number of text (tempo, compás or page numbers, titles); time signatures; pedal marks; arpegio
-signs; calderones; grupetos; brackets and numbers of first and second endings; brackets and parentheses around notes.
+Silencios (except a column of silencios: `rest`); ligaduras (except `~`); dynamics; `<` and `>`; picados and
+accents; fingering; every word and number of text (tempo, compás or page numbers, titles); time signatures; pedal
+marks; arpegio signs; calderones; grupetos; brackets and numbers of first and second endings; brackets and parentheses
+around notes.
 **A letter "o" or a number "0" of a text is never a head.**
 
 ## Check list (step 8)
@@ -305,16 +323,17 @@ signs; calderones; grupetos; brackets and numbers of first and second endings; b
 1. Line 2: the pentagramas named `U L X` top to bottom (small ones `X`/`Y`, `,small`); the clefs that `LINEA` shows
    before the crop; the armadura counted in both pentagramas. Each head's place comes from the five long lines
    measured and the clef in force.
-2. Columns: the four tests in their order (segunda, overlap of more than half, nota colgando, nota de adorno); the
-   same note printed twice is one note.
+2. Columns: the four tests in their order (segunda, overlap of more than half, nota colgando or a voice that touches,
+   nota de adorno); the same note printed twice is one note.
 3. Chords: as many heads as ovals counted at zoom; no two heads of one unit a second apart; each puntillo has its
    head.
 4. For each head: a sign printed just before it, named by its strokes? If not, none.
 5. For each stem: on a grupo (its counts left and right, as you noted them), on ganchos, or on nothing? Which heads?
-   The figures of each pentagrama fill the compás.
-6. Small heads measured with `extent`: `gr`, `gr/` or `sm`; no silencio or alteración written as a nota de adorno.
-7. Marks: bar lines and their kind, clefs, armaduras, octava lines (with their dashed line), wavy lines; printed
-   numbers only on grupos, told from fingering.
+   The figures of each pentagrama fill the compás; when they do not, look again, but never add a head, puntillo or línea gruesa you did not see.
+6. Small heads measured with `extent`: every clearly small head `gr`, `gr/` or `sm`; no silencio or alteración
+   written as a nota de adorno.
+7. Marks: bar lines and their kind, clefs, armaduras, octava lines (with their dashed line), wavy lines, columns of
+   silencios (`rest`); printed numbers only on grupos (none over mixed notes), told from fingering.
 8. Read the text again against the crop, column by column.
 
 ## Two examples from real crops

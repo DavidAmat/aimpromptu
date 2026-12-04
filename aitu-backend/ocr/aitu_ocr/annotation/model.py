@@ -18,7 +18,7 @@ TRILLS = ("tr", "zz", "trzz")
 BAR_KINDS = ("double", "final", "repeat-start", "repeat-end", "repeat-both")
 OCTAVA_KINDS = ("8va", "8vb", "15ma", "15mb")
 OCTAVA_ENDS = ("start", "end")
-MARK_KINDS = ("bar", "clef", "key") + OCTAVA_KINDS + ("zzend",)
+MARK_KINDS = ("bar", "clef", "key") + OCTAVA_KINDS + ("zzend", "rest")
 
 # Líneas gruesas of a figure: corchea 1, semicorchea 2, fusa 3, semifusa 4 (0 for a negra or longer).
 BEAMS = {8: 1, 16: 2, 32: 3, 64: 4}
@@ -65,9 +65,10 @@ class Column:
 
 @dataclass
 class Mark:
-    kind: str  # "bar", "clef", "key", "8va", "8vb", "15ma", "15mb", "zzend"
+    kind: str  # "bar", "clef", "key", "8va", "8vb", "15ma", "15mb", "zzend", "rest"
     staff: str | None = None  # the pentagrama of clef, octava lines and zzend
-    # bar: the kind or None; clef: the clef; key: "2#"; octava: "start" | "end"
+    # bar: the kind or None; clef: the clef; key: "2#"; octava: "start" | "end"; rest: the figure and its
+    # puntillos ("8", "16.") of a column of silencios (no head in any pentagrama; review 3)
     value: str | None = None
     extra: list[str] = field(default_factory=list)
     line: int | None = field(default=None, compare=False)

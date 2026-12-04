@@ -67,7 +67,8 @@ Empty lines are allowed. A comment starts with `# ` (a `#` and a space) at the s
 `U: <units> L: <units>`
 
 - A column line holds one part per pentagrama that has a notehead in this column, in the order of the context line. A pentagrama with no note in
-  this column is left out. A hand that rests gives no line: silencios are never written.
+  this column is left out. A hand that rests gives no line: a silencio is not written, except a column of silencios (section 7,
+  `rest`).
 - A part holds one or more **units**. A unit is the noteheads that share one stem (one note, or a chord), or the redondas of one chord.
   Two voices in one pentagrama are two units: `U: C5:2 up E4:8 dn b1`.
 - **One column or two.** Decide it on the image, not from the rhythm, with these tests in this order:
@@ -291,6 +292,21 @@ One mark per line, at its place between the column lines.
 | `key 2#` | An armadura printed in the crop: at the start of a línea or as a change. Write only the new armadura; the becuadros that cancel the old one are ignored. A change to no armadura is `key 0` |
 | `8va U start`, `8va U end` | An octava line starts before the next column of that pentagrama, or ends after the column before. Kinds: `8va` (above, one octave up), `8vb` (below, one octave down), `15ma`, `15mb`. A line that starts or ends outside the crop has only the mark that the crop shows. An octava is the text (8, 8va, 15, 15ma, 8a bassa) **followed by a dashed or dotted line** or a bracket end; a "15" or "1 5" with no line after it (often with a small arc) is fingering: a change of fingers on one note |
 | `zzend U` | The wavy line of a trino of that pentagrama ends here (section 8) |
+| `rest 8` | A **column of silencios**: a vertical line of the print where silencios stand and no head of any pentagrama (both manos rest there, or one rests while the other holds a note). The value is the figure of its shortest silencio with its puntillos: `rest 8`, `rest 16.`, `rest 2`. It is drawn as blank space, the room a note of that figure takes |
+
+- **Columns of silencios.** One `rest` line per vertical line of silencios with no head, at its place between the column lines (after a
+  `bar` when it starts the compás, before it when it ends the compás). A silencio on the vertical line of a head (of any pentagrama) is not
+  written, and a silencio inside a grupo is not written (section 5.3). Silencios of two pentagramas on one vertical line are one line with the
+  shorter figure; a silencio under a tresillo bracket keeps its printed figure (no `t` tag).
+
+```text
+U: C4:8 up L: C3:8 up
+rest 8
+rest 8
+rest 16.
+U: D4:32 up L: D3:32 up
+bar
+```
 
 - **Which bar lines.** A compás owns the bar line that closes it. Write every bar line from the first note of the crop to the bar line that
   closes the last compás of the crop. The bar line at the left edge, which closes the compás before, is not written. A sign printed after the
@@ -333,8 +349,8 @@ bar
 
 ## 9. What is never written
 
-Silencios; ligaduras (except the `~` of section 4.1); dynamics (f, p, cresc.); the signs < and >; picados and accents; fingering numbers
-(small upright digits at a head: never a `t` tag and never an octava, section 6); every
+Silencios (except the columns of silencios of section 7); ligaduras (except the `~` of section 4.1); dynamics (f, p, cresc.); the signs <
+and >; picados and accents; fingering numbers (small upright digits at a head: never a `t` tag and never an octava, section 6); every
 word and number of text (tempo, "1 negra = 190", numbers of compás, of page and of line, titles); the numbers of the compás (3/4); pedal marks;
 arpegio signs; calderones; grupetos; the brackets and numbers of a first and a second ending ("1.", "2."); brackets and parentheses around
 notes. **A letter "o" or a number "0" of a text is never a head.**
@@ -354,8 +370,8 @@ continue, also when it is nearer the other pentagrama or its stem points away.
 4. For each head: is a sign printed just before it (told by its strokes)? If not, write none.
 5. For each stem: where does it end? On a grupo (count the líneas gruesas on its left and on its right), on ganchos, or on nothing.
 6. Small heads, measured against the normal ones: `gr`, `gr/` or `sm`; no silencio or alteración written as a nota de adorno.
-7. Marks: bar lines and their kind, clefs, armaduras, octava lines (only with their dashed line), wavy lines; printed numbers only on
-   grupos, never fingering.
+7. Marks: bar lines and their kind, clefs, armaduras, octava lines (only with their dashed line), wavy lines; columns of silencios with no
+   head (`rest`); printed numbers only on grupos, never fingering.
 8. Read the text again against the crop, column by column.
 
 ## 11. How two annotations are compared
@@ -364,7 +380,8 @@ The metrics of plan section 2.6 compare a ground truth and a reading. The code i
 
 - **Items.** Every head is an item (a head with `=` is not a new item). Every mark is an item: a clef, an armadura, a bar line, an octava
   line (its start and its end are one item when the crop shows both), a trino (its kind, its alteración and its `zzend`), a printed number of
-  section 6 (the number and the units it covers).
+  section 6 (the number and the units it covers) and a column of silencios (`rest`: its figure, in its gap, like a bar
+  line).
 - **Place of a head.** The pentagrama and the place on it (line or space), computed from the letter, the octave and the clef in force in **its
   own** annotation. So a reading that missed a clef change still has its heads at the right places.
 - **Columns.** The two column sequences are aligned (the alignment that matches the most heads by pentagrama and place). A head is in the right
@@ -777,7 +794,7 @@ bar
 
 What to see:
 
-- No line has a `U:` part: a pentagrama with no notes gives nothing, and silencios are never written.
+- No line has a `U:` part: a pentagrama with no notes gives nothing, and a silencio beside a head of the other hand is not written.
 - Two voices in the lower pentagrama are two units of one column: `F2:8 dn b1 C3:2. up`.
 - The trap: the ligadura from the Do of compás 1 crosses the bar line and ends in the Do of compás 2 at the same height, so that head is `~C3:4 up` (section 4.1).
 

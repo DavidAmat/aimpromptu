@@ -21,6 +21,10 @@ from .data import Dataset, Drawer, Reviews, Sample
 STATIC = Path(__file__).parent / "static"
 ERRORES_CSV = data.OCR / "dataset" / "review2.csv"
 ERRORES_BEFORE = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review2")  # <group>/before/<crop>.ann
+PILOTO = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review3/pilot")  # crops.txt, read/<a|b>/<crop>.ann, verdicts.json
+PILOTO_READ = {"truth": "Anotación actual del dataset", "a": "Lectura A (Sonnet 5.5, prompt nuevo)",
+               "b": "Lectura B (Sonnet 5.5, prompt nuevo)"}
+ERRORES_BEFORE_R3 = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review3")  # the r3-<group>s of review round 3
 ERRORES_GROUPS = {
     "render-espaciado": "Espaciado y notas de adorno (dibujo)",
     "render-colisiones": "Colisiones: alteraciones, palos, segundas (dibujo)",
@@ -35,6 +39,15 @@ ERRORES_GROUPS = {
     "quitar": "Muestras quitadas",
     "ronda-1": "Corregidas en la primera revisión",
     "armaduras-detectadas": "Armaduras corregidas en otros compases (no marcados por ti)",
+    "r3-lectura": "Ronda 3: notas mal leídas (figura, altura, alteración, grupos)",
+    "r3-numeros": "Ronda 3: número de grupo sobre figuras distintas",
+    "r3-adorno-dos-manos": "Ronda 3: notas de adorno entre las dos manos",
+    "r3-adorno-dibujo": "Ronda 3: dibujo de las notas de adorno (espacio, ledgers, palos)",
+    "r3-alineacion": "Ronda 3: notas muy cerca pero no alineadas",
+    "r3-silencios": "Ronda 3: silencios en las dos manos (más espacio)",
+    "r3-lineas-gruesas": "Ronda 3: líneas gruesas que cortan notas",
+    "r3-pentagrama-extra": "Ronda 3: el cuarto pentagrama",
+    "r3-quitar": "Ronda 3: muestras quitadas",
 }
 STATUS_LABEL = {
     "sin-revisar": "sin revisar",
@@ -399,7 +412,8 @@ def errores_state(app: App, item: dict, group: CropGroup | None) -> tuple[str, s
 
 def before_html(app: App, group: str, crop: str, now: str | None) -> str:
     """A collapsed unified diff between the .ann before the fix (``<group>/before/<crop>.ann``) and the current one."""
-    path = app.errores_before / group / "before" / f"{crop}.ann"
+    root = ERRORES_BEFORE_R3 if group.startswith("r3-") else app.errores_before
+    path = root / group / "before" / f"{crop}.ann"
     try:
         old = path.read_text(encoding="utf-8")
     except (FileNotFoundError, NotADirectoryError):
@@ -590,6 +604,76 @@ def create(app_data: App) -> FastAPI:
             + ("".join(sections) or '<p class="empty-state">Ningún crop en review2.csv.</p>')
         )
         return page("Errores de la revisión", body)
+
+    @api.get("/piloto", response_class=HTMLResponse)
+    def piloto() -> HTMLResponse:
+        import json as _json
+
+        version = data.engine_version()
+        try:
+            verdicts = _json.loads((PILOTO / "verdicts.json").read_text(encoding="utf-8"))
+        except (FileNotFoundError, ValueError):
+            verdicts = {}
+        ds = app_data.by_name.get("dataset")
+        cards = []
+        lines = (PILOTO / "crops.txt").read_text(encoding="utf-8").splitlines() if (PILOTO / "crops.txt").exists() else []
+        for line in lines:
+            parts = line.split("\t")
+            if len(parts) < 3:
+                continue
+            crop, label = parts[0], parts[2]
+            v = verdicts.get(crop, {})
+            img = app_data.image_path(ds, f"{crop}.png") if ds else None
+            size = app_data.image_size(img) if img else None
+            space = app_data.drawer.space(img, version) if size else None
+            head = (f'<div class="errhead"><p class="sid">{esc(crop)}</p> <span class="chip">{esc(label)}</span>'
+                    + (f'<div class="note"><b>Supervisor (Opus 5.5)</b><br>{esc(v.get("nota", ""))}</div>' if v.get("nota") else "")
+                    + "</div>")
+            body = ""
+            if size:
+                body += (f'<img class="crop zoomable" src="/img/dataset/{quote(crop)}.png" alt="Crop" '
+                         f'width="{size[0]}" height="{size[1]}" style="max-width:100%">')
+            for which, title in PILOTO_READ.items():
+                ann = Path("ocr/dataset/samples/ann") / f"{crop}.ann" if which == "truth" else PILOTO / "read" / which / f"{crop}.ann"
+                if not ann.exists():
+                    body += f'<h3>{esc(title)}</h3><p class="error-text">Todavía no hay lectura.</p>'
+                    continue
+                text = ann.read_text(encoding="utf-8")
+                drawn = app_data.drawer.draw(text, version)
+                vv = v.get(which, {})
+                chip = (f' <span class="chip {esc(vv.get("verdict", ""))}">{esc(vv.get("verdict", ""))}</span>'
+                        if vv.get("verdict") else "")
+                errs = "".join(f"<li>{esc(e)}</li>" for e in vv.get("errores", []))
+                body += f'<h3>{esc(title)}{chip}</h3>' + (f"<ul>{errs}</ul>" if errs else "")
+                if drawn and drawn.get("svg"):
+                    svg = svg_size(drawn["svg"])
+                    factor = (space or 20.0) / float(drawn.get("px_per_space") or 10.0)
+                    w = svg[0] * factor if svg else 0
+                    src = f"/piloto/draw/{quote(crop)}/{which}.svg?v={version}-{abs(hash(text)) % 10**8}"
+                    body += (f'<img class="drawing zoomable" src="{esc(src)}" alt="Dibujo" width="{w:.0f}" '
+                             f'height="{(svg[1] if svg else 0) * factor:.0f}" style="max-width:100%">')
+                elif drawn and drawn.get("error"):
+                    body += f'<p class="error-text">El dibujo falló: {esc(drawn["error"])}</p>'
+                body += f'<details class="ann"><summary>Anotación</summary><pre>{esc(text)}</pre></details>'
+            cards.append(f'<div class="errcrop">{head}{body}</div>')
+        intro = esc(verdicts.get("_resumen", "Cinco compases no revisados, de alto riesgo. Cada uno con dos lecturas de "
+                                 "Sonnet 5.5 con el prompt nuevo, comparadas con la partitura por Opus 5.5."))
+        page_body = ('<header class="top"><nav class="crumbs"><a href="/">Índice</a> · <a href="/errores">Errores de la revisión</a>'
+                     f'</nav><h1>Piloto: Sonnet 5.5 con el prompt nuevo</h1><p class="totals">{intro}</p></header>'
+                     f'<p class="hint">{esc(SIGNS_LINE)}</p>' + "".join(cards))
+        return page("Piloto Sonnet", page_body)
+
+    @api.get("/piloto/draw/{crop}/{which}.svg")
+    def piloto_drawing(crop: str, which: str) -> Response:
+        if which not in PILOTO_READ or "/" in crop or ".." in crop:
+            raise HTTPException(404)
+        ann = Path("ocr/dataset/samples/ann") / f"{crop}.ann" if which == "truth" else PILOTO / "read" / which / f"{crop}.ann"
+        if not ann.exists():
+            raise HTTPException(404)
+        drawn = app_data.drawer.draw(ann.read_text(encoding="utf-8"), data.engine_version())
+        if not drawn or not drawn.get("svg"):
+            raise HTTPException(404)
+        return Response(drawn["svg"], media_type="image/svg+xml")
 
     @api.get("/img/{ds}/{name:path}")
     def image(ds: str, name: str) -> FileResponse:

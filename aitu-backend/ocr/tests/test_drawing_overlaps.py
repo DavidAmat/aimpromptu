@@ -83,3 +83,42 @@ def test_a_drawing_of_signs_in_a_grupo_has_no_overlap():
     """, "U=treble L=bass key=5b"))
     assert d.error is None
     assert D.overlaps(D.engraving(d.sheet, d.width)) == []
+
+
+# ------------------------------------------------------------------ líneas gruesas over heads (review 3, r3-lineas-gruesas)
+
+
+def test_a_línea_gruesa_over_a_head_overlaps():
+    head = Prim("g", 1, ("noteheadBlack", 10.0, 2.0, 1.0, 0.0))
+    over = Prim("p", 1, ((9.0, 1.8), (13.0, 2.1), (13.0, 2.6), (9.0, 2.3)), "beam")
+    under = Prim("p", 1, ((9.0, 3.2), (13.0, 3.5), (13.0, 4.0), (9.0, 3.7)), "beam b1")
+    assert kinds([head, over]) == ["beam-head"]
+    assert kinds([head, under]) == []
+    # a white grows the signs only: a línea gruesa near a head is not a sign
+    assert kinds([head, under], 0.45) == []
+
+
+def test_the_semifusas_of_three_pentagramas_pass_under_the_do():
+    """The user's crop (debussy, full works, p0415 l4 c2): the U Do (C4, ledger line under the pentagrama) of the third
+    grupo, its líneas gruesas between the U and the L pentagramas."""
+    body = """
+        key 6#
+        U: D5:64 dn b3 t1=3
+        U: C5:64 dn b3 t1=3
+        U: B4:64 dn b3 t1=3
+        clef L bass
+        U: G4:64 dn b3 t1=3
+        U: C4:64 dn b3 t1=3
+        L: B3:64 up b3 t1=3
+        L: D3:64 up b3 t1=3
+        L: C3:64 up b3 t1=3
+        L: B2:64 up b3 t1=3
+        L: C4:32 up
+        U: G4,G5:4 dn X: B1:8 up
+        clef L treble
+        bar
+    """
+    d = D.draw(ann(body, "U=treble L=treble X=bass key=0"))
+    assert d.error is None
+    found = D.overlaps(D.engraving(d.sheet, d.width))
+    assert [o for o in found if o[0] == "beam-head"] == []

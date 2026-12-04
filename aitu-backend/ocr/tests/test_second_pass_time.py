@@ -140,7 +140,7 @@ def test_notas_de_adorno_take_no_time():
     assert column_ms(r) == [0, 380, 440, 500]
     graces = [r.note_of[(0, i, "U", 0, 0)] for i in (1, 2)]
     assert [(g.grace, g.gslot, g.beam, g.grace_after, g.len_ms) for g in graces] == [
-        ("acc", 0, None, False, 60)
+        ("acc", 0, 1, False, 60)  # their grupo b1 is kept (review 3 of 08)
     ] * 2
     assert kinds(r) == []
     assert r.sheet.bar_lines == [(25, "normal")]

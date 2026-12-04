@@ -130,8 +130,8 @@ def test_a_trino_with_its_wavy_line_and_the_notas_de_adorno_after_it():
     assert [at(r, i, "L").frame for i in range(4)] == [0, 6, 13, 19]
     graces = [at(r, 4), at(r, 5)]
     assert [(g.on_ms, g.frame, g.grace, g.grace_after, g.beam) for g in graces] == [
-        (880, 22, "unacc", True, None),
-        (940, 24, "unacc", True, None),
+        (880, 22, "unacc", True, 2),  # their own grupo (review 3 of 08): a beam of grace notes only
+        (940, 24, "unacc", True, 2),
     ]
     assert trill.trill_end == 20.5  # between the last column it covers (f19) and the next one (f22)
     assert r.sheet.bar_lines == [(25, "normal")]
@@ -326,6 +326,6 @@ def test_a_grupo_of_notas_de_adorno_after_a_note_keeps_its_figures():
     clean(r)
     graces = [at(r, 1, "L"), at(r, 2, "L")]
     assert [(g.figure, g.grace_after, g.beam, g.beam_counts) for g in graces] == [
-        (16, True, None, None),
-        (16, True, None, None),
+        (16, True, 1, None),  # the grupo of the notas de adorno is kept (review 3 of 08)
+        (16, True, 1, None),
     ]

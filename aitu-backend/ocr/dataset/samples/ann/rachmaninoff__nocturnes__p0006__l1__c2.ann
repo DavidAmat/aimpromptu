@@ -1,6 +1,10 @@
 ann 1
 ctx U=bass L=bass key=0
 U: #F3,A3:8 dn L: #F2,#C3:8 up
+rest 8
+rest 8
+rest 4
+rest 4
 L: #C4:8 dn b1 t3=3
 L: #B3:8 dn b1 t3=3
 L: C4:8 dn b1 t3=3

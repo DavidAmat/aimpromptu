@@ -4,7 +4,7 @@
 - `render(sheet, width=None, colors=None) -> Drawing`: the same for an app `Sheet`;
 - `to_png(svg, scale=3) -> bytes`;
 - `pair(crop_png, svg, height=None) -> bytes`: the crop above, the drawing below, at one staff space;
-- `overlaps(engraving(sheet))`: the signs, heads and stems that share ink (review 2).
+- `overlaps(engraving(sheet))`: the signs, heads, stems and líneas gruesas that share ink (review 2, review 3).
 
 Command: ``python -m aitu_ocr.drawing a.ann [b.ann ...] [--svg F] [--png F] [--pair CROP.png OUT.png] [--width N]
 [--overlaps]``.
@@ -215,8 +215,9 @@ def pair(crop_png_path: str | Path, svg: str, *, height: int | None = None) -> b
 
 # ------------------------------------------------------------------ overlaps (review 2, render-colisiones)
 
-#: The kinds of ink the overlap check looks at: a sign (accidental), a head, a stem, a ledger line.
-SIGN, HEAD, STEM, LEDGER = "sign", "head", "stem", "ledger"
+#: The kinds of ink the overlap check looks at: a sign (accidental), a head, a stem, a ledger line, a línea gruesa (one
+#: beam line of a grupo, a parallelogram; review 3, r3-lineas-gruesas).
+SIGN, HEAD, STEM, LEDGER, BEAM = "sign", "head", "stem", "ledger", "beam"
 #: The grid of the overlap check, in staff spaces, and the least shared ink that counts as an overlap.
 OVERLAP_STEP = 0.04
 OVERLAP_AREA = {
@@ -225,6 +226,7 @@ OVERLAP_AREA = {
     (SIGN, STEM): 0.02,
     (HEAD, HEAD): 0.05,
     (LEDGER, SIGN): 0.01,
+    (BEAM, HEAD): 0.02,  # a línea gruesa over a head (review 3: "las líneas de las semifusas ... pasan por encima de ese do")
 }
 #: A stem cuts a head when it passes this far inside the head's sides (a stem stands on the side of its own heads).
 STEM_INSIDE = 0.2
@@ -241,9 +243,17 @@ class Ink:
     x1: float
     y1: float
     cuts: tuple = ()  # a sign: the corners cut out of its box, (x side, y side, x, y) with sides -1 / +1
+    pts: tuple = ()  # a línea gruesa: the corners of its polygon (convex)
 
     def inside(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         ok = (x >= self.x0) & (x <= self.x1) & (y >= self.y0) & (y <= self.y1)
+        if self.pts:  # inside every edge of the convex polygon (either winding)
+            n = len(self.pts)
+            sides = [
+                (bx - ax) * (y - ay) - (by - ay) * (x - ax)
+                for (ax, ay), (bx, by) in ((self.pts[i], self.pts[(i + 1) % n]) for i in range(n))
+            ]
+            ok &= np.logical_and.reduce([s >= 0 for s in sides]) | np.logical_and.reduce([s <= 0 for s in sides])
         if self.kind == HEAD:  # the ellipse in its box
             cx, cy = (self.x0 + self.x1) / 2, (self.y0 + self.y1) / 2
             rx, ry = (self.x1 - self.x0) / 2, (self.y1 - self.y0) / 2
@@ -254,7 +264,7 @@ class Ink:
 
 
 def _inks(eng) -> list[Ink]:
-    """The signs, heads and stems of an engraving (`frames.draw`)."""
+    """The signs, heads, stems, ledger lines and líneas gruesas of an engraving (`frames.draw`)."""
     from aitu_backend.sheet.engrave import vrv
     from aitu_backend.sheet.engrave.glyphs import box
 
@@ -263,6 +273,8 @@ def _inks(eng) -> list[Ink]:
         off = {0: sysm.top, 1: sysm.top, 2: sysm.top + sysm.bass_top}
         if sysm.extra_top is not None:
             off[3] = sysm.top + sysm.extra_top
+        if sysm.extra2_top is not None:
+            off[4] = sysm.top + sysm.extra2_top
         for p in sysm.prims:
             dy = off.get(p.staff)
             if dy is None:
@@ -283,6 +295,10 @@ def _inks(eng) -> list[Ink]:
                         sy = -1 if a[0] == "N" else 1  # y down: north is smaller y
                         cuts.append((sx, sy, x + ax * s, y + dy - ay * s))
                 out.append(Ink(SIGN if name.startswith("accidental") else HEAD, si, x0, y0, x1, y1, tuple(cuts)))
+            elif p.kind == "p" and "beam" in p.cls.split() and len(p.data) >= 3:
+                xs, ys = [q[0] for q in p.data], [q[1] + dy for q in p.data]
+                pts = tuple((q[0], q[1] + dy) for q in p.data)
+                out.append(Ink(BEAM, si, min(xs), min(ys), max(xs), max(ys), pts=pts))
             elif p.kind == "l" and p.cls not in ("bar-line", "frame-line"):
                 x1, y1, x2, y2, w, dash = p.data
                 if dash or w > 0.2:
@@ -320,9 +336,10 @@ def _cuts_head(stem: Ink, head: Ink) -> bool:
 
 
 def overlaps(eng, white: float = 0.0) -> list[tuple[str, int, float, float]]:
-    """The overlaps of signs with signs, heads, stems and ledger lines, of stems through heads, and of heads with heads,
-    in an engraving: (``"sign-head"`` ..., system, x, y) of each. Every drawn element is a box (a sign's box with Verovio's
-    cut-out corners, a head's ellipse, a stem's line); two elements overlap when they share ink. ``white`` > 0: a sign
+    """The overlaps of signs with signs, heads, stems and ledger lines, of stems through heads, of heads with heads and
+    of líneas gruesas with heads (``"beam-head"``), in an engraving: (``"sign-head"`` ..., system, x, y) of each. Every
+    drawn element is a box (a sign's box with Verovio's cut-out corners, a head's ellipse, a stem's line, a línea
+    gruesa's parallelogram); two elements overlap when they share ink. ``white`` > 0: a sign
     also overlaps a head, a stem or a ledger line that stands less than this far from it (a sign that touches)."""
     inks = _inks(eng)
     if white:

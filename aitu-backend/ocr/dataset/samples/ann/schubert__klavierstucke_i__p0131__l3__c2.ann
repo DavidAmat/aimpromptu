@@ -6,8 +6,7 @@ U: E4:16 dn b1
 L: #G2:16 up b2 gr
 L: A2:16 up b2 gr
 U: D4:16 dn gr
-U: D5:8. dn b3 L: B2:8. dn b4
-U: B4:4 up
+U: D5:8. dn b3 B4:4 up L: B2:8. dn b4
 U: #C5:16 dn b3 L: #C3:16 dn b4
 U: F5:8. up b5 B4:8. dn b6 L: B3:4 up D3:8. dn b7
 U: G5:16 up b5 G4:16 dn b6 L: E3:16 dn b7

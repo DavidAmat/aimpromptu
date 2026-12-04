@@ -167,3 +167,28 @@ def test_pentagrama_names(pents, names, text):
     ln = _linea(*pents)
     assert images.pentagrama_names(ln) == names
     assert images.pentagramas_text(ln) == text
+
+
+def test_check_number_mixed(tmp_path):
+    # review round 3 (schumman__piano_works_4__p0131__l1__c1): a "4" over a grupo of two corcheas and a corchea with a
+    # gancho is not a grupo: one number-mixed warning, no number-no-grupo
+    head = "ann 1\nctx U=treble L=bass key=0\n"
+    lines, failed = warnings_of(head + "U: C5:8 dn b1 t1=4\nU: B4:8 dn b1 t1=4\nU: G5:2. up\nU: B4:8 dn t1=4\nbar\n", tmp_path)
+    assert not failed
+    assert sum("warning number-mixed" in x for x in lines) == 1
+    assert not any("number-no-grupo" in x for x in lines)
+    # a bracket "6" over a negra and a grupo of two semicorcheas
+    lines = warnings_of(head + "U: C5:4 up t1=6\nU: D5:16 up b1 t1=6\nU: E5:16 up b1 t1=6\nbar\n", tmp_path)[0]
+    assert any("warning number-mixed" in x for x in lines)
+    # two grupos of different figures under one number
+    lines = warnings_of(head + "U: C5:8 up b1 t1=3\nU: D5:8 up b1 t1=3\nU: E5:16 up b2 t1=3\nU: F5:16 up b2 t1=3\nbar\n",
+                        tmp_path)[0]
+    assert any("warning number-mixed" in x for x in lines)
+    # real grupos: a dotted tresillo inside one grupo, a bracket "3" over three grupos of the same figure
+    dotted = head + "U: C5:8. up b1=0/1 t1=3\nU: D5:16 up b1=2/1 t1=3\nU: E5:8 up b1=1/0 t1=3\nbar\n"
+    assert warnings_of(dotted, tmp_path)[0][-1].endswith(": ok")
+    three = head + "".join(f"U: C5:32 up b{g} t1=3\nU: D5:32 up b{g} t1=3\n" for g in (1, 2, 3)) + "bar\n"
+    assert not any("number-mixed" in x for x in warnings_of(three, tmp_path)[0])
+    # notes with no grupo only: the old warning, not this one
+    lines = warnings_of(head + "U: C5:4 t1=3\nU: D5:4 t1=3\nU: E5:4 t1=3\nbar\n", tmp_path)[0]
+    assert not any("number-mixed" in x for x in lines) and any("number-no-grupo" in x for x in lines)

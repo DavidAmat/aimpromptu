@@ -48,7 +48,8 @@ the head of the same pitch (not a head), ``after`` a grace note drawn after the 
 ``f80 bar`` or ``f80 bar=double`` (also ``final``, ``repeat-start``, ``repeat-end``, ``repeat-both``), a bar line just
 before column 80; and the pentagrama extra: the hand ``X:``, ``X=treble`` in the clefs line and a line
 ``extra X=above`` (``between``, ``below``; then ``,small`` and ``,hand=R`` or ``,hand=L`` when it is not the default of its
-place) after the clefs line. Example::
+place) after the clefs line; review 3 adds a second pentagrama extra, the hand ``Y:``, ``Y=bass`` in the clefs line
+and ``extra Y=below,small``. Example::
 
     F1 bars
     clefs: R=treble L=bass
@@ -92,8 +93,8 @@ from aitu_backend.sheet.sheet.data import (
 
 __all__ = ["write", "read", "with_titles"]
 
-HAND = {1: "R", 2: "L", 3: "X", 0: "?"}
-STAFF = {"R": 1, "L": 2, "X": 3, "?": 0}
+HAND = {1: "R", 2: "L", 3: "X", 4: "Y", 0: "?"}
+STAFF = {"R": 1, "L": 2, "X": 3, "Y": 4, "?": 0}
 _OTTAVA = {1: "8va", -1: "8vb", 2: "15ma", -2: "15mb"}
 _OTTAVA_CODES = {v: k for k, v in _OTTAVA.items()}
 _FIG = {0: "breve", -1: "long"}
@@ -290,7 +291,7 @@ def _line(
     printed_marks: bool = False,
 ) -> str:
     hands = []
-    for staff in (2, 1, 3, 0):  # left hand first, as in the prompt's example; the pentagrama extra after the hands
+    for staff in (2, 1, 3, 4, 0):  # left hand first, as in the prompt's example; the pentagramas extra after the hands
         if by_staff.get(staff) or clefs.get(staff):
             hands.append(
                 f"{HAND[staff]}: "
@@ -410,6 +411,8 @@ def _write_frames(sheet: Sheet) -> str:
     )
     if 3 in sheet.clefs:  # the pentagrama extra (implementation 08, Phase 2)
         clefs += f" X={CLEF_NAMES.get(sheet.clefs[3], sheet.clefs[3])}"
+    if 4 in sheet.clefs:  # the second pentagrama extra (review 3 of implementation 08)
+        clefs += f" Y={CLEF_NAMES.get(sheet.clefs[4], sheet.clefs[4])}"
     lines = [head, clefs]
     lines += _extras_lines(sheet)
     prev = -1
@@ -449,6 +452,8 @@ def _extras_lines(sheet: Sheet) -> list[str]:
     ]
     if sheet.extra_staff is not None:  # after the title lines, so that ``with_titles`` keeps the order
         out.append(_extra_text(sheet.extra_staff))
+    if sheet.extra_staff2 is not None:
+        out.append(_extra_text(sheet.extra_staff2, "Y"))
     for lyric in sorted(sheet.lyrics, key=lambda one: (one.start, one.end)):
         line = f"lyric f{lyric.start} f{lyric.end} {json.dumps(lyric.text, ensure_ascii=False)}"
         if lyric.size is not None:
@@ -472,10 +477,10 @@ def _extras_lines(sheet: Sheet) -> list[str]:
     return out
 
 
-def _extra_text(extra: ExtraStaff) -> str:
+def _extra_text(extra: ExtraStaff, name: str = "X") -> str:
     """``extra X=above``, ``extra X=below,small,hand=R``: the pentagrama extra (``hand`` only when it is not the
-    default of its place)."""
-    text = f"extra X={extra.place}"
+    default of its place); ``extra Y=below,small``: the second one."""
+    text = f"extra {name}={extra.place}"
     if extra.small:
         text += ",small"
     if extra.hand != ExtraStaff(place=extra.place).hand:
@@ -483,10 +488,11 @@ def _extra_text(extra: ExtraStaff) -> str:
     return text
 
 
-def _read_extra(line: str) -> ExtraStaff:
+def _read_extra(line: str) -> tuple[str, ExtraStaff]:
+    """An ``extra`` line: the name of the pentagrama (``X``, or ``Y`` the second one) and what it is."""
     words = line.split()
-    if len(words) != 2 or not words[1].startswith("X="):
-        raise F1Error("an extra line is: extra X=above|between|below[,small][,hand=R|L]")
+    if len(words) != 2 or words[1][:2] not in ("X=", "Y="):
+        raise F1Error("an extra line is: extra X|Y=above|between|below[,small][,hand=R|L]")
     place, *flags = words[1][2:].split(",")
     if place not in EXTRA_PLACES:
         raise F1Error(f"unknown place of the pentagrama extra {place!r}")
@@ -498,14 +504,14 @@ def _read_extra(line: str) -> ExtraStaff:
             extra.hand = STAFF[flag[5:]]
         else:
             raise F1Error(f"unknown field of the pentagrama extra {flag!r}")
-    return extra
+    return words[1][0], extra
 
 
 # ------------------------------------------------------------------ reading
 
 _LYRIC = re.compile(r'^lyric f(\d+) f(\d+) ("(?:[^"\\]|\\.)*")((?: [a-z]+=\S+)*)$')
 
-_HAND_SPLIT = re.compile(r"(?:(?<=\s)|^)([LRX?]):")
+_HAND_SPLIT = re.compile(r"(?:(?<=\s)|^)([LRXY?]):")
 _POS = re.compile(r"^\d+(\+\d+/\d+)?$")
 
 
@@ -561,7 +567,11 @@ def read(text: str) -> Sheet:
                 sheet.user_clefs.append(_read_clefset(s))
                 continue
             if word == "extra":
-                sheet.extra_staff = _read_extra(s)
+                name, extra = _read_extra(s)
+                if name == "Y":
+                    sheet.extra_staff2 = extra
+                else:
+                    sheet.extra_staff = extra
                 continue
             if s.startswith("bar "):
                 words = s.split()

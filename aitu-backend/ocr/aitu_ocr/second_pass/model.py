@@ -71,11 +71,13 @@ class ColRec:
     t: Fraction | None = None  # onset in negras (columns with a note in time)
     ms: float = 0.0
     frame: int = 0
+    # a column of silencios (`rest`, review 3): its length in negras (the figure of its shortest silencio); no units
+    rest: Fraction | None = None
 
     @property
     def grace(self) -> bool:
         """Every unit of the column is a nota de adorno: the column takes no time."""
-        return all(u.grace for u in self.units)
+        return self.rest is None and all(u.grace for u in self.units)
 
 
 @dataclass(eq=False)

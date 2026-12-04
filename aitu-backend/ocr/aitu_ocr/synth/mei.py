@@ -716,7 +716,7 @@ class _Builder:
         cur_key = ann.key if not self.first_of_line else "0"  # the armadura in force at this mark (ann form: "3b")
         clef_now = {s.name: s.clef for s in ann.staves}
         for i, x in enumerate(lines):
-            if not isinstance(x, Mark) or x.kind == "bar":
+            if not isinstance(x, Mark) or x.kind in ("bar", "rest"):  # rest: no MEI (the clutter draws rests)
                 continue
             line = _line(i)
             si = self.seg_of_line.get(i, 0)

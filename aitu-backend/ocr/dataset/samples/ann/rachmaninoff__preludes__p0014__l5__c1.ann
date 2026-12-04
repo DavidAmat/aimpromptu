@@ -11,11 +11,11 @@ L: nE4:16 dn b2
 L: F4:16 dn b2
 U: D5,nE5,G5,D6:8. dn b1 L: G3,bB3,E4:8. up b3
 U: C5,C6:16 dn b1 L: F1,F2:16 up b3
-U: nA4,bE5,nA5:4 dn t1=6 L: bE3,nA3:8 dn b4
+U: nA4,bE5,nA5:4 dn L: bE3,nA3:8 dn b4
 L: F2,C3:16 dn b4 t3=3
-U: A4,E5,A5:16 dn b5 t1=6 L: E3:16 dn b4 t3=3
-U: G4,G5:16 dn b5 t1=6 L: G3:16 dn b4 t3=3
-U: bE4,E5:4 up t2=6 L: E3:4 dn t4=6
-U: E4,E5:16 up b6 t2=6 L: E3:16 dn b7 t4=6
-U: D4,D5:16 up b6 t2=6 L: D3:16 dn b7 t4=6
+U: A4,E5,A5:16 dn b5 L: E3:16 dn b4 t3=3
+U: G4,G5:16 dn b5 L: G3:16 dn b4 t3=3
+U: bE4,E5:4 up L: E3:4 dn
+U: E4,E5:16 up b6 L: E3:16 dn b7
+U: D4,D5:16 up b6 L: D3:16 dn b7
 bar

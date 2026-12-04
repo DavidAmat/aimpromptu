@@ -80,15 +80,72 @@ def onsets(
     out = []
     for k in range(max(compases, max(by_compas, default=-1) + 1)):
         timed = [c for c in by_compas.get(k, []) if not c.grace]
-        for j, c in enumerate(timed):
-            if j == 0:
-                c.t = start
+        staffs = {u.staff for c in timed for u in c.units if not u.grace}
+        notes: list[ColRec] = []  # the columns with notes, in time
+        waiting: list[ColRec] = []  # columns of silencios (review 3) before the next column with notes
+        for c in timed:
+            if c.rest is not None:
+                waiting.append(c)
                 continue
-            c.t = _onset(c, timed[:j], grupo_stems, problems)
-        ends = [u.end for c in timed for u in c.units if not u.grace]
-        start = max(ends, default=start)
+            t = start if not notes else _onset(c, notes, grupo_stems, problems)
+            if waiting:
+                t = _place_rests(waiting, notes[-1] if notes else None, t, start, notes, staffs, problems)
+                waiting = []
+            c.t = t
+            notes.append(c)
+        ends = [u.end for c in notes for u in c.units if not u.grace]
+        end = max(ends, default=start)
+        if waiting:  # silencios at the end of the compás
+            end = max(end, _place_rests(waiting, notes[-1] if notes else None, None, start, notes, staffs, problems))
+        start = end
         out.append(start)
     return out
+
+
+def _place_rests(
+    rests: list[ColRec],
+    before: ColRec | None,
+    after_t: Fraction | None,
+    start: Fraction,
+    notes: list[ColRec],
+    staffs: set,
+    problems: list[Problem],
+) -> Fraction:
+    """Times of a run of columns of silencios (`rest`, review 3) between the column with notes ``before`` (None: the
+    start of the compás, ``start``) and the next one, which its own notes put at ``after_t`` (None: the end of the
+    compás). Returns where the run ends: the next column starts there or later.
+
+    The run starts at the earliest time a pentagrama of the compás has nothing sounding after ``before`` (a
+    pentagrama with no note there is free at once) and its silencios follow one another by their figures; when the
+    next column's own notes come later, the run ends at that column (a silencio not written, a negra rest beside a
+    held note, comes before it: the Chopin rondó of review 3)."""
+    total = sum((r.rest for r in rests), Fraction(0))
+    if before is None:
+        s = start
+    else:
+        t0 = before.t
+        free = []
+        for st in staffs:
+            ends = [u.end for c in notes for u in c.units if u.staff == st and not u.grace and c.t <= t0 < u.end]
+            free.append(max(ends, default=t0))
+        s = min(free, default=t0)
+        if after_t is not None:
+            s = max(s, after_t - total)
+        if s <= t0:
+            s = t0 + min((u.dur for u in before.units if not u.grace and u.dur > 0), default=total)
+            problems.append(
+                Problem(
+                    "time-guess",
+                    INFO,
+                    rests[0].ai,
+                    rests[0].line,
+                    f"the silencios after the column at {_q(t0)} negras start {_q(s)}: no pentagrama is free before",
+                )
+            )
+    for r in rests:
+        r.t = s
+        s += r.rest
+    return s if after_t is None else max(after_t, s)
 
 
 def _onset(c: ColRec, earlier: list[ColRec], grupo_stems, problems: list[Problem]) -> Fraction:
@@ -203,7 +260,9 @@ def place_graces(cols: list[ColRec], ends: list[Fraction], quarter_ms: float) ->
         while j < len(cols) and cols[j].grace and cols[j].compas == cols[i].compas:
             j += 1
         run = cols[i:j]
-        nxt_col = next((c for c in cols[j:] if c.compas == run[0].compas and not c.grace), None)
+        nxt_col = next(
+            (c for c in cols[j:] if c.compas == run[0].compas and not c.grace and c.rest is None), None
+        )
         if nxt_col is not None:
             nxt = nxt_col.ms
         else:

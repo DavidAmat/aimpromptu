@@ -398,3 +398,54 @@ merges `.../review2/merge/` (`merge3.py` three-way merge of a group fix with the
 - Kept on purpose: plan rule "a note outside the armadura shows its sign every time" (the user's brief), so the drawing has more signs
   than the print. Open: E3 (a `gr` grupo across U and L at a column with no note of its pentagrama), an ossia printed at normal size,
   a bracket "6" over a negra and a beamed pair.
+
+## 6. Review round 3 (2026-12-04, orchestrator Opus 5.5)
+
+Hand-off: `phase-3/review2/handoff-round3.md`. Files: `phase-3/review3/` (README = round-3 brief over the round-2 one, one report per
+group, `prompt-merge.md`, `pilot.md`), work files `/mnt/ssd2/aimpromptu/ocr/runs/phase3/review3/<group>/`, merges with
+`review2/merge/merge3.py` (`acc.log` in `review3/merge/`). The 24 "mal" crops of the user's second pass on `/errores` (verdicts
+`time` >= 18:25) are rows of `review2.csv` with groups `r3-<slug>` (titles in `ERRORES_GROUPS`; old copies under
+`review3/<group>/before/`, served by `ERRORES_BEFORE_R3`); crops found by detectors were added to the same groups with a note
+"(detectado, no marcado por ti)".
+
+- Groups and results (one Opus 5.5 agent each; truth agents in parallel, engine agents one at a time; accepted serially, `gt`
+  "user review 3 + opus fix", "user review 3 rule + opus fix ...", "opus fix (round-2 acordes detector)"):
+  - `r3-quitar` 2 crops rejected (the user's request).
+  - `r3-lectura` 9 truths: corchea read as semicorchea (a staff line on the stem taken for a línea gruesa), a chord's pitches, a
+    missing doble sostenido, and the 6 sure chord errors of round 2 (`acordes/list-sure.txt`; 2 with `--fix-ctx`). Liszt p0079
+    was a drawing fault (grupos of notas de adorno merged), passed to `r3-adorno-dibujo`.
+  - `r3-numeros` 5 truths (rule: a number over figures that are not all the same is not a grupo; also the open "6 over a negra and
+    a beamed pair"), 1 sample rejected; `gold check` warning `number-mixed`.
+  - `r3-alineacion` 3 truths + engine: near-but-not-aligned notes keep the print's small offset (`_crossed_shifts`), aligned voices
+    keep the column with a shorter stem (`Chord.stem_stop`).
+  - `r3-adorno-dibujo` engine only: grace runs about half as wide (drawing/print width 1.19 -> 0.99, median), small signs, short
+    ledger lines, long stem for a low grace with a gancho, grupo ids of notas de adorno carried by `second_pass/walk.py`.
+  - `r3-adorno-dos-manos` 2 truths (`gr` on the small fusas of debussy p0103; becuadros in p0359) + engine: open point E3 solved (a
+    grace grupo from the mano izquierda into the mano derecha drawn in order, one línea gruesa).
+  - `r3-silencios` 3 truths + **format addition `rest <figure>`** (a column of silencios with no head; drawn as blank space in
+    proportion to its length, never as a silencio): parser, validator (`rest-in-grupo`), second pass (`Sheet.rests`, not in F1),
+    engine, MEI skip. Metrics: `compare.SCORE_RESTS = False` until the truths are read again (old truths have no `rest`).
+  - `r3-lineas-gruesas` engine: `_fit_beam` keeps every línea gruesa off every head box (move, then slant, then thinner); new
+    overlap kind `beam-head`: crops with a beam over a head 5 -> 0 (1 423 accepted crops).
+  - `r3-pentagrama-extra` 9 truths (`--fix-ctx`: the 6 `staff-order` crops of round 2, an ossia missing `,small`, a cut ossia added,
+    a next-línea ossia removed) + engine/second pass: a fourth pentagrama (`Y`, F1 `extra Y=`) is drawn. Open: a línea with five
+    pentagramas (liszt rhapsodies_ii p0066) has no name for the fifth.
+- Total: 31 truths accepted, 2 crops removed. Every engine change is for printed sheets only: 222 stored audio sheets byte-identical
+  after each group; one stored printed sheet (`58e4c6e9`) changed as intended. `--overlaps`: still 1 known crop (beethoven variations
+  p0073). Tests at the end: OCR 705 passed, 67 skipped; engine (container) 1 693 passed at the last engine group, `-k sheet` 704 passed
+  after all groups. Drawings checked zoomed by the orchestrator: chopin ballade p0010, brahms p0061, polonaise p0082, debussy p0341,
+  beethoven p0137, debussy p0415, brahms p0174.
+- Prompt: `transcriber.md` 4 715 -> 5 146 words (merge of the groups' rules, +348; then the pilot's 3 fixes: ledger-line stubs, one
+  sign one head, pair split white pieces / never add what was not seen). `pattern_finder.md` and the workflows' prompt text follow.
+  Workflows: `key_hint` field now written by `runs/phase3/mk_todo.py` and `mk_lineas.sh` (from the segmenter's línea `key`).
+- Sonnet pilot (`pilot.md`, page `/piloto`, `review3/pilot/`): 5 unreviewed high-risk crops, 2 Sonnet 5.5 readings each, Opus 5.5
+  supervisor: **6 of 10 readings right**; the risk-class rule followed in 9 of 10; the 4 errors are basic slips (ledger line read one
+  step off by both readings, one sign given to two heads, a blurred cluster counted twice + an invented puntillo). Current truths: 3 of 5
+  right, and their errors never overlapped the readings' errors. Supervisor's estimate per crop, one reading: Sonnet about 35 % on
+  tier A, Opus about 20 %. Recommendation: one new Sonnet reading per crop, diffed against the current truth, Opus judge on each
+  difference; two Sonnet readings alone are not enough (1 of 3 agreements wrong). The 3 prompt fixes are applied but not re-tested.
+- Risk after round 3 (`review3/risk/`, `build_risk.py` adds the round-3 classes): 1 062 unreviewed crops with a truth, 479 flagged,
+  about 127 expected wrong. Tier A (p >= 0.5) **142 crops, 407 samples**, about 96 wrong (59 by `r3:silencios-both`: a `rest` line
+  missing); tier B 34 crops, 91 samples, about 8; tier C 303 crops, 892 samples, about 23. Not re-run: waits for the user.
+- Kept, open: the sign rule "a note outside the armadura shows its sign every time" (debussy p0205 now draws the doble sostenido before
+  all 12 later Sols); grace beams that still touch a sign (3 crops); `rest` lines missing in the unreviewed truths (detector 71 crops).

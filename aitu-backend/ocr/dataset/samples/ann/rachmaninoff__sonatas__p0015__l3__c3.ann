@@ -1,11 +1,11 @@
 ann 1
 ctx U=bass L=bass key=1b
-U: E4:1. E3,G3:4 dn t1=6 L: C2:4. up
-U: G3:8 dn b1 t1=6
-U: E3:8 dn b1 t1=6
-U: G3:8 dn b1 t1=6
+U: E4:1. E3,G3:4 dn L: C2:4. up
+U: G3:8 dn b1
+U: E3:8 dn b1
+U: G3:8 dn b1
 L: bD2:8 up
-U: E3:8 dn b1 t1=6
+U: E3:8 dn b1
 L: C2:4. up
 U: C4:8 dn b2 t2=6
 U: E3:8 dn b2 t2=6

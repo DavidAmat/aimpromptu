@@ -203,6 +203,15 @@ the upper head of a segunda on a redonda (no stem) stands on the right, as with 
 `aitu_ocr.drawing.overlaps` counts the signs, heads, stems and ledger lines that share ink (`--overlaps`, `--white`).
 Tests: `tests/test_sheet_printed_engine8.py`, `ocr/tests/test_drawing_overlaps.py`.
 
+**Review 3, group `r3-silencios`.** A printed sheet may carry its columns of silencios (`Sheet.rests`, `(frame,
+len_ms)`: a vertical line of the print with silencios and no head; the annotation's `rest <figure>` lines, set by the
+second pass only, not in F1). They are never drawn: the blank space means "play nothing" (`_rest_room`). The gap that
+holds them is at least the room from the column before to the first one (by the time between them), then
+`model.rest` of a note's room from each one to the next point; silencios after a bar line stand after it (the bar
+line moves left by their room, `Layout.bar_shift`), before the first column they widen the lead (`Layout.rest_lead`),
+after the last column the end of the line. Tests: `tests/test_sheet_printed_review3_rests.py`,
+`ocr/tests/test_second_pass_rests.py`.
+
 ## 5d. The octava line (implementation 08, Phase 2)
 
 The user asked for an octava line that shows exactly where the passage starts and ends. The frames engine draws it

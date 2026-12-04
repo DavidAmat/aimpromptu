@@ -1,6 +1,6 @@
 ann 1
-ctx U=bass L=bass X=bass key=0
-# X pentagrama is printed small but the ctx does not say small: no sm tags
+ctx U=bass L=bass X=bass,small key=0
+# ctx fixed: X ("Piano zu 7 Okt.") is small, 15.1 px a space against 24 (images.py lines): an ossia, not played (the given ctx said X=bass)
 clef U bass
 clef L bass
 clef X bass

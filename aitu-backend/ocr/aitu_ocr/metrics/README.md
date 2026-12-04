@@ -24,7 +24,8 @@ one to one; two columns with no head in common are never aligned; a grupo is rig
 same heads, stem side and counts; a head's `grupo` field is wrong when one of its grupos is not wholly right or it is
 in a grupo on one side only; the gap of a mark is the number of aligned pairs before it (for a clef and an octava
 line, the pairs with a matched head of its pentagrama); a moved or changed mark is `wrong` (not missing + extra); an
-octava line, a trino (kind, sign, `zzend` gap) and a printed number (`n`, covered heads) are one item each; the
+octava line, a trino (kind, sign, `zzend` gap) and a printed number (`n`, covered heads) are one item each (a `rest` line,
+a column of silencios, is an item like a bar line: its figure in its gap); the
 context line is not an item; a reading that does not parse is empty, with `unreadable`.
 
 Tests: `PYTHONPATH=ocr taskset -c 16-31 uv run python -m pytest ocr/tests/test_metrics_*.py -q`.

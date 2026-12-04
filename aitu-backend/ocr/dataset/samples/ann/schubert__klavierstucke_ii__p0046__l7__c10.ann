@@ -1,4 +1,4 @@
 ann 1
 ctx U=treble L=bass key=5b
-U: C5,D5,E5,F5,G5,A5,D6:2 up D4,F4,A4:2 dn
+U: D5,F5,A5,D6:2 up D4,F4,A4:2 dn
 bar repeat-end

@@ -1,5 +1,6 @@
 ann 1
 ctx U=treble L=bass key=0
 L: bA1:4. up
+rest 8
 U: E4:8 up L: G1:8 up
 bar

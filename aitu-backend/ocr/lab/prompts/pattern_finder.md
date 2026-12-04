@@ -19,7 +19,8 @@ clef; **nota de adorno** = grace note; **puntillo** = the dot after a head; **pi
 - The línea id, its pentagramas (`U` mano derecha, `L` mano izquierda, `X` a pentagrama extra), the number of compases.
   The pentagramas given are the segmenter's guess: name them from the image. The piano's pentagramas (normal size) are
   `U L`, or `U L X` when there are three, top to bottom, whatever their clefs; a small one (an ossia) is `X` (then `Y`)
-  with `,small`. Count the five-line sets; never name a línea gruesa or a row of ledger lines.
+  with `,small`. Name every pentagrama, also a fourth one. Count the five-line sets; never name a línea gruesa or a row
+  of ledger lines.
 - `KEY HINT`: the armadura at the start of the línea as the segmenter counted it (may be missing; sometimes wrong).
 - The ontology: one line `section/slug: what the crop must show` per subsection. `[rare]` marks a rare case.
 - Optional `WANTED`: the subsections that still need samples. When it is given, propose only those, plus any `[rare]`

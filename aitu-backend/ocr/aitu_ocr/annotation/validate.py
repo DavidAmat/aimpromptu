@@ -47,7 +47,7 @@ class Problem:
 def validate(ann: Annotation) -> list[Problem]:
     """The problems of `ann`, sorted by line. Errors break a rule; warnings are likely mistakes."""
     problems: list[Problem] = []
-    for check in (_values, _staves, _heads, _grupos, _numbers, _ties, _octavas, _wavy):
+    for check in (_values, _staves, _heads, _grupos, _numbers, _ties, _octavas, _wavy, _rests):
         try:
             check(ann, problems)
         except Exception as exc:  # a model built in code can hold anything; never raise
@@ -86,6 +86,9 @@ def _values(ann: Annotation, out: list[Problem]) -> None:
                 ok = line.value in OCTAVA_ENDS and line.staff is not None
             elif line.kind == "zzend":
                 ok = line.staff is not None
+            elif line.kind == "rest":
+                m = re.match(r"^(\d+)(\.*)$", str(line.value))
+                ok = line.staff is None and bool(m) and int(m.group(1)) in FIGURES
             if not ok:
                 bad(line.line, f"the mark `{line.kind} {line.staff} {line.value}` is not valid")
             continue
@@ -542,5 +545,30 @@ def _wavy(ann: Annotation, out: list[Problem]) -> None:
                     "zzend-empty",
                     f"`zzend {line.staff}` right after the column of its trino covers no column: a wavy line that does "
                     "not go past the next column needs no `zzend`",
+                )
+            )
+
+
+def _rests(ann: Annotation, out: list[Problem]) -> None:
+    """A column of silencios (`rest`, review 3) stands between grupos, never inside one: a silencio inside a grupo is
+    not written (section 5.3)."""
+    ids = [
+        set()
+        if isinstance(line, Mark)
+        else {u.grupo for units in line.parts.values() for u in units if u.grupo is not None and u.size not in ("gr", "gr/")}
+        for line in ann.lines
+    ]
+    for i, line in enumerate(ann.lines):
+        if not isinstance(line, Mark) or line.kind != "rest":
+            continue
+        inside = set().union(*ids[:i]) & set().union(*ids[i + 1 :])
+        if inside:
+            out.append(
+                Problem(
+                    line.line,
+                    WARNING,
+                    "rest-in-grupo",
+                    f"`rest {line.value}` stands inside the grupo b{min(inside)}: a silencio inside a grupo is not "
+                    "written",
                 )
             )

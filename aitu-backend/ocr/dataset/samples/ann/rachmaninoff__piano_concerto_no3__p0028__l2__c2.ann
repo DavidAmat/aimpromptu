@@ -1,7 +1,7 @@
 ann 1
 ctx U=treble L=bass key=3b
-# unsure: very degraded scan; the first U chord (arpeggio sign, jammed signs) is a best reading (top head F4 from the stem length); signs of the sextuplet chords are a best reading
-U: G3,B3,D4,F4:4 up L: F1,F2:16 up b1
+# unsure: very degraded scan; signs of the sextuplet chords are a best reading
+U: G4:2 up A3,bC4,E4:2 dn L: F1,F2:16 up b1
 L: E3:16 up b1
 L: G3:16 up b1
 U: C4:16 dn b2 t1=3 L: A3:16 up b1

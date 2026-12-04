@@ -19,7 +19,7 @@ from .walk import STAFF_NO, Walk
 
 TRILL_ORNAMENT = {"tr": "trill", "trzz": "trill", "zz": "shorttrill"}
 TRILL_ACC = {"#": 1, "b": -1, "n": 0, "x": 2, "bb": -2}
-TEXT_HAND_ORDER = {2: 0, 1: 1, 3: 2}  # the order of the hands in a line of F1 text
+TEXT_HAND_ORDER = {2: 0, 1: 1, 3: 2, 4: 3}  # the order of the hands in a line of F1 text
 
 
 def frames_of(walk: Walk, end_ms: float) -> int:
@@ -127,9 +127,14 @@ def build_sheet(
         printed=True,
         bar_lines=sorted(((frame_at(i), kind) for i, kind in walk.bars), key=lambda x: x[0]),
         extra_staff=walk.extra,
+        # the pentagrama Y (review 3): with a pentagrama X only (the validator names a second pentagrama extra Y)
+        extra_staff2=walk.extra2 if walk.extra is not None else None,
+        rests=[(c.frame, float(c.rest) * quarter_ms) for c in cols if c.rest is not None],
     )
     if 3 not in {n.staff for n in notes} and walk.extra is None:
         sheet.clefs.pop(3, None)
+    if sheet.extra_staff2 is None:
+        sheet.clefs.pop(4, None)
     sheet.sort()
     _canonical_numbers(sheet)
     return sheet, note_of

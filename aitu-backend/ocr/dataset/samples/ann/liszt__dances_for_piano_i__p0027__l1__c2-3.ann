@@ -1,15 +1,16 @@
 ann 1
-ctx X=treble U=treble L=bass key=4#
-X: F5,D6:16 dn b1 L: B2:4 up
-X: G5,E6:16 dn b1
-U: B3,E4,G4:4 up
-X: E5,G5,E6:8 dn b2
-X: E5,G5,E6:8 dn b2 U: B3,E4,G4:4 up
+ctx U=treble L=treble X=bass key=4#
+# ctx fixed: three pentagramas of the piano (the top one outside the brace), top to bottom U L X (the given ctx said X U L)
+U: F5,D6:16 dn b1 X: B2:4 up
+U: G5,E6:16 dn b1
+L: B3,E4,G4:4 up
+U: E5,G5,E6:8 dn b2
+U: E5,G5,E6:8 dn b2 L: B3,E4,G4:4 up
 bar double
 key 4b
-X: F5,A5,F6:16 dn b3 L: C3:4 up
-X: E5,E6:16 dn b3
-U: C4,E4,A4:4 up
-X: C5,C6:8 dn b4
-X: A4,A5:8 dn b4 U: C4,E4,A4:4 up
+U: F5,A5,F6:16 dn b3 X: C3:4 up
+U: E5,E6:16 dn b3
+L: C4,E4,A4:4 up
+U: C5,C6:8 dn b4
+U: A4,A5:8 dn b4 L: C4,E4,A4:4 up
 bar

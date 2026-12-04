@@ -283,7 +283,7 @@ def _printed_sheet_signs(sheet: Sheet) -> dict[int, str]:
     at = key_at(sheet)
     compas = compas_of(sheet)
     out: dict[int, str] = {}
-    for staff in (1, 2, 3):
+    for staff in (1, 2, 3, 4):
         cols: dict[int, list[Note]] = defaultdict(list)
         for n in sheet.notes:
             if n.staff == staff and not n.covered and not n.stem2 and n.frame is not None:
@@ -378,7 +378,7 @@ def check(sheet: Sheet) -> list[str]:
     """What breaks the rules of the product sheet (empty: a valid sheet). Each problem names its column.
 
     A sheet read "as printed" (``Sheet.printed``; implementation 08, Phase 2) keeps what the print says: puntillos,
-    tuplets, beam groups of any length, bar lines, the pentagrama extra (staff 3, with ``Sheet.extra_staff``), the stem
+    tuplets, beam groups of any length, bar lines, the pentagramas extra (staff 3 and 4, ``Sheet.extra_staff``, ``extra_staff2``), the stem
     side, the beam lines of each stem, second stems and grace notes after their note, and its printed names (they are
     not compared with the spelling rules). :func:`_check_printed` lists what it asks of them. In any other sheet each of
     these is a problem."""
@@ -391,12 +391,14 @@ def check(sheet: Sheet) -> list[str]:
     else:
         if sheet.bar_lines:
             problems.append("bar lines in a sheet that is not printed")
-        if sheet.extra_staff is not None:
+        if sheet.extra_staff is not None or sheet.extra_staff2 is not None:
             problems.append("a pentagrama extra in a sheet that is not printed")
     key = key_at(sheet)
     names = {} if printed else rule_names(sheet)
     heads = {(n.staff, n.frame, n.midi) for n in sheet.notes if not n.stem2}
-    staffs = (1, 2, 3) if printed and sheet.extra_staff is not None else (1, 2)
+    staffs = (1, 2)
+    if printed and sheet.extra_staff is not None:
+        staffs = (1, 2, 3, 4) if sheet.extra_staff2 is not None else (1, 2, 3)
     by_hand: dict[int, list[Note]] = defaultdict(list)
     for n in sheet.notes:
         where = f"f{n.frame}"
@@ -405,6 +407,9 @@ def check(sheet: Sheet) -> list[str]:
             continue
         if printed and n.staff == 3 and sheet.extra_staff is None:
             problems.append(f"{where}: {n.step}{n.octave} is on the pentagrama extra, and the sheet has none")
+            continue
+        if printed and n.staff == 4 and sheet.extra_staff2 is None:
+            problems.append(f"{where}: {n.step}{n.octave} is on the second pentagrama extra, and the sheet has none")
             continue
         if n.staff not in staffs:
             problems.append(f"{where}: {n.step}{n.octave} has no hand")
@@ -435,8 +440,15 @@ def check(sheet: Sheet) -> list[str]:
     # a printed sheet's beam group may cross the pentagramas with one stem on one of them: its stems are counted over
     # every staff (a second stem, ``stem2``, is a stem of its own group)
     stems = _beam_stems(sheet.notes) if printed else None
+    # a printed sheet (review 3): a grupo of grace notes that goes from one hand to the other leads to the next note
+    # of either hand (the engine draws it before that note), not to the next note of each hand
+    staves_of: dict[int, set[int]] = defaultdict(set)
+    for n in sheet.notes:
+        if printed and n.grace and n.beam is not None:
+            staves_of[n.beam].add(n.staff)
+    across = {b for b, st in staves_of.items() if len(st) > 1}
     for staff, ns in by_hand.items():
-        problems += _check_hand(staff, ns, printed=printed, stems=stems)
+        problems += _check_hand(staff, ns, printed=printed, stems=stems, across=across)
     return problems
 
 
@@ -451,9 +463,11 @@ def _check_sheet_printed(sheet: Sheet) -> list[str]:
     problems = [
         f"f{f}: a bar line of an unknown kind {kind!r}" for f, kind in sheet.bar_lines if kind not in BAR_KINDS
     ]
-    extra = sheet.extra_staff
-    if extra is not None and (extra.place not in EXTRA_PLACES or extra.hand not in (1, 2)):
-        problems.append(f"a pentagrama extra at {extra.place!r} for the hand {extra.hand!r}")
+    for extra in (sheet.extra_staff, sheet.extra_staff2):
+        if extra is not None and (extra.place not in EXTRA_PLACES or extra.hand not in (1, 2)):
+            problems.append(f"a pentagrama extra at {extra.place!r} for the hand {extra.hand!r}")
+    if sheet.extra_staff2 is not None and sheet.extra_staff is None:
+        problems.append("a second pentagrama extra with no first one")
     return problems
 
 
@@ -518,7 +532,12 @@ def _clef_at(sheet: Sheet, staff: int, frame: int) -> str:
 
 
 def _check_hand(
-    staff: int, notes: list[Note], *, printed: bool = False, stems: Counter | None = None
+    staff: int,
+    notes: list[Note],
+    *,
+    printed: bool = False,
+    stems: Counter | None = None,
+    across: set[int] | None = None,
 ) -> list[str]:
     """Beam groups, grace notes and ornament onsets of one hand (or of the pentagrama extra, ``X``).
 
@@ -528,13 +547,14 @@ def _check_hand(
     may stand between the notes of a beam group that shares a column with it. A printed sheet's beam groups may be
     of any length, and a column of grace notes drawn after their note (``Note.grace_after``) needs a note before it.
     ``stems`` (a printed sheet, :func:`_beam_stems`): the stems of each beam group over every staff; a group is "of one
-    note" only when the whole group has one stem."""
+    note" only when the whole group has one stem. ``across`` (a printed sheet): the grupos of grace notes that go from
+    one hand to the other; a column of them needs no note of its own hand around it."""
     problems = []
     cols: dict[int, list[Note]] = defaultdict(list)
     for n in notes:
         cols[n.frame].append(n)
     frames = sorted(cols)
-    hand = {1: "R", 2: "L", 3: "X"}.get(staff, "?")
+    hand = {1: "R", 2: "L", 3: "X", 4: "Y"}.get(staff, "?")
     for f in frames:
         for voice in voices_of([n for n in cols[f] if not n.grace and not n.covered], printed=printed):
             figs = {n.figure for n in voice if n.figure is None or n.figure > HOLLOW}
@@ -542,10 +562,17 @@ def _check_hand(
                 problems.append(
                     f"f{f} {hand}: one chord, several figures {sorted(figs, key=lambda x: x or 0)}"
                 )
-    # beams: consecutive columns of this hand, no column of the hand inside left out
+    # beams: consecutive columns of this hand, no column of the hand inside left out. A printed sheet: a grupo of
+    # grace notes only is the beam of those grace notes (review 3 of implementation 08), not a beam group of notes
+    grace_only = (
+        {n.beam for n in notes if n.grace and n.beam is not None}
+        - {n.beam for n in notes if not n.grace and n.beam is not None}
+        if printed
+        else set()
+    )
     members: dict[int, list[int]] = defaultdict(list)
     for i, f in enumerate(frames):
-        for b in {n.beam for n in cols[f] if n.beam is not None}:
+        for b in {n.beam for n in cols[f] if n.beam is not None and n.beam not in grace_only}:
             members[b].append(i)
     for b, idx in members.items():
         if (len(idx) if stems is None else stems[b]) < 2:
@@ -579,7 +606,9 @@ def _check_hand(
                     problems.append(f"f{frames[i]} {hand}: a grace note in a beam group")
     # graces need a main note after them; ornament onsets need an ornament before them
     for i, f in enumerate(frames):
-        if all(n.grace for n in cols[f]):
+        if across and all(n.grace and n.beam in across for n in cols[f]):
+            pass  # grace notes across the hands (``across``): their note may be in the other hand
+        elif all(n.grace for n in cols[f]):
             if printed and all(n.grace_after for n in cols[f]):
                 if not any(not all(n.grace for n in cols[g]) for g in frames[:i]):
                     problems.append(f"f{f} {hand}: a grace note after no note")

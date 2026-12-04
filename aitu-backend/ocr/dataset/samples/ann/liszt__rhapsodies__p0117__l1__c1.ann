@@ -1,12 +1,13 @@
 ann 1
-ctx X=treble,small U=treble L=bass key=0
+ctx X=treble,small Y=treble,small U=treble L=bass key=0
+# ctx fixed: the ossia above has two small pentagramas (brace; 16.8 px a space against 24), the upper one cut at the top (its A5 heads half shown); the truth had only the lower one, named X: now Y, and the upper one X is written (the given ctx said X=treble,small U L)
 clef X treble
+clef Y treble
 clef U treble
 clef L bass
-# unsure: a fourth, small staff is printed above the X staff (cut by the top edge of the crop); it is not in the ctx and is not written
-X: F3:16 dn U: F4:8 dn b1 =F4:32 up b2 L: D3,A3,B3:8 dn
+X: G5:16 dn b6 Y: F3:16 dn U: F4:8 dn b1 =F4:32 up b2 L: D3,A3,B3:8 dn
 U: G4:32 up b2 sm
-X: A4:16 up b3 U: A4:32 up b2 sm
+X: A4:16 dn b6 Y: A4:16 up b3 U: A4:32 up b2 sm
 U: B4:32 up b2 sm
 U: C5:32 up b2 sm
 U: D5:32 up b2 sm
@@ -20,11 +21,11 @@ U: D6:32 up b2 sm
 U: E6:32 up b2 sm
 U: F6:32 up b2 sm
 U: G6:32 up b2 sm
-X: #C4:16 up b3 U: A6:8 dn b1
-X: F4:16 up b3
-X: G3:16 dn U: A6:32 up b4 sm L: G2,F3,B3:8 dn
+X: F5,A5:16 dn b7 Y: #C4:16 up b3 U: A6:8 dn b1
+X: G4:16 dn b7 Y: F4:16 up b3
+X: E5,G5:16 dn b8 Y: G3:16 dn U: A6:32 up b4 sm L: G2,F3,B3:8 dn
 U: G6:32 up b4 sm
-X: B4:16 up b5 U: F6:32 up b4 sm
+X: F4:16 dn b8 Y: B4:16 up b5 U: F6:32 up b4 sm
 U: E6:32 up b4 sm
 U: D6:32 up b4 sm
 U: C6:32 up b4 sm
@@ -40,6 +41,6 @@ U: A4:32 up b4 sm
 U: G4:32 up b4 sm
 U: F4:32 up b4 sm
 U: E4:32 up b4 sm
-X: D4:16 up b5 U: D4:16 up
-X: F4:16 up b5
+X: D5,F5:16 dn b9 Y: D4:16 up b5 U: D4:16 up
+X: B4:16 dn b9 Y: F4:16 up b5
 bar

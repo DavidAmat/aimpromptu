@@ -34,7 +34,7 @@ TAG_FORM = (
 KEY_FORM = "`0`, `1#` to `7#` or `1b` to `7b`"
 LINE_FORM = (
     "a line is a column (`U: C4:4 L: C3:4`) or a mark (`bar`, `clef U bass`, `key 2#`, `8va U start`, "
-    "`zzend U`)"
+    "`zzend U`, `rest 8`)"
 )
 
 _SIGN = r"(?:bb|b|#|n|x)"
@@ -238,6 +238,8 @@ def _parse_mark(number: int, tokens: list[str]) -> Mark:
         form = f"`key 2#` (an armadura: {KEY_FORM})"
     elif kind == "zzend":
         form = "`zzend U`"
+    elif kind == "rest":
+        form = "`rest 8` (a column of silencios: the figure of its shortest silencio, " + FIGURE_FORM + ", and its puntillos)"
     else:
         form = f"`{kind} U start` or `{kind} U end`"
     args, extra = _split_extra(number, tokens[1:], form)
@@ -276,6 +278,13 @@ def _parse_mark(number: int, tokens: list[str]) -> Mark:
                 number, kind, f"the end of a wavy line is {form}: the pentagrama of the trino"
             )
         return Mark("zzend", _staff_token(number, args[0], form), None, extra, line)
+    if kind == "rest":
+        if len(args) != 1:
+            raise AnnError(number, kind, f"a column of silencios is {form}, with no pentagrama")
+        m = _UNIT_FIG.match(args[0])
+        if not m or int(m.group("figure")) not in FIGURES:
+            raise AnnError(number, args[0], f"a column of silencios is {form}")
+        return Mark("rest", None, args[0], extra, line)
     assert kind in OCTAVA_KINDS
     if len(args) != 2:
         raise AnnError(number, kind, f"an octava line is {form}")

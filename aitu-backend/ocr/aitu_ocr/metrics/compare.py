@@ -43,6 +43,10 @@ from aitu_ocr.annotation.model import OCTAVA_KINDS
 from aitu_ocr.annotation.write import head_text
 
 FIELDS = ("sign", "figure", "puntillos", "size", "tie", "grupo")
+# A rest line (a column of silencios, review 3) is scored only when SCORE_RESTS is on. It is off while most truths
+# were written before the rest line existed: a reading that writes one would count an extra item. Turn it on once
+# the truths are read again.
+SCORE_RESTS = False
 ITEM_KINDS = ("bar", "clef", "key", "octava", "trino", "zzend", "number")
 
 
@@ -390,7 +394,7 @@ class _Gaps:
 @dataclass
 class _Item:
     ref: ItemRef
-    kind: str  # pairing group: "bar", "key", "clef U", "octava U", "zzend U"
+    kind: str  # pairing group: "bar", "key", "rest", "clef U", "octava U", "zzend U"
     value: tuple
     k: tuple  # the gap(s) as numbers of pairs
 
@@ -400,7 +404,7 @@ def _simple_items(S: _Side, side: int, gaps: _Gaps) -> list[_Item]:
     octava_open: dict[str, list] = {}
     octavas: list[list] = []  # [kind, staff, start (index, gap, line) | None, end | None]
     for idx, gap, mark in S.marks():
-        if mark.kind in ("bar", "key"):
+        if mark.kind in ("bar", "key") or (mark.kind == "rest" and SCORE_RESTS):
             text = mark.kind + (f" {mark.value}" if mark.value else "")
             ref = ItemRef(mark.kind, text, None, (mark.line,), (idx,), (gap,))
             out.append(_Item(ref, mark.kind, (mark.value,), (gaps.k(side, gap),)))

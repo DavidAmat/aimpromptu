@@ -1,18 +1,18 @@
 ann 1
 ctx U=bass L=bass key=4#
-L: E1:32 up b1
-L: E2:32 up b1
-U: B2:32 dn b1
-U: E3:32 dn b1
-U: G3:32 dn b1
+L: E1:32 up b1 gr
+L: E2:32 up b1 gr
+U: B2:32 dn b1 gr
+U: E3:32 dn b1 gr
+U: G3:32 dn b1 gr
 clef L treble
-U: B3:32 dn b1
-L: E4:32 up b1
-L: G4:32 up b1
-L: B4:32 up b1
+U: B3:32 dn b1 gr
+L: E4:32 up b1 gr
+L: G4:32 up b1 gr
+L: B4:32 up b1 gr
 clef U treble
-U: E5:32 dn b1
-U: G5:32 dn b1
+U: E5:32 dn b1 gr
+U: G5:32 dn b1 gr
 U: D6:4 up E5,G5:1 L: E4,G4,B4:1
 U: C6:4 up
 U: B5:4 up

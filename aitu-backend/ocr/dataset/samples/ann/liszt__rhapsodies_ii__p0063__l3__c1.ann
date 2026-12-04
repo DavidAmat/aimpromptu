@@ -1,41 +1,42 @@
 ann 1
-ctx X=bass U=bass key=0
-clef X bass
+ctx U=bass L=bass key=0
+# ctx fixed: two pentagramas of the piano, both bass: U L (the given ctx said X U)
 clef U bass
-8vb U start
-U: F2:16 up b1
-U: E2:16 up b1
-U: F2:16 up b1
-U: #F2:16 up b1
-U: G2:16 up b1
-U: #G2:16 up b1
-U: A2:16 up b1
-U: #A2:16 up b1
-U: B2:16 up b1
-U: nC3:16 up b1
-U: #C3:16 up b1
-U: D3:16 up b1
-U: C3:16 up b1
-U: nC3:16 up b1
-U: B2:16 up b1
-U: #A2:16 up b1
+clef L bass
+8vb L start
+L: F2:16 up b1
+L: E2:16 up b1
+L: F2:16 up b1
+L: #F2:16 up b1
+L: G2:16 up b1
+L: #G2:16 up b1
+L: A2:16 up b1
+L: #A2:16 up b1
+L: B2:16 up b1
+L: nC3:16 up b1
+L: #C3:16 up b1
+L: D3:16 up b1
+L: C3:16 up b1
+L: nC3:16 up b1
+L: B2:16 up b1
+L: #A2:16 up b1
 bar
-U: nA2:16 up b1
-U: #G2:16 up b1
-U: A2:16 up b1
-U: #A2:16 up b1
-U: B2:16 up b1
-U: C3:16 up b1
-U: #C3:16 up b1
-U: D3:16 up b1
-U: #D3:16 up b1
-U: E3:16 up b1
-U: nF3:16 up b1
-U: E3:16 up b1
-U: #D3:16 up b1
-U: nD3:16 up b1
-U: #C3:16 up b1
-U: nC3:16 up b1
-U: B2:16 up b1
-U: bB2:16 up b1
+L: nA2:16 up b1
+L: #G2:16 up b1
+L: A2:16 up b1
+L: #A2:16 up b1
+L: B2:16 up b1
+L: C3:16 up b1
+L: #C3:16 up b1
+L: D3:16 up b1
+L: #D3:16 up b1
+L: E3:16 up b1
+L: nF3:16 up b1
+L: E3:16 up b1
+L: #D3:16 up b1
+L: nD3:16 up b1
+L: #C3:16 up b1
+L: nC3:16 up b1
+L: B2:16 up b1
+L: bB2:16 up b1
 bar

@@ -1,7 +1,7 @@
 ann 1
 ctx U=bass L=bass key=5b
-U: bE3:32 dn b1 gr
-U: bA2:32 dn b1 gr
+U: nE3:32 dn b1 gr
+U: nA2:32 dn b1 gr
 L: bA2:32 up b1 gr
 L: bD2:8. up b2
 L: A2:16 up b2

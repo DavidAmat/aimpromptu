@@ -5,6 +5,7 @@ examples of the format document and of the dataset)."""
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from pathlib import Path
 from textwrap import dedent
 
@@ -212,9 +213,9 @@ def format_blocks() -> list[str]:
 @pytest.mark.parametrize("text", format_blocks())
 def test_every_example_of_the_format_document_runs_with_no_error(text):
     """No error of the second pass. The validator's own errors (kind `annotation`) are the annotation's: they are
-    listed in `problems` and left out here."""
+    listed in `problems` and left out here. The columns of silencios (`rest`, `Sheet.rests`) are not in F1."""
     r = second_pass([text])
-    assert f1.read(r.f1_text) == r.sheet
+    assert f1.read(r.f1_text) == replace(r.sheet, rests=[])
     errors = [p for p in r.errors if p.kind != "annotation"]
     assert [str(p) for p in errors] == []
 
@@ -235,15 +236,25 @@ def test_the_dataset_examples_run_and_read_back(path):
     assert len(r.note_of) == len(placed_heads(parse(text)))
 
 
-def test_a_second_pentagrama_extra_is_left_out_and_listed():
+def test_a_second_pentagrama_extra_is_in_the_sheet_and_not_played():
+    """Review 3 (Brahms works 1 p0174, a fourth pentagrama): Y is the sheet's second pentagrama extra, staff 4."""
     r = second_pass(
         [ann("U: C5:4 L: C3:4 X: E3:4 Y: G3:4\nbar", "U=treble L=bass X=bass Y=bass,small key=0")]
     )
-    # X of normal size below L is the third pentagrama of the piano: played, so in notes.pmn (format section 3)
-    assert [p.kind for p in r.problems] == ["staff-dropped"]
+    # X of normal size below L is the third pentagrama of the piano: played, so in notes.pmn (format section 3);
+    # Y, small, is an ossia: drawn, not played
+    assert [p.kind for p in r.problems] == ["extra-not-in-pmn"]
     assert len(r.pmn["key"]) == 3
-    assert sorted(k[2] for k in r.note_of) == ["L", "U", "X"]
+    assert sorted(k[2] for k in r.note_of) == ["L", "U", "X", "Y"]
+    assert r.sheet.extra_staff2 is not None and r.sheet.extra_staff2.small and r.sheet.extra_staff2.place == "below"
+    assert [n.staff for n in r.sheet.notes if n.step == "G"] == [4]
     assert frames.check(r.sheet) == []
+    assert f1.read(r.f1_text) == r.sheet
+
+
+def test_an_unknown_pentagrama_is_still_left_out_and_listed():
+    r = second_pass([ann("U: C5:4 L: C3:4 Z: G3:4\nbar", "U=treble L=bass Z=bass key=0")])
+    assert "staff-dropped" in [p.kind for p in r.problems]
 
 
 def test_a_grupo_across_the_pentagramas_with_one_stem_in_one_of_them():

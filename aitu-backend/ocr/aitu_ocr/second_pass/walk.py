@@ -17,7 +17,7 @@ from aitu_ocr.annotation.model import Annotation, Column, Mark, Unit
 
 from .model import ERROR, INFO, WARNING, ColRec, HeadRec, Problem, UnitRec
 
-STAFF_NO = {"U": 1, "L": 2, "X": 3}
+STAFF_NO = {"U": 1, "L": 2, "X": 3, "Y": 4}  # Y: the second pentagrama extra (review 3, `Sheet.extra_staff2`)
 SIGN_ALTER = {"bb": -2, "b": -1, "n": 0, "#": 1, "x": 2}
 OTTAVA = {"8va": 1, "8vb": -1, "15ma": 2, "15mb": -2}
 GRACE_SIZES = ("gr", "gr/")
@@ -43,6 +43,13 @@ def duration(unit: Unit) -> Fraction:
         n, m = tuplet_ratio(unit.number[1])
         d = d * m / n
     return d
+
+
+def rest_length(value: str) -> Fraction:
+    """The length in negras of a column of silencios, `rest 8.` -> 3/4."""
+    fig = value.rstrip(".")
+    dots = len(value) - len(fig)
+    return Fraction(4, int(fig)) * (2 - Fraction(1, 2**dots))
 
 
 @dataclass
@@ -77,6 +84,7 @@ class Walk:
     header_key: int = 0
     header_clefs: dict[int, str] = field(default_factory=dict)
     extra: ExtraStaff | None = None
+    extra2: ExtraStaff | None = None  # the pentagrama Y
     compases: int = 0  # how many compases were opened (the last one may be empty)
     grupo_positions: dict[int, list[list[UnitRec]]] = field(
         default_factory=dict
@@ -87,6 +95,7 @@ class Walk:
     ottava: dict[str, int] = field(default_factory=dict)
     wavy: dict[str, _Wavy] = field(default_factory=dict)
     open_grupos: list[_Open] = field(default_factory=list)
+    grace_gmap: dict[int, int] = field(default_factory=dict)  # the crop's grupos of notas de adorno -> beam
     acc: dict[tuple, int] = field(default_factory=dict)
     prev_acc: dict[tuple, int] = field(default_factory=dict)
     prev_key: int = 0
@@ -124,6 +133,15 @@ class Walk:
             if isinstance(line, Mark):
                 if line.kind == "bar":
                     since_boundary = 0
+                if line.kind == "rest":  # a column of silencios (review 3): a column in time with no note
+                    since_boundary += 1
+                    self.cols.append(
+                        ColRec(
+                            index=len(self.cols), ai=ai, ci=-1, line=line.line, compas=self.compases,
+                            rest=rest_length(line.value),
+                        )
+                    )
+                    continue
                 self._mark(ai, line, crop_heads, dropped)
                 continue
             ci += 1
@@ -177,18 +195,22 @@ class Walk:
                     f"the context says {s.name}={s.clef}, the crops before leave {self.clefs[s.name]}: the context wins",
                 )
                 self.clef_changes.append((len(self.cols), STAFF_NO[s.name], CLEF_CODES[s.clef]))
-            if s.name == "X":
-                self.header_clefs.setdefault(3, CLEF_CODES[s.clef])
-                place = _place_of(names)
-                if self.extra is None:
-                    self.extra = ExtraStaff(place=place, small=s.small)
-                elif self.extra.place != place:
+            if s.name in ("X", "Y"):
+                self.header_clefs.setdefault(STAFF_NO[s.name], CLEF_CODES[s.clef])
+                place = _place_of(names, s.name)
+                now = self.extra if s.name == "X" else self.extra2
+                if now is None:
+                    if s.name == "X":
+                        self.extra = ExtraStaff(place=place, small=s.small)
+                    else:
+                        self.extra2 = ExtraStaff(place=place, small=s.small)
+                elif now.place != place:
                     self.problem(
                         "context-differs",
                         WARNING,
                         ai,
                         2,
-                        f"the pentagrama extra stands {place} here and {self.extra.place} before: kept {self.extra.place}",
+                        f"the pentagrama {s.name} stands {place} here and {now.place} before: kept {now.place}",
                     )
             self.clefs[s.name] = s.clef
 
@@ -253,6 +275,15 @@ class Walk:
             last = pos[-1][1]
             if (last[0][1].counts or (0, 0))[1] > 0:
                 self.open_grupos.append(_Open(gmap[gid], {s for s, _ in last}, last[0][1].stem, ai))
+        # the grupos of notas de adorno (review 3): each its own beam, inside the crop (Liszt: three grupos after a
+        # trino were drawn as one)
+        self.grace_gmap = {}
+        for col in ann.columns:
+            for staff, units in col.parts.items():
+                for unit in units:
+                    if unit.grupo is not None and unit.size in GRACE_SIZES and staff in STAFF_NO:
+                        if unit.grupo not in self.grace_gmap:
+                            self.grace_gmap[unit.grupo] = self._new_beam()
         return gmap
 
 
@@ -275,7 +306,7 @@ class Walk:
                     WARNING,
                     ai,
                     line.line,
-                    f"the pentagrama {staff} is left out: the app's sheet has one pentagrama extra (X)",
+                    f"the pentagrama {staff} is left out: the app's sheet has the pentagramas U, L, X and Y",
                 )
         # a sign printed in this column counts for every head of its letter and octave in the column
         for staff, units in parts.items():
@@ -297,6 +328,8 @@ class Walk:
                             self._next_tgroup += 1
                             numbers[unit.number[0]] = self._next_tgroup
                         u.tgroup = numbers[unit.number[0]]
+                if grace and unit.grupo is not None and unit.grupo in self.grace_gmap:
+                    u.beam = self.grace_gmap[unit.grupo]
                 if unit.grupo is not None and unit.grupo in gmap and not grace:
                     u.beam, u.counts = gmap[unit.grupo], unit.counts
                     stems = self.grupo_positions.setdefault(u.beam, [])
@@ -362,7 +395,7 @@ class Walk:
                     WARNING,
                     ai,
                     m.line,
-                    f"the pentagrama {m.staff} is left out: the app's sheet has one pentagrama extra (X)",
+                    f"the pentagrama {m.staff} is left out: the app's sheet has the pentagramas U, L, X and Y",
                 )
             return
         if m.kind == "bar":
@@ -417,9 +450,9 @@ def _ends_first(ann: Annotation, staff: str) -> bool:
     return False
 
 
-def _place_of(names: list[str]) -> str:
-    """Where the pentagrama X stands, from the order of the context line."""
-    i = names.index("X")
+def _place_of(names: list[str], name: str = "X") -> str:
+    """Where the pentagrama X (or Y) stands, from the order of the context line."""
+    i = names.index(name)
     if "U" in names and i < names.index("U"):
         return "above"
     if "L" in names and i > names.index("L"):

@@ -442,8 +442,9 @@ def _read(path: str) -> str:
 
 def lab_warnings(ann) -> list:
     """Warnings of the dataset review (round 2) that the validator does not give: a printed number on notes with no
-    línea gruesa, a printed number whose count differs from the notes under it (often fingering), and an armadura mark
-    at the start of a línea that differs from the ctx `key=`."""
+    línea gruesa, a printed number over notes that are not one grupo (a grupo plus independent notes, or grupos of
+    different figures: review round 3), a printed number whose count differs from the notes under it (often fingering),
+    and an armadura mark at the start of a línea that differs from the ctx `key=`."""
     from aitu_ocr.annotation import Problem
     from aitu_ocr.annotation.model import Column, Mark
 
@@ -453,6 +454,7 @@ def lab_warnings(ann) -> list:
     count: dict[int, int] = {}
     grupos_of: dict[int, set[int]] = {}
     nobeam: dict[int, int | None] = {}
+    figures_of: dict[int, set[tuple[int, int]]] = {}  # number id -> (figure, puntillos) of its units
     for col in cols:
         ids = set()
         for units in col.parts.values():
@@ -462,6 +464,7 @@ def lab_warnings(ann) -> list:
                 nid, n = u.number
                 ids.add(nid)
                 first.setdefault(nid, (n, col.line))
+                figures_of.setdefault(nid, set()).add((u.figure, u.dots))
                 if u.grupo is None:
                     nobeam.setdefault(nid, col.line)
                 else:
@@ -469,10 +472,25 @@ def lab_warnings(ann) -> list:
         for nid in ids:
             count[nid] = count.get(nid, 0) + 1
     for nid, line in nobeam.items():
+        n = first[nid][0]
+        if nid in grupos_of:
+            # a grupo plus notes outside it (the user's rule of review round 3): one warning, the mixed one
+            out.append(Problem(first[nid][1], "warning", "number-mixed",
+                               f"`t{nid}={n}` is on a grupo and on notes with no `b` tag: a number over notes that are not "
+                               "one grupo (corcheas of a grupo plus a corchea with a gancho, a negra or a blanca) is not a "
+                               "grupo: write no `t` tag and write the notes as independent notes"))
+            continue
         out.append(Problem(line, "warning", "number-no-grupo",
-                           f"`t{nid}={first[nid][0]}` on a unit with no `b` tag: a printed number is written only on notes "
+                           f"`t{nid}={n}` on a unit with no `b` tag: a printed number is written only on notes "
                            "joined by líneas gruesas; a number or bracket over negras, blancas or corcheas with a gancho gets "
                            "no `t` tag, and a small upright digit at one head is fingering"))
+    for nid, grupos in grupos_of.items():
+        # figures that differ inside one grupo (8. 16 8 under a "3") are a real grupo; across grupos they are not
+        if nid not in nobeam and len(grupos) > 1 and len(figures_of[nid]) > 1:
+            out.append(Problem(first[nid][1], "warning", "number-mixed",
+                               f"`t{nid}={first[nid][0]}` is on several grupos of different figures: a number over figures "
+                               "that are not all the same and not joined by one línea gruesa is not a grupo: write no `t` "
+                               "tag and write the notes as independent notes"))
     # grupos that go on outside the crop (a count above 0 at an open end): their number may cover notes not in the crop
     units_of: dict[int, list] = {}
     for col in cols:

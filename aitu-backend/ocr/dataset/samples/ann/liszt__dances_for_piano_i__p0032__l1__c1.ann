@@ -1,12 +1,13 @@
 ann 1
-ctx X=treble U=treble L=bass key=4#
-clef X treble
+ctx U=treble L=treble X=bass key=4#
+# ctx fixed: three pentagramas of the piano (the top one outside the brace), top to bottom U L X (the given ctx said X U L)
 clef U treble
-clef L bass
+clef L treble
+clef X bass
 key 4#
-X: #B4,G5:16 dn b1 L: F3:4 dn
-X: C5,A5:16 dn b1
-U: B3,D4,A4:4 up
-X: D5,nB5:8 dn b2
-X: E5,C6:8 dn b2 U: B3,D4,A4:4 up
+U: #B4,G5:16 dn b1 X: F3:4 dn
+U: C5,A5:16 dn b1
+L: B3,D4,A4:4 up
+U: D5,nB5:8 dn b2
+U: E5,C6:8 dn b2 L: B3,D4,A4:4 up
 bar

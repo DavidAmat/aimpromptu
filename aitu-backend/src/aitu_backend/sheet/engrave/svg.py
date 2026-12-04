@@ -83,6 +83,8 @@ def to_svg(
         off = {0: top, 1: top, 2: top + sysm.bass_top}
         if sysm.extra_top is not None:  # the pentagrama extra (staff 3) of the frames engine
             off[3] = top + sysm.extra_top
+        if sysm.extra2_top is not None:  # the second one (staff 4)
+            off[4] = top + sysm.extra2_top
         body.append('<g class="system">')
         for p in sysm.prims:
             dy = off[p.staff]

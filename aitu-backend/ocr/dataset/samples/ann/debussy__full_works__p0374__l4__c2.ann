@@ -1,6 +1,6 @@
 ann 1
 ctx U=treble L=bass X=bass key=4b
-U: B3,C4,D4,E4:2. up L: E3:2. up X: E2:2. up B1:32 dn b1=0/3 t1=3
+U: C4,E4:2. up L: E3:2. up X: E2:2. up B1:32 dn b1=0/3 t1=3
 X: A1:32 dn b1=3/3 t1=3
 X: G1:32 dn b1=3/1 t1=3
 X: A1:8. dn b1=1/0
