@@ -13,8 +13,9 @@ Only AI agents read this file. Plan: [`08-plan.md`](08-plan.md), section 6. Gate
 | 3.3 pilot | done (ticked): finder Sonnet; Sonnet high + Opus high readings, Opus judge, Opus check | workflows |
 | 3.4 selection | done (ticked): 2 625 líneas | Sonnet 5.5, orchestrator |
 | 3.5 / 3.6 | done (ticked): Sonnet only (the user's choice); 1 533 crops, 3 807 accepted samples; 30 subsections short (synthetic) | workflows |
-| 3.7 splits, baseline | `splits.csv` frozen (`lab/make_splits.py`); baseline07 on val measured | orchestrator |
-| 3.8 review page | `/compases` on 8100, 426 doubtful crops first; waits for the user's review | Sonnet 5.5 |
+| 3.7 splits, baseline | done (2026-12-05): `splits.csv` frozen and stable (`lab/make_splits.py`); baseline07 on val with every final truth: 0.329 / 0.786 / 0.910 (695 samples) | orchestrator |
+| 3.8 review page | done (2026-12-05): the user reviewed rounds 1 to 3 and the `relabel` group; every mark fixed (section 8) | Sonnet 5.5, Opus 5.5 |
+| **Phase 3** | **done (2026-12-05)**; W4b ready | orchestrator |
 | dataset tool | `lab/samples.py` done | Sonnet 5.5 |
 
 Wake-ups that Phase 3 gives (`08-handoffs.md` section 2b): **W4a** to `Fase 4` when G1 is ready and 3.3 is done; **W4b** when 3.7 is done and
@@ -294,6 +295,14 @@ lands in the split of its page; `held` for a non-test page with the same music a
 171 crops. **Baseline07 on val** (`lab.bench --ocr baseline07 --split val --run baseline07-val`, CPU 4 threads, 40.8 s per crop): 208 crops
 with a truth, 637 samples: **accuracy 0.327, intra-muestra 0.791, notas 0.920**; 3 unreadable, 8 invalid; 53 val crops of round B skipped
 (no truth yet: run again when they are accepted). Report `/mnt/ssd2/aimpromptu/ocr/runs/baseline07-val/val/report.html`.
+Run again the same day at 22:39 after round B (same run folder, so the first report is gone): 243 crops, 692 samples, **0.316 / 0.775 /
+0.905**. **Final (2026-12-05, `--run baseline07-val-final`, every truth after rounds 2, 3 and the re-reading):** 243 crops measured (4
+unreadable, 10 invalid, 18 val crops with every sample rejected and no truth skipped), 695 samples: **accuracy 0.329, intra-muestra 0.786,
+notas 0.910**. The loader keeps rejected samples of crops that have a truth (41 in val); on the 654 accepted samples only: 0.326 / 0.788 /
+0.909. 10 crops warn that the crop row's `ctx` differs from the truth's (the same 10 as before; the truth holds the clef the crop shows).
+Report `http://192.168.0.112:8099/08/runs/baseline07-val-final/val/report.html`. `make_splits.py` again on 2026-12-05: `splits.csv` byte
+for byte the same (train 1 102, val 261, test 171); the 2 crops removed by the user keep their rows (every sample rejected, no truth), so
+no crop moved.
 
 **Review page (task 3.8).** New page `/compases` (Sonnet subagent; `ocr/tests/test_review_crops.py`, 4 tests): one card per crop with its
 subsections, 40 per page; a verdict writes one line per sample of the crop to `reviews.jsonl`; crops of `dataset/samples/review-first.txt`
@@ -541,3 +550,26 @@ Hand-off: `phase-3/review3/handoff-relabel.md`. Runner `aitu-backend/ocr/lab/rel
 - A runner started in the background from Cursor's tool shell dies with the shell: start it with `setsid nohup ... & disown`.
 - User review (2026-12-05): all 104 changed crops right (340 samples, `reviews.jsonl`); 2 crops removed as too hard
   (liszt rhapsodies ii p0066 l1 c1, rachmaninoff concerto 2 p0009 l4 c3: 6 samples rejected, `.ann` deleted).
+
+## 8. Closing (2026-12-05, orchestrator Opus 5.5)
+
+- **Splits**: `make_splits.py` again; `splits.csv` unchanged (train 1 102, val 261, test 171 crops). Crops with a truth: train 1 020,
+  val 243, test 158; the other 113 crops have every sample rejected and no `.ann` (the runner skips them).
+- **Baseline07 on val** (final, every truth): 0.329 / 0.786 / 0.910 on 695 samples of 243 crops (old: 0.316 / 0.775 / 0.905 on 692,
+  2026-11-30 22:39). Numbers and caveats in the "Splits (task 3.7)" paragraph of section 3. 20 s: every page was in the baseline cache.
+- **Sizes** (`lab.samples status`): 3 795 accepted samples, 366 rejected; **31 subsections below their minimum** (416 samples missing),
+  47 below the test minimum of 5. Against the end of the Sonnet run (30 short, 407 missing, 47 test): the reviews and the re-reading
+  rejected samples where the subsection vanished from the truth. New short subsection: `tresillos/numero-con-corchete` 10 -> 6 (rare, 10
+  wanted): the user's round-3 rule "a number over figures that are not one grupo is not written" removed the number from 4 truths, so
+  the case leaves the real data by the user's choice; synthetic samples (Phase 4) or a new definition. `figuras/redondas` fell to 4 test
+  samples: 6 test crops whose truth holds a redonda were tagged (`runs/phase3/derived-test-redondas.jsonl`, `samples.py tag --only
+  figuras/redondas`), test now 10. The other 30 short subsections are the rare cases of section 3 (synthetic samples, train only); the
+  47 test subsections below 5 are cases the test PDFs barely hold (no synthetic sample may go to test).
+- **Section 2.8**: every accepted sample went through the user's form of it (2026-11-30): two Sonnet high readings, a judge, a Sonnet
+  check-and-fix; the Opus audits replaced by the user's review of rounds 1 to 3 and the Opus re-reading of the 479 risky crops
+  (section 7). The 6 `judge-invalid` crops keep their old truths (about 2 wrong).
+- **User marks**: 229 "mal" verdicts in `reviews.jsonl`; 215 samples got a later "bien"; of the 14 whose last verdict is "mal", 13 are
+  rejected and 1 (chopin mazurkas p0059 l3 c1, armadura-frente-a-alteracion, round 2) has its truth fixed (three corcheas) and was not
+  shown again (plan 3.8: a new look only above 2 % wrong). Drawing-only marks were fixed by Phase 2 (`08-handoffs.md` section 3).
+- **For Phase 4**: the runner counts rejected samples of crops with a truth (41 in val), and `compare.SCORE_RESTS = False` (truths
+  read before round 3 have no `rest` line; the re-reading added them only on the 479 risky crops).

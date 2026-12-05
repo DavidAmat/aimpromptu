@@ -49,7 +49,9 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - The user's choice (2026-11-30): Sonnet only (two readings, judge, render check-and-fix); the Opus audits are replaced by the user's review, and Opus fixes only the crops marked "mal". 1 533 crops, 3 807 accepted samples (171 test crops)
 - [x] 3.7 Splits frozen; baseline of 07 measured on val
   - `dataset/samples/splits.csv` by `lab/make_splits.py` (test = test PDFs; train/val by page group with `same_as`, hash, ~80/20): train 1 102, val 261, test 171 crops. Baseline07 on val: accuracy 0.316, intra-muestra 0.775, notas 0.905 (692 samples)
-- [ ] 3.8 Review page for the user; every mark fixed with its cause (HUMAN INTERVENTION)
+  - Final (2026-12-05, every truth after the reviews): splits unchanged; baseline07 on val 0.329 / 0.786 / 0.910 (695 samples, 243 crops)
+- [x] 3.8 Review page for the user; every mark fixed with its cause (HUMAN INTERVENTION)
+  - The user reviewed rounds 1 to 3 and the 104 truths changed by the Opus re-reading of the 479 risky crops; 229 "mal" marks fixed or rejected; crops the user found too hard removed. Dataset: 3 795 accepted samples; 31 subsections short (one more than in 3.5: `numero-con-corchete`, by the user's rule on numbers)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2)
 - [ ] 4.1 Error map of the baseline on val
