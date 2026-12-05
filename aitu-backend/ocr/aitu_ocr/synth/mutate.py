@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import copy
 
-from aitu_ocr.annotation import Annotation, Column, Head, Mark, parse, validate, write
+from aitu_ocr.annotation import Annotation, Column, Head, Mark, Staff, Unit, parse, validate, write
 from aitu_ocr.annotation.model import BEAMS, LETTERS
 from aitu_ocr.annotation.normal import effective_counts, grupo_positions
 from aitu_ocr.annotation.places import BOTTOM_LINE, place
@@ -279,6 +279,13 @@ def key_mark(ann: Annotation, rng) -> bool:
     fc = _first_col(ann)
     if fc is None:
         return False
+    if not _first_of_line(ann) and rng.random() < 0.25 and not any(
+            isinstance(x, Mark) and x.kind == "key" for x in ann.lines[:fc + 1]):
+        # the change is printed at the start of the crop: the context keeps the old armadura and the crop starts with
+        # the `key` mark (format section 7)
+        new = _pick_key(rng, ann.key)
+        ann.lines.insert(fc, Mark("key", None, new))
+        return True
     bars = [i for i, x in enumerate(ann.lines) if isinstance(x, Mark) and x.kind == "bar" and i > fc
             and any(isinstance(y, Column) for y in ann.lines[i + 1:])]
     if bars and rng.random() < 0.8:
@@ -623,7 +630,7 @@ def trill(ann: Annotation, rng) -> bool:
 
 
 def tuplet(ann: Annotation, rng) -> bool:
-    """A printed number added over a grupo (its count of stems) or over three units of one pentagrama, or removed."""
+    """A printed number added over a grupo (its count of stems), or removed. Never over notes with no línea gruesa."""
     numbered = {u.number[0] for *_, u in _units(ann) if u.number}
     if numbered and rng.random() < 0.4:
         nid = sorted(numbered)[int(rng.integers(0, len(numbered)))]
@@ -641,25 +648,86 @@ def tuplet(ann: Annotation, rng) -> bool:
             for _, u in p.units:
                 u.number = (nid, n)
         return True
-    clefs = _clefs_at(ann)
-    for _ in range(8):
-        # three units of one pentagrama, one voice (one unit per column, one stem side, one figure), in one compás
-        staff = ann.staff_names[int(rng.integers(0, len(ann.staff_names)))]
-        seg = _segments(ann)
-        seg = seg[int(rng.integers(0, len(seg)))]
-        us = [(ann.lines[li].parts[staff][0], li) for li in seg if len(ann.lines[li].parts.get(staff, [])) == 1]
-        us = [(u, li) for u, li in us if u.size not in ("gr", "gr/") and not u.number and u.grupo is None]
-        if len(us) < 3:
-            continue
-        k = int(rng.integers(0, len(us) - 2))
-        three = us[k:k + 3]
-        sides = {u.stem or ("dn" if sum(place(h, clefs[li][staff]) for h in (u.heads[0], u.heads[-1])) / 2 >= 4
-                            else "up") for u, li in three}
-        if len({u.figure for u, _ in three}) == 1 and len(sides) == 1 and three[0][0].figure > 1:
-            for u, _ in three:
-                u.number = (nid, 3)
-            return True
+    # a printed number is written only over notes joined by líneas gruesas (format section 6): never over three
+    # negras or corcheas with a gancho
     return False
+
+
+REST_FIGURES = ["4", "8", "8", "8", "16", "16", "8.", "4.", "2", "32"]
+
+
+def _grupos_of(x) -> set[int]:
+    if not isinstance(x, Column):
+        return set()
+    return {u.grupo for us in x.parts.values() for u in us if u.grupo is not None and u.size not in ("gr", "gr/")}
+
+
+def rest_column(ann: Annotation, rng) -> bool:
+    """A column of silencios (`rest 8`, format section 7) added between two columns (never inside a grupo, never beside a
+    nota de adorno or a `~`), or one removed or given another figure."""
+    rests = [i for i, x in enumerate(ann.lines) if isinstance(x, Mark) and x.kind == "rest"]
+    if rests and rng.random() < 0.35:
+        i = rests[int(rng.integers(0, len(rests)))]
+        if rng.random() < 0.5:
+            del ann.lines[i]
+        else:
+            ann.lines[i].value = REST_FIGURES[int(rng.integers(0, len(REST_FIGURES)))]
+        return True
+    fc = _first_col(ann)
+    if fc is None or any(u.trill and u.trill[0] != "tr" for *_, u in _units(ann)):
+        return False
+    lines = ann.lines
+    spots = []
+    for j in range(fc, len(lines) + 1):
+        before = lines[j - 1] if j > 0 else None
+        after = lines[j] if j < len(lines) else None
+        if isinstance(before, Column) and any(u.size in ("gr", "gr/") for us in before.parts.values() for u in us):
+            continue
+        if isinstance(after, Column):
+            if any(u.size in ("gr", "gr/") or any(h.tie for h in u.heads) for us in after.parts.values() for u in us):
+                continue
+        elif not (isinstance(after, Mark) and after.kind == "bar"):
+            continue
+        if _grupos_of(before) & _grupos_of(after):
+            continue
+        # a grupo that leaves a column and comes back after a silencio is a silencio inside a grupo
+        open_ = set().union(*[_grupos_of(x) for x in lines[:j]]) & set().union(*[_grupos_of(x) for x in lines[j:]])
+        if open_:
+            continue
+        if isinstance(before, Mark) and before.kind == "rest" or isinstance(after, Mark) and after.kind == "rest":
+            continue
+        spots.append(j)
+    if not spots:
+        return False
+    j = spots[int(rng.integers(0, len(spots)))]
+    lines.insert(j, Mark("rest", None, REST_FIGURES[int(rng.integers(0, len(REST_FIGURES)))]))
+    return True
+
+
+def third_staff(ann: Annotation, rng) -> bool:
+    """A línea of three pentagramas of one size (`ctx U=.. L=.. X=..`, format section 3): a third pentagrama `X` with a
+    few single notes in columns that exist. Only on a crop of two normal pentagramas."""
+    if [s.name for s in ann.staves] != ["U", "L"] or any(s.small for s in ann.staves):
+        return False
+    cols = [i for i, x in enumerate(ann.lines) if isinstance(x, Column)
+            and not any(u.size in ("gr", "gr/") for us in x.parts.values() for u in us)]
+    if len(cols) < 2:
+        return False
+    clef = "bass" if rng.random() < 0.8 else "treble"
+    if _first_of_line(ann):  # the start of a línea shows the clef of every pentagrama
+        last = max(i for i, m in enumerate(ann.lines[:cols[0]]) if isinstance(m, Mark) and m.kind == "clef")
+        ann.lines.insert(last + 1, Mark("clef", "X", clef))
+        cols = [i + 1 for i in cols]
+    ann.staves.append(Staff("X", clef, False))
+    for i in rng.choice(cols, size=min(len(cols), int(rng.integers(2, 5))), replace=False):
+        col = ann.lines[int(i)]
+        fig = max(u.figure for us in col.parts.values() for u in us)
+        fig = min(fig, 8)
+        step = _bottom(clef) + int(rng.integers(0, 9))
+        h = Head("C", 0)
+        _set_step(h, step)
+        col.parts["X"] = [Unit(heads=[h], figure=max(fig, 4), stem="dn" if step - _bottom(clef) >= 4 else "up")]
+    return True
 
 
 MUTATIONS = {
@@ -680,10 +748,13 @@ MUTATIONS = {
     "octava": octava,
     "trill": trill,
     "tuplet": tuplet,
+    "rest_column": rest_column,
+    "third_staff": third_staff,
 }
 WEIGHT = {"shift_staff": 3, "nudge_heads": 2, "context_clef": 1, "clef_change": 1.5, "context_key": 1.5, "key_mark": 1,
           "signs": 3, "figures": 1.5, "dots": 1.5, "regroup": 2, "flip_stems": 1, "small": 1, "chord_head": 2,
-          "barlines": 1, "octava": 1.5, "trill": 1.5, "tuplet": 1.5}
+          "barlines": 1, "octava": 1.5, "trill": 1.5, "tuplet": 1.5,
+          "rest_column": 1.2, "third_staff": 0.8}
 
 
 # -------------------------------------------------------------------------------------------------------------- api

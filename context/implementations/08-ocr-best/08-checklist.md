@@ -54,11 +54,13 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - The user reviewed rounds 1 to 3 and the 104 truths changed by the Opus re-reading of the 479 risky crops; 229 "mal" marks fixed or rejected; crops the user found too hard removed. Dataset: 3 795 accepted samples; 31 subsections short (one more than in 3.5: `numero-con-corchete`, by the user's rule on numbers)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2)
-- [ ] 4.1 Error map of the baseline on val
+- [x] 4.1 Error map of the baseline on val
+  - 2026-12-05: 370 rows on 156 of 157 wrong val crops (8 Sonnet readers), Opus audit of 20 rows (good enough to count by step) and 11 truth doubts (5 truths fixed). Structure after the heads is still the main error; new on val: normal runs read small, three-pentagrama líneas, the adapter's `~` and bar kinds (32 crops wrong only by them)
   - A first map on the 60 pilot crops (W4a; notes, section 5): accuracy 0.464, intra-muestra 0.874, notas 0.968; most errors come after the heads (líneas gruesas, the cut of the compás, figures on a grupo, tuplet numbers)
 - [x] 4.2 State of the art report
   - Five reports in `phase-4/` (detectors, assembly, end-to-end, tools, training data) and the ranking in the notes, section 3; nobody reads the exact beam structure from the image, so that part is ours to build
-- [ ] 4.3 Design of the new OCR
+- [x] 4.3 Design of the new OCR
+  - 2026-12-05: two layers: the programmatic OCR (networks replace the 07 parts one by one) and the mixed reader (GPT-6.2 Sol with the OCR's findings drawn on the crop); the user allows the mixed reader in the app with the OCR as fallback (notes 9.13)
   - First draft in the notes, section 4 (W4a); final after the error map on val
 - [ ] 4.4 Training data: synthetic pages, pseudo-labels, public sets
   - The generator of synthetic crops is built and measured (W4a; notes, section 6; set-a1 of 3 000 images); pixel labels on real crops and the public sets are not done

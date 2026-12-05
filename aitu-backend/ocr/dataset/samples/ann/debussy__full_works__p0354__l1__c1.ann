@@ -3,8 +3,7 @@ ctx U=bass L=bass key=0
 clef U bass
 clef L bass
 L: #F2:32 dn b2 t1=12
-U: nG3:64 dn b1
-L: #C3:32 dn b2 t1=12
+U: nG3:64 dn b1 L: #C3:32 dn b2 t1=12
 U: #C4:64 dn b1
 L: #F3:32 dn b2 t1=12
 U: #F4:64 dn b1

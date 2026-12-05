@@ -54,3 +54,14 @@ Run from `aitu-backend/` with `PYTHONPATH=ocr taskset -c 16-31 uv run --with ver
 
 - `--neighbours P` (default 0.7): per side, with chance P, a neighbour compás is drawn (`make(left=, right=)`): a real truth of the dataset with the same pentagramas (and the same clefs when one exists; 30 % of them a mutation of it), picked by a separate generator `[seed, i, 1]`, so the image's other draws and the truth (`ann/<id>.ann`) are the same with or without it. Its objects are `in_truth: false`. The engine's cut shows only 1 staff space of a neighbour (`MARGIN` in `aitu_ocr/synth/__init__.py`, not changed); with a neighbour the set maker passes `margin` uniform in 1.5..3.5 spaces. A sample whose neighbours fail a check is tried once more without them. The right neighbour is not drawn after `bar final`, and none is drawn left of a compás that starts with clefs; each crop row has `neighbours: {"left", "right"}` of what is really drawn, `stats.json` the counts.
 - `--fonts "Leipzig:3,Bravura:3,Leland:3,Gootville:2,Petaluma:0.5"` (default): weighted choice of the font; weight 0 leaves a font out.
+
+## Set of 2026-12-05 for the new format (`set-a2-check`)
+
+`/mnt/ssd2/aimpromptu/ocr/synth/set-a2-check/` (300 images, `--source truth,mutate,compose --seed 7 --clutter 0.5`, 23 refused of
+323 tried): made with the generator after the changes of W4b (columns of silencios, three pentagramas of one size, a nota de
+adorno in the column of the other pentagrama, a key change at the start of the crop). `--ocr truth` on it gives 1.000 / 1.000 /
+1.000 (582 samples), also with `SCORE_RESTS = True`. It holds 8 samples with 11 `rest` lines (17 silencios in truth in the
+labels), 10 of three normal pentagramas, 6 with a `key` mark at the start and 2 with a nota de adorno in a column of the other
+pentagrama. The composer draws two new recipes (`ruido/silencios`, `pentagramas-extra/linea-de-tres-pentagramas`) in the
+`compose` source; `make.py` itself did not change. Objects of class `rest` in truth are the silencios of `rest` lines
+(`labels/*.json`: `role: "column"`), every other `rest` is clutter.

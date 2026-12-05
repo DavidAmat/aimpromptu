@@ -587,9 +587,10 @@ def _corchete(c: Crop):
         fig = int(c.rng.choice([4, 4, 2, 8]))
         ns, t = run(c, main, t, [fig] * 3, grouped=False)
         side = _side([p for n in ns for p in n.places])
-        tid = c.number()
         for nn in ns:
-            nn.num = (tid, 3)
+            # the format writes a printed number only over notes joined by líneas gruesas (section 6): the number and
+            # bracket over these notes are drawn (`@bracket`, clutter) and not written
+            nn.extra.append("bracket")
             nn.stem = side
         return t
 
@@ -822,6 +823,13 @@ def _armadura_inicio(c: Crop):
 @recipe("armaduras/cambio-de-armadura")
 def _armadura_cambio(c: Crop):
     main, other = hands(c.rng)
+    if c.rng.random() < 0.3:
+        # the change is printed at the start of the crop: the context keeps the old armadura and the first line is the
+        # `key` mark (format section 7)
+        c.mark(0, "key", None, str(c.rng.choice([k for k in KEYS if k != c.key])))
+        _plain_measure(c, main, other, Fr(3, 4), lambda t: run(c, main, t, [8, 8, 4, 8, 8])[1])
+        c.bar()
+        return
     _plain_measure(c, main, other, Fr(1, 2), lambda t: run(c, main, t, [4, 8, 8])[1])
     c.bar(["double", "double", None][int(c.rng.integers(0, 3))])
     new = str(c.rng.choice([k for k in KEYS if k != c.key]))
@@ -1239,6 +1247,65 @@ def _ligadura(c: Crop):
 SUBSECTIONS = sorted(R)
 
 
+@recipe("ruido/silencios")
+def _silencios(c: Crop):
+    """Columns of silencios (`rest 8`, format section 7): in a row of slots each is notes of one or both hands or a
+    vertical line of silencios with no head. A silencio beside a note of the other hand is not written."""
+    rng = c.rng
+    main, other = hands(rng)
+    t = Fr(0)
+    rests = notes = 0
+    slots = [Fr(1, 4), Fr(1, 8), Fr(1, 8), Fr(3, 16), Fr(1, 16), Fr(1, 4), Fr(1, 8), Fr(1, 2)]
+    fig_of = {Fr(1, 4): "4", Fr(1, 8): "8", Fr(3, 16): "8.", Fr(1, 16): "16", Fr(1, 2): "2"}
+    for k in range(int(rng.integers(4, 7))):
+        d = slots[int(rng.integers(0, len(slots)))]
+        want_rest = (k == 1 and not rests) or (rng.random() < 0.4 and k > 0) or (k == 3 and not rests)
+        if want_rest and not (k + 1 == 1):
+            c.mark(t, "rest", None, fig_of[d])
+            rests += 1
+        else:
+            fig = {Fr(1, 4): 4, Fr(1, 8): 8, Fr(3, 16): 8, Fr(1, 16): 16, Fr(1, 2): 2}[d]
+            who = [main, other] if rng.random() < 0.6 else [main]
+            for staff in who:
+                p = int(rng.integers(*REG[staff]))
+                c.add(t, staff, N([p], fig=fig, dots=1 if d == Fr(3, 16) else 0, stem=_side([p])))
+            notes += 1
+        t += d
+    if not rests:
+        c.mark(t, "rest", None, "8")
+        t += Fr(1, 8)
+    if not notes:
+        c.add(0, main, N([int(rng.integers(*REG[main]))], fig=4, stem="up"))
+    c.bar()
+
+
+@recipe("pentagramas-extra/linea-de-tres-pentagramas")
+def _tres_pentagramas(c: Crop):
+    """A línea of three pentagramas of one size (`ctx U=.. L=.. X=..`): all three played, a grupo across two of them."""
+    rng = c.rng
+    c.staves = [Staff(n, cl) for n, cl in zip(("U", "L", "X"), ("treble", "bass" if rng.random() < 0.6 else "treble", "bass"))]
+    c.clef = {s.name: s.clef for s in c.staves}
+    if rng.random() < 0.5:
+        c.lead()
+    t = Fr(0)
+    for _ in range(int(rng.integers(2, 4))):
+        for staff in ("U", "L", "X"):
+            if rng.random() < 0.75:
+                ps = chord(rng, int(rng.integers(*REG[staff])), int(rng.integers(1, 3))) if rng.random() < 0.4 \
+                    else [int(rng.integers(*REG[staff]))]
+                c.add(t, staff, N(ps, fig=4, stem=_side(ps), signs=maybe_sign(rng, 0.1)))
+        t += Fr(1, 4)
+    if rng.random() < 0.6:
+        staff = str(rng.choice(["U", "L", "X"]))
+        run(c, staff, t, [8, 8, 8, 8])
+        for other in ("U", "L", "X"):
+            if other != staff and rng.random() < 0.6:
+                p = int(rng.integers(*REG[other]))
+                c.add(t, other, N([p], fig=2, stem=_side([p])))
+        t += Fr(1, 2)
+    c.bar()
+
+
 def compose(subsection: str, rng, *, tries: int = 20) -> str:
     """A made-up crop (one or two compases) that shows `subsection` (a slug of `SUBSECTIONS`). The text passes
     `validate` with no error."""
@@ -1283,4 +1350,31 @@ def extras(ann_text) -> dict:
                     stem = "down" if u.stem == "up" else "up"
                     out.append(Clutter("note", f'<note dur="8" stem.dir="{stem}" pname="{h.letter.lower()}" '
                                                f'oct="{h.octave}"/>', staff=part, line=line))
+    # `@bracket`: the printed number and bracket over notes that are not joined by líneas gruesas (clutter): a tupletSpan
+    # over each run of consecutive units of one pentagrama that carry the hint
+    seg = 0
+    runs: dict[str, list] = {}
+    for li, x in enumerate(ann.lines):
+        if isinstance(x, Mark):
+            if x.kind == "bar":
+                seg += 1
+            continue
+        for part, us in x.parts.items():
+            for ui, u in enumerate(us):
+                if "bracket" in u.extra:
+                    runs.setdefault(part, []).append((seg, li + 3, ui))
+                elif part in runs and runs[part] and runs[part][-1] is not None:
+                    runs[part].append(None)
+    names = [s.name for s in ann.staves]
+    for part, items in runs.items():
+        cur: list = []
+        for it in items + [None]:
+            if it is None:
+                if len(cur) >= 2:
+                    ref = lambda t: f"{{unit:{t[1]}:{part}:{t[2]}}}"
+                    out.append(Clutter("control", f'<tupletSpan startid="#{ref(cur[0])}" endid="#{ref(cur[-1])}" num="{len(cur)}" '
+                                                  f'numbase="{len(cur)}" staff="{names.index(part) + 1}"/>', measure=cur[0][0]))
+                cur = []
+            else:
+                cur.append(it)
     return {"variants": {"hollow": hollow} if hollow else None, "clutter": out}

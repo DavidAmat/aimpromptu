@@ -805,8 +805,13 @@ def build(doc, geo: Geometry, crop: Crop, *, stem_list: list[Stem] | None = None
 
     # the rest, group by group
     groups: dict[str, list[Prim]] = {}
+    rest_groups: dict[str, list[Prim]] = {}
     for p in geo.prims:
         if id(p) in used:
+            continue
+        rid = p.owner_id("rest")
+        if rid in owners:  # a silencio of a column of silencios (`rest` line): in truth, dots and all
+            rest_groups.setdefault(rid, []).append(p)
             continue
         key = None
         for c, gid in p.chain:
@@ -822,6 +827,11 @@ def build(doc, geo: Geometry, crop: Crop, *, stem_list: list[Stem] | None = None
                 objs.append(_Obj("barline", p.box, None, False, False, {"kind": "system"}))
             continue
         groups.setdefault(key[1] + "|" + " ".join(key[0]), []).append(p)
+
+    for rid, ps in rest_groups.items():
+        n = geo.staff_n(ps[0]) or _staff_of_y(geo, ps[0])
+        objs.append(_Obj("rest", _union(p.box for p in ps), owners[rid], True, n in staff_small,
+                         {"role": "column", "staff": names[n - 1] if n and n <= len(names) else None}))
 
     for gkey, ps in groups.items():
         gid, cls_text = gkey.split("|", 1)

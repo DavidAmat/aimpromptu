@@ -133,3 +133,11 @@ def test_real_examples_every_kind(name):
     s = make(text, clutter=plan)
     assert s.problems == [], [str(p) for p in s.problems]
     assert s.ann == base.ann
+
+
+def test_clutter_rests_never_on_a_column_of_silencios():
+    text = "ann 1\nctx U=treble L=bass key=0\nU: C5:8 up L: C3:8 up\nrest 8\nrest 4\nU: E5:8 up L: E3:8 up\nbar\n"
+    for seed in range(10):
+        plan = clutter.plan(text, np.random.default_rng(seed), density=1.0, kinds={"rests"})
+        s = make(text, clutter=plan)
+        assert s.problems == [], (seed, [str(p) for p in s.problems])

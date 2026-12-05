@@ -235,3 +235,258 @@ W4b ready on 2026-12-05. The session of W4a held too much context, so the whole 
 2. Experiments e00b, e01 and e02 of section 4 first: they decide whether network A is the pair of 07 or a new one, and whether real crops get
    pixel labels.
 3. Then the stem tip classifier (e03), the tuplet number, the head classifier (e04), the distractors (e05), each a line of `lab/experiments/log.md`.
+
+## 9. W4b (from 2026-12-05, orchestrator Opus 5.5, session from `08-phase4-prompt.md`)
+
+Rules of the user for W4b (2026-12-05): DeepSeek V4.1 Flash through Cursor for mechanical code, Sonnet 5.5 for harder code and narrow
+readings, Haiku 5.5 for runs, Opus 5.5 only as a point auditor (one at a time); the user hears from the phase if the loop is blocked. Every
+number of the phase is measured with the runner settings of the baseline: rejected samples of crops with a truth counted (41 in val),
+`compare.SCORE_RESTS = False`.
+
+### 9.1 Start
+
+- `phase-4/brief-context.md` sections 2, 3, 5 updated (dataset frozen, baseline on val, the mixed reader as the one LLM experiment).
+- `phase-4/error-map-categories.md`: `head-double`, `three-staff`, `rests` added (format of Phase 3, round 3).
+- Task 4.1 started: 157 of the 243 val crops with a truth are not fully right; 8 Sonnet 5.5 readers, about 20 crops each
+  (`/mnt/ssd2/aimpromptu/ocr/runs/phase4/error-map-val/crops-part-0?.jsonl`, brief `phase-4/brief-error-map-val.md`).
+- e00b (plug-in `lab/ocrs/baseline07_segcut.py`, Sonnet 5.5) and the vision check of GPT-6.2 Sol low through Cursor (Sonnet 5.5, at most
+  10 calls) started at the same time.
+
+### 9.2 e00b: the 07 reader cut by the segmenter
+
+`lab/ocrs/baseline07_segcut.py` (Sonnet 5.5): the page reading of 07 (same cache), with the x range and the `bar` marks of the crop taken from
+the segmenter's JSON. Proof: 224 of the 239 crops read give text identical to `baseline07`. On val: **0.345 / 0.789 / 0.915** (baseline
+0.329 / 0.786 / 0.910), 15 crops change, 3 become fully right (brahms works_2 p139 l4 c1-2 lost 17 neighbour lines), 1 becomes wrong: a
+cancelling armadura at the right edge of the crop is now inside the range (the truth leaves it out; armaduras intra -0.6). So on val the cut
+error is small (the pilot's 63 of 211 items came from 3 crops). e00b is the starting point of the loop (`lab/experiments/log.md`). The
+runner needs `--dataset ocr/dataset/samples` when run from `aitu-backend`.
+
+### 9.3 The vision check of GPT-6.2 Sol (mixed reader)
+
+`gpt-6.2-sol-low` through the `cursor-agent` CLI **sees the pixels** (unlike DeepSeek and Grok in Phase 3): 9 of 9 pitches right on the first
+3 upper columns of 3 val crops, clefs, key and beamed grupo right; one full annotation (beethoven piano_compositions_ii p0189 l6 c1, an easy
+crop) agrees with the truth (checked by the orchestrator with `gold.py diff`). 12 to 18 s per call, about 330 to 480 output tokens, 30 000 to
+95 000 cached input tokens (the CLI's own context). The stream-json log looks as in Phase 3 (a `dataBlobId`), so right pitches are the proof,
+not the log. The Cursor SDK (`@cursor/sdk` 1.5.5, images as attachments) needs `CURSOR_API_KEY`, which is not set: not used; the CLI is
+enough. Pool of the model: unknown. Note: `aitu-backend/ocr/lab/pilot/cursor-vision-gpt62.md`. 5 calls used.
+First try of the mixed reader (20 random val crops, seed 20261205; hints from e00b, and a no-hint control): started, `lab/mixed/`.
+
+### 9.4 Task 4.1: the error map of the baseline on val
+
+8 Sonnet 5.5 readers (about 20 crops each, about 0.9 M subagent tokens in all), brief `phase-4/brief-error-map-val.md`; rows
+`/mnt/ssd2/aimpromptu/ocr/runs/phase4/error-map-val/rows-part-0?.jsonl`, added by `lab/experiments/e41_error_map/aggregate.py`.
+370 rows on 156 of the 157 val crops that are not fully right (schumman piano_works_3 p0106 l4 c1 got no row), 1 591 wrong items
+(n_items are the readers' estimates; some big rows overlap), 168 rows `sure: false`.
+
+| Step | Items | Crops | Main kinds (items / crops) |
+|---|---|---|---|
+| beams | 370 | 41 | count 156 / 19, members 96 / 15, cross 81 / 3, sub-grupo 26 / 3, short-beam 9 / 3 |
+| size | 237 | 15 | normal-as-small 183 / 8 (a whole run of normal notes read `sm` or `gr`), gr-sm-mixed 51 / 7 |
+| other (unreadable) | 187 | 4 | no reading for the crop |
+| heads | 132 | 30 | head-missed 94 / 22, head-place 22 / 5, head-extra 14 / 7 |
+| tuplets | 107 | 24 | number-extra 68 / 8 (fingering read as a number), number-missed 36 / 15 |
+| adapter | 96 | 49 | the `~` and the kind of a bar line (never written by 07), the small `X`/`Y` of two Liszt crops |
+| extra-staff | 89 | 8 | three-staff 89 / 8 (a pentagrama of a three-pentagrama línea lost or its grupos broken) |
+| stems | 76 | 11 | unit-split 42 / 4, second-stem 27 / 5 |
+| staffs | 66 | 4 | crop-cut 35 / 2, staff-missed 31 / 2 |
+| signs | 43 | 19 | sign-missed 34 / 15 |
+| columns | 41 | 14 | column-merged 26 / 8, column-split 12 / 5 |
+| clefs | 27 | 23 | clef-missed 25 / 18 |
+| dots, trinos, flags, head-kind, octavas, figures, keys, bars, rests, text | 106 | | |
+| truth (doubt) | 12 | 10 | sent to the audit |
+
+**Against the pilot** (section 5): the structure after the heads is still where most items are (beams, size of whole runs, tuplet numbers,
+stems: about 790 of 1 400 items outside unreadable crops), but the full val is harder in three ways the pilot did not show: whole runs of
+normal notes read as small (8 crops, 183 items), three-pentagrama líneas (8 crops, 89 items), and missed heads in dense chords (22 crops).
+The cut error is small on val (2 crops; e00b, section 9.2). The adapter's limits (the `~`, the bar kinds) touch the most crops (49 of 157):
+an OCR that writes them gains those crops' accuracy at once. The Opus audit of 20 rows and of the 11 truth doubts: below.
+
+### 9.5 e00c: bar kinds from the segmenter
+
+The error map shows 32 val crops (91 samples, 13 points of accuracy) wrong ONLY by the adapter's limits: the `~` (32 rows) and the kind of a
+bar line (22 rows). The segmenter of Phase 1 already gives each bar line its kind (`bars.py`), so `baseline07_segcut` writes it (option
+`bar_kinds`, DeepSeek V4.1 Flash through `cursor-agent`, one prompt; proof: off gives e00b to every byte). On val **0.381 / 0.794 / 0.915**;
+compases intra 0.781 -> 0.842. Keep rule tool: `lab/experiments/compare_runs.py <before> <after>`. Next cheap gain: the `~` (tie in from the
+compás before), which needs a detector of the arc that crosses the left bar line.
+
+### 9.6 The mixed reader, first try (20 random val crops, seed 20261205)
+
+`lab/mixed/` (Sonnet 5.5): `hints.py` draws the e00b findings on the crop at 2x (numbered head boxes by size and filled/hollow, a tick for
+the stem side, a line joining the heads of a beam, bar lines) plus a hint text, `prompt.md`, `run.py` (one `cursor-agent` call per crop,
+GPT-6.2 Sol low, 3 at once; `--no-hints` = clean crop and línea image only). The 07 page record has no boxes of stems, beams or signs, no
+ties and no bar kinds, and a head it missed is not drawn. 41 calls, none failed; with hints 17.8 s and about 570 output tokens per call
+(73 000 cached input), without hints 22.2 s.
+
+| 20 crops, 60 samples | accuracy | intra-muestra | notas | crops fully right |
+|---|---|---|---|---|
+| e00b (bar kinds off) | 0.083 | 0.588 | 0.956 | 3 |
+| mixed, hints | 0.383 | 0.778 | 0.969 | 9 |
+| GPT-6.2 Sol, no hints | 0.250 | 0.405 | 0.313 | 7 (5 answers do not parse: a `tr` line alone) |
+
+These 20 crops are harder than val on average (e00b 0.083 here, 0.345 on val). On the 15 crops where both answers parse, hints and no
+hints are about equal (7 crops fully right each; hints better on 6, worse on 2): **most of the gain is the LLM reading the crop, not the
+hints**. One crop got worse with hints (beethoven sonatas_32 p0148 l4 c7: the model followed the OCR's wrong reading). Next for this
+reader: check every answer with the parser and send the error back once (the 5 unreadable answers); then a full val run, after the user
+gives the Cursor percentage.
+
+### 9.7 The audit of the error map (Opus 5.5, one agent) and 5 truths fixed
+
+- **20 random rows** (`audit-rows.jsonl`, result `audit-result.jsonl` in the error-map folder): 20 of 20 real errors; step and kind right
+  18 of 20 (an "o" of "poco a poco" read as a head was filed as a flag; notas de adorno closing a trino filed as a cut); cause right 9,
+  partly 10, wrong 1; n_items right 19 of 20. So the Sonnet rows are good enough to **count by step and kind**; the cause is only a hint.
+  They fail most on ink that is not a note (text, fingering) and on small details.
+- **11 truth doubts**: 6 truths wrong by the auditor, 3 right, 2 cannot tell (schumman p0131 l1 c1: a bracket "4" over a beamed pair, a
+  silencio and a corchea; schumman p0175 l3 c3-4: a normal head beside a small cue head of the same note, which the format does not
+  settle). Fixed by the orchestrator (validator ok): liszt rhapsodies p0081 l1 c1 (6 sostenidos, not 5), chopin nocturnes p0023 l2 c2 (the
+  "5" is fingering: no `t` tag), debussy p0354 l1 c1 (two heads of 57 % overlap are one column), liszt rhapsodies_ii p0057 l1 c1-2 (`X` is
+  the small bass pentagrama: `ctx X=bass,small ...`), liszt rhapsodies p0078 l2 c1 (the number is 5, not 6; the validator warns 5 over 6
+  units, kept as the print shows). Not fixed: debussy p0195 l3 c1 (the auditor's one-column fix puts two stems of one grupo in one column,
+  which the validator refuses; the truth keeps two columns).
+- All runs measured again with the fixed truths (experiment log, row `truths`): **the reference of the loop is now e00c-val-w4b,
+  0.396 / 0.795 / 0.916**.
+
+### 9.8 The generator in today's format (task 4.4, Sonnet 5.5)
+
+Now drawn: columns of silencios (`rest`, labelled in truth, clutter rests kept off them, a new `rest` check), three pentagramas of one
+size (a composer recipe and a `third_staff` mutation), a nota de adorno over a note of the other pentagrama (as a cue note; `gr/` there is
+refused), a key change at the start of a crop, no `t` tag over notes with no línea gruesa (the bracket is clutter). Not drawn (truth only):
+the same note printed twice, nota colgando, measured small heads. 591 synth and annotation tests pass (25 new). On 20 real train truths with
+the new cases, 10 pass with 2 fonts, 8 fail a check (mostly dense Debussy beams, not the new cases), 2 refused (`gr/`). Check set
+`/mnt/ssd2/aimpromptu/ocr/synth/set-a2-check/` (300 of 323): `--ocr truth` 1.000, also with `SCORE_RESTS = True`. Only 3 train truths hold a
+`rest` line (truths read before round 3 have none).
+
+### 9.9 e00d: the `~` by an image rule (dropped)
+
+`lab/ocrs/_ties.py` (Sonnet 5.5): the first-column heads of each pentagrama, staff lines removed, bar lines bridged, a thin flat stroke
+that ends near the head and comes from the left. The 07 page record keeps no curves (pages read with `ties=False`). On 27 train crops:
+loose precision 0.59 / recall 0.58, strict 0.79 / 0.24. On val both lose against e00c (0.302 and 0.361 accuracy, against 0.396), because a
+slur that ends on a head is drawn like a tie and the false `~` cost more than the right ones gain. Dropped; the option `ties` stays 0. The
+`~` goes to a learned classifier (a patch at the left of each first-column head) or to the mixed reader.
+
+### 9.10 e01: the head network on synthetic crops
+
+`lab/train/heads/` (Sonnet 5.5): HeadNet, 2.58 M parameters, grey crop at 12 px per staff space, stride-4 heatmaps of 6 head classes
+(filled, hollow, whole x normal, small) and a centre offset; own PyTorch code (no third-party weights). Sets from the train truths only
+(new option `make.py --only-split train`) plus composed and mutated annotations: `set-e01-damaged` 12 000 (A), `set-e01-clean` 4 000 (B).
+15 000 steps at batch 24, 12 min each on the GPU, 1.6 GB. Weights `/mnt/ssd2/aimpromptu/ocr/models/e01/{A,B}/last.pt`.
+
+Measure on real val (243 crops, 5 405 truth heads): the multiset of (pentagrama, place) per crop against the truth, the place from the
+segmenter's staff lines. A: P 0.954 R 0.962 F1 0.958, small 0.951, kind 0.998. B: F1 0.953. e00c (the 07 heads): P 0.995 R 0.925 F1 0.959.
+Held-out synthetic: A P 0.994 R 1.000. So **synthetic crops transfer** to real scans for heads (recall above 07); the clean set is almost as
+good, so the damage is not what makes it transfer here. A loses precision on heads of the neighbour línea or an ossia (no y filter yet),
+and reads normal runs as small (264 against 11): real labels of size are needed (e02). GPU claimed 15:46 to 16:22 UTC and released.
+
+### 9.11 e02 and e01b: pixel labels on real crops, and the head network fine-tuned on them
+
+- **y filter** (`lab/train/heads/eval.py`): a head counts only inside its own pentagramas plus 6 staff spaces, stopping halfway to any
+  other pentagrama of the page. A on val: P 0.967, R 0.968, **F1 0.968** (e00c 0.959).
+- **e02** (`lab/train/align/`): A's heads grouped into columns by x overlap, aligned to the truth's columns by a DP on order that matches
+  (pentagrama, place); a crop is accepted when every truth head has exactly one detection and none is left over. **Train: 785 of 1 020
+  crops (77 %), 14 919 heads**; val 171 of 243 (70 %, not used for training). Failures: place 88, missing and extra 86, extra 35, missing
+  25. The class and size of each label come from the truth (A disagreed on 473 sizes, all normal read as small). Boxes are estimated from
+  the staff space (the network gives centres). Labels `/mnt/ssd2/aimpromptu/ocr/runs/phase4/e02/labels/`. 10 drawn crops checked by the
+  agent and 1 by the orchestrator (mozart concerto 9 p0008 l5 c1-2): no wrong label. So **4.4 has its real labels for heads**; the same
+  alignment can carry stems, beams and signs once a network finds them.
+- **e01b** (B1: A fine-tuned 6 000 steps, half real, half synthetic, 3 min on the GPU): F1 0.968 (same), small acc 0.952 -> 0.962,
+  normal-as-small 264 -> 166, small-as-normal 7 -> 47. The look of one head does not decide its size: the format judges it against the
+  normal heads of the línea (0.75 of their width or less). Next for size: two populations of head width per línea (measured on the image
+  at the detected centres), not a per-head class. GPU claimed 16:30 to 16:34 UTC and released.
+
+### 9.12 The mixed reader on all of val (try 2)
+
+Hints from e00c (with bar kinds), a parser check and one repair call (1 of 243 answers with hints needed it, 15 without), the stray `tr`
+line named in the prompt. 502 GPT-6.2 Sol calls; no quota error (the user: the "Other models" pool was at 50 % before, use the rest).
+
+| val, 695 samples | accuracy | intra-muestra | notas | crops fully right |
+|---|---|---|---|---|
+| e00c (OCR alone) | 0.396 | 0.795 | 0.916 | 98 |
+| mixed, hints from e00c | **0.624** | **0.907** | **0.965** | 151 |
+| GPT-6.2 Sol, no hints | 0.476 | 0.847 | 0.926 | 120 |
+
+Every section goes up with hints (pentagramas-extra +20.5, densidad +20.0, octavas +18.2, tresillos +17.3 intra; manos +1.6 the least);
+112 crops better and 17 worse than e00c. Hints beat no hints in every section (+15 points of accuracy): **the hints carry a real part of
+the gain**, so better networks give a better mixed reader. 16 s and about 485 output tokens per call (62 000 to 71 000 cached input
+tokens). Runs `mixed-try2-hints-val`, `mixed-try2-nohints-val`; answers `/mnt/ssd2/aimpromptu/ocr/runs/phase4/mixed/try2/`.
+
+### 9.13 Task 4.3: the design (decided 2026-12-05 from 4.1, e00b to e02 and the mixed reader)
+
+1. **Two layers.** Layer 1 is the programmatic OCR (networks + rules) that writes a full annotation and its findings in pixels. Layer 2
+   is the mixed reader: the crop with layer 1's findings drawn on it, read by a vision LLM that writes the final annotation. Layer 1 alone is
+   the reader when no LLM call is allowed (offline, or the user's choice), and the hints of layer 2.
+2. **Layer 1 today** is e00c (the 07 reader cut by the segmenter, bar kinds from the segmenter). It is replaced part by part by networks
+   trained on synthetic crops plus real labels from the alignment of e02, each part kept only when the benchmark says so: heads first
+   (B1 already finds more heads than 07, F1 0.968 against 0.959), then size by the head widths of the línea (e04), the stem tips and
+   líneas gruesas (the biggest error: 370 items in 41 crops), tuplet numbers against fingering, the third pentagrama. Each part also gives
+   the drawing of the hints what the 07 record lacks (boxes of stems, beams and signs, ties).
+3. **Layer 2** is measured like any OCR (`folder` plug-in over its answers). Its loop: the prompt, the drawing of the hints, a second
+   reading where the two disagree.
+4. Rules stay only where the format is geometry (columns, the cut by the segmenter, bar kinds).
+5. Speed: layer 1 within 2 s per page on the GPU (task 4.7); layer 2 is about 16 s per call, so a page of about 20 crops is about 1.5 min
+   with 3 calls at once. The user decided (2026-12-05): layer 2 may run in the app, with layer 1 as its fallback (plan section 3).
+
+### 9.14 e04: size by the head widths of the línea (layer 1)
+
+`lab/ocrs/_size.py`: each head's width measured on the page image (ink runs at least 0.35 staff spaces tall around the centre; hollow heads
+filled first; seconds skipped), 2-means per system, the normal width = the median of the bigger group; ratio <= 0.75 small, >= 0.85
+normal, between: the reader's choice. On val 0.396 / 0.796 / 0.916 (e00c 0.396 / 0.795 / 0.916): 8 crops change, their wrong size heads
+go from 201 to 131, but no crop becomes fully right. Kept (option on for the best layer 1, `e04-size-val`), with a gain below 0.5 points.
+The rest of the size error is in crops with other errors too (grupos, extra heads), so layer 1 alone does not show it in accuracy.
+
+### 9.15 e05: the dense network (stems, beams, signs, digits)
+
+`lab/train/dense/` (Sonnet 5.5): DenseNet 2.88 M parameters = the B1 trunk and heads + a 38-channel branch at stride 4 (stem, beam and
+clutter masks; stem-tip heatmap with left and right beam counts 0-4 and gancho count 0-4; 10 sign heatmaps (5 kinds x normal, small);
+puntillo; tuplet digit; fingering digit; offsets and sizes). Beam counts at a tip are taken from the synthetic beam polygons. 20 000 steps,
+batch 16, 593 s on the GPU, 1.3 GB (claim 16:44 to 16:56 UTC, released). Weights `/mnt/ssd2/aimpromptu/ocr/models/e05/D1/last.pt`.
+
+- Synthetic held-out (300): F1 0.99 on heads, stem tips, sostenido, bemol, becuadro, puntillo, digits; tip counts right 99.6 %.
+- Real val: heads F1 0.968 (as B1). On the 180 crops the alignment accepts: 94.5 % of the truth's stem units get a tip; beam counts right
+  on both sides for 0.867 of grupo units, every count right in 67 of 151 crops with a grupo; ganchos 0.962; a tuplet digit near each of
+  the 22 tagged grupos, but also in 46 of 223 crops with no `t` (fingering still taken for a number).
+- The orchestrator looked at chopin waltzes p0087 l3 c1 drawn: heads, stems, beam with 1|1 counts and signs right; the bar line on the
+  right taken as a stem tip; one false small head on a chord.
+- So the synthetic data teaches the objects well, and real crops lose about 10 points on beam counts. For now e05 feeds the hints of the
+  mixed reader (boxes of stems, beams with counts, signs, puntillos, tuplet digits): the next round of layer 2.
+
+### 9.16 Where the mixed reader still fails, and m3 (medium reasoning)
+
+`lab/mixed/diff_kinds.py` over val: try 2 has 842 wrong items in 92 crops (e00c: 1 806 in 145). **65 % of them were wrong the same way in
+the hints** (the model followed them), 35 % are the model's own, mostly extra heads (112 of its 291). Top kinds (try 2 / e00c): head in the
+wrong grupo 244 / 763 (180 from the hints), size gr/sm 233 / 273 (170 from the hints), extra head 142 / 55 (112 new), missing head 81 /
+263, figure 34 / 182, sign 26 / 50, tie 18 / 55. So better hints (grupos, size) are the first lever of layer 2.
+m3 (`gpt-6.2-sol-medium`, the rest unchanged): 0.655 / 0.917 / 0.974, but claves -1.0 (60 samples) and pentagramas-extra -2.2 (8 samples):
+dropped by the rule of task 4.5; 1.5x the time per call.
+
+### 9.17 m4 (hints from e05, dropped), and the next two rounds
+
+m4 (Sol low; hint text from e04, drawing from e05 with beam counts at the tips, a "check here" list where e04 and e05 disagree):
+0.624 / 0.902 / 0.974, dropped (8 sections down; head in the wrong grupo 244 -> 342, figure 34 -> 85). e05's real beam counts (0.867)
+are worse than 07's grupos, and the model follows them; fingering drawn as "tuplet" (liszt rhapsodies_ii p0048). Notas went up (0.974):
+e05's heads help where 07 missed heads. Since try 2, two rounds in a row are dropped (m3, m4). Next, at the same time:
+- **m5**: two readings (try 2 low, m3 medium, both on disk) and a Sol medium judge only where they disagree.
+- **e05b**: D1 fine-tuned on real beam counts and real tuplet/fingering digits (truth units mapped to D1's tips through the e02
+  alignment), so that the hints of a later round carry better counts.
+
+### 9.18 m5 (two readings and a judge, dropped): the loop is near its stop
+
+m5: try 2 and m3 agree on 194 crops (144 fully right, 74 %), 49 judged by Sol medium (23.6 s per call): 0.640 / 0.913 / 0.969, below m3
+alone, and down in octavas (-2.5, 27 samples) and pentagramas-extra (-2.4, 8 samples): dropped. Since try 2, three rounds in a row (m3, m4,
+m5) kept nothing, and layer 1's last round (e04) gained 0.1. By plan task 4.8 the loop is at its stop. The orchestrator checked whether the
+rule is blocked only by tiny sections: with sections of fewer than 20 samples left out, m3 still drops (claves -1.0, 60 samples) and m5
+still drops (octavas, 27): the rule stays as written. The user was told (the prompt's rule: tell the user when the metrics stop going up).
+
+### 9.19 e05b: real beam counts and digits (D2), and the pause of 2026-12-05
+
+D2 (D1 fine-tuned on 9 504 real tips with the truth's counts and 1 905 real digits; weights `/mnt/ssd2/aimpromptu/ocr/models/e05b/D2/last.pt`,
+dets `/mnt/ssd2/aimpromptu/ocr/runs/phase4/e05b/dets-val/`): grupo counts right on both sides 0.867 -> 0.890, crops with every count right
+67 -> 70, a false tuplet digit in 46 -> 9 of 223 crops without a `t`, heads F1 0.970. Weak points: more extra tips (312 -> 393, the tip
+map has no real negatives) and the fingering class fires on most digit-like marks (its real labels came from D1's detections, false ones
+included): do not draw D2's fingering class as a hint. GPU 17:54 to 18:15 UTC, released.
+
+**Pause.** The user (2026-12-05, evening): the Cursor subscription is spent and will not be renewed; a ChatGPT subscription ($100) will
+replace it; the Claude weekly limit is at 91 %. Checked: of 1 045 GPT-6.2 Sol calls of the loop, none failed on quota (1 failed and was
+retried), so the loop stopped on the metrics, not on credits. Every round measured all 243 val crops; test is untouched.
+What W4b needs to finish: (1) a programmatic route to a vision model through the ChatGPT subscription (the Codex CLI, `codex exec` with an
+image, is installed: v0.118; `guideline-parallel-agents.md` forbids agents to run `codex` because in 2026-11 it could not start GPT-6
+models: the user must lift that rule) and a pixel check like the one of 9.3; (2) one round with D2's hints (counts, tuplet digits; no
+fingering class); (3) task 4.7 (speed) and the stop of 4.8: test read once with the final layer 1 and layer 2.

@@ -152,3 +152,53 @@ def test_drawn_share_per_mutation():
                 pass
         shares[name] = ok / total if total else 1.0
     assert all(v >= 0.5 for v in shares.values()), shares
+
+
+def test_rest_column_mutation_writes_a_rest_line_not_inside_a_grupo():
+    seen = 0
+    for seed in range(20):
+        out = mutate.mutate(TEXT, np.random.default_rng(seed), strength=0.0, only=["rest_column"])
+        ann = parse(out)
+        lines = ann.lines
+        for i, x in enumerate(lines):
+            if getattr(x, "kind", None) == "rest":
+                seen += 1
+                before = {u.grupo for y in lines[:i] if hasattr(y, "parts") for us in y.parts.values() for u in us if u.grupo}
+                after = {u.grupo for y in lines[i + 1:] if hasattr(y, "parts") for us in y.parts.values() for u in us if u.grupo}
+                assert not (before & after), out
+        assert not _errors(out)
+        assert not [p for p in validate(ann) if p.code == "rest-in-grupo"], out
+    assert seen >= 10
+
+
+def test_third_staff_mutation_makes_three_normal_pentagramas():
+    out = parse(mutate.mutate(TEXT, np.random.default_rng(3), strength=0.0, only=["third_staff"]))
+    assert out.staff_names == ["U", "L", "X"] and not any(s.small for s in out.staves)
+    assert any("X" in x.parts for x in out.lines if hasattr(x, "parts"))
+
+
+def test_key_mark_at_the_start_of_the_crop_keeps_the_context_key():
+    found = 0
+    for seed in range(40):
+        try:
+            out = mutate.mutate(TEXT, np.random.default_rng(seed), strength=0.0, only=["key_mark"])
+        except ValueError:
+            continue
+        ann = parse(out)
+        if getattr(ann.lines[0], "kind", None) == "key":
+            found += 1
+            assert ann.key == "2b" and ann.lines[0].value != "2b"
+    assert found >= 3
+
+
+def test_no_mutation_writes_a_number_over_notes_with_no_linea_gruesa():
+    for seed in range(40):
+        try:
+            out = mutate.mutate(TEXT, np.random.default_rng(seed), strength=1.0, only=["tuplet"])
+        except ValueError:
+            continue
+        for x in parse(out).lines:
+            if hasattr(x, "parts"):
+                for us in x.parts.values():
+                    for u in us:
+                        assert u.number is None or u.grupo is not None, out

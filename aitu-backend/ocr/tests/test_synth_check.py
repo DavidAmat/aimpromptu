@@ -209,3 +209,59 @@ def test_ignored_object_is_accepted_only_in_that_case(gancho):
         else:
             st["ann"] = {"line": 99, "part": "U", "unit": 0}
         assert check(ann, labels), mutate_
+
+
+# ---- the silencios of a column of silencios (`rest`, format section 7) are in truth and are checked
+
+REST_TEXT = H + "U: C5:8 up L: C3:8 up\nrest 8\nU: E5:8 up L: E3:8 up\nbar\n"
+
+
+@pytest.fixture(scope="module")
+def good_rest():
+    s = make(REST_TEXT)
+    assert s.problems == [], [str(p) for p in s.problems]
+    return parse(s.ann), s.labels
+
+
+def test_rest_column_passes(good_rest):
+    ann, labels = good_rest
+    assert check(ann, labels) == []
+
+
+def test_rest_column_without_its_silencio_fails(good_rest):
+    ann, labels = copy.deepcopy(good_rest[0]), copy.deepcopy(good_rest[1])
+    labels["objects"] = [o for o in labels["objects"] if not (o["cls"] == "rest" and o["in_truth"])]
+    assert "signs" in _checks(ann, labels)
+
+
+def test_rest_column_silencio_on_a_head_fails(good_rest):
+    ann, labels = copy.deepcopy(good_rest[0]), copy.deepcopy(good_rest[1])
+    head = _objs(labels, "head_filled", 3)[0]
+    for o in _objs(labels, "rest", 4):
+        _shift(o, dx=head["c"][0] - o["c"][0])
+    assert "signs" in _checks(ann, labels)
+
+
+def test_rest_column_silencio_after_the_next_column_fails(good_rest):
+    ann, labels = copy.deepcopy(good_rest[0]), copy.deepcopy(good_rest[1])
+    for o in _objs(labels, "rest", 4):
+        _shift(o, dx=200)
+    assert "signs" in _checks(ann, labels)
+
+
+def test_a_silencio_not_of_a_rest_column_in_truth_is_clutter(good_rest):
+    ann, labels = copy.deepcopy(good_rest[0]), copy.deepcopy(good_rest[1])
+    o = copy.deepcopy(_objs(labels, "rest", 4)[0])
+    o["ann"] = None
+    o.pop("role", None)
+    labels["objects"].append(o)  # in truth with no line, no role: clutter in truth
+    assert "clutter" in _checks(ann, labels)
+
+
+def test_clutter_silencio_over_a_rest_column_fails(good_rest):
+    ann, labels = copy.deepcopy(good_rest[0]), copy.deepcopy(good_rest[1])
+    o = copy.deepcopy(_objs(labels, "rest", 4)[0])
+    o["ann"] = None
+    o["in_truth"] = False
+    labels["objects"].append(o)
+    assert "signs" in _checks(ann, labels)

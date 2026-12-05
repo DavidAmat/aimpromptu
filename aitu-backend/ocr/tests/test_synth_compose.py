@@ -114,3 +114,35 @@ def test_extras_hollow_gancho_picado():
     assert s.ok
     assert any(o["cls"] == "staccato" for o in s.labels["objects"])
     assert any(o["cls"] == "dot" and o["in_truth"] for o in s.labels["objects"])
+
+
+def test_new_recipes_write_the_cases_of_the_format_of_today():
+    rng = np.random.default_rng(5)
+    kinds = {"rest": 0, "three": 0, "key_start": 0}
+    for _ in range(30):
+        a = parse(compose.compose("ruido/silencios", rng))
+        kinds["rest"] += any(getattr(x, "kind", None) == "rest" for x in a.lines)
+        a = parse(compose.compose("pentagramas-extra/linea-de-tres-pentagramas", rng))
+        kinds["three"] += a.staff_names == ["U", "L", "X"] and not any(s.small for s in a.staves)
+        a = parse(compose.compose("armaduras/cambio-de-armadura", rng))
+        kinds["key_start"] += getattr(a.lines[0], "kind", None) == "key"
+    assert kinds["rest"] == 30 and kinds["three"] == 30 and kinds["key_start"] >= 3
+
+
+def test_composer_never_writes_a_number_over_notes_with_no_linea_gruesa():
+    rng = np.random.default_rng(1)
+    for sub in compose.SUBSECTIONS:
+        for _ in range(10):
+            for x in parse(compose.compose(sub, rng)).lines:
+                if hasattr(x, "parts"):
+                    for us in x.parts.values():
+                        for u in us:
+                            assert u.number is None or u.grupo is not None, sub
+
+
+def test_bracket_hint_gives_a_clutter_bracket_and_no_number_tag():
+    rng = np.random.default_rng(2)
+    text = compose.compose("tresillos/numero-con-corchete", rng)
+    assert "@bracket" in text and " t1=" not in text
+    ex = compose.extras(text)
+    assert any("tupletSpan" in c.xml for c in ex["clutter"])

@@ -33,6 +33,7 @@ COLOURS = {
     "trill_wavy": (90, 0, 160),
     "octava_text": (0, 100, 160),
     "octava_line": (0, 100, 160),
+    "rest": (200, 0, 0),  # only a silencio of a `rest` column is in truth
 }
 
 

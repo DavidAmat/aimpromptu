@@ -16,7 +16,7 @@ Wherever it can, it measures on the geometry instead of trusting the converter's
    pentagrama between the right columns, armaduras, bar lines with their kind between the right columns, octava marks,
    trino signs (and the end of a wavy line), tuplet numbers over their units, the tie of a `~`. Every object in truth must
    be used by one of these items.
-5. no clutter object in truth (the tie of a `~` is not clutter).
+5. no clutter object in truth (the tie of a `~` and the silencios of a `rest` line are not clutter).
 
 A failure is a `Problem(check, line, message)`; a sample with a problem is refused.
 """
@@ -634,6 +634,34 @@ def _marks(ctx: _Ctx, ok_heads, cols) -> None:
             ctx.used.update(ob)
         elif x.kind == "zzend":
             pass  # with the trills
+        elif x.kind == "rest":
+            _rest_column(ctx, ok_heads, li, x, mine)
+
+
+def _rest_column(ctx: _Ctx, ok_heads, li: int, mark: Mark, mine: list[int]) -> None:
+    """A column of silencios (`rest 8`, format section 7): at least one silencio in truth on a pentagrama, between the
+    column before and the column after it, on the vertical line of no head of any pentagrama and of no other silencio
+    that is clutter."""
+    line = mark.line
+    rests = [i for i in mine if ctx.objs[i]["cls"] == "rest" and ctx.objs[i].get("role") == "column"]
+    if not rests:
+        ctx.add("signs", line, f"`rest {mark.value}`: no silencio drawn")
+        return
+    before, after = _neighbour_cols(ctx.ann, li, None)
+    heads = [ctx.objs[i]["box"] for i in ctx.of(*C.HEADS, truth=False)]
+    fig = mark.value.rstrip(".")
+    for i in rests:
+        b = ctx.objs[i]["box"]
+        if _staff_of_box(ctx, b) is None:
+            ctx.add("signs", line, f"`rest {mark.value}`: a silencio is on no pentagrama")
+        _between(ctx, ok_heads, ctx.ann, li, None, b, "the silencio", line)
+        if any(min(b[2], h[2]) - max(b[0], h[0]) > 0 for h in heads):
+            ctx.add("signs", line, f"`rest {mark.value}`: a silencio on the vertical line of a head")
+        for j in ctx.of("rest", truth=False):
+            o = ctx.objs[j]
+            if not o["in_truth"] and min(b[2], o["box"][2]) - max(b[0], o["box"][0]) > 0 and _staff_of_box(ctx, o["box"]) == _staff_of_box(ctx, b):
+                ctx.add("signs", line, f"`rest {mark.value}`: a clutter silencio over the same place")
+        ctx.used.add(i)
 
 
 def _trills(ctx: _Ctx, ok_heads, cols) -> None:
@@ -809,7 +837,8 @@ def check(ann: Annotation, labels: dict) -> list[Problem]:
     for i, o in enumerate(ctx.objs):
         if not o["in_truth"]:
             continue
-        if C.is_clutter(o["cls"]) and not (o["cls"] == "tie" and o.get("role") == "in"):
+        if C.is_clutter(o["cls"]) and not (o["cls"] == "tie" and o.get("role") == "in") \
+                and not (o["cls"] == "rest" and o.get("role") == "column"):
             ctx.add("clutter", None, f"a {o['cls']} object in truth")
         elif i not in ctx.used:
             ctx.add("extra", (o["ann"] or {}).get("line"), f"a {o['cls']} in truth that no item explains at {o['c']}")

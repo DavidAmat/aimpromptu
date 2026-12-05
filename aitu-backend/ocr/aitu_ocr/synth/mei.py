@@ -55,6 +55,7 @@ BAR = {
 OCTAVA = {"8va": ("8", "above"), "8vb": ("8", "below"), "15ma": ("15", "above"), "15mb": ("15", "below")}
 FIGURE_OF_BEAMS = {1: 8, 2: 16, 3: 32, 4: 64}
 SMALL_STAFF_SCALE = 70  # percent
+REST_PLACE = {"treble": ("b", 4), "bass": ("d", 3), "alto": ("c", 4), "tenor": ("a", 3)}  # the middle line, per clef
 
 
 class Unsupported(ValueError):
@@ -194,6 +195,12 @@ def _spaces(gap: int) -> str:
     return "".join(out)
 
 
+def _is_col(x) -> bool:
+    """A column line: a column of notes, or a column of silencios (`rest 8`, format section 7), which is drawn as a
+    column of its own (its silencios in the pentagramas that are silent there)."""
+    return isinstance(x, Column) or (isinstance(x, Mark) and x.kind == "rest")
+
+
 def _uid(li: int, part: str, ui: int) -> str:
     return f"u{li + 3}{part}{ui}"
 
@@ -216,15 +223,16 @@ class _Builder:
         self.small_staves = {s.name for s in ann.staves if s.small}
         self.controls: dict[str, list[str]] = {}
         self.doc: MeiDoc | None = None
+        self.cue_keys: set[tuple[int, str, int]] = set()  # graces drawn as cue notes (in a column with other notes)
 
     # ------------------------------------------------------------------ analysis
 
     def analyse(self) -> None:
         ann = self.ann
         lines = ann.lines
-        first_col = next((i for i, x in enumerate(lines) if isinstance(x, Column)), None)
+        first_col = next((i for i, x in enumerate(lines) if _is_col(x)), None)
         self.has_cols = first_col is not None
-        if first_col is None:  # a crop of empty compases (rests only): the marks and bar lines are drawn
+        if first_col is None:  # a crop of empty compases (no note, no column of silencios): the marks and bar lines are drawn
             first_col = next((i for i, x in enumerate(lines) if isinstance(x, Mark) and x.kind == "bar"), None)
             if first_col is None:
                 raise Unsupported("empty", "no note and no bar line")
@@ -248,7 +256,7 @@ class _Builder:
         self.lead_bar: tuple[int, str | None] | None = None
         for i, x in enumerate(lines):
             if isinstance(x, Mark) and x.kind == "bar":
-                if self.has_cols and not self.segments and not any(isinstance(y, Column) for _, y in cur):
+                if self.has_cols and not self.segments and not any(_is_col(y) for _, y in cur):
                     if self.lead_bar is not None:
                         raise Unsupported("bar", "two bar lines before the first note")
                     self.lead_bar = (i, x.value)
@@ -258,7 +266,7 @@ class _Builder:
             else:
                 cur.append((i, x))
         if cur:
-            if not any(isinstance(y, Column) for _, y in cur) or not self.has_cols:
+            if not any(_is_col(y) for _, y in cur) or not self.has_cols:
                 raise Unsupported("marks after the last bar line", ", ".join(_mark_text(y) for _, y in cur))
             self.segments.append({"items": cur, "bar": None})
         if self.lead_bar is not None and self.lead_bar[1] not in ("repeat-start", "double", None):
@@ -396,22 +404,41 @@ class _Builder:
     def _measure(self, mid: str, seg: dict) -> None:
         layers = self._new_layers(mid)
         t = 0
-        cols = [(i, x) for i, x in seg["items"] if isinstance(x, Column)]
-        grace_col = [all(u.size in ("gr", "gr/") for us in x.parts.values() for u in us) for _, x in cols]
+        cols = [(i, x) for i, x in seg["items"] if _is_col(x)]
+        grace_col = [isinstance(x, Column) and all(u.size in ("gr", "gr/") for us in x.parts.values() for u in us)
+                     for _, x in cols]
         for ci, (i, col) in enumerate(cols):
+            if isinstance(col, Mark):  # a column of silencios
+                step = self._rest_column(mid, layers, i, col, t)
+                self.col_time[i] = t
+                if ci + 1 < len(cols) and grace_col[ci + 1]:
+                    step = max(step * 2, WHOLE // 8)  # room for the grace notes, drawn left of their onset
+                t += step
+                continue
             units = []  # (key, unit, side, dur)
-            grace = None
+            flags = {(part, ui): u.size in ("gr", "gr/") for part, us in col.parts.items() for ui, u in enumerate(us)}
+            mixed = len(set(flags.values())) > 1
+            if mixed:
+                # a nota de adorno on the vertical line of a note of the other pentagrama (format section 4, rule 4):
+                # Verovio puts a grace note before the onset, never over a head of another pentagrama, so it is drawn
+                # as a small note (`cue`) at the onset of the column, which is what the print shows
+                normal_staves = {part for (part, ui), g in flags.items() if not g}
+                for (part, ui), g in flags.items():
+                    if g and (part in normal_staves or col.parts[part][ui].size == "gr/"):
+                        raise Unsupported(
+                            "grace column",
+                            "a nota de adorno " + ("with a slash" if part not in normal_staves else "on a pentagrama that has a note")
+                            + " in a column with notes of the other pentagrama")
             for part, us in col.parts.items():
                 for ui, u in enumerate(us):
                     key = (i, part, ui)
                     is_grace = u.size in ("gr", "gr/")
-                    if grace is None:
-                        grace = is_grace
-                    elif grace != is_grace:
-                        raise Unsupported("grace column", "a column with grace notes and normal notes")
+                    if mixed and is_grace:
+                        self.cue_keys.add(key)
                     if key in self.merged:
                         continue
-                    units.append((key, u, self.side(i, part, u), 0 if is_grace else duration(u.figure, u.dots)))
+                    units.append((key, u, self.side(i, part, u),
+                                  0 if is_grace and not mixed else duration(u.figure, u.dots)))
             # layer choice
             chosen = []
             used: set[int] = set()
@@ -454,6 +481,32 @@ class _Builder:
                 nxt = [self.col_time[j] for j, _ in cols if j > i]
                 self.col_time[i] = nxt[0] if nxt else end
 
+    def _rest_column(self, mid: str, layers: dict[str, list[_Layer]], i: int, mark: Mark, t: int) -> int:
+        """A column of silencios (`rest 8`): one silencio of the printed figure in every pentagrama of the piano that is
+        silent at `t` (no note sounds in any of its layers), else in the first one. The room is that of a note of
+        that figure (at most a negra); a long silencio pushes the next onset of its layer later, as a long note does.
+        Returns the time to the next column."""
+        m = re.match(r"^(\d+)(\.*)$", mark.value or "")
+        fig, dots = int(m.group(1)), len(m.group(2))
+        dur = duration(fig, dots)
+        normal = [n for n in self.names if n not in self.small_staves]
+        silent = [n for n in normal if all(ly.free <= t for ly in layers[n])]
+        for name in silent or normal[:1]:
+            lys = layers[name]
+            if silent and not lys:
+                lys.append(_Layer("up"))
+            ly = lys[0] if silent else _Layer("rest")
+            if not silent:
+                lys.append(ly)
+            rid = f"r{_line(i)}{name}"
+            # at the middle line: Verovio moves a rest of a layer up or down when the pentagrama has several layers
+            pl, oc = REST_PLACE[self.clef_at[i][name]]
+            attrs = f'xml:id="{rid}" dur="{fig}" ploc="{pl}" oloc="{oc}"' + (f' dots="{dots}"' if dots else "")
+            ly.events.append(_Event(t, (i, 1, 0), dur, f"<rest {attrs}/>"))
+            ly.free = t + dur
+            self.doc.owners[rid] = {"line": _line(i)}
+        return min(dur, MAX_STEP)
+
     def _free_layer(self, mid: str, staff: str, t: int) -> _Layer:
         """A layer of `staff` with no note sounding over time `t` (a new one when every layer is busy)."""
         lys = self.layers[mid][staff]
@@ -491,7 +544,9 @@ class _Builder:
         if u.figure > 1 and side in ("up", "dn"):
             attrs.append(f'stem.dir="{"up" if side == "up" else "down"}"')
             doc.stem_side[eid] = side
-        if u.size == "gr":
+        if key in self.cue_keys:
+            attrs.append('cue="true"')
+        elif u.size == "gr":
             attrs.append('grace="acc"')
         elif u.size == "gr/":
             attrs.append('grace="unacc"')
@@ -721,7 +776,7 @@ class _Builder:
             line = _line(i)
             si = self.seg_of_line.get(i, 0)
             mid = self.target_m[si].id
-            at_start = not any(isinstance(y, Column) and j < i for j, y in self.segments[si]["items"])
+            at_start = not any(_is_col(y) and j < i for j, y in self.segments[si]["items"])
             if x.kind == "clef":
                 if self.first_of_line and i < first_col:
                     self.staff_def[x.staff]["clef"] = x.value

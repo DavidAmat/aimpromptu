@@ -122,13 +122,54 @@ ocr/tests/test_synth_mei.py ocr/tests/test_synth_labels.py ocr/tests/test_synth_
    puntillo removed, a flag count, a stem side, a bar kind, an extra object, clutter in truth) and expect the check to
    fail.
 
+## The format of 2026-12-05 (Phase 3 review rounds 2 and 3; task 4.4 again, W4b)
+
+What the annotation gained after the first generator, and what is drawn now:
+
+- **`rest 8` (a column of silencios, format section 7): drawn and in truth.** `mei._rest_column`: a column of its own (an onset;
+  the room of a note of that figure, at most a negra; a longer silencio pushes the next onset of its layer, as a long note
+  does) with one `<rest dur dots>` at the middle line (`ploc`/`oloc`, else Verovio moves a rest of a layer up or down) in
+  every normal pentagrama that is silent there (no note sounds in any layer); the first pentagrama when none is silent. Labels:
+  `cls: "rest"`, `in_truth: true`, `ann: {"line"}` of the `rest` line, `role: "column"`, `staff`; dots are part of the object.
+  `check._rest_column`: at least one silencio in truth per `rest` line, on a pentagrama, between the column before and the
+  column after it, on the vertical line of no head, no clutter silencio over it. A silencio that is not of a `rest` line
+  stays clutter (`clutter` check: a `rest` in truth with no `role: "column"` fails). The clutter planner already leaves
+  every silencio off a pentagrama where a note (or a column's silencio) sounds.
+- **Three pentagramas of one size (`ctx U=.. L=.. X=..`, `X` not `small`): drawn**, all three played, grupos across them
+  (`X` is a normal staff of the brace; bar lines on three staves). Where Verovio cannot draw the grupos (see below) a check fails
+  and the sample is refused. The composer (`pentagramas-extra/linea-de-tres-pentagramas`) and the mutation `third_staff` write it.
+- **A nota de adorno in the column of a note of the other pentagrama** (`U: #G5:16 up b2 gr L: C4:4 up`): drawn as a small
+  note (`cue`) at the onset of the column (Verovio puts a grace note before the onset, never over a head of another
+  pentagrama). `gr/` there (a slash a cue note has not) and a `gr` on a pentagrama that has a normal note in that column:
+  `Unsupported("grace column", ...)`.
+- **A change of armadura at the start of the crop** (ctx keeps the old `key=`, the first line is `key <new>`): drawn (the
+  new `<scoreDef>` of the first measure; the old armadura is not drawn); the composer (`armaduras/cambio-de-armadura`) and the
+  mutation `key_mark` write it. A `key` after the last bar line is still `Unsupported`.
+- **Nota colgando to the nearer column, small heads measured, fingering is never a tuplet number, the same note printed
+  twice is one note**: rules of the truth, not of the drawing. The generator draws one head where the truth has one
+  (the print of a pair of heads is **not drawn**: the composer and the mutations never write the pair, and `=` still draws one
+  head). A nota colgando is a unit in its own column as before (the engine puts every column at an onset).
+- **Printed numbers only over líneas gruesas**: `compose` no longer writes a `t` tag over negras or corcheas with a gancho
+  (`tresillos/numero-con-corchete` writes `@bracket` on the notes: `extras` draws the bracket and the number as clutter,
+  `tupletSpan`, labelled `tuplet_bracket` and `tuplet_num` not in truth); the mutation `tuplet` writes only over a grupo.
+- New mutations (`mutate.MUTATIONS`): `rest_column` (adds, removes or changes a `rest` line, never inside a grupo, never
+  beside a nota de adorno, a `~` or a `zz` trill), `third_staff`, and `key_mark` at the start of the crop (25 % when the
+  crop is not the start of a línea). New recipes: `ruido/silencios`, `pentagramas-extra/linea-de-tres-pentagramas`.
+
+Measured 2026-12-05 on the train truths (2 fonts): 3 of 3 crops with a `rest` line pass; of 8 three-pentagrama crops 5 pass;
+the others fail on beams (below); 18 truths hold a nota de adorno in a column with the other pentagrama, 13 of them
+`gr` (the 10 drawn here pass), the `gr/` ones are refused. Not drawn: `gr/` over a note of another pentagrama; grupos
+whose líneas gruesas run over two or three pentagramas in dense Debussy prints (b4/b5/b6 at once: "drawn 0/4,
+annotated 0/3", a stem on the wrong side): the check fails and the sample is refused, as for every grupo Verovio cannot
+draw; the pair of heads of one note.
+
 ## Labels (spec section 4), what each field means here
 
 `objects[i]`: `cls` (classes.py), `box` and `c` in pixels of the image (clipped to it; `clipped: true` then), `small`
 (grace, cue and small-staff things), `ann` (`{"line","part","unit","head"}` for heads, accidentals of a head, dots,
 ties; `{"line","part","unit"}` for stems, flags, beams (first unit touched), trills; `{"line"}` for marks), `in_truth`.
 Extra fields: stem `tip` `dir` `slash` `also`; beam `poly` `grupo` `level` `units`; flag `count`; accidental `role`
-(`note`, `key`, `trill`); clef `change`; barline `kind` (`normal`, `double`, `final`, `repeat-*`, `system` for the system
+(`note`, `key`, `trill`); clef `change`; rest `role: "column"` and `staff` (a silencio of a `rest` line: the only `rest` in truth, `ann: {"line"}`); barline `kind` (`normal`, `double`, `final`, `repeat-*`, `system` for the system
 line); tuplet_num `n` `units`; tie `role: "in"` (the tie into a `~` head is in truth; every other tie is clutter);
 trill_wavy `zigzag`. Neighbour things and clutter: `ann: null`, `in_truth: false`. Exception, `ignored: true` (stem, flag): real ink of a
 true unit that the format does not write, today only the second stem with a gancho that `compose.extras` puts on a head of a

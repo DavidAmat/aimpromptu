@@ -14,7 +14,7 @@ Branch: `feat/ocr-best`
 | 1 | Pages, lines and compases | Opus 5.5 (orchestrator) | done (2026-11-30) |
 | 2 | Annotation, drawing and metrics | Fable 5.2 (orchestrator) | done (2026-11-30) |
 | 3 | The dataset | Opus 5.5 (orchestrator) | done (2026-12-05) |
-| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | W4b ready (2026-12-05); the whole phase starts in a new session from [`08-phase4-prompt.md`](08-phase4-prompt.md). W4a done: [`08-implementation-phase-4.md`](08-implementation-phase-4.md) |
+| 4 | The OCR and the feedback loop | Opus 5.5 (orchestrator) | in progress (W4b started 2026-12-05, session from [`08-phase4-prompt.md`](08-phase4-prompt.md)). W4a done: [`08-implementation-phase-4.md`](08-implementation-phase-4.md) |
 | 5 | The new OCR in the app | Opus 5.5 (orchestrator) | early tasks 5.1 and 5.3 done (W5a, 2026-11-30); idle until W5b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
 
 Order: 1 + 2 + 3 at the same time (3 opens its tasks through the gates of [`08-handoffs.md`](08-handoffs.md)), then 4, then 5. Phases 4 and 5
@@ -220,6 +220,7 @@ filled), and where a wrong grupo has its stems and líneas gruesas in red. A mis
 | 2026-11-30 | Use the Claude weekly quota left before its reset (07:00): more parallel agents, a more complete dataset, better checks of the samples; try Sonnet 5.5 (and Haiku 5.5) as visual checkers where they are enough | The user, in the session of Phase 1 |
 | 2026-11-30 (10:00) | After the reset of the weekly limit: no hard parallel fan-outs of Opus 5.5. Prefer Sonnet 5.5, Haiku 5.5 or DeepSeek V4.1 Flash through `cursor-agent` (text and code only: it does not see images, task 3.2); Opus 5.5 for the single task that needs it | The weekly limit of the Claude subscription ran out in the night and cut subagents off (the user, in the session of Phase 4) |
 | 2026-12-05 | Phase 4 models: DeepSeek V4.1 Flash through the Cursor SDK for mechanical code, Sonnet 5.5 for harder code, Haiku 5.5 for runs, Opus 5.5 only as a point auditor; the user hears from Phase 4 if the loop is blocked and the metrics stop going up. The networks of the draft are agreed. A mixed reader is tried: the OCR's findings drawn on the crop as hints, and a vision LLM of low reasoning (first GPT-6.2 Sol, through Cursor) writes the annotation; the OCR is then not the source of truth ([`08-phase4-prompt.md`](08-phase4-prompt.md) section 5) | The subscription is near its limit; a middle way between the OCR alone and Opus reading the raw crop (the user, in the session of Phase 4) |
+| 2026-12-05 | The mixed reader may run in the app, with the programmatic OCR as its fallback (when no LLM call is possible) and as the source of its hints; Phase 4 improves both layers, Phase 5 takes both to the app. Measured before the choice: on val the mixed reader gives 0.624 / 0.907 / 0.965, the OCR alone 0.396 / 0.795 / 0.916; about 16 s per crop through Cursor | The mixed reader is far better than the OCR alone, and the hints of the OCR add 15 points of accuracy (the user, in the session of Phase 4) |
 
 ## 4. Phase 1: Pages, lines and compases
 

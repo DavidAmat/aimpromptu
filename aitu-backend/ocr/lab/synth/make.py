@@ -79,10 +79,13 @@ def pdf_candidates(row: dict, pdfs: dict[str, dict]) -> set[str]:
     return out
 
 
-def load_sources(folder: Path) -> tuple[list[dict], dict]:
+def load_sources(folder: Path, only_split: str | None = None) -> tuple[list[dict], dict]:
     """The crops of a dataset folder whose truth may be read: [{id, ann, pdf_id, print_id, samples: [(section,
     subsection)], compases}], and the counts of the crops left out (test PDF, unknown PDF, no truth)."""
     pdfs, test = _pdf_table()
+    keep = None
+    if only_split:  # only the crops of this split of `<folder>/splits.csv` are sources (e.g. train: no val truth)
+        keep = {r["crop"] for r in csv.DictReader(open(folder / "splits.csv", encoding="utf-8")) if r["split"] == only_split}
     samples: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for line in (folder / "samples.jsonl").read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -96,6 +99,9 @@ def load_sources(folder: Path) -> tuple[list[dict], dict]:
         r = json.loads(line)
         if r.get("synthetic"):
             skipped["synthetic"] += 1
+            continue
+        if keep is not None and r["id"] not in keep:
+            skipped["other split"] += 1
             continue
         cand = pdf_candidates(r, pdfs)
         if not cand:
@@ -346,13 +352,13 @@ def _init(cfg: dict) -> None:
     from aitu_ocr.synth import noise
 
     _STATE["looks"] = noise.load_looks(cfg.get("looks"))
-    _STATE["sources"], _ = load_sources(Path(cfg["dataset"])) if cfg["need_sources"] else ([], {})
+    _STATE["sources"], _ = load_sources(Path(cfg["dataset"]), cfg.get("only_split")) if cfg["need_sources"] else ([], {})
     _STATE["section_of"] = _section_of() if "compose" in cfg["sources"] else {}
 
 
 def make_set(out: Path, n: int, dataset: Path, sources: list[str], seed: int, *, clean: bool = False, clutter: float = 0.0,
              workers: int = 4, max_tries: float = 3.0, looks: str | None = None, neighbours: float = DEFAULT_NEIGHBOURS,
-             fonts: str = DEFAULT_FONTS, log=print) -> dict:
+             fonts: str = DEFAULT_FONTS, only_split: str | None = None, log=print) -> dict:
     t_start = time.perf_counter()
     for s in sources:
         if s not in ("truth", "mutate", "compose"):
@@ -370,7 +376,7 @@ def make_set(out: Path, n: int, dataset: Path, sources: list[str], seed: int, *,
 
     font_names, font_p = parse_fonts(fonts)
     lk = noise.load_looks(looks)
-    srcs, skipped = load_sources(dataset) if set(sources) & {"truth", "mutate"} else ([], {})
+    srcs, skipped = load_sources(dataset, only_split) if set(sources) & {"truth", "mutate"} else ([], {})
     if set(sources) & {"truth", "mutate"} and not srcs:
         raise SystemExit(f"{dataset}: no annotation may be read (left out: {skipped})")
     for sub in ("images", "labels", "ann"):
@@ -378,7 +384,7 @@ def make_set(out: Path, n: int, dataset: Path, sources: list[str], seed: int, *,
     cfg = {"out": str(out), "dataset": str(dataset), "sources": sources, "seed": seed, "clean": clean, "clutter": clutter,
            "prints": sorted(lk["prints"]), "name": out.name, "need_sources": bool(set(sources) & {"truth", "mutate"}),
            "looks": looks, "neighbours": float(neighbours), "fonts": font_names, "font_p": [float(x) for x in font_p],
-           "fonts_spec": fonts}
+           "fonts_spec": fonts, "only_split": only_split}
     results: list[dict] = []
     made = 0
     limit = int(max(n * max_tries, n + 10))
@@ -521,6 +527,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--looks", default=None, help="another looks.json")
     ap.add_argument("--verify-ink", type=Path, default=None, help="a set: check that the labels sit on the ink")
+    ap.add_argument("--only-split", default=None, help="sources only from this split of <dataset>/splits.csv (train)")
     ap.add_argument("--limit", type=int, default=200)
     a = ap.parse_args(argv)
     if a.verify_ink:
@@ -532,7 +539,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("at most 4 workers")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     st = make_set(a.out, a.n, a.dataset, [s.strip() for s in a.source.split(",") if s.strip()], a.seed, clean=a.clean,
-                  clutter=a.clutter, workers=a.workers, looks=a.looks, neighbours=a.neighbours, fonts=a.fonts)
+                  clutter=a.clutter, workers=a.workers, looks=a.looks, neighbours=a.neighbours, fonts=a.fonts, only_split=a.only_split)
     print(json.dumps({k: st[k] for k in ("made", "refused", "refused_by_reason", "seconds_wall_per_image",
                                           "seconds_per_image_worker")}, indent=1))
     return 0

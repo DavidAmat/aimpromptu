@@ -1,6 +1,5 @@
 ann 1
-ctx X=treble,small U=treble L=bass key=0
-# unsure: the small ossia has two staves (treble above, cut by the crop, and bass); X is read here as the small bass staff the tool measured as X
+ctx X=bass,small U=treble L=bass key=0
 clef X bass
 clef U treble
 clef L bass
