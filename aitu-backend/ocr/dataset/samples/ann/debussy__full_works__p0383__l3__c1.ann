@@ -17,11 +17,11 @@ L: G3:4 up G2:4 dn
 U: F4,G4,B4,D5,G5:8 dn X: D3,F3,G3,B3,D4:8 up
 clef L treble
 bar
-U: ~F4,~G4,~B4,~D5,~G5:8 dn b1 X: ~D3,~F3,G3,~B3,~D4:8 up b3
+U: ~F4,~G4,~B4,~D5,~G5:8 dn b1 X: ~D3,~F3,~G3,~B3,~D4:8 up b3
 U: bA4,bB4,D5,F5,bB5:8 dn b1 L: D4,F4:8 up b3 X: F3,bA3,bB3:8 up b3
-U: nB4,#E5,#G5,#C6:8 dn b1 L: #E4,#G4:8 up b3 X: #G3,bB3,#C4:8 up b3
+U: nB4,#E5,#G5,#C6:8 dn b1 L: #E4,#G4:8 up b3 X: #G3,nB3,#C4:8 up b3
 U: D5,nE5,G5,nB5,E6:8 dn b2 L: nE4,G4,B4:8 up b4 X: B3,D4:8 up b4
 U: B4,#E5,G5,C6:8 dn b2 L: #E4,G4:8 up b4 X: G3,B3,C4:8 up b4
-U: C5,D5,#F5,nA5,D6:8 dn b2 L: #F4,A4:8 up b4 X: nA3,nC4,D4:8 up b4
+U: nC5,D5,#F5,nA5,D6:8 dn b2 L: #F4,A4:8 up b4 X: nA3,nC4,D4:8 up b4
 clef L bass
 bar

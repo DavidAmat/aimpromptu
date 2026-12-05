@@ -1,29 +1,28 @@
 ann 1
 ctx U=treble L=bass key=1b
-8va U start
-U: E5:8 up b1 L: bB3:16 dn b7=0/2 t5=3
-L: D4:16 dn b7=2/2 t5=3
-L: E4:16 dn b7=2/1 t5=3
-U: G5:16 dn b2 t1=3 =G5:8 up b1 L: G4:8 dn b7=1/0
-U: bB4:16 dn b2 t1=3
-U: D5:16 dn b2 t1=3
-U: E5:8 up b1 L: A3:16 dn b8=0/2 t6=3
-L: #C4:16 dn b8=2/2 t6=3
-L: E4:16 dn b8=2/1 t6=3
-U: G5:16 dn b3 t2=3 =G5:8 up b1 L: G4:8 dn b8=1/0
-U: A4:16 dn b3 t2=3
-U: #C5:16 dn b3 t2=3
-U: F5:4 up L: bA3:16 dn b9 t7=3
-L: nC4:16 dn b9 t7=3
-L: D4:16 dn b9 t7=3
-L: F4:16 up b4 t3=3
-U: bA4:16 dn b4 t3=3
-U: C5:16 dn b4 t3=3
-U: D5:8 up b5 L: G3:16 dn b10=0/2 t8=3
-L: nB3:16 dn b10=2/2 t8=3
-L: D4:16 dn b10=2/1 t8=3
-U: F5:16 dn b6 t4=3 =F5:8 up b5 L: F4:8 dn b10=1/0
-U: G4:16 dn b6 t4=3
-U: nB4:16 dn b6 t4=3
-8va U end
+# the bold "8" over the first note has no dashed line (only a slur): no octava written
+U: E5:8 up b1 L: bB3:16 dn b3 t1=3
+L: D4:16 dn b3 t1=3
+L: E4:16 dn b3=2/1 t1=3
+U: G5:16 dn b2 t2=3 =G5:8 up b1 L: G4:8 dn b3=1/0
+U: bB4:16 dn b2 t2=3
+U: D5:16 dn b2 t2=3
+U: E5:8 up b1 L: A3:16 dn b5 t3=3
+L: #C4:16 dn b5 t3=3
+L: E4:16 dn b5=2/1 t3=3
+U: G5:16 dn b4 t4=3 =G5:8 up b1 L: G4:8 dn b5=1/0
+U: A4:16 dn b4 t4=3
+U: #C5:16 dn b4 t4=3
+U: F5:4 up L: bA3:16 dn b6 t5=3
+L: nC4:16 dn b6 t5=3
+L: D4:16 dn b6 t5=3
+L: F4:16 up b7 t6=3
+U: bA4:16 dn b7 t6=3
+U: C5:16 dn b7 t6=3
+U: D5:8 up b8 L: G3:16 dn b9 t7=3
+L: nB3:16 dn b9 t7=3
+L: D4:16 dn b9=2/1 t7=3
+U: F5:16 dn b10 t8=3 =F5:8 up b8 L: F4:8 dn b9=1/0
+U: G4:16 dn b10 t8=3
+U: nB4:16 dn b10 t8=3
 bar

@@ -1,14 +1,12 @@
 ann 1
 ctx U=treble L=bass key=4b
-U: C5:32 up b1 gr
-U: nF5:32 up b1 gr
-U: bA5:32 up b1 gr
-U: C6:4.. dn L: F2,C3:1
-L: F2,A3:2. up
-# unsure: the flags of bB5 print as a fused slanted band; 16 from the two diagonal strokes and the bar count (4/4)
+U: C5:32 up b2 gr
+U: nF5:32 up b2 gr
+U: bA5:32 up b2 gr
+U: C6:4.. dn L: F2,A3:2. up C3:1
 U: bB5:16 dn
-U: A5:8. dn b2
-U: A6:16 dn b2=2/1
-U: G5:8. dn b2=1/1 L: G2,nE3:4 up
-U: G6:16 dn b2=2/0
+U: A5:8. dn b1=0/1
+U: A6:16 dn b1=2/1
+U: G5:8. dn b1=1/1 L: G2,nE3:4 up
+U: G6:16 dn b1=2/0
 bar

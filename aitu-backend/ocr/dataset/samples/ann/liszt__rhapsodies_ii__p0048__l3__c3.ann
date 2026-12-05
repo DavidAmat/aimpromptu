@@ -1,51 +1,50 @@
 ann 1
 ctx U=bass L=bass key=5b
-U: F3,A3,D4:8 up gr/ L: C2:8 up gr/
+U: F3,A3,D4:8 up gr/ L: B1:8 up gr/
 U: F3,A3,D4:2 dn L: B1:2 up
-L: B1:32 up b1
-L: F2:32 up b1
-L: A2:32 up b1
-L: B2:32 up b1
-L: D3:32 up b1
-U: F3:32 dn b1
-U: A3:32 dn b1
-U: B3:32 dn b1
-U: E4:32 dn b1
+L: B1:32 up b1 sm
+L: F2:32 up b1 sm
+L: A2:32 up b1 sm
+L: B2:32 up b1 sm
+L: D3:32 up b1 sm
+U: F3:32 dn b1 sm
+U: A3:32 dn b1 sm
+U: B3:32 dn b1 sm
+U: E4:32 dn b1 sm
 # upper beams are whited out between D4 and A3: only the lowest line is printed across the gap
-U: D4:32 dn b1=3/1
-U: A3:32 dn b1=1/3
-U: F3:32 dn b1
-U: A3:32 dn b1
-U: B3:32 dn b1
-U: D4:32 dn b1
+U: D4:32 dn b1=3/1 sm
+U: A3:32 dn b1=1/3 sm
+U: F3:32 dn b1 sm
+U: A3:32 dn b1 sm
+U: B3:32 dn b1 sm
+U: D4:32 dn b1 sm
 clef U treble
-U: nE4:32 dn b1
-U: F4:32 dn b1
-U: A4:32 dn b1
-U: B4:32 dn b1
-U: bE5:32 dn b1
-U: D5:32 dn b1
-U: B4:32 dn b1
-U: A4:32 dn b1
-U: F4:32 dn b1
-U: A4:32 dn b1
-U: B4:32 dn b1
-U: D5:32 dn b1
-U: nE5:32 dn b1
-U: F5:32 dn b1
-U: A5:32 dn b1
-U: B5:32 dn b1
+U: nE4:32 dn b1 sm
+U: F4:32 dn b1 sm
+U: A4:32 dn b1 sm
+U: B4:32 dn b1 sm
+U: bE5:32 dn b1 sm
+U: D5:32 dn b1 sm
+U: B4:32 dn b1 sm
+U: A4:32 dn b1 sm
+U: F4:32 dn b1 sm
+U: A4:32 dn b1 sm
+U: B4:32 dn b1 sm
+U: D5:32 dn b1 sm
+U: nE5:32 dn b1 sm
+U: F5:32 dn b1 sm
+U: A5:32 dn b1 sm
+U: B5:32 dn b1 sm
 8va U start
-U: bE5:32 dn b1
-U: D5:32 dn b1
-U: B4:32 dn b1
-U: A4:32 dn b1
-U: F4:32 dn b1
-U: A4:32 dn b1
-U: B4:32 dn b1
-U: D5:32 dn b1
-U: nE5:32 dn b1
-U: F5:32 dn b1
-U: A5:32 dn b1
-U: B5:32 dn b1
-8va U end
+U: bE5:32 dn b1 sm
+U: D5:32 dn b1 sm
+U: B4:32 dn b1 sm
+U: A4:32 dn b1 sm
+U: F4:32 dn b1 sm
+U: A4:32 dn b1 sm
+U: B4:32 dn b1 sm
+U: D5:32 dn b1 sm
+U: nE5:32 dn b1 sm
+U: F5:32 dn b1 sm
+U: A5:32 dn b1 sm
+U: B5:32 dn b1 sm

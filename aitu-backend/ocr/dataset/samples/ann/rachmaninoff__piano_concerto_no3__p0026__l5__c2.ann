@@ -32,7 +32,8 @@ L: G4:32 up b8
 U: G5,E6:16 up b7=2/2 L: B4:32 up b8
 U: D5:32 dn b8
 U: A5:16 up b7=2/0 E5:32 dn b8
-U: #F5:32 dn b8
+# unsure: small sign squeezed before this F5 (one hole, narrow), read as a bemol
+U: bF5:32 dn b8
 U: bG5,B5:8.. up b9=0/1 L: A3:32 up b10 t2=9
 L: B3:32 up b10 t2=9
 L: D4:32 up b10 t2=9

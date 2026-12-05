@@ -1,6 +1,6 @@
 ann 1
-ctx U=treble L=bass key=1b
-# unsure: LINEA shows a treble clef on L in the compas before the crop; CTX says bass, copied as given
+ctx U=treble L=treble key=1b
+# ctx: L=treble from LINEA (clef in compás 2)
 U: B5:8 dn b1
 U: A5:8 dn b1
 U: F5:8 dn b1

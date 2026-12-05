@@ -1,9 +1,9 @@
 ann 1
 ctx U=treble L=bass key=2b
-L: F1:32 up b1
-L: bG1:32 up b1
-L: bA1:32 up b1
+L: F1:32 up b1 gr
+L: bG1:32 up b1 gr
+L: bA1:32 up b1 gr
 L: bG1:1 trzz
-L: F1:32 up b2
-L: G1:32 up b2
+L: F1:32 up b2 gr
+L: G1:32 up b2 gr
 bar

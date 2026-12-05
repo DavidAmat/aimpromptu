@@ -17,7 +17,6 @@ L: E3:16 dn b6
 L: D4:16 dn b6
 L: G3:16 dn b6
 zzend U
-L: D4:16 dn b6
-U: A4:16 up gr b7
-U: B4:16 up gr b7
+U: A4:16 up b7 gr L: D4:16 dn b6
+U: B4:16 up b7 gr
 bar

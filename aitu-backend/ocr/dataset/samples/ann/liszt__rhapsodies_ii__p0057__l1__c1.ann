@@ -1,15 +1,19 @@
 ann 1
-ctx X=treble,small U=treble L=bass key=0
-# the small extra pentagrama X carries a bass clef in the print (the ctx guess treble is wrong); a clipped small treble staff above it (outside the linea box) is not transcribed
-clef X bass
+ctx X=treble,small Y=bass,small U=treble L=bass key=0
+# ctx fixed: two small pentagramas (treble, bass) above the piano pentagramas
+clef X treble
+clef Y bass
 clef U treble
 clef L bass
-X: B3,E4:8 dn b1 U: E5:4. up #G4:8 dn b2 L: B3:8 up b3 E3:4 dn
-X: E3:8 dn b1 U: B4:8 dn b2 L: E4:8 up b3
-X: B3,E4:8 dn U: G4:8 dn b2 L: B3:8 up b3 E3:4 dn
+# unsure: X upper heads cut by the top edge of the crop (only their lower edge shows, on the D5 line): read as E5
+X: E5:2 up #G4:2 dn Y: B3,E4:8 dn b1 U: E5:4. up #G4:8 dn b2 L: B3:8 up b3 E3:4 dn
+Y: E3:8 dn b1 U: B4:8 dn b2 L: E4:8 up b3
+Y: B3,E4:8 dn U: G4:8 dn b2 L: B3:8 up b3 E3:4 dn
 U: #G5:8 up B4:8 dn b2 L: E4:8 up b3
-X: B3,E4:8 dn b4 U: E5:8 up b5 G4:8 dn b6 L: B3:8 up b7 E3:4 dn
-X: E3:16 dn b4=2/0 U: G5:16 up b5=2/0 B4:16 dn b6=2/0 L: E4:16 up b7=2/0
-X: B3,E4:8 dn b8 U: E5:8 up b9 G4:8 dn b10 L: B3:8 up b11 E3:4 dn
-X: E3:16 dn b8=2/0 U: G5:16 up b9=2/0 B4:16 dn b10=2/0 L: E4:16 up b11=2/0
+X: E5:4 up G4:4 dn Y: B3,E4:8 dn b4 U: E5:8 up b5 G4:8 dn b6 L: B3:8 up b7 E3:4 dn
+Y: E3:16 dn b4 U: G5:16 up b5 B4:16 dn b6 L: E4:16 up b7
+rest 16
+X: E5:4 up G4:4 dn Y: B3,E4:8 dn b8 U: E5:8 up b9 G4:8 dn b10 L: B3:8 up b11 E3:4 dn
+Y: E3:16 dn b8 U: G5:16 up b9 B4:16 dn b10 L: E4:16 up b11
+rest 16
 bar

@@ -1,5 +1,6 @@
 ann 1
 ctx U=treble L=bass key=1b
+bar repeat-start
 U: D5:8 dn L: D3:16 up b1
 L: A3:16 up b1
 L: D4:16 up b1

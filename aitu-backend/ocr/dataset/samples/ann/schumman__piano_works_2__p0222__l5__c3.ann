@@ -6,6 +6,6 @@ L: D3:8 dn b2 t1=4
 U: bA4:16 dn b1
 U: F4:16 dn b3 L: D3:8 dn b2 t1=4
 U: nB4:16 dn b3
-L: D2:8 dn b2 t1=4
+L: D2:8 up b2 t1=4
 U: A4:16 dn b3
 bar

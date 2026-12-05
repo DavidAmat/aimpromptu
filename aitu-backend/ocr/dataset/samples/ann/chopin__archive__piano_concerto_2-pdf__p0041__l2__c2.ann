@@ -3,8 +3,6 @@ ctx U=treble L=bass key=4b
 U: B4:8 up b1 t1=3 E4:4 dn L: A2:4 up
 U: nD5:8 up b1 t1=3
 U: E5:8 up b1 t1=3
-# unsure: the dotted octava line starts at the right edge of the half-note head; read as starting before it
-8va U start
 U: B5:2 dn L: A3,bD4,bG4:4 dn
 L: A3,D4,G4:4 dn
 bar

@@ -1,11 +1,11 @@
 ann 1
 ctx U=treble L=bass X=treble,small Y=bass,small key=4b
-L: bG3:2. up ~A2:1 Y: bG3:2. up ~A2:1
-U: B4:16 dn b1=0/2 X: B4:16 dn b4=0/2
+L: ~bG3:2. up ~A2:1 Y: ~bG3:2. up ~A2:1
+U: B4:16 dn b1 X: B4:16 dn b4
 U: B4:2 up B3:8 dn b1 X: B4:2 up B3:8 dn b4
-U: nB3:16 dn b1=2/0 X: nB3:16 dn b4=2/0
+U: nB3:16 dn b1 X: nB3:16 dn b4
 U: C4:8 dn b2 X: C4:8 dn b5
-U: #C4:16 dn b2=2/0 X: #C4:16 dn b5=2/0
+U: #C4:16 dn b2 X: #C4:16 dn b5
 U: B4:8. up b3 nD4:4 dn L: F3:4 up X: B4:8. up b6 nD4:4 dn Y: F3:4 up
-U: A4:16 up b3=2/0 X: A4:16 up b6=2/0
+U: A4:16 up b3 X: A4:16 up b6
 bar

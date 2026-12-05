@@ -5,28 +5,27 @@ clef L bass
 clef X bass
 8va U start
 8vb X start
-U: C6:16 dn b1=0/2 X: bB1:16 up b2=0/2
-U: bB5:16 dn b1=2/2 X: C2:16 up b2=2/2
+U: C6:16 dn b1 X: bB1:16 up b2
+U: bB5:16 dn b1 X: C2:16 up b2
 U: C5:16 dn b1=2/1 X: bB2:16 up b2=2/1
 8va U end
 8vb X end
 U: C6:16 dn b1=1/2 X: bB1:16 up b2=1/2
-U: bB5:16 dn b1=2/2 X: C2:16 up b2=2/2
-U: C5:16 dn b1=2/0 X: bB2:16 up b2=2/0
-U: C5:16 dn b3=0/2 X: B1:16 up b4=0/2
-U: bB4:16 dn b3=2/2 X: C2:16 up b4=2/2
+U: bB5:16 dn b1 X: C2:16 up b2
+U: C5:16 dn b1 X: bB2:16 up b2
+U: C5:16 dn b3 X: B1:16 up b4
+U: bB4:16 dn b3 X: C2:16 up b4
 U: C4:16 dn b3=2/1 X: B2:16 up b4=2/1
 L: C4:16 up b3=1/2
 X: B1:16 up b4=1/2
-L: bB3:16 up b3=2/2
-X: C2:16 up b4=2/2
-L: C3:16 up b3=2/0
-X: B2:16 up b4=2/0
-U: #D5,A5:8 gr/
-U: C5,E5,G5:4 dn X: B1:16 up b5=0/2
-X: C2:16 up b5=2/2
+L: bB3:16 up b3
+X: C2:16 up b4
+L: C3:16 up b3
+U: #D5,A5:8 up gr/ X: B2:16 up b4
+U: C5,E5,G5:4 dn X: B1:16 up b5
+X: C2:16 up b5
 X: B2:16 up b5=2/1
 X: B1:16 up b5=1/2
-X: C2:16 up b5=2/2
-X: B2:16 up b5=2/0
+X: C2:16 up b5
+X: B2:16 up b5
 bar

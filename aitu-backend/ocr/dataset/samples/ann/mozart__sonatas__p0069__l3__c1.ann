@@ -17,7 +17,6 @@ L: E3:16 dn b2
 L: nA3:16 dn b2
 L: E3:16 dn b2
 L: C3:16 dn b2
-L: E3:16 dn b2
-U: F5:16 up gr b3
+U: F5:16 up gr b3 L: E3:16 dn b2
 U: G5:16 up gr b3
 bar

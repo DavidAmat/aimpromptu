@@ -19,7 +19,7 @@ U: nF5:32 dn b2=1/3 L: nF4:8 up b4 X: nF3:8 up b4
 U: G5:32 dn b2
 U: F5:32 dn b2
 U: nD5:32 dn b2
-U: nC5:32 up b3 L: nG4:8 up b4 X: nG3:8 up b4
+U: #C5:32 up b3 L: nG4:8 up b4 X: nG3:8 up b4
 U: nC5:32 up b3
 U: B4:32 up b3
 U: bA4:32 up b3=3/1

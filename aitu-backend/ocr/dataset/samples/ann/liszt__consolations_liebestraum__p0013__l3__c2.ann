@@ -1,6 +1,6 @@
 ann 1
 ctx U=treble L=bass key=5b
-U: bD6,nF6:4 up nF5,bA5,B5:2 dn
+U: nF5,bA5:2 dn bD6,nF6:4 up L: bD2:1
 L: nF3:8 up b2
 L: bD4:8 up b2
 L: bA3:8 up b2

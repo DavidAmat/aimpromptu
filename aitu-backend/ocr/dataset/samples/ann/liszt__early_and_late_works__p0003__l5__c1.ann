@@ -3,9 +3,9 @@ ctx U=treble L=bass key=0
 clef U treble
 clef L bass
 8va U start
-U: #G5:16 up gr b1
-U: A5:16 up gr b1
-U: B5:16 up gr b1
+U: #G5:16 up b1 gr
+U: A5:16 up b1 gr
+U: B5:16 up b1 gr
 U: A4,A5:1 L: ~D3:8 dn b2=1/0
 L: #F3,D4:8 dn b3
 L: D3:8 dn b3
@@ -13,7 +13,6 @@ L: A3,#F4:8 dn b4
 L: D3:8 dn b4
 L: G3,E4:8 dn b5
 L: D3:8 dn b5
-L: D4:2 up
 L: F3,D4:8 dn b6
 U: A4,A5:1 L: D3:8 dn b6
 L: F3,D4:8 dn b7
@@ -22,6 +21,5 @@ L: A3,F4:8 dn b8
 L: D3:8 dn b8
 L: G3,E4:8 dn b9
 L: D3:8 dn b9
-L: D4:2 up
 L: F3,D4:8 dn b10=0/1
 bar

@@ -9,9 +9,9 @@ L: E3,A3:4 dn
 U: C4,A4:8 up
 bar double
 key 0
-U: nB3:8 up b3
-U: F4:8 up b3
-U: nB4:8 up b3
+U: nB3:8 up b3 gr
+U: F4:8 up b3 gr
+U: nB4:8 up b3 gr
 U: B4,nD5:4 up F4:4 dn L: G2:4 dn
 clef L treble
 U: nE5:4. up F4,B4:2 dn L: G4:2 up

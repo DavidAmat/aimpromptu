@@ -1,20 +1,22 @@
 ann 1
 ctx U=treble L=bass key=0
-U: F4:4 up L: F2:8 up b3
-L: C3:8 up b3
-L: F3:8 up b3
+U: F4:4 up L: F2:8 up b2
+L: C3:8 up b2
+L: F3:8 up b2
 U: A3:8 up b1
 U: C4:8 up b1
 U: F4:8 up b1
 U: A4:4 up
-U: A4,C5:4. up sm L: A3,C4:4. up sm F3:8 dn b4
-L: C4:8 dn b4
-L: F4:8 dn b4
-U: A4:8 dn b2
-U: C5:8 dn b2
+U: A4,C5:4. up sm L: A3,C4:4. up sm F3:8 dn b3
+L: C4:8 dn b3
+L: F4:8 dn b3
+U: A4:8 dn b4
+U: C5:8 dn b4
 U: F5,A5:8 up sm L: F4,A4:8 up sm
-U: F5:8 dn b2
+U: F5:8 dn b4
 bar
 U: A5:4 dn
-U: F5,A5:1 L: F4,A4:1
+U: F5,A5:1 sm L: F4,A4:1 sm
+rest 4
+rest 2
 bar

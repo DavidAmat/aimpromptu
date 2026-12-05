@@ -1,10 +1,11 @@
 ann 1
-ctx U=treble L=treble key=4#
-U: ~G5:16 dn b1 L: C5,F5,B5:8 dn b3
+ctx U=treble L=bass key=4#
+# ctx: L=bass from LINEA (clef at end of compás 3)
+U: ~G5:16 dn b1 L: E3,A3,D4:8 dn b2
 U: F5:16 dn b1 zz
-U: D5:16 dn b1 L: G5,D6:8 dn b3
+U: D5:16 dn b1 L: B3,F4:8 dn b2
 U: B4:16 dn b1
-U: E5:8 dn b2=0/1 L: C5,E5,C6:8 dn b4
-U: G5:16 dn b2=1/2 L: G5,E6:8 dn b4
-U: A5:16 dn b2=2/0
+U: E5:8 dn b3 L: E3,G3,E4:8 dn b4
+U: G5:16 dn b3 L: B3,G4:8 dn b4
+U: A5:16 dn b3
 bar

@@ -4,34 +4,32 @@ clef U treble
 clef L treble
 key 4#
 U: E5,xF5,#A5,E6:4 dn
-L: C4:32 up b1
-# unsure: two pairs of dots right of this F4 (one pair at F4 height, one at A4 height with no head); written as the puntillos of F4
-L: xF4:32.. up b1
-L: G4:32 up b1
-L: #A4:32 up b2
-L: G4:32 up b2
-L: F4:32 up b2
-L: C4:32 up b2
-8va U start
-U: #A4,xC5,#A5:4 dn
-L: xC4:32 up b3
-L: F4:32 up b3
-L: G4:32 up b3
-L: A4:32 up b4
+L: C4:32 up b3
+L: xF4:32 up b3
+L: xG4:32 up b3
+L: #A4:32 up b4
 L: G4:32 up b4
 L: F4:32 up b4
 L: C4:32 up b4
-U: nA4:8.. dn b5=0/1 nA5:8.. up b6=0/1
-# printed natural and sharp before this C5 (the natural cancels the double sharp of the chord before): written as the sharp
-U: #C5:4 up
+8va U start
+U: #A4,xC5,#A5:4 dn
+L: xC4:32 up b5
+L: F4:32 up b5
+L: G4:32 up b5
+L: A4:32 up b6
+L: G4:32 up b6
+L: F4:32 up b6
+L: C4:32 up b6
+# signs before the C5: becuadro + sostenido (cancels the doble sostenido), written #C5
+U: nA4:8.. dn b2=0/1 #C5:4 up nA5:8.. up b1=0/1
 L: D4:32 up b7
 L: F4:32 up b7
 L: G4:32 up b7
 L: A4:32 up b8
 L: G4:32 up b8
 L: F4:32 up b8
-U: nG4:32 dn b5=3/0 nG5:32 up b6=3/0 L: D4:32 up b8
-# printed natural and sharp together before the F4 and the F5: written as sharps
+U: nG4:32 dn b2=3/0 nG5:32 up b1=3/0 L: D4:32 up b8
+# becuadro + sostenido before F4 and F5, written #F4, #F5
 U: #F4,#B4,#F5:4 dn
 8va U end
 L: #G4:32 up b9

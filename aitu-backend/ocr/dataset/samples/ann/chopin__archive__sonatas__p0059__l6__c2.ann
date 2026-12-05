@@ -3,8 +3,7 @@ ctx U=treble L=bass key=5b
 L: nG2:16 up b1 gr
 L: bA2:16 up b1 gr
 U: bG3,bA3,C4,bA4:4 up F4:4 dn L: A2:2 up trzz
-U: G3,A3,C4,A4:4 up E4:4 dn
-L: G2:16 up b2 gr
+U: G3,A3,C4,A4:4 up E4:4 dn L: G2:16 up b2 gr
 L: A2:16 up b2 gr
 U: F3,A4:4 up D4:4 dn L: D3:4 dn
 L: D3:4 dn

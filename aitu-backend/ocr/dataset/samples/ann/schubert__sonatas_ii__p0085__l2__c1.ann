@@ -3,7 +3,7 @@ ctx U=treble L=bass key=3#
 clef U treble
 clef L bass
 key 3#
-U: bB4,bB5:2 dn L: ~bG3,~bB3,~F4:4 dn
+U: bB4,bB5:2 dn L: bG3,bB3,~F4:4 dn
 L: nG3,bD4,nF4:4 dn
 U: bA5:8 dn b1 L: bA3,D4,F4:4 dn
 U: B5:8 dn b1

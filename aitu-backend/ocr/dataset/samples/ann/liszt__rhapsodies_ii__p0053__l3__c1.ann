@@ -4,8 +4,7 @@ clef U treble
 clef L bass
 key 1b
 8va U start
-# unsure: short arc above the first head read as a tie coming in from the left edge
-U: ~bG5:4 dn L: B2,B3:8 dn b1
+U: bG5:4 dn L: B2,B3:8 dn b1
 8va U end
 L: bD3,bG3:8 dn b1
 L: B2,B3:8 dn b2

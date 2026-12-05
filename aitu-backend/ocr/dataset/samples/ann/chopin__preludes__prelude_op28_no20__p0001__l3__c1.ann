@@ -5,8 +5,7 @@ clef L bass
 key 3b
 U: E4,G4,E5:4 up L: C2,C3:4 up
 U: E4,A4,E5:4 up L: C3,C4:4 dn
-U: A4:8. dn b1
-U: D4,D5:4 up L: nB2,nB3:4 dn
+U: D4,D5:4 up A4:8. dn b1 L: nB2,nB3:4 dn
 U: #F4:16 dn b1
 U: D4,G4,D5:4 up L: bB2,bB3:4 dn
 bar

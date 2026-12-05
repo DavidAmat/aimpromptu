@@ -1,13 +1,14 @@
 ann 1
 ctx U=treble L=bass key=3#
 U: C4,G4,C5:8 up L: C2,G2,#E3:8 up
-U: C5:16 dn b1 t1=9 L: G2,E3:8 dn b4 t4=3
-U: #B4:16 dn b1 t1=9
-U: C5:16 dn b1=2/1 t1=9
-U: #D5:16 dn b1=1/2 t1=9 L: C4:8 dn b4 t4=3
-U: C5:16 dn b1 t1=9
+# printed 9 under grupo b1 of 6 notes, 3 under grupo b4 of 2 notes (each with a flagged corchea before): no t tag
+U: C5:16 dn b1 L: G2,E3:8 dn b4
+U: #B4:16 dn b1
+U: C5:16 dn b1=2/1
+U: #D5:16 dn b1=1/2 L: C4:8 dn b4
+U: C5:16 dn b1
 clef L treble
-U: D5:16 dn b1 t1=9
+U: D5:16 dn b1
 U: #E5:16 dn b2 t2=9 L: #E4,C5:8 up b5 t5=3
 U: D5:16 dn b2 t2=9
 U: E5:16 dn b2=2/1 t2=9

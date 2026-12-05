@@ -1,5 +1,5 @@
 ann 1
 ctx U=treble L=bass key=0
-L: G2,#A2,#C3,bE3:4 up
-U: #A3,#C4,bE4,#F4:4 up
+L: G2,nA2,nC3,bE3:4 up
+U: nA3,nC4,bE4,#F4:4 up
 bar

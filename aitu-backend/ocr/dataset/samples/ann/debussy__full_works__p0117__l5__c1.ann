@@ -9,10 +9,13 @@ U: G5,C6:2. up L: B1,bD2,B2,bD3:4 dn
 U: B4:16 up b1 F4:16 dn b2
 U: A4:16 up b1 bE4:16 dn b2
 U: G4:2 up bD4:2 dn L: B1,D2,B2,D3:8 dn
-U: C4:16 dn b3 t1=6
-U: F4:16 dn b3 t1=6
-U: G4:16 up b4 t1=6
-U: C5:16 up b4 t1=6
+rest 8
+rest 16
+# the printed 6 covers a rest and two separate grupos (not one grupo): no t tag
+U: C4:16 dn b3
+U: F4:16 dn b3
+U: G4:16 up b4
+U: C5:16 up b4
+U: F5:16 up b4
 clef L treble
-U: F5:16 up b4 t1=6
 bar

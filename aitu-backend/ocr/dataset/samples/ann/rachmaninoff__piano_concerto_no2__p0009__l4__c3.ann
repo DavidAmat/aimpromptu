@@ -1,9 +1,9 @@
 ann 1
 ctx U=treble L=bass key=3b
 U: C5,C6:1 L: E3,A3,C4,nF4:2 up
-# the two beams between the first pair of stems are drawn with a gap at both stems; read as one grupo
-L: G1:16 up b1
+L: G1:4 up
+# tremolo strokes between G1 and G2 do not touch the stems
+L: G2:4 up
+U: nE3,A3,C4,nE4:2 dn L: G1:16 up b1
 L: G2:16 up b1
-U: nE3,A3,C4,nE4:2 dn L: G1:16 up b2
-L: G2:16 up b2
 bar

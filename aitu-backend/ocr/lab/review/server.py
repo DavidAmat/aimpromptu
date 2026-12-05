@@ -25,7 +25,9 @@ PILOTO = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review3/pilot")  # crops.txt
 PILOTO_READ = {"truth": "Anotación actual del dataset", "a": "Lectura A (Sonnet 5.5, prompt nuevo)",
                "b": "Lectura B (Sonnet 5.5, prompt nuevo)"}
 ERRORES_BEFORE_R3 = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3/review3")  # the r3-<group>s of review round 3
+ERRORES_BEFORE_RELABEL = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3")  # relabel/before/<crop>.ann (Opus night run)
 ERRORES_GROUPS = {
+    "relabel": "Releídas por Opus 5.5 (noche): anotación cambiada",
     "render-espaciado": "Espaciado y notas de adorno (dibujo)",
     "render-colisiones": "Colisiones: alteraciones, palos, segundas (dibujo)",
     "adorno-tamano": "Notas pequeñas y notas de adorno",
@@ -412,7 +414,8 @@ def errores_state(app: App, item: dict, group: CropGroup | None) -> tuple[str, s
 
 def before_html(app: App, group: str, crop: str, now: str | None) -> str:
     """A collapsed unified diff between the .ann before the fix (``<group>/before/<crop>.ann``) and the current one."""
-    root = ERRORES_BEFORE_R3 if group.startswith("r3-") else app.errores_before
+    root = (ERRORES_BEFORE_R3 if group.startswith("r3-") else
+            ERRORES_BEFORE_RELABEL if group == "relabel" else app.errores_before)
     path = root / group / "before" / f"{crop}.ann"
     try:
         old = path.read_text(encoding="utf-8")

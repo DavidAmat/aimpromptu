@@ -18,8 +18,6 @@ X: C6:16 dn b7 U: C6:16 dn b8
 X: E5:16 dn b10 U: E5:16 dn b11 L: G4,nB4:8. up b12
 X: C6:16 dn b10 U: C6:16 dn b11
 X: D6:16 dn b10 U: C6:16 dn b11
-X: C6:16 dn b10 U: C6:16 dn b11 L: C5:16 up b12=2/0
+X: C6:16 dn b10 U: C6:16 dn b11 L: C5:16 up b12
 clef L bass
-8va U end
-8va X end
 bar

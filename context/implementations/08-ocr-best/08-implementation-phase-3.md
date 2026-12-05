@@ -449,3 +449,93 @@ group, `prompt-merge.md`, `pilot.md`), work files `/mnt/ssd2/aimpromptu/ocr/runs
   missing); tier B 34 crops, 91 samples, about 8; tier C 303 crops, 892 samples, about 23. Not re-run: waits for the user.
 - Kept, open: the sign rule "a note outside the armadura shows its sign every time" (debussy p0205 now draws the doble sostenido before
   all 12 later Sols); grace beams that still touch a sign (3 crops); `rest` lines missing in the unreviewed truths (detector 71 crops).
+
+## 7. Night re-reading with the API (2026-12-04/05, orchestrator Opus 5.5)
+
+Hand-off: `phase-3/review3/handoff-relabel.md`. Runner `aitu-backend/ocr/lab/relabel/run.py`; work files, logs and the cost ledger
+(`ledger.jsonl`, one line per API request) in `/mnt/ssd2/aimpromptu/ocr/runs/phase3/relabel/`. Scope: the 479 unreviewed crops of
+`review3/risk/risk.csv` (tier A 142, B 34, C 303), order A, B, C by `p_wrong` from high to low (`full-crops.txt`).
+
+### 7.1 Design
+
+- **Tool loop**, one conversation per crop. System prompt = `transcriber.md` unchanged (`cache_control`); the first user message
+  adds a short adapter (no Read/Bash: tools `run` for `RUN -m lab.prompts.images grid|zoom|lines|extent|size ...` and
+  `RUN ocr/lab/gold.py check OUT`, `view`, `write_ann`), the CROP / CONTEXT / LINEA images and CTX (crops.jsonl), KEY HINT (segmenter
+  key), FIRST. Paths are placeholders (CROP, WORK/...) checked by the runner; local tools on cores 16-31, at most 5 processes.
+- `claude-opus-5-5`, adaptive thinking, streaming, `max_tokens` 64 000, `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`),
+  automatic caching of the conversation tail (the system prompt is a cache read from the second request on: 13.4 k tokens).
+- After the reading: `gold.py check` (errors sent back once), `gold.py diff <truth> <new>`; `agree` -> the truth is the final file;
+  else **one Opus 5.5 judge** (effort `high`, same system prompt and tools): readings `a` (truth) and `b` (new), the numbered diff,
+  "decide every difference from the print only, zoom 6 to 8, never by majority; agreed text stays unless a zoom shows beyond doubt
+  that both are wrong"; it writes the final `.ann` and one line per difference. Results: `agree`, `kept` (judge final = truth),
+  `changed`, `judge-invalid`, `error`. The runner never writes the dataset (`final/<crop>.ann`, `decisions.jsonl`).
+- One-request design (zooms made first) not built: the tool loop already costs less than its estimate (0.26 $ against 0.30 $).
+
+### 7.2 Pilot (15 crops: 10 of `risk.csv`, seed 20261204, 7 tier A, 2 B, 1 C; 5 crops the user judged right in round 3, truth unchanged)
+
+| Effort of the reading | Crops done | $ per crop (mean / max) | Reading $ | Judges (mean $) | Time per crop | Tool calls per reading | agree / kept / changed |
+|---|---|---|---|---|---|---|---|
+| `medium` | 14 | 0.220 / 0.596 | 0.173 | 8 (0.083) | 69 s | 11.6 | 6 / 4 / 4 |
+| `high` | 14 | 0.258 / 0.566 | 0.227 | 6 (0.074) | 82 s | 15.0 | 8 / 4 / 2 |
+
+- The 15th crop (rachmaninoff concerto 3 p0028, a known-right crop) failed in both runs: the API account hit its own spend limit
+  at 10.23 $ (`You have reached your specified API usage limits`); the user raises it.
+- Finals equal between the two efforts on 10 of 14 crops (both changed mozart sonatas p0069: L clef is bass from compás 1, so the
+  grupo is C3 E3 bB3 ..., checked by me on the print; both changed chopin mazurkas p0073: three small heads made `gr`).
+- Differences, checked by me zoomed: **schubert klavierstucke p0131** (known right): the `medium` reading dropped the nota de adorno
+  `D4:16 dn gr` and its judge called it a semicorchea silencio (wrong: a small head, stem down, two flags on the right); `high` read it
+  and kept the truth. **beethoven ii p0049**: the `medium` final adds `bar repeat-start` (right, printed); `high` agreed with the old
+  truth, which lacks it. debussy p0205: only an `# unsure` comment differs.
+- Right finals: `medium` 13 of 14, `high` 13 of 14; but the `medium` error makes a user-approved truth wrong (a lost note), the
+  `high` error leaves an old missing mark as it was. Smoke test (schubert sonatas ii p0045, `medium`): the reading wrote 14 wrong stem
+  directions, the judge kept the truth.
+- **Decision: effort `high`** for the readings (no regression of a right truth; +0.04 $ per crop, about 20 $ on 479 crops).
+  Extrapolation: 479 x 0.26 $ = **about 125 $** (+ 10.23 $ of pilot) < 240 $: all tiers fit.
+- State at the hand-off (2026-12-05, `phase-3/phase-3-B3-handoff.md`): full job not started (the API account's spend limit; the user
+  raises it to 200 $ and moves the orchestrator to Cursor with the API). The 10 risky pilot crops are in `relabel/final/` (pilot
+  `high` finals; beethoven ii p0049 the `medium` one). Ledger 10.23 $. Next: confirm that the promotional credits pay, 5-crop test,
+  then 469 crops with `--budget 180`.
+
+### 7.3 Billing check (2026-12-05, orchestrator Opus 5.5 in Cursor with the API key)
+
+- Docs: the plan credits (Max / Ultra) of the linked Console organization are spent first by every API key of that organization;
+  no payment method is needed; with no card on file the API refuses requests when the credits end (no debt); credit-paid usage
+  counts toward the monthly spend limit. The grants expire with no rollover: Max on 2026-12-13, Ultra on 2026-12-26.
+- Before: Max 88.92 $, Ultra 153.56 $ (242.48 $). 5-crop test (the first 5 not-done crops of tier A): ledger +3.58 $ (0.57 $ of it
+  from a first launch killed by the tool shell, see 7.6). After: Max 84.56 $ (-4.36 $ = ledger + about 0.8 $ of Cursor usage);
+  no charge elsewhere. The user confirmed and started the full job.
+
+### 7.4 Full job (464 crops, effort `high`, judge `high`, 10 workers, about 60 min)
+
+| Tier | Crops | agree | kept | changed | judge-invalid | $ (mean per crop) | Time per crop |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 142 | 76 | 15 | 49 | 2 | 37.69 (0.265) | 84 s |
+| B | 34 | 16 | 6 | 10 | 2 | 19.21 (0.565) | 182 s |
+| C | 303 | 204 | 52 | 45 | 2 | 83.76 (0.276) | 90 s |
+| All | 479 | 296 | 73 | 104 | 6 | 140.66 (0.294) | |
+
+- Rows include the 10 pilot finals and the 5-crop test. No `error` row. 183 crops went to the judge (38 %).
+- **Total cost: 149.20 $** in the ledger (the 140.66 $ of the final rows, plus the pilot's discarded `medium` run, the smoke test,
+  the killed first launch and the refused probes). Of the 242.48 $ of credits at the start of 7.3, about 139 $ of the job and a few $
+  of Cursor usage are spent.
+- `judge-invalid` (old truth kept, not re-read): schumman works 3 p0143 l2 c2 (A), mozart sonatas p0106 l2 c4 (A), schumman works 2
+  p0138 l5 c5-6 (B), rachmaninoff concerto 3 p0018 l3 c1 (B), rachmaninoff preludes p0094 l2 c1 and c1-2 (C).
+
+### 7.5 Accept and review
+
+- `ocr/lab/relabel/accept.py` accepted the 104 `changed` finals serially with `lab.samples accept ... --gt "opus relabel (night
+  run, effort <x>)"` (`--fix-ctx` when accept warned: 13 crops), each old truth first copied to `relabel/before/`.
+- Risk table rebuilt (`review3/risk/build_risk.py`: gt `opus relabel` and every `agree` / `kept` / `changed` crop of
+  `decisions.jsonl` count as fixed for every class). The union went from 479 crops (about 127 expected wrong) to the 6
+  `judge-invalid` crops (2.2 expected wrong). Old table and summary in `relabel/risk-before.csv`, `relabel/summary-before.md`.
+- `/errores` group `relabel` (104 rows in `review2.csv`; `server.py` reads the old truths from `relabel/before/`):
+  `http://192.168.0.112:8100/errores?g=relabel`. OCR tests: exit 0.
+
+### 7.6 Open points
+
+- The 104 changes and the 13 ctx changes were decided by the Opus judge from the print and not checked by the orchestrator; the user
+  reviews them on `/errores`.
+- `agree` and `kept` count as fixed in the risk table: two Opus readings (old truth and new reading, or judge) agree, but the pilot
+  showed that a shared blind spot is possible.
+- The 6 `judge-invalid` crops keep their old truths and stay at risk.
+- A runner started in the background from Cursor's tool shell dies with the shell: start it with `setsid nohup ... & disown`.

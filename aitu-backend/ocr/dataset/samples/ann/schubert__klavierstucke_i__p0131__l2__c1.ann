@@ -3,13 +3,12 @@ ctx U=treble L=bass key=1#
 clef U treble
 clef L bass
 key 1#
-U: D4:8. up b1 B3:4 dn
+U: B3:4 dn D4:8. up b1=0/1
 U: F4:16 up b1=2/1
-U: B4:8. up b1 D4:4 dn
+U: D4:4 dn B4:8. up b1=1/1
 U: #C5:16 up b1=2/0
 U: D5:4 up L: #E3:2 up tr
 U: C5:8. up b2
-U: B4:16 up b2=2/0
-L: #D3:16 up gr b3
-L: E3:16 up gr b3
+U: B4:16 up b2 L: #D3:16 up b3 gr
+L: E3:16 up b3 gr
 bar

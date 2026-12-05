@@ -3,20 +3,20 @@ ctx U=treble L=bass key=3b
 clef U treble
 clef L bass
 key 3b
-U: nC5:8 gr/
-U: B4:8 up b1=0/1 L: C3,E3,G3,B3:2 dn
-U: nA4:16 up b1=1/2
-U: B4:16 up b1=2/0
-U: G4:8 gr/
-U: F4:8 up b2=0/1
-U: nE4:16 up b2=1/2
-U: F4:16 up b2=2/0
-U: bE4:8 gr/
-U: D4:8 up b3=0/1 L: C3,E3,G3:2 dn
-U: #C4:16 up b3=1/2
-U: D4:16 up b3=2/0
-U: nC4:8 gr/
-U: B3:8 up b4=0/1
-U: nA3:16 up b4=1/2
-U: B3:16 up b4=2/0
+U: nC5:8 up gr/
+U: B4:8 up b1 L: D3,F3,B3:2 dn
+U: nA4:16 up b1
+U: B4:16 up b1
+U: G4:8 up gr/
+U: F4:8 up b2
+U: nE4:16 up b2
+U: F4:16 up b2
+U: bE4:8 up gr/
+U: D4:8 up b3 L: D3,F3:2 dn
+U: #C4:16 up b3
+U: D4:16 up b3
+U: nC4:8 up gr/
+U: B3:8 up b4
+U: nA3:16 up b4
+U: B3:16 up b4
 bar

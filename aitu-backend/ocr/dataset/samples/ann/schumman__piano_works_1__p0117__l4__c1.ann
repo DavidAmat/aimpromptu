@@ -3,11 +3,11 @@ ctx U=treble L=bass key=5b
 clef U treble
 clef L bass
 key 5b
-U: B4:8 up b1 B3:32 dn b2 L: B2:32 up b3 C2:16 dn
-U: C4:32 dn b2 L: C3:32 up b3
-U: bE4:32 dn b2 L: bE3:32 up b3
-U: #G3:32 dn b2 L: #G2:32 up b3
-U: nA4:8 up b1 nA3:32 dn b4 L: nA2:32 up b5
+U: B3:32 dn b1 B4:8 up b2 L: B2:32 up b3 C2:16 dn
+U: C4:32 dn b1 L: C3:32 up b3
+U: bE4:32 dn b1 L: bE3:32 up b3
+U: #G3:32 dn b1 L: #G2:32 up b3
+U: nA3:32 dn b4 nA4:8 up b2 L: nA2:32 up b5
 U: C4:32 dn b4 L: C3:32 up b5
 U: E4:32 dn b4 L: E3:32 up b5
 U: nB3:32 dn b4 L: nB2:32 up b5
@@ -15,11 +15,11 @@ U: C4:32 dn b6 L: C3:32 up b7
 U: A3:32 dn b6 L: A2:32 up b7
 U: bG3:32 dn b6 L: bG2:32 up b7
 U: E3:32 dn b6 L: E2:32 up b7
-U: F4,bA4,B4:8 up b8 bB3:32 dn b9 L: bB2:32 up b10 nD2:16 dn
-U: F4:32 dn b9 L: F3:32 up b10
-U: bA4:32 dn b9 L: bA3:32 up b10
-U: nE4:32 dn b9 L: nE3:32 up b10
-U: F4:32 dn b11 =F4,A4:8 up b8 L: F3:32 up b12
+U: bB3:32 dn b8 F4,bA4,B4:8 up b9 L: bB2:32 up b10 nD2:16 dn
+U: F4:32 dn b8 L: F3:32 up b10
+U: bA4:32 dn b8 L: bA3:32 up b10
+U: nE4:32 dn b8 L: nE3:32 up b10
+U: F4:32 dn b11 A4:8 up b9 L: F3:32 up b12
 U: bG4:32 dn b11 L: bG3:32 up b12
 U: A4:32 dn b11 L: A3:32 up b12
 U: nE4:32 dn b11 L: nE3:32 up b12

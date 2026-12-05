@@ -12,9 +12,7 @@ L: A4:16 up b2
 L: C4,E4:16 up b3
 L: A4:16 up b3
 zzend U
-L: A3:16 up b3
-U: nE5:32 up gr b4
-L: A4:16 up b3
-U: F5:32 up gr b4
-U: G5:32 up gr b4
+U: nE5:32 up b4 gr L: A3:16 up b3
+U: F5:32 up b4 gr L: A4:16 up b3
+U: G5:32 up b4 gr
 bar
