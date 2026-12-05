@@ -539,3 +539,5 @@ Hand-off: `phase-3/review3/handoff-relabel.md`. Runner `aitu-backend/ocr/lab/rel
   showed that a shared blind spot is possible.
 - The 6 `judge-invalid` crops keep their old truths and stay at risk.
 - A runner started in the background from Cursor's tool shell dies with the shell: start it with `setsid nohup ... & disown`.
+- User review (2026-12-05): all 104 changed crops right (340 samples, `reviews.jsonl`); 2 crops removed as too hard
+  (liszt rhapsodies ii p0066 l1 c1, rachmaninoff concerto 2 p0009 l4 c3: 6 samples rejected, `.ann` deleted).
