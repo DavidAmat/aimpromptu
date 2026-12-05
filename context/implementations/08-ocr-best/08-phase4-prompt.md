@@ -57,10 +57,12 @@ unreadable, 10 invalid). Report: `http://192.168.0.112:8099/08/runs/baseline07-v
 
 ## 4. The rules the user set for this phase
 
-- **Models.** No hard parallel fan-outs of Opus 5.5 (the weekly limit ran out on 2026-11-30). Workers on Sonnet 5.5 or Haiku 5.5 with narrow
-  tasks (one crop or one question each, a forced answer); Opus 5.5 for one audit or one task where an error is expensive, at most one or two at
-  a time. DeepSeek V4.1 Flash through `cursor-agent` for text and code only: it does not see image pixels (task 3.2). Measured in Phase 3:
-  Sonnet agrees with Opus on 96-99 % of narrow answers but finds only 70 % of the errors on whole-page checks.
+- **Models** (the user, 2026-12-05; near the limit of the subscription). Code: **DeepSeek V4.1 Flash through the Cursor SDK**
+  (`cursor-agent`) for mechanical code and runs; **Sonnet 5.5** for code that needs more skill (a new module, a training script, a hard
+  fix); **Haiku 5.5** for agents that only run commands and report. **Opus 5.5 is the auditor**: one audit at a time, at points you choose,
+  never a fan-out. Sonnet agents get narrow tasks (one crop or one question each, a forced answer): measured in Phase 3, Sonnet agrees with
+  Opus on 96-99 % of narrow answers but finds only 70 % of the errors on whole-page checks. **If the loop is blocked and the metrics stop
+  going up, tell the user** (one short message with the numbers) before you spend more.
 - **Machine.** CPU jobs on cores 16-31 (`taskset -c 16-31`), 4 to 6 threads (the machine reaches 100 °C). GPU: claim it with kb-compute
   (`kb_compute_claim`, project `aimpromptu`) before training and always release it; write the holder in `08-handoffs.md` section 4. The
   backend keeps about 11 GB of the 24 GB; torch 2.13 with CUDA works in the backend's venv.
@@ -70,7 +72,28 @@ unreadable, 10 invalid). Report: `http://192.168.0.112:8099/08/runs/baseline07-v
   and list the choice in DECISIONS TAKEN. Ask only for what is the user's (a cost above the limits, a real risk). Every drawing shown to the
   user is checked zoomed in first and given as an `http://192.168.0.112:8099/...` link, never a file path.
 
-## 5. The order of work
+## 5. The method: networks, and a mixed reader
+
+The user agrees with the networks of the draft (notes, section 4). The user also asks to try a **mixed method** (2026-12-05), between the two
+extremes measured so far (the 07 reader alone, and Opus 5.5 reading the raw crop: 50 of 60 pilot crops fully right, 3.5 min and about 72 000
+tokens per compás):
+
+- The OCR is **not** the source of truth: it gives **hints**. The crop goes to a cheaper vision LLM with the OCR's findings drawn on it (the
+  bounding boxes of heads, stems, líneas gruesas, signs, numbered so the text can refer to them) and, beside it, the OCR's annotation and a
+  list of what to look at (low-confidence boxes, the places where the OCR is often wrong: the categories of the error map) and what to ignore
+  (fingering, text, ligaduras). The LLM writes the final annotation in our format.
+- First candidate: **GPT-6.2 Sol, reasoning low**, through the Cursor SDK. Others if it fails: DeepSeek V4.1 Flash, Sonnet 5.5.
+- **Check first that the model sees the pixels.** In Phase 3 (task 3.2, `aitu-backend/ocr/lab/pilot/cursor-vision.md`) DeepSeek and Grok
+  through the `cursor-agent` CLI got a text description of the image, not the image: their pitches were wrong in every answer. Try 3 crops
+  with GPT-6.2 Sol through the SDK (also in the form the CLI needs) before anything else; if it does not see pixels there, find a way that does,
+  or report it to the user.
+- It is an OCR of the benchmark like any other (a plug-in in `lab/ocrs/`, measured on val with the same runner), with its cost and time per
+  page measured: it is kept only if it beats the networks alone on val, and the user decides whether an LLM call may run in the app (the plan
+  says "programmatic"; `phase-4/brief-context.md` section 5 says "no LLM call": change that line to name this experiment).
+- Cursor pools: the plan caps this implementation at 30 points of "Other models" and 10 of "Cursor models"; say which pool GPT-6.2 Sol uses
+  and ask the user for the percentage before a run on all of val.
+
+## 6. The order of work
 
 1. **4.1 The error map on val**: the readings of `baseline07-val-final` against the truths, with the categories of
    [`phase-4/error-map-categories.md`](phase-4/error-map-categories.md) (add `rest` and the three-pentagrama cases to it). Sonnet agents, 20
@@ -78,13 +101,15 @@ unreadable, 10 invalid). Report: `http://192.168.0.112:8099/08/runs/baseline07-v
    the pilot map (notes, section 5): is the structure after the heads still where the errors are?
 2. **e00b**: the 07 reader cut by the segmenter's boxes instead of its own bar lines (no edit of `lab/ocrs/baseline07*.py`: a new plug-in in
    `lab/ocrs/`). It is the true starting point of the loop.
-3. **The generator to today's format** (section 3), then **e01** (a head network trained on damaged synthetic crops, measured on real val)
+3. **The mixed reader, first try** (section 5) on 20 val crops with the hints of e00b: the vision check, then the three metrics against e00b.
+   It is cheap to try and tells early whether the hints carry most of the gain.
+4. **The generator to today's format** (section 3), then **e01** (a head network trained on damaged synthetic crops, measured on real val)
    and **e02** (pixel labels on real train crops by aligning the truth's columns onto x; kept only when the reading equals the truth).
-4. **4.3 the final design**, decided from 1 to 3 and written in the notes; then the loop 4.5 (one hypothesis per round, `lab/experiments/log.md`,
-   the 0.5 point rule of the plan), with 4.6 and 4.7 as the plan says, and the stop of 4.8 (test read once, the report and the diff drawings for
-   the user).
+5. **4.3 the final design**, decided from 1 to 4 and written in the notes: the networks, the mixed reader, or both (better networks give
+   better hints). Then the loop 4.5 (one hypothesis per round, `lab/experiments/log.md`, the 0.5 point rule of the plan), with 4.6 and 4.7 as
+   the plan says, and the stop of 4.8 (test read once, the report and the diff drawings for the user).
 
-## 6. At the end
+## 7. At the end
 
 Tick the checklist, write the notes, set Phase 4 to done in the status table of `08-plan.md`, then set **W5b** to ready in `08-handoffs.md`
 section 2b and send "W5b ready, read 08-handoffs.md" to the session `Fase 5` (`ListAgents` shows it; if it is not listed, tell the user).
