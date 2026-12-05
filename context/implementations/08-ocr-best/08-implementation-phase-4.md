@@ -226,6 +226,10 @@ Specification [`phase-4/synth-spec.md`](phase-4/synth-spec.md). Code `aitu-backe
 
 ## 8. What W4b starts with
 
+W4b ready on 2026-12-05. The session of W4a held too much context, so the whole phase starts in a new session from
+[`08-phase4-prompt.md`](08-phase4-prompt.md), which also lists what Phase 3 changed after W4a (the format, the dataset, the runner).
+
+
 1. Read section 5 again against the baseline of task 3.7 on val, then run the error map of 4.1 with the same categories
    (`phase-4/error-map-categories.md`; one Sonnet or Opus agent per 20 crops, rows added by a script).
 2. Experiments e00b, e01 and e02 of section 4 first: they decide whether network A is the pair of 07 or a new one, and whether real crops get

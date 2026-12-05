@@ -14,7 +14,7 @@ Branch: `feat/ocr-best`
 | 1 | Pages, lines and compases | Opus 5.5 (orchestrator) | done (2026-11-30) |
 | 2 | Annotation, drawing and metrics | Fable 5.2 (orchestrator) | done (2026-11-30) |
 | 3 | The dataset | Opus 5.5 (orchestrator) | done (2026-12-05) |
-| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | early tasks of W4a done (2026-11-30): 4.2, the generator of 4.4, a draft of 4.3, a first error map ([`08-implementation-phase-4.md`](08-implementation-phase-4.md)); idle until W4b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
+| 4 | The OCR and the feedback loop | Fable 5.2 (orchestrator) | W4b ready (2026-12-05); the whole phase starts in a new session from [`08-phase4-prompt.md`](08-phase4-prompt.md). W4a done: [`08-implementation-phase-4.md`](08-implementation-phase-4.md) |
 | 5 | The new OCR in the app | Opus 5.5 (orchestrator) | early tasks 5.1 and 5.3 done (W5a, 2026-11-30); idle until W5b ([`08-handoffs.md`](08-handoffs.md) section 2b) |
 
 Order: 1 + 2 + 3 at the same time (3 opens its tasks through the gates of [`08-handoffs.md`](08-handoffs.md)), then 4, then 5. Phases 4 and 5
