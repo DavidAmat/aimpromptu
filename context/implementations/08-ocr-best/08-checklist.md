@@ -53,7 +53,48 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 3.8 Review page for the user; every mark fixed with its cause (HUMAN INTERVENTION)
   - The user reviewed rounds 1 to 3 and the 104 truths changed by the Opus re-reading of the 479 risky crops; 229 "mal" marks fixed or rejected; crops the user found too hard removed. Dataset: 3 795 accepted samples; 31 subsections short (one more than in 3.5: `numero-con-corchete`, by the user's rule on numbers)
 
-## Phase 4: The OCR and the feedback loop (Fable 5.2)
+## Phase 3.1: A critical second look (Opus 5.5, one orchestrator per subphase; plan [`08-plan-phase-3.1.md`](08-plan-phase-3.1.md))
+### Subphase 3.1.1: The truth and the metrics
+- [ ] 3.1.1.1 The anatomy of the red: kinds of difference, critical or not, share from the cascade
+- [ ] 3.1.1.2 The truth audit: 80 val crops read blind by Opus 5.5 and GPT-6.2 Astra; share of wrong truths
+- [ ] 3.1.1.3 Wrong truths fixed; same check on crops of the same kind
+- [ ] 3.1.1.4 Severity table coded (no cascade; red critical, orange minor), with tests
+- [ ] 3.1.1.5 "notas" checked against the user's goal (head and figure)
+- [ ] 3.1.1.6 Keep rule checked with a bootstrap and written as final
+- [ ] 3.1.1.7 dev split; every earlier val run measured again
+- [ ] 3.1.1.8 Check of 10 diffs by an Opus agent with no memory
+### Subphase 3.1.2: Research and the route to GPT-6.2
+- [ ] 3.1.2.1 `codex exec` runner: pixel check, token log, fixed context cut
+- [ ] 3.1.2.2 Web research: vision LLMs on notation, prompting, cheap calls, fast head detectors
+- [ ] 3.1.2.3 Small trials on 20 dev crops (prompt, greyed margins, tiles, Terra, 4 crops per call)
+- [ ] 3.1.2.4 `phase-3.1/research-ranking.md`
+### Subphase 3.1.3: An annotation the LLM reads well
+- [ ] 3.1.3.1 Format rules ranked by the LLM errors they cause
+- [ ] 3.1.3.2 The LLM view and its converter, round trip on every train truth
+- [ ] 3.1.3.3 The edit form (a list of edits on layer 1's reading)
+- [ ] 3.1.3.4 Prompts compared on dev; the best once on val
+- [ ] 3.1.3.5 Format change, only if a rule of the format is the cause
+### Subphase 3.1.4: Layer 1: every notehead, fast
+- [ ] 3.1.4.1 Where the heads are lost, by cause
+- [ ] 3.1.4.2 Heads F1 0.99 on val
+- [ ] 3.1.4.3 Calibrated confidence per head and per grupo
+- [ ] 3.1.4.4 The duration check (second pass and time signature)
+- [ ] 3.1.4.5 Layer 1 without the 07 reader
+- [ ] 3.1.4.6 Speed and size: a page in 2 s on the GPU; CPU time and memory measured
+### Subphase 3.1.5: The mixed reader: robust and cheap
+- [ ] 3.1.5.1 Hints of the new layer 1, unsure items marked
+- [ ] 3.1.5.2 Routing: sure crops skip the LLM; repair call on a failed check
+- [ ] 3.1.5.3 Narrow questions on disagreements
+- [ ] 3.1.5.4 Tokens per crop; the cheapest model that keeps the metrics
+- [ ] 3.1.5.5 The loop and its stop; the reader frozen
+- [ ] 3.1.5.6 Check of 15 val crops by an Opus agent
+### Subphase 3.1.6: The final predictions and Phase 5's start
+- [ ] 3.1.6.1 The user's OK for the final run (HUMAN INTERVENTION)
+- [ ] 3.1.6.2 The frozen reader on train, dev, val and test (test read once)
+- [ ] 3.1.6.3 The final report and the review page for the user
+- [ ] 3.1.6.4 Phase 4 closed as replaced; W5b ready
+
+## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val
   - 2026-12-05: 370 rows on 156 of 157 wrong val crops (8 Sonnet readers), Opus audit of 20 rows (good enough to count by step) and 11 truth doubts (5 truths fixed). Structure after the heads is still the main error; new on val: normal runs read small, three-pentagrama líneas, the adapter's `~` and bar kinds (32 crops wrong only by them)
   - A first map on the 60 pilot crops (W4a; notes, section 5): accuracy 0.464, intra-muestra 0.874, notas 0.968; most errors come after the heads (líneas gruesas, the cut of the compás, figures on a grupo, tuplet numbers)
@@ -64,10 +105,15 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - First draft in the notes, section 4 (W4a); final after the error map on val
 - [ ] 4.4 Training data: synthetic pages, pseudo-labels, public sets
   - The generator of synthetic crops is built and measured (W4a; notes, section 6; set-a1 of 3 000 images); pixel labels on real crops and the public sets are not done
+  - Moved to Phase 3.1, subphase 3.1.4 (2026-12-07)
 - [ ] 4.5 The loop, with its log
+  - Moved to Phase 3.1, subphase 3.1.4 and 3.1.5 (2026-12-07)
 - [ ] 4.6 The dataset grows where the OCR fails (train and val only)
+  - Moved to Phase 3.1, subphase 3.1.5 (2026-12-07)
 - [ ] 4.7 Speed: a page in 2 s on the GPU; CPU time measured
+  - Moved to Phase 3.1, subphase 3.1.4 (2026-12-07)
 - [ ] 4.8 The stop; test read once; report and diff drawings for the user
+  - Moved to Phase 3.1, subphase 3.1.6 (2026-12-07)
 
 ## Phase 5: The new OCR in the app (Opus 5.5)
 - [x] 5.1 Study of the PDF job, printed sheet, note toolbox, cursor
