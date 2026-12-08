@@ -13,6 +13,7 @@ Variants (all `gpt-6.2-sol` effort low except v4):
   v5  v1, four crops in one call (12 images), the answer is four blocks opened by `=== <crop id>`
   v6  v1 + the geometry text (`lab.llm.geom`: staff lines, bar lines, heads, ledger lines, stems, beams, signs, dots, digits as pixel coordinates)
   v7  v6 without the hint image: clean crop + línea image + hint text + geometry text (less visual load)
+  v8  v3 + the geometry text (tiles in place of the clean crop; the text says how crop pixels map onto the tiles)
 
 Every answer is checked with the parser + validator (`lab.mixed.run.problems`); a crop whose answer fails gets ONE repair call (the same images, its
 answer and the errors; v5: a single-crop call). Answers: `<out>/<crop>.ann`; the first answers: `<out>/_first/`; calls: `<out>/calls.jsonl` (tags
@@ -50,7 +51,7 @@ TRIALS = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase31/trials")
 PROMPT_MD = ROOT / "lab" / "mixed" / "prompt.md"
 SEED = 20261207
 N_CROPS = 20
-VARIANTS = ("v1", "v2", "v3", "v4", "v5", "v6", "v7")
+VARIANTS = ("v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8")
 SOL, TERRA, EFFORT = "gpt-6.2-sol", "gpt-6.1-terra", "low"
 PER_CALL = 4  # v5
 SCALE = 2
@@ -225,6 +226,10 @@ GEOM_INTRO = (
     "falls to the right has its right end lower; a head with a ledger line count is outside the staff; a sign belongs to the head just right of it). "
     "The ids (h, b, s, B) are those of the hint text. Write only what is in the print; the listing is no list of notes to copy.\n\n"
 )
+GEOM_CLEAN = "positions in pixels of the CLEAN CROP (image 1) at 1x scale"
+GEOM_TILES = ("positions in pixels of the clean crop at 1x scale (the tiles show it at 2x: a point (x, y) of the crop is at (2x, 2(y - top)) "
+              "on the tile whose crop rows hold y, with top = the first of those rows: ")
+assert GEOM_CLEAN in GEOM_INTRO
 HINT_NO_IMAGE = ("OCR HINTS (from the reader e00c; it can be wrong). There is no hint image for this crop: the ids h<k> (heads), b<k> (beam groups), s<k> (signs), "
                  "B<k> (bar lines) are the same as in the GEOMETRY listing below; x of the crop is in pixels of the clean crop.\n\n")
 
@@ -244,7 +249,16 @@ def base_prompt() -> str:
 
 def ann_text_of(cid: str, ann_dir: Path) -> str:
     p = ann_dir / f"{cid}.ann"
-    return p.read_text() if p.is_file() else NO_READING
+    if not p.is_file():
+        return NO_READING
+    text = p.read_text()
+    try:  # a reading that does not parse (e00c once wrote the octave -1) gives no hints, like a missing one
+        from aitu_ocr.annotation import parse
+
+        parse(text)
+    except Exception:
+        return NO_READING
+    return text
 
 
 def crop_block(row: dict, names: list[str], hint_text: str, variant: str, first_image: int = 1, label: str = "") -> str:
@@ -284,8 +298,16 @@ def _rgb_copy(src: Path, dst: Path) -> Path:
     return dst
 
 
-def build_crop(cid: str, variant: str, inputs: Path, ann_dir: Path = E00C_DEV) -> dict:
+def build_crop(cid: str, variant: str, inputs: Path, ann_dir: Path | None = None) -> dict:
     """The images of crop `cid` for `variant` written under `inputs/<cid>/`; returns {"row", "names", "images", "hint_text"}."""
+    ann_dir = ann_dir or E00C_DEV
+    if variant in ("v2", "v3", "v8"):  # a crop whose compases do not fit the geometry gets the plain v1 inputs (v8: v6's; 1 of 150 dev crops)
+        try:
+            geometry(crop_row(cid), Image.open(IMAGES / crop_row(cid)["image"]).size)
+        except GeometryError as e:
+            alt = "v6" if variant == "v8" else "v1"
+            print(f"{variant}: {e}; {alt} inputs for this crop", flush=True)
+            return build_crop(cid, alt, inputs, ann_dir)
     from lab.mixed import hints as H
 
     row = crop_row(cid)
@@ -307,8 +329,11 @@ def build_crop(cid: str, variant: str, inputs: Path, ann_dir: Path = E00C_DEV) -
     if variant != "v7":
         paths["hint"] = d / "hint.png"
         hint_im.save(paths["hint"])
-    if variant == "v3":
+    tile_rows = None
+    if variant in ("v3", "v8"):
         geo = geometry(row, clean.size)
+        if variant == "v8":
+            tile_rows = tile_bounds(geo)
         names = []
         for k, t in enumerate(tiles(clean, geo), 1):
             paths[f"tile{k}"] = d / f"tile{k}.png"
@@ -319,13 +344,20 @@ def build_crop(cid: str, variant: str, inputs: Path, ann_dir: Path = E00C_DEV) -
         paths["clean"] = d / "clean.png"
         clean.save(paths["clean"])
         names = ["clean", "linea"] if variant == "v7" else ["clean", "hint", "linea"]
-    return {"row": row, "names": names, "images": [paths[n] for n in names], "hint_text": hint_text}
+    c = {"row": row, "names": names, "images": [paths[n] for n in names], "hint_text": hint_text}
+    if tile_rows is not None:
+        c["tile_rows"] = tile_rows
+    return c
 
 
 def single_prompt(c: dict, variant: str) -> str:
     p = base_prompt() + crop_block(c["row"], c["names"], c["hint_text"], variant)
     if variant in ("v6", "v7"):
         p += geometry_block(c["row"])
+    if variant == "v8":
+        p += geometry_block(c["row"])
+        if "tile_rows" in c:  # tiles in place of the clean crop: say how crop pixels map onto them
+            p = p.replace(GEOM_CLEAN, GEOM_TILES + "; ".join(f"tile {k}: crop rows {a}-{b}" for k, (a, b) in enumerate(c["tile_rows"], 1)) + ")")
     return p
 
 
@@ -570,11 +602,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", help="the model of every call (codex: a slug, default per variant; opencode: opencode-go/<id>, default opencode-go/qwen3.8-flash)")
     ap.add_argument("--jobs", type=int, default=3, help="calls at once (1 = one by one)")
     ap.add_argument("--effort", help="codex reasoning effort of every call (default: low)")
+    ap.add_argument("--hints", type=Path, help="folder of the e00c answers used as hints (default: e00c on dev)")
     a = ap.parse_args(argv)
     global BACKEND, MODEL_OVERRIDE, JOBS, EFFORT
     BACKEND, MODEL_OVERRIDE, JOBS = a.backend, a.model, max(1, a.jobs)
     if a.effort:
         EFFORT = a.effort
+    if a.hints:
+        global E00C_DEV
+        from lab.llm import geom as _geom
+
+        E00C_DEV = _geom.E00C_ANN = a.hints
     if a.pick:
         CROPS20.parent.mkdir(parents=True, exist_ok=True)
         CROPS20.write_text("\n".join(pick_crops()) + "\n")

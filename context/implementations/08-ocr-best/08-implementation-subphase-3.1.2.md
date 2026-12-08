@@ -233,3 +233,55 @@ not Pro ($100): short limits. v1-v5 on Codex are not run unless the meter shows 
   piece (~200 crops) ~70 % of one window and ~10 % of a week. Argon v6 the same quality at $0.05 per crop on Go (~57 crops per window).
 - Not run: v2 (greyed margins), v3 (tiles), v4 (Terra), v5 (4 crops per call). v6 already reaches 17 of 20 crops with no critical error
   and the user asked for a careful use of the Plus window; they stay ready (`run_all.sh`) for 3.1.3/3.1.5 if a round needs them.
+
+## 9. Sol v6 and v1 on all of dev, then v6 once on val (2026-12-08, from 12:03; the user: spend the Plus windows)
+
+- `lab/llm/run_until_done.py` (new): runs variants on a crop list, 3 calls at once, stops at 97 % of the 5-hour window, sleeps until
+  its reset and goes on (the weekly window is not a stop, by the user's word, except at 99 %). `trials.py --hints` (new) for the val hints.
+- An e00c reading with the octave `-1` (`liszt rhapsodies p0116 l1 c2`) crashed the hints: `trials.ann_text_of` now treats a reading
+  that does not parse as no reading.
+- D2 detections for all 150 dev and 243 val crops (CPU). e00c on val with 3.1.1's fixed ctx: run `phase31-e00c-val`, 0.571 / 0.908 /
+  0.885 (strict 0.403 / 0.796 / 0.916; 695 samples).
+- **Sol v6 on all of dev** (150 crops, 604 samples; 133 calls, 3 repairs; 5-hour window 16 -> 59 %, weekly 22 -> 29 %):
+
+| dev, 150 crops | acc | intra | notas | strict acc | strict intra | notas place | critical | minor | crops no critical |
+|---|---|---|---|---|---|---|---|---|---|
+| e00c | .561 | .899 | .848 | .326 | .753 | .913 | 3 053 | 5 299 | 97 |
+| **Sol v6** | **.720** | **.974** | **.973** | **.495** | **.889** | **.974** | **554** | **2 727** | **117** |
+- **Sol v1 on all of dev** (130 + 20 crops; the 5-hour window reached 97 % at 12:21, the driver slept to 13:02 and finished): run
+  `phase31-sol-v1-dev` **0.712 / 0.966 / 0.964** (strict 0.520 / 0.896 / 0.977), 733 critical. Sol v6 as a bench run
+  `phase31-sol-v6-dev`: **0.720 / 0.974 / 0.973** (strict 0.495 / 0.889 / 0.974).
+- **Keep rule v1 -> v6 on dev: DROP.** notas +0.92 points (73.3 % of 2 000 resamples above 0; needs 95 %), accuracy +0.83 (61.0 %),
+  intra +0.75 (77.1 %); `ruido` (67 samples) loses 4 samples of accuracy. So the 20-crop result (critical 36 -> 6) was mostly the small,
+  hard-weighted sample: **the geometry text helps Sol a little, not significantly**. (v6 against e00c: KEEP, 100 % of the resamples.)
+- Correction of section 8 and of the ranking (item 1): the geometry text is a measured lever for weaker readers' pitches (Luna pitch test)
+  and on 20 hard crops, not a proven gain for Sol on dev.
+- The val run of v6 was stopped before its first call (plan 2.4: a candidate goes to val only after it wins on dev).
+- The window of 13:02-18:02 goes to two dev variants against the clean dev baseline v1: v2 (greyed margins, against invented heads) and
+  v3 (one 2x tile per pentagrama). The crop whose compases do not fit the geometry (schumman piano_works_3 p0113 l4 c1) gets the v1
+  inputs in both. Driver log `runs/phase31/dev-run-v2v3.log`.
+
+## 10. Sol v2 and v3 on all of dev; v3 wins, goes once to val (2026-12-08, 13:06-18:11)
+
+- Driver `runs/phase31/dev-run-v2v3.log`. v2: 150 crops, 151 calls, 1 repair, window 4 -> 71 % (~0.45 % a crop). v3: 74 crops to 98 %
+  at 13:23, slept to the reset (18:04), 76 more crops (79 calls, 3 repairs). Weekly 36 -> 50 %. Mean tokens per call (input / output /
+  reasoning): v1 9 090 / 358 / 125, v6 10 786 / 318 / 86, v2 9 129 / 329 / 98, v3 11 708 / 334 / 103; ~11-12 s a call for all.
+- v3 sends one 2x tile per pentagrama in place of the clean crop, and no geometry text (it is built on v1, not on v6).
+
+| dev, 150 crops, Sol low | acc | intra | notas | strict acc | strict intra | notas place | critical | minor | crops no critical |
+|---|---|---|---|---|---|---|---|---|---|
+| v1 (baseline) | .712 | .966 | .964 | .520 | .896 | .977 | 733 | 2 561 | 117 |
+| v6 (geometry text) | .720 | .974 | .973 | .495 | .889 | .974 | 554 | 2 727 | 117 |
+| v2 (greyed margins) | .738 | .965 | .960 | .515 | .878 | .962 | 788 | 2 760 | 118 |
+| **v3 (a tile per pentagrama)** | **.747** | **.976** | **.978** | **.538** | **.900** | .973 | **456** | **2 411** | **119** |
+
+- **Keep rule against v1 (dev, 2 000 resamples):** v3 **KEEP** (notas +1.45 points, 97.4 % above 0; accuracy +3.5, 94.2 %; intra +0.98,
+  94.9 %; no section of 30+ loses); v2 DROP (notas -0.36 points, 39.4 %); v6 DROP (section 9). v3 against v6: DROP (notas 72.1 %), so
+  v3 is not proven better than v6, only better than v1.
+- Small sections (not used by the rule): v3 octavas notas .942 -> .984, densidad .981 -> .990; v2 loses tresillos (-4.6) and octavas (-3.0).
+- **v3 goes once to val** (plan 2.4), hints = e00c on val (`phase31-e00c-val`; 4 crops without a reading get none). 243 crops, started
+  18:12 at 42 % of the window; the rest after the reset of 23:05. Log `runs/phase31/val-run-v3.log`, answers `trials/val-v3`.
+- Per crop against v1 (critical errors): v6 better on 5 crops and worse on 6; v3 better on 7 and worse on 4; 4 of the better crops are the
+  same. A few crops hold most of the critical errors. Taking the better of v3 and v6 crop by crop would give 359 critical, an upper
+  bound. Open for 3.1.3 / 3.1.5: tiles and geometry text together (v3 + v6), not run.
+- `trials.build_crop`: the docstring went back to the top (the v1 fallback of v2/v3 had been put above it).

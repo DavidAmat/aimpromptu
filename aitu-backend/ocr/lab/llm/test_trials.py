@@ -288,6 +288,15 @@ def test_v6_v7_inputs_and_prompts(tmp_path):
     assert "GEOMETRY of the crop" not in T.single_prompt(T.build_crop(cid, "v1", tmp_path), "v1")  # v1 unchanged
 
 
+def test_v8_is_v3_plus_the_geometry_with_the_tile_mapping(tmp_path):
+    cid = T.read_crops()[0]
+    c3, c8 = T.build_crop(cid, "v3", tmp_path / "v3"), T.build_crop(cid, "v8", tmp_path / "v8")
+    assert c8["names"] == c3["names"] and c8["names"][0] == "tile1" and "tile_rows" not in c3
+    p3, p8 = T.single_prompt(c3, "v3"), T.single_prompt(c8, "v8")
+    assert p8.startswith(p3) and "GEOMETRY of the crop" in p8 and "GEOMETRY of the crop" not in p3
+    assert T.GEOM_CLEAN not in p8 and "tile 1: crop rows 0-" in p8
+
+
 def test_go_cost_prices_and_window(tmp_path):
     from lab.llm import go_cost as G
 
