@@ -14,7 +14,7 @@ Branch: `feat/ocr-best`. Main plan: [`08-plan.md`](08-plan.md) (its sections 2.1
 | 3.1.1 | The truth and the metrics | Opus 5.5 (orchestrator) | done |
 | 3.1.2 | Research and the route to GPT-6.2 | Opus 5.5 (orchestrator) | done |
 | 3.1.3 | An annotation the LLM reads well | Opus 5.5 (orchestrator) | not started |
-| 3.1.4 | Layer 1: every notehead, fast | Opus 5.5 (orchestrator) | not started |
+| 3.1.4 | Layer 1: every notehead, fast | Opus 5.5 (orchestrator) | in progress |
 | 3.1.5 | The mixed reader: robust and cheap | Opus 5.5 (orchestrator) | not started |
 | 3.1.6 | The final predictions and Phase 5's start | Opus 5.5 (orchestrator) | not started |
 
@@ -136,6 +136,7 @@ proposal, which 3.1.1 checks on real diffs and then fixes:
 - The user's message of 2026-12-07 lifts the rule "no agent runs `codex`" of `guideline-parallel-agents.md` for this phase: agents run
   `codex exec` for GPT-6 models, one prompt and one output file each, never with API billing.
 - Never a wide Opus fan-out (the user, 2026-11-30). At most one Opus subagent at a time.
+- **Never Gemini Carbon** through OpenCode (Go subscription), for any task of any subphase (the user, 2026-12-08).
 
 ### 2.9 Usage and machine
 
@@ -177,6 +178,7 @@ Paths are under `aitu-backend/ocr/` unless they start with `phase-3.1/` (in this
 | 2026-12-07 | The orchestrator of each subphase decides; the user is asked only in critical cases. Each final message says per line of research: what, how, result, kept or dropped, new line | The prompt |
 | 2026-12-07 | The final predictions of the whole dataset and the final metrics run only after the user's OK | Message 2 of the prompt |
 | 2026-12-08 | Severity by the user's priorities: notes, figure values, alteraciones, claves, bar lines are critical; small against normal heads, octava length, head fill, trinos, tuplet numbers, an ambiguous tremolo are not | The user after the directed review (notes of 3.1.1, section 16) |
+| 2026-12-08 | Gemini Carbon is never used through OpenCode (Go subscription) | The user after 3.1.1 |
 | 2026-12-07 | Opus 5.5 no longer annotates or re-reads datasets (too expensive); small sets of crops (tens, up to ~100) go to the user on the review page instead of AI readers | The user during 3.1.1 |
 
 ## 4. Subphase 3.1.1: The truth and the metrics
@@ -365,3 +367,4 @@ numbers, its tokens and seconds per crop, and its time per page.
 | 2026-12-07 | 3.1.1 | 3.1.1.1 done by code on every val crop (`lab/truth_audit/anatomy.py`) instead of Sonnet readers on 60 crops; 3.1.1.2: try2 has 76 critical crops (not 64), so `audit80.txt` = 76 + 4; the Opus reader reads 5 crops per subagent (not 10, so each reading keeps a small context); the Astra reader has no tools (`codex exec` cannot start its sandboxed shell inside the Claude Code sandbox) |
 | 2026-12-08 | 3.1.1 | Severity table changed by the user's priorities (adorno, octava length, trinos, tuplet numbers, tremolo: minor); the truth audit's second half reviewed by the user on the review page instead of Astra and Opus (Codex quota: the account is Plus, one 5 h window holds about 30 Astra readings) |
 | 2026-12-08 | 3.1.2 | 3.1.2.3 widened by the user: OpenCode Go models (Qwen3.8 Flash, GLM-5.3 Flash, GPT-6 Luna, Gemini 4 Argon, MiniMax M4), Haiku 5.5 subagents and the OCR's geometry as text (v6, the user's method); the crops are 12 where e00c has a critical error + 8 without (a plain random 20 held only 7 hard ones); Sol runs one call at a time at effort low (`minimal` is refused); v2 to v5 built but not run. The ChatGPT account is Plus, not Pro: later subphases plan Codex runs by the meter (~0.35 % of a 5-hour window per crop); OpenCode Go is not for bulk (the user) |
+| 2026-12-08 | plan | Section 2.8: Gemini Carbon through OpenCode Go forbidden (the user) |
