@@ -1,7 +1,9 @@
 """The diff drawing (`aitu_ocr.diff_drawing`): which parts are red, on mutations of the metrics tests.
 
-Counted in the SVG text: heads with a red outline (`nh wrong-place`), heads drawn from the truth (`nh missing`) and
-stems in red because their grupo or figure is wrong (`stem wrong-grupo`).
+Counted in the SVG text. Red (critical: it changes what is played): heads with a red outline (`nh wrong-place`: no
+partner in the truth; `nh wrong-fields`: a critical field), heads drawn from the truth (`nh missing`) and stems with a
+wrong figure (`stem wrong-grupo`). Orange (minor: only the drawing): heads with only minor fields or a column shift
+(`nh minor`) and stems of a unit with only a grupo difference (`stem minor-grupo`).
 """
 
 from __future__ import annotations
@@ -11,18 +13,27 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from test_metrics_compare import B, S, sub  # noqa: E402
+from test_metrics_compare import B, S, W, sub  # noqa: E402
 
 from aitu_ocr import drawing  # noqa: E402
 from aitu_ocr.diff_drawing import diff, draw, drawing_error  # noqa: E402
-from aitu_ocr.metrics import compare  # noqa: E402
+from aitu_ocr.metrics import compare, diff_marks  # noqa: E402
 
 
 def red(svg: str) -> tuple[int, int, int]:
+    """Red heads (no partner or a critical field), heads drawn from the truth, red stems."""
     return (
-        svg.count('class="nh wrong-place"'),
+        sum(svg.count(f'class="{k} {m}"') for k in ("nh", "grace") for m in ("wrong-place", "wrong-fields")),
         svg.count('class="nh missing"'),
         svg.count('class="stem wrong-grupo"'),
+    )
+
+
+def orange(svg: str) -> tuple[int, int]:
+    """Orange heads, orange stems."""
+    return (
+        svg.count('class="nh minor"') + svg.count('class="grace minor"'),
+        svg.count('class="stem minor-grupo"'),
     )
 
 
@@ -34,10 +45,10 @@ def frames_of(d, staff: int) -> dict[str, int]:
 
 def test_a_head_moved_one_step():
     """F5 read as G5: G5 has a red outline; F5 is drawn red (the two columns share no head, so they are not
-    aligned: F5 goes between the reading columns around it); the grupo of both units is wrong."""
+    aligned: F5 goes between the reading columns around it); the grupo of both units is wrong: orange stems."""
     d = diff(compare(B, sub(B, "U: F5:8 up b1", "U: G5:8 up b1")))
     assert d.error is None
-    assert red(d.svg) == (1, 1, 2)
+    assert red(d.svg) == (1, 1, 0) and orange(d.svg) == (0, 2)
 
 
 def test_an_extra_head_in_a_column():
@@ -60,7 +71,8 @@ def test_a_missing_head_inside_a_column_is_drawn_in_that_column():
 
 def test_a_missing_column_gets_a_frame_of_its_own_between_its_neighbours():
     d = diff(compare(B, sub(B, "U: A5:16 dn b2\n", "")))
-    assert red(d.svg) == (0, 1, 1)  # ~G5 is now a grupo of one stem: its stem is red too
+    assert red(d.svg) == (0, 1, 0)
+    assert orange(d.svg) == (0, 1)  # ~G5 is now a grupo of one stem: its stem is orange (a minor grupo difference)
     u = sorted((n.frame, f"{n.step}{n.octave}", n.mark) for n in d.sheet.notes if n.staff == 1)
     i = next(k for k, x in enumerate(u) if x[2] == "missing")
     assert u[i][1] == "A5" and u[i - 1][1] == "G5" and u[i + 1][1] == "F5"
@@ -80,8 +92,8 @@ def test_a_missing_column_with_no_free_frame_moves_what_follows():
 
 def test_a_sub_grupo_broken():
     d = diff(compare(S, S.replace("b1=2/1", "b1").replace("b1=1/2", "b1")))
-    assert red(d.svg) == (0, 0, 6)
-    assert 'class="beam wrong-grupo"' in d.svg
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 6)  # the grupo is minor
+    assert 'class="beam minor-grupo"' in d.svg
 
 
 def test_a_grupo_split_in_two():
@@ -91,17 +103,53 @@ def test_a_grupo_split_in_two():
         .replace("A5:16 up b1", "A5:16 up b2")
         .replace("E5:16 up b1=2/1", "E5:16 up b1")
     )
-    assert red(diff(compare(S, read)).svg) == (0, 0, 6)
+    d = diff(compare(S, read))
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 6)
 
 
 def test_a_stem_side_wrong_in_a_grupo():
     d = diff(compare(B, sub(B, "U: F5:8 up b1", "U: F5:8 dn b1")))
-    assert red(d.svg) == (0, 0, 2)
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 2)
 
 
-def test_a_head_with_only_a_wrong_sign_gets_no_colour():
-    d = diff(compare(B, sub(B, "#F5", "bF5")))
-    assert red(d.svg) == (0, 0, 0)
+def test_a_head_with_a_critical_field_has_a_red_outline():
+    d = diff(compare(B, sub(B, "#F5", "bF5")))  # the sign
+    assert red(d.svg) == (1, 0, 0) and orange(d.svg) == (0, 0)
+    d = diff(compare(B, sub(B, "U: G5:4", "U: G5:2")))  # the figure: the head and its stem
+    assert red(d.svg) == (1, 0, 1) and orange(d.svg) == (0, 0)
+    d = diff(compare(B, sub(B, "~G5:8.", "~G5:8")))  # puntillos
+    assert red(d.svg)[0] == 1
+    g = W + "U: B4:8 gr/\nU: C5:4\nbar\n"
+    d = diff(compare(g, sub(g, "B4:8 gr/", "B4:8")))  # adorno against a normal head: minor (orange)
+    assert red(d.svg)[0] == 0 and orange(d.svg)[0] == 1
+
+
+def test_a_head_with_only_minor_fields_has_an_orange_outline():
+    d = diff(compare(B, sub(B, "~G5", "G5")))  # tie
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
+    g = W + "U: B4:8 gr/\nU: C5:4 sm\nbar\n"
+    d = diff(compare(g, sub(g, "C5:4 sm", "C5:4")))  # sm against normal
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
+    d = diff(compare(g, sub(g, "B4:8 gr/", "B4:8 gr")))  # gr/ against gr
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
+
+
+def test_a_column_shifted_head_is_orange_and_nothing_is_drawn_missing():
+    t = W + "U: C5:4 L: C3:4\nU: D5:4\nbar\n"
+    r = W + "U: C5:4\nL: C3:4\nU: D5:4\nbar\n"
+    d = diff(compare(t, r))
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
+
+
+def test_a_head_with_a_critical_and_a_minor_field_is_red():
+    d = diff(compare(B, sub(B, "~G5:8.", "G5:8")))  # tie (minor) and puntillos (critical)
+    assert red(d.svg)[0] == 1 and orange(d.svg) == (0, 0)
+
+
+def test_a_grupo_difference_alone_colours_no_head():
+    d = diff(compare(B, sub(B, "U: F5:8 up b1", "U: F5:8 dn b1")))
+    assert red(d.svg)[0] == 0 and orange(d.svg)[0] == 0
+    assert [(m.severity, m.stem_wrong) for m in diff_marks(compare(B, sub(B, "U: F5:8 up b1", "U: F5:8 dn b1"))).units if m.stem_wrong] == [("minor", True)] * 2
 
 
 def test_an_unreadable_reading_draws_the_truth_all_missing():
@@ -116,7 +164,8 @@ def test_the_truth_against_itself_is_the_plain_drawing():
     c = compare(B, B)
     svg = draw(c)
     assert svg is not None and drawing_error() is None
-    assert red(svg) == (0, 0, 0) and "wrong-" not in svg and "missing" not in svg
+    assert red(svg) == (0, 0, 0) and orange(svg) == (0, 0)
+    assert "wrong-" not in svg and "minor" not in svg and "missing" not in svg
     assert svg == drawing.draw(c.read).svg
 
 

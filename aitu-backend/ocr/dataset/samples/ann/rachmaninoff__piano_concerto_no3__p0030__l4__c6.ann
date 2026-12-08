@@ -1,4 +1,4 @@
 ann 1
-ctx U=treble L=treble key=3b
-U: G3,E4:1 L: C4,G4,C5:1
+ctx U=treble L=bass key=3b
+U: G3,E4:1 L: E2,B2,E3:1
 bar

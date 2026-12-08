@@ -1,4 +1,8 @@
-"""The proof of the metrics (plan task 2.5): the truth against itself, and 32 mutations with counts written by hand."""
+"""The proof of the metrics (plan task 2.5): the truth against itself, and 32 mutations with counts written by hand.
+
+The `CASES` counts are the STRICT ones (every difference counts: `accuracy_strict`, `accuracy_intra_strict`,
+`accuracy_notas_place`). `CRITICAL` has, for each mutation, the counts of the metrics of Phase 3.1 (only the critical
+differences count), computed by hand from the severity table (section 6 of `08-implementation-subphase-3.1.1.md`)."""
 
 import re
 from pathlib import Path
@@ -8,12 +12,25 @@ import pytest
 from aitu_ocr.metrics import (
     accuracy,
     accuracy_intra,
+    accuracy_intra_strict,
     accuracy_notas,
+    accuracy_notas_place,
+    accuracy_strict,
     agree,
     compare,
     diff_marks,
     metrics,
 )
+
+ONES = {
+    "accuracy": 1.0,
+    "accuracy (intra-muestra)": 1.0,
+    "accuracy (notas)": 1.0,
+    "accuracy (strict)": 1.0,
+    "accuracy (intra-muestra, strict)": 1.0,
+    "accuracy (notas, place)": 1.0,
+}
+ZEROS = {k: 0.0 for k in ONES}
 
 DOC = (
     Path(__file__).resolve().parents[3]
@@ -30,8 +47,9 @@ def doc_blocks() -> list[str]:
 @pytest.mark.parametrize("text", doc_blocks())
 def test_every_example_against_itself_is_fully_right(text):
     c = compare(text, text)
-    assert metrics(c) == {"accuracy": 1.0, "accuracy (intra-muestra)": 1.0, "accuracy (notas)": 1.0}
+    assert metrics(c) == ONES
     assert c.items_right == c.items_truth > 0 and c.items_extra == 0
+    assert (c.n_critical, c.n_minor) == (0, 0)
     assert agree(text, text)
 
 
@@ -194,8 +212,47 @@ CASES = [
 ]
 
 
+# The same mutations under the new rule: name -> (heads right for notas, critical extra heads, items right with no
+# critical difference, critical extra items, accuracy, why the severity decides (or "same as strict")).
+CRITICAL = {
+    "head moved one step": (10, 1, 12, 1, 0, "F5 missing and G5 extra are critical; E5's grupo is minor"),
+    "chord head moved one step": (10, 1, 12, 1, 0, "same as strict"),
+    "extra o in a new column": (11, 1, 13, 1, 0, "same as strict"),
+    "extra o in a column": (11, 1, 13, 1, 0, "same as strict"),
+    "missing head": (10, 0, 12, 0, 0, "same as strict"),
+    "missing column": (10, 0, 12, 0, 0, "A5 missing is critical; G5's grupo (now alone) is minor: 12 not 11"),
+    "extra column first": (11, 1, 13, 1, 0, "same as strict"),
+    "column on the other pentagrama": (10, 1, 12, 1, 0, "F5 missing and A3 extra; E5's grupo is minor"),
+    "wrong sign": (10, 0, 12, 0, 0, "sign is critical; notas 10/11 (the old notas, by place, 11/11)"),
+    "sign added": (10, 0, 12, 0, 0, "sign is critical"),
+    "wrong figure outside a grupo": (10, 0, 12, 0, 0, "figure is critical"),
+    "puntillo lost": (10, 0, 12, 0, 0, "puntillos is critical"),
+    "gr/ read as normal": (5, 0, 6, 0, 1, "adorno against a normal head is minor (the user: not so picky)"),
+    "sm read as gr": (5, 0, 6, 0, 1, "gr against sm is minor"),
+    "lost tie": (11, 0, 13, 0, 1, "tie is minor: the sample is right"),
+    "sub-grupo broken": (8, 0, 9, 0, 1, "grupo is minor: the sample is right"),
+    "grupo split in two": (8, 0, 9, 0, 1, "grupo is minor"),
+    "short línea on the wrong side": (5, 0, 6, 0, 1, "grupo (counts) is minor"),
+    "stem side wrong in a grupo": (11, 0, 13, 0, 1, "grupo (stem side) is minor"),
+    "stem side wrong outside a grupo": (11, 0, 13, 0, 1, "same as strict"),
+    "second stem lost": (3, 0, 4, 0, 0, "C6 loses its 8 stem, the longer of its two (8 and 16): the sounding duration changes, critical"),
+    "bar of another kind": (11, 0, 13, 0, 1, "bar kind only is minor"),
+    "bar missing": (11, 0, 12, 0, 0, "a bar missing is critical"),
+    "clef moved one gap": (8, 0, 9, 0, 0, "a clef moved is critical"),
+    "clef missing": (8, 0, 9, 0, 0, "a clef missing is critical"),
+    "armadura with another count": (2, 0, 3, 0, 0, "the armadura is critical"),
+    "octava end moved one column": (6, 0, 8, 0, 1, "an octava line with its end moved is minor"),
+    "tr read as trzz": (5, 0, 7, 0, 1, "every trino difference is minor"),
+    "zzend moved": (5, 0, 7, 0, 1, "the zzend only is minor"),
+    "number 3 read as 6": (3, 0, 5, 0, 1, "every tuplet-number difference is minor"),
+    "number covers one unit less": (3, 0, 5, 0, 1, "a number covering other units is minor"),
+    "the brief: 7 of 10 heads in a grupo read wrong": (10, 0, 10, 0, 1, "grupo is minor: 10/10, not 3/10"),
+}
+
+
 @pytest.mark.parametrize("name, truth, read, counts", CASES, ids=[c[0] for c in CASES])
 def test_mutations_give_the_counts_written_by_hand(name, truth, read, counts):
+    """The strict numbers: every difference counts."""
     assert truth != read
     c = compare(truth, read)
     got = (
@@ -208,12 +265,36 @@ def test_mutations_give_the_counts_written_by_hand(name, truth, read, counts):
     )
     assert got == counts
     ht, he, hp, it, ie, ir = counts
-    assert accuracy(c) == int(ir == it and ie == 0)
-    assert accuracy_intra(c) == pytest.approx(ir / (it + ie))
-    assert accuracy_notas(c) == pytest.approx(hp / (ht + he))
-    assert agree(truth, read) == (accuracy(c) == 1 and accuracy(compare(read, truth)) == 1)
+    assert accuracy_strict(c) == int(ir == it and ie == 0)
+    assert accuracy_intra_strict(c) == pytest.approx(ir / (it + ie))
+    assert accuracy_notas_place(c) == pytest.approx(hp / (ht + he))
+    m = metrics(c)
+    assert m["accuracy (strict)"] == accuracy_strict(c)
+    assert m["accuracy (notas, place)"] == pytest.approx(hp / (ht + he))
+    assert agree(truth, read) == (
+        accuracy_strict(c) == 1 and accuracy_strict(compare(read, truth)) == 1
+    )
     if ir == it and ie == 0:
         assert name == "stem side wrong outside a grupo"
+
+
+@pytest.mark.parametrize("name, truth, read, counts", CASES, ids=[c[0] for c in CASES])
+def test_mutations_under_the_new_rule(name, truth, read, counts):
+    """The main numbers: only the critical differences count (the reason is written in `CRITICAL`)."""
+    c = compare(truth, read)
+    ht, he, hp, it, ie, ir = counts
+    notas, nextra, iright, iextra, acc, _why = CRITICAL[name]
+    assert (c.heads_right_notas, c.heads_critical_extra) == (notas, nextra)
+    assert (c.items_critical_truth, c.items_critical_extra) == (iright, iextra)
+    assert accuracy(c) == acc
+    assert accuracy_intra(c) == pytest.approx(iright / (it + iextra))
+    assert accuracy_notas(c) == pytest.approx(notas / (ht + nextra))
+    # the new numbers never count a difference that the strict ones forgive
+    assert iright >= ir and acc >= accuracy_strict(c)
+
+
+def test_every_mutation_has_its_new_counts():
+    assert set(CRITICAL) == {c[0] for c in CASES}
 
 
 def test_there_are_at_least_30_mutations():
@@ -226,7 +307,9 @@ def states(c):
 
 def test_the_brief_example_is_3_of_10():
     c = compare(BRIEF, CASES[-1][2])
-    assert accuracy_intra(c) == pytest.approx(0.3) and accuracy_notas(c) == 1.0 and accuracy(c) == 0
+    assert accuracy_intra_strict(c) == pytest.approx(0.3) and accuracy_notas_place(c) == 1.0
+    assert accuracy_strict(c) == 0
+    assert (accuracy(c), accuracy_intra(c), accuracy_notas(c)) == (1, 1.0, 1.0)  # grupo is minor
     assert [s for s in states(c) if s[1] == "right"] == [
         ("C5", "right", []),
         ("C3", "right", []),
@@ -281,7 +364,7 @@ def test_the_reasons_of_wrong_marks():
 def test_a_clef_moved_across_a_column_with_no_note_of_its_pentagrama_is_right():
     t = W + "U: C5:4 L: C3:4\nclef L treble\nU: D5:4\nL: C4:4\n"
     r = W + "U: C5:4 L: C3:4\nU: D5:4\nclef L treble\nL: C4:4\n"
-    assert accuracy(compare(t, r)) == 1
+    assert accuracy_strict(compare(t, r)) == 1
 
 
 def test_the_order_of_marks_in_one_gap_does_not_count():
@@ -314,16 +397,17 @@ def test_the_same_place_on_another_pentagrama_is_not_a_match():
 
 def test_empty_annotations():
     c = compare(W, W)
-    assert metrics(c) == {"accuracy": 1.0, "accuracy (intra-muestra)": 1.0, "accuracy (notas)": 1.0}
+    assert metrics(c) == ONES
     c = compare(W, W + "U: C5:4\n")
-    assert metrics(c) == {"accuracy": 0.0, "accuracy (intra-muestra)": 0.0, "accuracy (notas)": 0.0}
+    assert metrics(c) == ZEROS
 
 
 def test_an_unreadable_reading_is_an_empty_reading():
     c = compare(B, W + "U: F#5:4\n")
     assert c.unreadable and "F#5" in c.read_error
     assert (c.heads_truth, c.heads_right_place, c.items_right, c.items_extra) == (11, 0, 0, 0)
-    assert metrics(c)["accuracy (notas)"] == 0.0
+    assert metrics(c)["accuracy (notas)"] == 0.0 and metrics(c)["accuracy (notas, place)"] == 0.0
+    assert accuracy(c) == 0 and not c.context_differs
     assert not agree(B, W + "U: F#5:4\n")
     assert not compare(B, B).unreadable
 
@@ -336,10 +420,11 @@ def test_agree_needs_both_directions():
     assert agree(N, N.replace("t1", "t4") + "# a comment\n")
     assert agree(B, sub(B, "U: E5:8 up b1", "U: E5:8 up b1 @x=12"))  # @ fields
     other_key = B.replace("key=0", "key=1#")
-    assert accuracy(compare(B, other_key)) == 1  # the context is not an item...
+    assert accuracy_strict(compare(B, other_key)) == 1  # the context is not an item...
     assert compare(B, other_key).context_differs and not agree(
         B, other_key
     )  # ...but two transcriptions copy it
+    assert accuracy(compare(B, other_key)) == 0  # ...and a reader that changes it is critically wrong
 
 
 def test_the_diff_marks_of_a_moved_head():

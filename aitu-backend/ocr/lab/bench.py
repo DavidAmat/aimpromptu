@@ -1,4 +1,4 @@
-"""The benchmark runner of implementation 08 (plan task 2.6): one OCR on one split of a dataset -> the three metrics.
+"""The benchmark runner of implementation 08 (plan task 2.6): one OCR on one split of a dataset -> the metrics.
 
 Run from ``aitu-backend``::
 
@@ -8,14 +8,17 @@ Run from ``aitu-backend``::
 It writes into ``<runs>/<run>/<split>/`` (``--runs``, default ``/mnt/ssd2/aimpromptu/ocr/runs``):
 
 * ``ann/<crop id>.ann``: the readings, as the OCR gave them;
-* ``metrics.json``: the three metrics global, by section and by subsection, and the counts (samples, crops, readings
+* ``metrics.json``: the six metrics global, by section and by subsection (the three main ones count only the critical
+  differences, the three strict ones every difference: `aitu_ocr.metrics.scores`), the summed counts of critical and
+  minor differences, and the counts (samples, crops, readings
   missing, unreadable, invalid (they parse but `validate` finds errors; they are compared all the same), skipped crops
   and samples of the dataset) and the time per crop;
-* ``samples.csv``: one row per sample with its three metrics and counts;
-* ``report.html``: the page for the user (in Spanish), worst subsection first, served through
+* ``samples.csv``: one row per sample with its six metrics and counts;
+* ``report.html``: the page for the user (in Spanish), worst subsection first (the three main metrics, the strict ones
+  in a smaller line; each wrong item with its severity, critical first), served through
   ``context/implementations/08-ocr-best/gallery/runs`` as ``http://192.168.0.112:8099/08/runs/<run>/<split>/report.html``.
 
-The OCRs are the modules of ``lab/ocrs/`` (``--ocr <name>``). Only the three metrics of plan section 2.6 are reported.
+The OCRs are the modules of ``lab/ocrs/`` (``--ocr <name>``).
 """
 
 from __future__ import annotations
@@ -38,8 +41,12 @@ from aitu_ocr.dataset import Crop, Dataset, Sample, load
 from aitu_ocr.diff_drawing import draw, drawing_error as diff_error
 from aitu_ocr.metrics import (
     ACCURACY,
+    ALL_METRICS,
+    CRITICAL,
     INTRA,
     METRICS,
+    METRICS_STRICT,
+    MINOR,
     NOTAS,
     Comparison,
     aggregate,
@@ -58,6 +65,13 @@ COUNTS = (
     "items_truth",
     "items_extra",
     "items_right",
+    # the severity view (critical differences only): the numerators and denominators of the main metrics
+    "heads_right_notas",
+    "heads_critical_extra",
+    "items_critical_truth",
+    "items_critical_extra",
+    "n_critical",
+    "n_minor",
 )
 
 
@@ -86,9 +100,10 @@ def run(
     ann_dir: Path | None = None,
     limit: int | None = None,
     max_per_subsection: int = 30,
+    splits: Path | None = None,
 ) -> dict:
     """Run one OCR on one split; write the files; return the content of metrics.json."""
-    ds = load(dataset, split=split)
+    ds = load(dataset, split=split, splits=splits)
     crops = list(ds.crops.values())
     if limit is not None:
         crops = crops[:limit]
@@ -157,14 +172,14 @@ def _write_csv(path: Path, samples: list[Sample], results: dict[str, CropResult]
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(
-            ["sample", "crop", "section", "subsection", *METRICS, *COUNTS, "unreadable", "invalid"]
+            ["sample", "crop", "section", "subsection", *ALL_METRICS, *COUNTS, "unreadable", "invalid"]
         )
         for s in samples:
             r = results[s.crop]
             m = metrics(r.comparison)
             w.writerow(
                 [s.id, s.crop, s.section, s.subsection]
-                + [round(m[k], 6) for k in METRICS]
+                + [round(m[k], 6) for k in ALL_METRICS]
                 + [getattr(r.comparison, k) for k in COUNTS]
                 + [int(r.unreadable), int(bool(r.problems))]
             )
@@ -187,9 +202,22 @@ def _line(name: str, sc: dict) -> str:
     )
 
 
+def _line_strict(sc: dict) -> str:
+    return (
+        "strict: "
+        + "  ".join(f"{k} {sc[k]:.3f}" for k in METRICS_STRICT)
+        + f"  (critical {sc['critical']}, minor {sc['minor']})"
+    )
+
+
 # ---------------------------------------------------------------- the page (Spanish)
 
 FIELDS_ES = {
+    "adorno": "nota de adorno o no (tamaño gr, gr/)",
+    "column": "columna (un hueco al lado)",
+    "adorno-figure": "figura o puntillo de una nota de adorno",
+    "stems": "plicas de una nota en dos grupos",
+    "tremolo": "trémolo (figura hueca o con grupo de 3 barras)",
     "sign": "alteración",
     "figure": "figura",
     "puntillos": "puntillo",
@@ -228,6 +256,10 @@ th:first-child, td:first-child, td.name { text-align: left; }
 .texts > div { flex: 1 1 420px; min-width: 0; }
 pre { background: #f6f6f6; padding: 6px; overflow-x: auto; font-size: 13px; line-height: 1.35; }
 pre span.bad { background: #fdd; }
+pre span.minor { background: #fe9; }
+.strict { color: #666; font-size: 11px; }
+.crit { color: #d00; font-weight: 600; }
+.min { color: #c70; font-weight: 600; }
 img.crop { max-width: 100%; border: 1px solid #ccc; }
 ul.items li { margin: 1px 0; }
 .note { color: #555; }
@@ -251,29 +283,47 @@ def _reason_es(reason: str | None) -> str:
     return "; ".join(parts)
 
 
-def _items_es(c: Comparison) -> list[str]:
-    out = []
+SEVERITY_ES = {CRITICAL: "crítico", MINOR: "menor"}
+
+
+def _items_es(c: Comparison) -> list[tuple[str, str]]:
+    """(severity, text) of every wrong thing, critical first. `critical` changes what is played; `minor` only the
+    drawing (a `~`, a size that takes time, a column shift, a grupo, a bar kind, a trino kind or zzend)."""
+    out: list[tuple[str, str]] = []
     for h in c.heads:
         t = h.truth
-        if h.state == "missing":
-            out.append(
-                f"falta la nota {t.text} ({t.staff}, línea {t.line} de la anotación correcta)"
-            )
-        elif h.state == "wrong":
-            fields = ", ".join(FIELDS_ES[f] for f in h.fields)
-            out.append(f"la nota {t.text} ({t.staff}, línea {t.line}) tiene mal: {fields}")
-    for e in c.extra_heads:
-        out.append(f"sobra la nota {e.text} ({e.staff}, línea {e.line} de la lectura)")
+        if h.partner is None:
+            out.append((CRITICAL, f"falta la nota {t.text} ({t.staff}, línea {t.line} de la anotación correcta)"))
+            continue
+        if h.critical:
+            what = ", ".join(FIELDS_ES.get(f, f) for f in h.critical)
+            out.append((CRITICAL, f"la nota {t.text} ({t.staff}, línea {t.line}) tiene mal: {what}"))
+        if h.minor:
+            what = ", ".join(FIELDS_ES.get(f, f) for f in h.minor)
+            out.append((MINOR, f"la nota {t.text} ({t.staff}, línea {t.line}) tiene mal: {what}"))
+    for e in c.extra_heads_critical:
+        out.append((CRITICAL, f"sobra la nota {e.text} ({e.staff}, línea {e.line} de la lectura)"))
+    for key in c.grupo_units:
+        col = c.truth.columns[key[0]]
+        out.append(
+            (MINOR, f"el grupo de la unidad {key[1]} de la línea {col.line} de la anotación correcta tiene mal")
+        )
     for i in c.items:
         kind = KINDS_ES.get(i.kind, i.kind)
+        sev = i.severity if i.severity in SEVERITY_ES else MINOR
         if i.state == "missing" and i.truth:
             out.append(
-                f"falta {kind} `{i.truth.text}` (línea {_lines(i.truth.lines)} de la anotación correcta)"
+                (sev, f"falta {kind} `{i.truth.text}` (línea {_lines(i.truth.lines)} de la anotación correcta)")
             )
         elif i.state == "extra" and i.read:
-            out.append(f"sobra {kind} `{i.read.text}` (línea {_lines(i.read.lines)} de la lectura)")
+            out.append((sev, f"sobra {kind} `{i.read.text}` (línea {_lines(i.read.lines)} de la lectura)"))
         elif i.state == "wrong" and i.truth:
-            out.append(f"{kind} `{i.truth.text}` está mal: {_reason_es(i.reason)}")
+            out.append((sev, f"{kind} `{i.truth.text}` está mal: {_reason_es(i.reason)}"))
+    if c.context_clef_differs:
+        out.append((CRITICAL, "la clave de la línea ctx no es la del pasaje"))
+    if c.context_key_differs:
+        out.append((CRITICAL, "la armadura de la línea ctx no es la del pasaje"))
+    out.sort(key=lambda x: x[0] != CRITICAL)  # critical first (stable)
     return out
 
 
@@ -281,37 +331,56 @@ def _lines(lines: tuple) -> str:
     return ", ".join(str(x) for x in lines if x is not None) or "?"
 
 
-def _bad_lines(c: Comparison) -> tuple[set[int], set[int]]:
+def _bad_lines(c: Comparison) -> tuple[set[int], set[int], set[int], set[int]]:
+    """The source lines to mark: (truth critical, read critical, truth minor, read minor)."""
     truth: set[int] = set()
     read: set[int] = set()
+    truth_minor: set[int] = set()
+    read_minor: set[int] = set()
     for h in c.heads:
-        if h.state != "right" and h.truth.line is not None:
-            truth.add(h.truth.line)
-        if h.state == "wrong" and h.read is not None and h.read.line is not None:
-            read.add(h.read.line)
-    for e in c.extra_heads:
+        if h.severity == CRITICAL:
+            if h.truth.line is not None:
+                truth.add(h.truth.line)
+            if h.partner is not None and h.critical and h.partner.line is not None:
+                read.add(h.partner.line)
+        elif h.severity == MINOR or "grupo" in h.fields:
+            if h.truth.line is not None:
+                truth_minor.add(h.truth.line)
+            if h.partner is not None and h.partner.line is not None:
+                read_minor.add(h.partner.line)
+    for e in c.extra_heads_critical:
         if e.line is not None:
             read.add(e.line)
     for i in c.items:
+        crit, t_set, r_set = i.severity == CRITICAL, (truth, truth_minor), (read, read_minor)
+        t_target, r_target = (t_set[0], r_set[0]) if crit else (t_set[1], r_set[1])
         if i.state in ("wrong", "missing") and i.truth:
-            truth.update(x for x in i.truth.lines if x is not None)
+            t_target.update(x for x in i.truth.lines if x is not None)
         if i.state in ("wrong", "extra") and i.read:
-            read.update(x for x in i.read.lines if x is not None)
-    return truth, read
+            r_target.update(x for x in i.read.lines if x is not None)
+    return truth, read, truth_minor - truth, read_minor - read
 
 
-def _pre(text: str, bad: set[int]) -> str:
+def _pre(text: str, bad: set[int], minor: set[int] = frozenset()) -> str:  # type: ignore[assignment]
     lines = text.splitlines()
     out = []
     for n, line in enumerate(lines, start=1):
         esc = html.escape(f"{n:>3}  {line}")
-        out.append(f'<span class="bad">{esc}</span>' if n in bad else esc)
+        if n in bad:
+            out.append(f'<span class="bad">{esc}</span>')
+        elif n in minor:
+            out.append(f'<span class="minor">{esc}</span>')
+        else:
+            out.append(esc)
     return "<pre>" + "\n".join(out) + "</pre>"
 
 
 def _scores_row(name: str, sc: dict, href: str | None = None) -> str:
     cell = f'<a href="{href}">{html.escape(name)}</a>' if href else html.escape(name)
-    nums = "".join(f"<td>{_fmt(sc[k])}</td>" for k in METRICS)
+    nums = "".join(
+        f'<td>{_fmt(sc[k])}<br><span class="strict">estricta {_fmt(sc[s])}</span></td>'
+        for k, s in zip(METRICS, METRICS_STRICT)
+    )
     return f'<tr><td class="name">{cell}</td><td>{sc["samples"]}</td>{nums}</tr>'
 
 
@@ -346,6 +415,10 @@ def _report(
         f"{cnt['crops']} pasajes; lecturas que faltan {cnt['readings_missing']}, ilegibles {cnt['unreadable']}, "
         f"no validan {cnt['invalid']}; pasajes sin anotación correcta {cnt['skipped_crops']}; "
         f"{summary['seconds_per_crop']} s por pasaje.</p>",
+        '<p class="note">Las tres cifras grandes cuentan solo lo que cambia lo que suena (diferencias críticas); '
+        "la línea pequeña de debajo, todas las diferencias (estricta; en notas, solo el sitio). "
+        f"Diferencias críticas {summary['global']['critical']}, menores {summary['global']['minor']}. "
+        "En el texto, rojo es crítico y amarillo menor.</p>",
         "<h2>Global</h2><table>",
         _head(""),
         _scores_row("todas", summary["global"]),
@@ -386,13 +459,15 @@ def _sample_html(s: Sample, r: CropResult, out: Path, images: Path) -> str:
     c = r.comparison
     m = metrics(c)
     img = os.path.relpath((images / r.crop.image).absolute(), out.absolute())
-    bad_t, bad_r = _bad_lines(c)
+    bad_t, bad_r, minor_t, minor_r = _bad_lines(c)
     nums = ", ".join(f"{k} {_fmt(m[k])}" for k in METRICS)
+    strict = ", ".join(f"{k} {_fmt(m[k])}" for k in METRICS_STRICT)
     parts = [
         '<div class="sample">',
         f"<h3>muestra {e(s.id)}</h3>",
         f'<p class="note">pasaje {e(r.crop.id)} ({e(r.crop.pdf)}, página {r.crop.page}, compases '
-        f"{e(', '.join(str(x) for x in r.crop.compases))}){': ' + e(s.shows) if s.shows else ''}. {nums}.</p>",
+        f"{e(', '.join(str(x) for x in r.crop.compases))}){': ' + e(s.shows) if s.shows else ''}. {nums}.<br>"
+        f'<span class="strict">{strict}</span></p>',
         f'<p><img class="crop" src="{e(img)}" alt="pasaje {e(r.crop.id)}"></p>',
     ]
     if r.drawing:
@@ -402,9 +477,9 @@ def _sample_html(s: Sample, r: CropResult, out: Path, images: Path) -> str:
     if r.read_text is None:
         read_html = '<p class="note">el OCR no dio lectura</p>'
     else:
-        read_html = _pre(r.read_text, bad_r)
+        read_html = _pre(r.read_text, bad_r, minor_r)
     parts.append('<div class="texts">')
-    parts.append(f"<div><h4>anotación correcta</h4>{_pre(r.truth_text, bad_t)}</div>")
+    parts.append(f"<div><h4>anotación correcta</h4>{_pre(r.truth_text, bad_t, minor_t)}</div>")
     parts.append(f"<div><h4>lectura del OCR</h4>{read_html}</div>")
     parts.append("</div>")
     if c.unreadable and r.read_text is not None:
@@ -415,7 +490,14 @@ def _sample_html(s: Sample, r: CropResult, out: Path, images: Path) -> str:
         parts.append("</ul>")
     items = _items_es(c)
     if items:
-        parts.append('<ul class="items">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
+        parts.append(
+            '<ul class="items">'
+            + "".join(
+                f'<li><span class="{"crit" if sev == CRITICAL else "min"}">[{SEVERITY_ES[sev]}]</span> {e(x)}</li>'
+                for sev, x in items
+            )
+            + "</ul>"
+        )
     elif not c.unreadable:
         parts.append('<p class="note">todo correcto</p>')
     parts.append("</div>")
@@ -432,6 +514,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ocr", required=True, help=f"one of {', '.join(ocrs.names())}")
     ap.add_argument("--split", required=True, help="a split of splits.csv, or `all`")
     ap.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    ap.add_argument(
+        "--splits",
+        type=Path,
+        default=None,
+        help="the file of the splits (default: $AITU_SPLITS, else <dataset>/splits.csv; Phase 3.1: splits-3.1.csv)",
+    )
     ap.add_argument(
         "--images", type=Path, default=DEFAULT_IMAGES, help="the folder of the crop images"
     )
@@ -453,10 +541,12 @@ def main(argv: list[str] | None = None) -> int:
         ann_dir=args.ann_dir,
         limit=args.limit,
         max_per_subsection=args.max_per_subsection,
+        splits=args.splits,
     )
     for w in summary["warnings"]:
         print("warning:", w, file=sys.stderr)
     print(_line("global", summary["global"]))
+    print("  " + _line_strict(summary["global"]))
     for sec, sub, sc in worst_subsections(summary)[:5]:
         print("  " + _line(f"{sec} / {sub}", sc))
     cnt = summary["counts"]

@@ -1,5 +1,5 @@
 ann 1
-ctx U=treble L=bass key=3#
+ctx U=treble L=treble key=3#
 # unsure: the print shows a treble clef on the mano izquierda just before the left bar line (CTX says bass); heads read in treble
 clef L treble
 L: C5:2 up F4:8 dn b1

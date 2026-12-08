@@ -1,6 +1,6 @@
 ann 1
 ctx U=treble L=bass key=2#
 U: C4,F4,A4,C5:2 up L: C1,C2:2 up
-U: C4,#F4,#G4,C5:4. up L: C2,C3:4. up
-U: C4,#E4,#G4,C5:8 up L: C2,C3:8 up
+U: C4,F4,#G4,C5:4. up L: C2,C3:4. up
+U: C4,#E4,G4,C5:8 up L: C2,C3:8 up
 bar

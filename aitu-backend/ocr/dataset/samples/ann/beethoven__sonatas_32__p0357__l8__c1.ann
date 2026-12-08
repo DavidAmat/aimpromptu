@@ -13,8 +13,8 @@ U: A4,F5:16 dn b3 L: D2,D3:16 up
 U: A4,D5,F5:32 dn b4=0/3
 L: D2,D3:32 up
 U: A4,D5,F5:16 dn b4=2/0
-U: A4,C5,E5,A5:16 dn b5
-U: A4,C5,E5,A5:16 dn b5 L: A1,C2,E2,A2:16 up
+U: A4,#C5,E5,A5:16 dn b5
+U: A4,C5,E5,A5:16 dn b5 L: A1,#C2,E2,A2:16 up
 U: A4,C5,E5,A5:32 dn b6=0/3
 L: A1,C2,E2,A2:32 up
 U: A4,C5,E5,A5:16 dn b6=2/0

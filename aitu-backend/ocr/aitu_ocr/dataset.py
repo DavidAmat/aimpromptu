@@ -7,7 +7,8 @@ A dataset is a folder with:
 * ``samples.jsonl``: one sample per line (``id``, ``crop``, ``section``, ``subsection``, ``shows``); a crop can be in several
   samples;
 * ``ann/<crop id>.ann``: the ground truth of each crop;
-* ``splits.csv`` (optional): columns ``crop,split``. With no file every crop is in the split ``all``.
+* ``splits.csv`` (optional): columns ``crop,split``. With no file every crop is in the split ``all``. Another file can be used with
+  ``load(..., splits=path)`` or the environment variable ``AITU_SPLITS`` (the argument wins); the default stays ``splits.csv``.
 
 ``load`` raises `DatasetError` when a file is broken (a line that is not JSON, a field missing). A sample whose crop does
 not exist, and a crop with no ground truth or one that does not parse, are skipped with a warning and counted.
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -105,8 +107,11 @@ def _jsonl(path: Path, required: tuple[str, ...]) -> list[dict]:
     return out
 
 
-def _splits(folder: Path) -> dict[str, str] | None:
-    path = folder / "splits.csv"
+def _splits(folder: Path, splits: str | Path | None = None) -> dict[str, str] | None:
+    explicit = splits or os.environ.get("AITU_SPLITS") or None
+    path = Path(explicit) if explicit else folder / "splits.csv"
+    if explicit and not path.is_file():
+        raise DatasetError(f"{path}: the splits file is missing")
     if not path.is_file():
         return None
     out: dict[str, str] = {}
@@ -119,11 +124,13 @@ def _splits(folder: Path) -> dict[str, str] | None:
     return out
 
 
-def load(folder: str | Path, split: str | None = None) -> Dataset:
-    """The crops and samples of `folder`; with `split`, only those of that split (`all` is every crop)."""
+def load(folder: str | Path, split: str | None = None, splits: str | Path | None = None) -> Dataset:
+    """The crops and samples of `folder`; with `split`, only those of that split (`all` is every crop).
+
+    `splits` is the file of the splits (default: `$AITU_SPLITS`, else `<folder>/splits.csv`)."""
     folder = Path(folder)
     ds = Dataset(folder=folder, split=split, crops={}, samples=[])
-    splits = _splits(folder)
+    splits = _splits(folder, splits)
     seen: set[str] = set()
     for obj in _jsonl(folder / "crops.jsonl", CROP_FIELDS):
         cid = str(obj["id"])

@@ -7,7 +7,7 @@ import csv
 import difflib
 import html
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
@@ -264,6 +264,17 @@ def crop_status(rows: list[Row]) -> str:
     return "bien"
 
 
+def fresh_group(grp: "CropGroup", since: str) -> "CropGroup":
+    """The crop's group with only the verdicts given at or after ``since`` (a review round that starts again, e.g.
+    the audit of Phase 3.1: earlier "bien" verdicts of the same crops are not shown as this round's)."""
+    samples = []
+    for r in grp.samples:
+        rev = r.review if r.review and str(r.review.get("time", ""))[:16] >= since[:16] else None
+        samples.append(replace(r, review=rev, status=data.status(rev, r.sha)))
+    row = replace(grp.row, review=latest_review(samples), status=crop_status(samples))
+    return CropGroup(row, samples, grp.reason)
+
+
 def latest_review(rows: list[Row]) -> dict | None:
     reviews = [r.review for r in rows if r.review]
     return max(reviews, key=lambda o: str(o.get("time", "")), default=None)
@@ -410,6 +421,19 @@ def errores_state(app: App, item: dict, group: CropGroup | None) -> tuple[str, s
     if last and str(last.get("time", ""))[:16] > since:
         again = f' <span class="chip {esc(last["verdict"])}">revisado de nuevo: {esc(last["verdict"])}</span>'
     return state[0], f'<span class="chip {state[0]}">{esc(state[1])}</span>{again}'
+
+
+AUDIT_SVG = Path("/mnt/ssd2/aimpromptu/ocr/runs/phase3.1/user-check2")
+
+
+def audit_reading_html(crop: str) -> str:
+    """The reading of the mixed reader with its differences from the truth (red critical, orange minor), when the truth
+    audit of Phase 3.1 made one (``lab.truth_audit.directed_review``)."""
+    if not (AUDIT_SVG / f"{crop}.svg").is_file():
+        return ""
+    return ('<div class="audit-reading"><h3>Lectura del lector (try 2): en rojo lo que no coincide con el truth, '
+            'en naranja diferencias que no cambian lo que se toca</h3>'
+            f'<img class="drawing zoomable" src="/audit-svg/{quote(crop)}.svg" alt="Lectura del lector" style="max-width:100%"></div>')
 
 
 def before_html(app: App, group: str, crop: str, now: str | None) -> str:
@@ -566,6 +590,13 @@ def create(app_data: App) -> FastAPI:
         )
         return page("Revisar por compás", body)
 
+    @api.get("/audit-svg/{name}")
+    def audit_svg(name: str):
+        path = AUDIT_SVG / name
+        if not name.endswith(".svg") or "/" in name or not path.is_file():
+            return Response("no hay dibujo", status_code=404, media_type="text/plain")
+        return Response(path.read_text(encoding="utf-8"), media_type="image/svg+xml")
+
     @api.get("/errores", response_class=HTMLResponse)
     def errores(g: str = "") -> HTMLResponse:
         items = app_data.errores()
@@ -587,15 +618,17 @@ def create(app_data: App) -> FastAPI:
             cards = []
             for item in (i for i in items if i["group"] == n):
                 grp = by_crop.get(item["crop"])
+                if grp is not None and len(item.get("time", "")) > 10:  # a full time: a new round, earlier verdicts hidden
+                    grp = fresh_group(grp, item["time"])
                 cls, badge = errores_state(app_data, item, grp)
                 note = item.get("note") or ""
                 head = (f'<div class="errhead"><p class="sid">{esc(item["crop"])}</p> {badge}'
-                        f'<div class="note"><b>Tu nota</b><br>{esc(note) if note else "(sin nota)"}</div></div>')
+                        f'<div class="note"><b>{"Qué mirar" if n.startswith("auditoria-") else "Tu nota"}</b><br>{esc(note) if note else "(sin nota)"}</div></div>')
                 if grp is None:
                     cards.append(f'<div class="errcrop">{head}<p class="error-text">'
                                  'Este crop ya no está en el dataset.</p></div>')
                     continue
-                before = before_html(app_data, n, item["crop"], grp.row.ann)
+                before = before_html(app_data, n, item["crop"], grp.row.ann) + audit_reading_html(item["crop"])
                 cards.append(f'<div class="errcrop" data-badge="{esc(cls)}">{head}'
                              f'{card(app_data, grp.row, version, group=grp)}{before}</div>')
             sections.append(f'<section class="errgroup" id="{esc(n)}"><h2>{esc(ERRORES_GROUPS.get(n, n))} '

@@ -20,7 +20,18 @@ Choices where section 11 leaves the reading open:
 - An octava line is one item: its start and its end in the crop. A trino is one item: kind, sign and the gap of its
   `zzend`; it is paired by the heads of its unit. A `zzend` with no wavy line before it (a line from before the crop)
   is an item of its own. A printed number is one item: `n` and the heads of the units it covers.
-- The context line is given with the crop and is not an item (`context_differs` only reports it).
+- The context line is given with the crop and is not an item (`context_differs` only reports it; the clef and the
+  armadura of it separately, `context_clef_differs` and `context_key_differs`: critical for the sample).
+- Severity (Phase 3.1, subphase 3.1.1; sections 6 and 16 of `08-implementation-subphase-3.1.1.md`): every difference is
+  `critical` (the notes, the value of the figures, the signs, the clefs, the armadura, the bar lines: heads missing or
+  extra, `figure`, `puntillos`, `sign`, a clef, an armadura, an octava line missing, extra or of another kind, a bar
+  missing, extra or moved, the ctx) or `minor` (the rest: `tie`, `size`, `adorno`, `tremolo`, `column`, `stems`, grupo, a
+  bar kind, an octava line moved, every trino and tuplet-number difference). The strict
+  structures (`HeadResult.read`/`fields`, `extra_heads`, the item `state`) are kept, so the strict numbers are the
+  old ones; on top of them each head has `critical` and `minor` lists, each item a `severity`, and the new metrics
+  count only the critical differences. A *column shift* (an unmatched truth head and an unmatched read head with the
+  same pentagrama and place, the read head between the read columns aligned with the truth columns around it, one to
+  one) is no missing plus extra head: the head has a partner (`HeadResult.shift`), with a minor `column` difference.
 - A reading that does not parse is an empty reading (the context of the truth, no lines) with `unreadable` set.
 """
 
@@ -28,6 +39,7 @@ from __future__ import annotations
 
 import bisect
 from dataclasses import dataclass, field
+from fractions import Fraction
 
 from aitu_ocr.annotation import (
     AnnError,
@@ -48,6 +60,8 @@ FIELDS = ("sign", "figure", "puntillos", "size", "tie", "grupo")
 # the truths are read again.
 SCORE_RESTS = False
 ITEM_KINDS = ("bar", "clef", "key", "octava", "trino", "zzend", "number")
+ADORNO = ("gr", "gr/")  # the sizes of a nota de adorno: it takes no time
+CRITICAL, MINOR, NONE = "critical", "minor", "none"
 
 
 @dataclass(frozen=True)
@@ -65,15 +79,35 @@ class HeadRef:
 
 @dataclass
 class HeadResult:
-    """A head of the truth: matched (`read`) or missing; `fields` that differ (from FIELDS)."""
+    """A head of the truth: matched (`read`) or missing; `fields` that differ (from FIELDS).
+
+    The strict view is `read`, `fields` and `state`. The severity view: `shift` is the partner of a head that is
+    unmatched strictly but has a column shift partner; `critical` lists the critical differences with the partner
+    (`sign`, `figure`, `puntillos`, `adorno`: a size that makes or unmakes a nota de adorno), `minor` the minor ones
+    (`tie`, `size` among sizes that take time, `column`, `stems`); `grupo` stays in `fields` only (it is counted once per unit,
+    `Comparison.grupo_units`)."""
 
     truth: HeadRef
     read: HeadRef | None
     fields: list[str] = field(default_factory=list)
+    shift: HeadRef | None = None
+    critical: list[str] = field(default_factory=list)
+    minor: list[str] = field(default_factory=list)
 
     @property
     def state(self) -> str:
         return "missing" if self.read is None else "wrong" if self.fields else "right"
+
+    @property
+    def partner(self) -> HeadRef | None:
+        return self.read if self.read is not None else self.shift
+
+    @property
+    def severity(self) -> str:
+        """`critical`: no partner or a critical field; `minor`: only minor fields; else `none`."""
+        if self.partner is None or self.critical:
+            return CRITICAL
+        return MINOR if self.minor else NONE
 
 
 @dataclass(frozen=True)
@@ -98,6 +132,7 @@ class ItemResult:
     truth: ItemRef | None
     read: ItemRef | None
     reason: str | None = None
+    severity: str = NONE  # "none" for a right item, else "critical" or "minor"
 
 
 @dataclass
@@ -113,6 +148,12 @@ class Comparison:
     unreadable: bool = False
     read_error: str | None = None
     context_differs: bool = False
+    context_clef_differs: bool = False  # a clef of the ctx line differs: critical for the sample
+    context_key_differs: bool = False  # the armadura of the ctx line differs: critical for the sample
+    # the heads of the reading paired by a column shift, by (column, staff, unit, head)
+    shift_heads: dict[tuple[int, str, int, int], HeadResult] = field(default_factory=dict)
+    # the truth units (column, staff, unit) with a head whose grupo differs (counted once per unit, minor)
+    grupo_units: list[tuple[int, str, int]] = field(default_factory=list)
 
     @property
     def heads_truth(self) -> int:
@@ -142,6 +183,59 @@ class Comparison:
     def items_right(self) -> int:
         return self.heads_right + sum(1 for i in self.items if i.state == "right")
 
+    # ---- the severity view (critical differences only)
+
+    @property
+    def extra_heads_critical(self) -> list[HeadRef]:
+        """The extra heads that are not the partner of a column shift."""
+        return [
+            h
+            for h in self.extra_heads
+            if (h.column, h.staff, h.unit, h.head) not in self.shift_heads
+        ]
+
+    @property
+    def heads_critical_extra(self) -> int:
+        return len(self.extra_heads_critical)
+
+    @property
+    def heads_right_notas(self) -> int:
+        """Truth heads with a partner (the same place, the same column or a column shift) and no critical field."""
+        return sum(1 for h in self.heads if h.severity != CRITICAL)
+
+    @property
+    def items_critical_truth(self) -> int:
+        """Truth items with no critical difference: the heads as in `heads_right_notas`, and the marks that are
+        right or have a minor difference only."""
+        return self.heads_right_notas + sum(
+            1 for i in self.items if i.truth is not None and i.severity != CRITICAL
+        )
+
+    @property
+    def items_critical_extra(self) -> int:
+        return self.heads_critical_extra + sum(
+            1 for i in self.items if i.state == "extra" and i.severity == CRITICAL
+        )
+
+    @property
+    def n_critical(self) -> int:
+        """The critical differences: a missing head, each critical field of a head, an extra head, a critical mark
+        item (wrong, missing or extra), a clef or an armadura of the ctx line that differs."""
+        n = sum(1 if h.partner is None else len(h.critical) for h in self.heads)
+        n += self.heads_critical_extra
+        n += sum(1 for i in self.items if i.severity == CRITICAL)
+        n += int(self.context_clef_differs) + int(self.context_key_differs)
+        return n
+
+    @property
+    def n_minor(self) -> int:
+        """The minor differences: each minor field of a head (a column shift too), each unit with a grupo
+        difference, each minor mark item."""
+        n = sum(len(h.minor) for h in self.heads if h.partner is not None)
+        n += len(self.grupo_units)
+        n += sum(1 for i in self.items if i.severity == MINOR)
+        return n
+
 
 # ---------------------------------------------------------------- one side
 
@@ -154,6 +248,9 @@ class _H:
     sign: str | None
     tie: bool
     key: tuple[str, int | str]  # (staff, place)
+    # (figure, puntillos) of every stem of the head: its own unit and the units that name it with `=` (section 5.4:
+    # the two stems may be written in either order), sorted
+    stems: list[tuple[str, int]] = field(default_factory=list)
 
 
 class _Side:
@@ -177,6 +274,7 @@ class _Side:
                             ref = self._referenced(ci, staff, ui, head)
                             if ref is not None:
                                 real.append(ref)
+                                self.heads[ref].stems.append((unit.figure, unit.dots))
                             continue
                         place = placed.get((ci, staff, ui, id(head)))
                         h = _H(
@@ -188,9 +286,12 @@ class _Side:
                             # a pentagrama with no clef (not in the context): matched by the written name
                             key=(staff, place if place is not None else head.name),
                         )
+                        h.stems.append((unit.figure, unit.dots))
                         self.heads.append(h)
                         self.by_col.setdefault(ci, []).append(h)
                         real.append(h.id)
+        for h in self.heads:
+            h.stems.sort(key=str)
         # grupos: id -> structure as (frozenset(real heads of a unit), stem, counts) per unit
         self.grupos: dict[int, list[tuple[frozenset[int], str | None, tuple[int, int] | None]]] = {}
         self.head_grupos: dict[int, set[int]] = {}
@@ -256,8 +357,8 @@ def _likeness(t: _H, r: _H) -> int:
     return sum(
         (
             t.sign == r.sign,
-            t.unit.figure == r.unit.figure,
-            t.unit.dots == r.unit.dots,
+            sorted(f for f, _ in t.stems) == sorted(f for f, _ in r.stems),
+            sorted(d for _, d in t.stems) == sorted(d for _, d in r.stems),
             t.unit.size == r.unit.size,
             t.tie == r.tie,
             t.unit.stem == r.unit.stem,
@@ -328,20 +429,34 @@ def compare(truth: Annotation | str, read: Annotation | str) -> Comparison:
             if mapped in r_struct:
                 gmap[gid] = r_struct[mapped]
 
+    shifts = _column_shifts(T, R, cols, hmap)
+    ext = dict(hmap)
+    ext.update(shifts)
     results: list[HeadResult] = []
     read_heads: dict[tuple[int, str, int, int], HeadResult] = {}
+    shift_heads: dict[tuple[int, str, int, int], HeadResult] = {}
+    grupo_units: list[tuple[int, str, int]] = []
     for h in T.heads:
         rid = hmap.get(h.id)
         if rid is None:
-            results.append(HeadResult(h.ref, None))
+            sid = shifts.get(h.id)
+            if sid is None:
+                results.append(HeadResult(h.ref, None))
+                continue
+            r = R.heads[sid]
+            critical, minor = _head_kinds(h, r)
+            res = HeadResult(h.ref, None, [], r.ref, critical, minor + ["column"])
+            results.append(res)
+            shift_heads[(r.ref.column, r.ref.staff, r.ref.unit, r.ref.head)] = res
             continue
         r = R.heads[rid]
         diff = []
         if h.sign != r.sign:
             diff.append("sign")
-        if h.unit.figure != r.unit.figure:
+        fig, dots = _stem_diff(h, r)
+        if fig:
             diff.append("figure")
-        if h.unit.dots != r.unit.dots:
+        if dots:
             diff.append("puntillos")
         if h.unit.size != r.unit.size:
             diff.append("size")
@@ -350,12 +465,16 @@ def compare(truth: Annotation | str, read: Annotation | str) -> Comparison:
         tg = T.head_grupos.get(h.id, set())
         if any(g not in gmap for g in tg) or {gmap[g] for g in tg} != R.head_grupos.get(rid, set()):
             diff.append("grupo")
-        res = HeadResult(h.ref, r.ref, diff)
+            unit_key = (h.ref.column, h.ref.staff, h.ref.unit)
+            if unit_key not in grupo_units:
+                grupo_units.append(unit_key)
+        critical, minor = _head_kinds(h, r, _is_tremolo(T, R, h, r, hmap))
+        res = HeadResult(h.ref, r.ref, diff, None, critical, minor)
         results.append(res)
         read_heads[(r.ref.column, r.ref.staff, r.ref.unit, r.ref.head)] = res
     extra = [h.ref for h in R.heads if h.id not in back]
 
-    items = _compare_items(T, R, cols, hmap)
+    items = _compare_items(T, R, cols, hmap, ext)
     return Comparison(
         truth=t_ann,
         read=r_ann,
@@ -367,7 +486,139 @@ def compare(truth: Annotation | str, read: Annotation | str) -> Comparison:
         unreadable=unreadable,
         read_error=error,
         context_differs=not unreadable and (t_ann.staves != r_ann.staves or t_ann.key != r_ann.key),
+        context_clef_differs=not unreadable and t_ann.staves != r_ann.staves,
+        context_key_differs=not unreadable and t_ann.key != r_ann.key,
+        shift_heads=shift_heads,
+        grupo_units=grupo_units,
     )
+
+
+def _length(stem: tuple[int, int]) -> Fraction:
+    """The duration of a figure with its puntillos, in whole notes: 1/figure * (2 - 1/2^dots)."""
+    return Fraction(1, stem[0]) * (2 - Fraction(1, 2 ** stem[1]))
+
+
+def _longest(stems: list[tuple[int, int]]) -> tuple[int, int]:
+    return max(stems, key=_length)
+
+
+def _stem_diff(t: _H, r: _H) -> tuple[bool, bool]:
+    """The STRICT view: whether the figure and the puntillos of two paired heads differ. A head in two grupos has two
+    stems (its unit and the unit that names it with `=`, in either order): the multiset of (figure, puntillos) over all
+    its stems is compared, not the first unit alone. The severity view (`_head_kinds`) compares the LONGEST stem."""
+    if t.stems == r.stems:
+        return False, False
+    fig = sorted(f for f, _ in t.stems) != sorted(f for f, _ in r.stems)  # a stem more or less is a figure too
+    dots = len(t.stems) == len(r.stems) and sorted(d for _, d in t.stems) != sorted(
+        d for _, d in r.stems
+    )
+    # same figures and puntillos as multisets but paired differently (8 with a dot and 16 without, or the reverse)
+    return fig or not dots, dots
+
+
+def _is_tremolo(T: _Side, R: _Side, th: _H, rh: _H, hmap: dict[int, int]) -> bool:
+    """The units of two paired heads hold the same heads, one hollow with no grupo and the other in a grupo of 3 or more
+    beams."""
+    tk = (th.ref.column, th.ref.staff, th.ref.unit)
+    rk = (rh.ref.column, rh.ref.staff, rh.ref.unit)
+    tu, ru = T.units[tk], R.units[rk]
+
+    def hollow(u) -> bool:
+        return u.figure in (1, 2) and u.grupo is None
+
+    def beamed(u) -> bool:
+        return u.grupo is not None and u.figure >= 32
+
+    if not ((hollow(tu) and beamed(ru)) or (beamed(tu) and hollow(ru))):
+        return False
+    heads = T.unit_heads[tk]
+    return all(h in hmap for h in heads) and {hmap[h] for h in heads} == set(R.unit_heads[rk])
+
+
+def _size_adorno(a: str | None, b: str | None) -> bool:
+    """A size change that makes or unmakes a nota de adorno (it takes no time): critical."""
+    return (a in ADORNO) != (b in ADORNO)
+
+
+def _head_kinds(t: _H, r: _H, tremolo: bool = False) -> tuple[list[str], list[str]]:
+    """The critical and the minor differences of two paired heads (`grupo` apart: it is counted per unit).
+
+    `tremolo`: the two units hold the same heads, one hollow (figure 1 or 2) with no grupo and the other in a grupo of
+    3 or more beams (figure 32 or more): a tremolo printed ambiguously, its figure difference is the minor `tremolo`."""
+    critical: list[str] = []
+    minor: list[str] = []
+    if t.sign != r.sign:
+        critical.append("sign")
+    if len(t.stems) == 1 and len(r.stems) == 1:
+        fig, dots = _stem_diff(t, r)
+        if fig and tremolo:
+            minor.append("tremolo")
+        elif fig:
+            critical.append("figure")
+        if dots:
+            critical.append("puntillos")
+    elif t.stems != r.stems:
+        # a key is struck once and held for its LONGEST stem: the sounding duration decides
+        tl, rl = _longest(t.stems), _longest(r.stems)
+        if _length(tl) != _length(rl):
+            if tl[0] != rl[0]:
+                critical.append("figure")
+            if tl[1] != rl[1]:
+                critical.append("puntillos")
+            if not critical:  # (cannot happen: two lengths differ only by figure or puntillos)
+                critical.append("figure")
+        else:
+            minor.append("stems")  # a second stem lost, added or changed under an equal longest duration
+    if t.unit.size != r.unit.size:
+        # a nota de adorno against a normal or small head is minor too (the user: not to be picky); named apart
+        minor.append("adorno" if _size_adorno(t.unit.size, r.unit.size) else "size")
+    if t.tie != r.tie:
+        minor.append("tie")
+    if t.unit.size in ADORNO and r.unit.size in ADORNO and ("figure" in critical or "puntillos" in critical):
+        # two notas de adorno: they take no time, so their figure or puntillos is only the drawing
+        critical = [c for c in critical if c not in ("figure", "puntillos")]
+        minor.append("adorno-figure")
+    return critical, minor
+
+
+def _column_shifts(
+    T: _Side, R: _Side, cols: list[tuple[int, int]], hmap: dict[int, int]
+) -> dict[int, int]:
+    """Pairs (truth head id -> read head id) of an unmatched truth head and an unmatched read head with the same
+    pentagrama and place, the read column between the read columns aligned with the truth columns before and after
+    the truth head's column (both ends included, the column aligned with its own column excluded): the notes keep
+    their order, only the column differs. One to one; the nearest read column first, then the likeness."""
+    matched_r = set(hmap.values())
+    un_t = [h.id for h in T.heads if h.id not in hmap]
+    un_r = [h.id for h in R.heads if h.id not in matched_r]
+    if not un_t or not un_r:
+        return {}
+    aligned = dict(cols)
+    shift: dict[int, int] = {}
+    used_r: set[int] = set()
+    for t in un_t:
+        th = T.heads[t]
+        tc = th.ref.column
+        before = [r for tt, r in cols if tt < tc]
+        after = [r for tt, r in cols if tt > tc]
+        lo = before[-1] if before else -1
+        hi = after[0] if after else 10**9
+        base = aligned.get(tc, lo if before else hi if after else 0)
+        best = None
+        for r in un_r:
+            rh = R.heads[r]
+            if r in used_r or rh.key != th.key or rh.ref.staff != th.ref.staff:
+                continue
+            rc = rh.ref.column
+            if not (lo <= rc <= hi) or rc == aligned.get(tc):
+                continue
+            cost = (abs(rc - base), -_likeness(th, rh), rc)
+            if best is None or cost < best[0]:
+                best = (cost, r)
+        if best is not None:
+            shift[t] = best[1]
+            used_r.add(best[1])
+    return shift
 
 
 # ---------------------------------------------------------------- mark items
@@ -448,7 +699,7 @@ def _pair_simple(t_items: list[_Item], r_items: list[_Item]) -> list[ItemResult]
     used_r: set[int] = set()
     open_t = list(range(len(t_items)))
 
-    def run(test, reason) -> None:
+    def run(test, reason, moved: bool = False) -> None:
         nonlocal open_t
         rest = []
         for i in open_t:
@@ -472,6 +723,7 @@ def _pair_simple(t_items: list[_Item], r_items: list[_Item]) -> list[ItemResult]
                     t.ref,
                     r.ref,
                     reason and reason(t, r),
+                    NONE if reason is None else _simple_severity(t.ref.kind, moved, t, r),
                 )
             )
         open_t = rest
@@ -483,14 +735,36 @@ def _pair_simple(t_items: list[_Item], r_items: list[_Item]) -> list[ItemResult]
         and t.ref.kind == "octava"
         and (t.k[0] == r.k[0] or t.k[1] == r.k[1]),
         lambda t, r: "the start moved" if t.k[0] != r.k[0] else "the end moved",
+        moved=True,
     )
-    run(lambda t, r: t.value == r.value, lambda t, r: "moved to another gap")
+    run(lambda t, r: t.value == r.value, lambda t, r: "moved to another gap", moved=True)
     for i in open_t:
-        out.append(ItemResult(t_items[i].ref.kind, "missing", t_items[i].ref, None))
+        kind = t_items[i].ref.kind
+        out.append(ItemResult(kind, "missing", t_items[i].ref, None, None, _lost_severity(kind)))
     for j, r in enumerate(r_items):
         if j not in used_r:
-            out.append(ItemResult(r.ref.kind, "extra", None, r.ref))
+            out.append(ItemResult(r.ref.kind, "extra", None, r.ref, None, _lost_severity(r.ref.kind)))
     return out
+
+
+def _simple_severity(kind: str, moved: bool, t: _Item, r: _Item) -> str:
+    """The severity of a wrong simple item. A bar of another kind in the same gap (double, final, repeat) is minor:
+    the notes are the same; a bar moved to another gap is critical. An octava line with its start or end moved is
+    minor (the user: the length of the line is not an error); another kind of octava line, and every wrong clef or
+    armadura, is critical."""
+    if kind == "bar":
+        return CRITICAL if moved else MINOR
+    if kind == "octava":
+        # a line with its start or end in another gap: minor; one that lacks its start or its end on one side is a
+        # line missing (or extra) in part: critical
+        return MINOR if moved and None not in t.k and None not in r.k else CRITICAL
+    return CRITICAL
+
+
+def _lost_severity(kind: str) -> str:
+    """A missing or extra item is critical (a bar, a clef, an armadura, an octava line), except a trino, a printed
+    number and a `zzend` with no wavy line (ornaments, fingering, how long a line is drawn): minor."""
+    return MINOR if kind in ("zzend", "trino", "number") else CRITICAL
 
 
 @dataclass
@@ -596,8 +870,14 @@ def _numbers(S: _Side) -> list[tuple[ItemRef, int, set[int]]]:
 
 
 def _compare_items(
-    T: _Side, R: _Side, cols: list[tuple[int, int]], hmap: dict[int, int]
+    T: _Side,
+    R: _Side,
+    cols: list[tuple[int, int]],
+    hmap: dict[int, int],
+    ext: dict[int, int] | None = None,
 ) -> list[ItemResult]:
+    """`ext`: `hmap` plus the column shift partners (the severity of a number that covers other units)."""
+    ext = hmap if ext is None else ext
     gaps = _Gaps(T, R, cols, hmap)
     t_trills, t_orphans = _trills(T, 0, gaps)
     r_trills, r_orphans = _trills(R, 1, gaps)
@@ -613,7 +893,7 @@ def _compare_items(
     used = set()
     for t, j in zip(t_trills, pick):
         if j is None:
-            items.append(ItemResult("trino", "missing", t.ref, None))
+            items.append(ItemResult("trino", "missing", t.ref, None, None, MINOR))
             continue
         used.add(j)
         r = r_trills[j]
@@ -628,11 +908,17 @@ def _compare_items(
                 if t.zz is not None and r.zz is not None
                 else "the zzend differs"
             )
+        # every trino difference is minor (the user's priorities: an ornament is not a note, a figure or a sign)
+        sev = MINOR if why else NONE
         items.append(
-            ItemResult("trino", "wrong" if why else "right", t.ref, r.ref, "; ".join(why) or None)
+            ItemResult(
+                "trino", "wrong" if why else "right", t.ref, r.ref, "; ".join(why) or None, sev
+            )
         )
     items.extend(
-        ItemResult("trino", "extra", None, r.ref) for j, r in enumerate(r_trills) if j not in used
+        ItemResult("trino", "extra", None, r.ref, None, MINOR)
+        for j, r in enumerate(r_trills)
+        if j not in used
     )
 
     t_nums, r_nums = _numbers(T), _numbers(R)
@@ -640,7 +926,7 @@ def _compare_items(
     used = set()
     for (ref, n, heads), j in zip(t_nums, pick):
         if j is None:
-            items.append(ItemResult("number", "missing", ref, None))
+            items.append(ItemResult("number", "missing", ref, None, None, MINOR))
             continue
         used.add(j)
         rref, rn, rheads = r_nums[j]
@@ -649,10 +935,15 @@ def _compare_items(
             why.append(f"the number {rn} instead of {n}")
         if not all(h in hmap for h in heads) or {hmap[h] for h in heads} != rheads:
             why.append("it covers other units")
+        sev = MINOR if why else NONE  # every tuplet-number difference is minor (the figure value is in `figure`)
         items.append(
-            ItemResult("number", "wrong" if why else "right", ref, rref, "; ".join(why) or None)
+            ItemResult(
+                "number", "wrong" if why else "right", ref, rref, "; ".join(why) or None, sev
+            )
         )
     items.extend(
-        ItemResult("number", "extra", None, r[0]) for j, r in enumerate(r_nums) if j not in used
+        ItemResult("number", "extra", None, r[0], None, MINOR)
+        for j, r in enumerate(r_nums)
+        if j not in used
     )
     return items

@@ -1,16 +1,20 @@
 """The diff drawing of plan section 2.6: the drawing of the READING with what is wrong in red.
 
-- a head of the reading with no partner in the truth (`wrong-place`): a red outline, its inside black when filled;
-- a unit whose grupo or figure is wrong (`stem_wrong`): its stem, flag and líneas gruesas in red (`wrong-grupo`),
-  its second stems (``stem2``) too;
+Two severities (the severity table of `aitu_ocr.metrics.compare`): CRITICAL (red `#d00`: it changes what is played)
+and MINOR (orange `#e80`: only the drawing).
+
+- a head of the reading with no partner in the truth (`wrong-place`), or with a critical field (sign, figure,
+  puntillos, nota de adorno or not: `wrong-fields`): a red outline, its inside black when filled;
+- a head with only minor fields (`~`, a size that takes time, a column shift: `minor`): an orange outline;
+- a unit with a wrong figure (`stem_wrong`, critical): its stem, flag and líneas gruesas in red (`wrong-grupo`),
+  its second stems (``stem2``) too; a unit with only a grupo difference (`minor`): the same in orange (`minor-grupo`);
 - a head of the truth that the reading missed (`missing`): drawn in red, head and stem, from its truth note (the
   second pass of the truth: its name, octave, octava line, figure, puntillos, stem side, size), with no grupo, no
   printed number and no trino, in the frame of the reading column it is aligned with, or in a new frame between the
   two reading columns it falls between (one frame per truth column). The reading keeps its columns, their order and
   their times: a new frame splits the time between its two reading columns, so the engine shares that gap; only when
   no free 40 ms frame is left between them does everything after move later by whole frames (a little more room);
-- nothing else is coloured: a head at its right place with a wrong sign, figure, size or `~`, and every wrong,
-  missing or extra mark, are listed in words by the runner;
+- nothing else is coloured: every wrong, missing or extra mark is listed in words by the runner, with its severity;
 - an unreadable reading: the truth, every head `missing`.
 
 `draw(comparison, crop=None, width=None) -> str | None` (the SVG; None when nothing can be drawn) never raises;
@@ -26,10 +30,15 @@ from aitu_ocr.metrics import Comparison, diff_marks
 from aitu_ocr.second_pass import second_pass
 
 #: The look of the three classes (E2's engine: `render_frames(colors=...)`).
+RED = "#d00"
+ORANGE = "#e80"
 COLORS = {
-    "wrong-place": {"fill": "#000", "stroke": "#d00", "stroke-width": 0.16},
-    "missing": {"fill": "#d00"},
-    "wrong-grupo": {"fill": "#d00"},
+    "wrong-place": {"fill": "#000", "stroke": RED, "stroke-width": 0.16},
+    "wrong-fields": {"fill": "#000", "stroke": RED, "stroke-width": 0.16},
+    "minor": {"fill": "#000", "stroke": ORANGE, "stroke-width": 0.16},
+    "missing": {"fill": RED},
+    "wrong-grupo": {"fill": RED},
+    "minor-grupo": {"fill": ORANGE},
 }
 #: Where a missing note goes after the last column of the reading, when no bar line closes it: this many frames on.
 AFTER_END = 13
@@ -68,13 +77,26 @@ def diff(c: Comparison, *, width: float | None = None) -> Drawing:
         marks = diff_marks(c)
         coloured = False
         for h in marks.heads:
-            if h.state == "wrong-place":
-                note_of[(0, h.ref.column, h.ref.staff, h.ref.unit, h.ref.head)].mark = "wrong-place"
+            mark = (
+                "wrong-place"
+                if h.state == "wrong-place"
+                else None
+                if h.severity == "none"
+                else "wrong-fields"
+                if h.severity == "critical"
+                else "minor"
+            )
+            if mark is not None:
+                note_of[(0, h.ref.column, h.ref.staff, h.ref.unit, h.ref.head)].mark = mark
                 coloured = True
-        wrong_units = {(u.column, u.staff, u.unit) for u in marks.units if u.stem_wrong}
+        unit_mark = {
+            (u.column, u.staff, u.unit): "wrong-grupo" if u.severity == "critical" else "minor-grupo"
+            for u in marks.units
+            if u.stem_wrong
+        }
         for key, n in note_of.items():
-            if key[1:4] in wrong_units:
-                n.stem_mark = "wrong-grupo"
+            if key[1:4] in unit_mark:
+                n.stem_mark = unit_mark[key[1:4]]
                 coloured = True
         if marks.missing:
             _add_missing(sheet, note_of, truth, marks.missing)

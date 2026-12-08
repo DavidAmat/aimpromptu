@@ -1,4 +1,4 @@
 ann 1
-ctx U=treble L=treble X=bass key=4b
-U: ~C4,~E4:4 up L: ~C5,~F5:4 up X: ~E2:4 up ~A1:4 dn
+ctx U=treble L=bass X=bass key=4b
+U: ~C4,~E4:4 up L: ~E3,~A3:4 up X: ~E2:4 up ~A1:4 dn
 bar final

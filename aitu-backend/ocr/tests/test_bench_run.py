@@ -136,28 +136,35 @@ def test_truth_scores_one_everywhere(dataset, tmp_path):
 
 def test_empty_scores_zero_where_there_are_items(dataset, tmp_path):
     s = go(dataset, tmp_path, "empty")
-    assert (
-        s["global"]["accuracy"]
-        == s["global"]["accuracy (intra-muestra)"]
-        == s["global"]["accuracy (notas)"]
-        == 0
-    )
+    g = s["global"]
+    assert g["accuracy"] == g["accuracy (notas)"] == g["accuracy (intra-muestra, strict)"] == 0
+    # intra counts a missing tuplet number (minor) as right: a little above 0
+    assert 0 < g["accuracy (intra-muestra)"] < 0.1
     rows = list(csv.DictReader((tmp_path / "runs/empty/all/samples.csv").open()))
-    assert all(float(r["accuracy (intra-muestra)"]) == 0 and r["items_right"] == "0" for r in rows)
+    assert all(float(r["accuracy (intra-muestra, strict)"]) == 0 and r["items_right"] == "0" for r in rows)
     assert (tmp_path / "runs/empty/all/ann/c1.ann").read_text() == W
 
 
 def test_folder_run_gives_the_numbers_counted_by_hand(dataset, tmp_path):
     s = go(dataset, tmp_path, "folder", run_name="old", ann_dir=tmp_path / "reads")
-    # s1, s4: c1 -> 0, 11/14, 10/12; s2: c2 -> 0, 3/4, 2/2; s3: c3 -> 1, 1, 4/4; s5: c4 unreadable -> 0, 0, 0/5
+    # strict, s1, s4: c1 -> 0, 11/14, 10/12; s2: c2 -> 0, 3/4, 2/2; s3: c3 -> 1, 1, 4/4; s5: c4 unreadable -> 0, 0, 0/5
+    # critical only: c1 -> 0, 12/14 (E5's grupo is minor), 10/12; the others as strict
     g = s["global"]
     assert g["samples"] == 5
-    assert g["accuracy"] == pytest.approx(1 / 5)
-    assert g["accuracy (intra-muestra)"] == pytest.approx((11 / 14 + 3 / 4 + 1 + 11 / 14 + 0) / 5)
+    assert g["accuracy"] == g["accuracy (strict)"] == pytest.approx(1 / 5)
+    assert g["accuracy (intra-muestra, strict)"] == pytest.approx(
+        (11 / 14 + 3 / 4 + 1 + 11 / 14 + 0) / 5
+    )
+    assert g["accuracy (intra-muestra)"] == pytest.approx((12 / 14 + 3 / 4 + 1 + 12 / 14 + 0) / 5)
     assert g["accuracy (notas)"] == pytest.approx((10 + 2 + 4 + 10 + 0) / (12 + 2 + 4 + 12 + 5))
+    assert g["accuracy (notas, place)"] == g["accuracy (notas)"]
+    # critical: c1 twice (F5 missing, G5 extra), c2 (the armadura), c4 unreadable (5 heads and the bar missing); minor:
+    # the grupo of the E5 unit of c1, twice
+    assert (g["critical"], g["minor"]) == (2 + 2 + 1 + 6, 2)
     grupos = s["sections"]["grupos"]
     assert (grupos["accuracy"], grupos["samples"]) == (0.5, 2)
-    assert grupos["accuracy (intra-muestra)"] == pytest.approx((11 / 14 + 1) / 2)
+    assert grupos["accuracy (intra-muestra, strict)"] == pytest.approx((11 / 14 + 1) / 2)
+    assert grupos["accuracy (intra-muestra)"] == pytest.approx((12 / 14 + 1) / 2)
     assert grupos["accuracy (notas)"] == pytest.approx(14 / 16)
     assert s["sections"]["figuras"]["accuracy (notas)"] == pytest.approx(10 / 17)
     assert s["subsections"]["armaduras"]["cambios"]["accuracy (intra-muestra)"] == pytest.approx(
@@ -194,7 +201,11 @@ def test_the_files_written(dataset, tmp_path):
     assert (s1["crop"], s1["section"], s1["subsection"]) == ("c1", "grupos", "corcheas")
     assert (s1["heads_truth"], s1["heads_extra"], s1["heads_right_place"]) == ("11", "1", "10")
     assert (s1["items_truth"], s1["items_extra"], s1["items_right"]) == ("13", "1", "11")
-    assert float(s1["accuracy (intra-muestra)"]) == pytest.approx(11 / 14, abs=1e-6)
+    assert float(s1["accuracy (intra-muestra, strict)"]) == pytest.approx(11 / 14, abs=1e-6)
+    assert float(s1["accuracy (intra-muestra)"]) == pytest.approx(12 / 14, abs=1e-6)
+    assert (s1["heads_right_notas"], s1["heads_critical_extra"]) == ("10", "1")
+    assert (s1["items_critical_truth"], s1["items_critical_extra"]) == ("12", "1")
+    assert (s1["n_critical"], s1["n_minor"]) == ("2", "1")  # F5 missing, G5 extra; the grupo of E5
     assert (rows[4]["unreadable"], rows[2]["invalid"], rows[2]["accuracy"]) == ("1", "1", "1.0")
 
 
@@ -227,6 +238,10 @@ def test_the_page_shows_the_worst_subsection_first(dataset, tmp_path):
     assert "falta la nota F5" in page and "sobra la nota G5" in page
     assert "`key 3b` en lugar de `key 2b`" in page
     assert "el OCR no dio lectura" in page and "la lectura no valida" in page
+    # severity: the wrong items with their severity, critical first; the strict numbers in a smaller line
+    assert "[crítico]" in page and "[menor]" in page and 'class="strict"' in page and "estricta" in page
+    assert "el grupo de la unidad U" in page
+    assert page.index("falta la nota F5") < page.index("el grupo de la unidad U")  # critical first
     assert '<span class="bad">  4  U: G5:8 up b1</span>' in page  # the wrong line of the reading
     assert '<span class="bad">  4  U: F5:8 up b1</span>' in page  # ...and of the ground truth
 

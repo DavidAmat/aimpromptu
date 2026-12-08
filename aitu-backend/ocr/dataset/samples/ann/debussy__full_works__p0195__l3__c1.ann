@@ -4,7 +4,7 @@ clef U treble
 clef L treble
 clef X bass
 key 4#
-U: nF4,bG4,nD5,nF5,bG5:1. X: bB1,nF2,bB2,nF3,bB3,nD4:1.
+U: nF4,nG4,nD5,nF5,nG5:1. X: bB1,nF2,bB2,nF3,bB3,nD4:1.
 U: G5:8 up F5:16 dn b1
 U: nC5:16 dn b1
 U: bB5:4 up D5:16 dn b1

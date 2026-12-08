@@ -55,25 +55,34 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 
 ## Phase 3.1: A critical second look (Opus 5.5, one orchestrator per subphase; plan [`08-plan-phase-3.1.md`](08-plan-phase-3.1.md))
 ### Subphase 3.1.1: The truth and the metrics
-- [ ] 3.1.1.1 The anatomy of the red: kinds of difference, critical or not, share from the cascade
-- [ ] 3.1.1.2 The truth audit: 80 val crops read blind by Opus 5.5 and GPT-6.2 Astra; share of wrong truths
-- [ ] 3.1.1.3 Wrong truths fixed; same check on crops of the same kind
-- [ ] 3.1.1.4 Severity table coded (no cascade; red critical, orange minor), with tests
-- [ ] 3.1.1.5 "notas" checked against the user's goal (head and figure)
-- [ ] 3.1.1.6 Keep rule checked with a bootstrap and written as final
-- [ ] 3.1.1.7 dev split; every earlier val run measured again
-- [ ] 3.1.1.8 Check of 10 diffs by an Opus agent with no memory
+- [x] 3.1.1.1 The anatomy of the red: kinds of difference, critical or not, share from the cascade
+  - Done by code on all 243 val crops (`lab/truth_audit/anatomy.py`), not by Sonnet readers on 60: try2 151 right / 16 minor only / 76 critical; about half of the red rows are minor, the cascade is 9 % of the head rows
+- [x] 3.1.1.2 The truth audit: 80 val crops read blind by Opus 5.5 and GPT-6.2 Astra; share of wrong truths
+  - 35 crops read by both (Opus and Astra), 45 + 15 by the user on the review page (the user's choice: cheaper); try2-critical crops: 29 % wrong truths (23 % critical), the rest 0 of 15; Codex quota (Plus) stopped Astra at 31 readings
+- [x] 3.1.1.3 Wrong truths fixed; same check on crops of the same kind
+  - 11 val truths fixed (+7 dev/train/test); main cause the finder's ctx (clef changes in the línea): ctx checked on every val and dev crop, 46 given ctx lines fixed; 5 val crops left with open sign doubts
+- [x] 3.1.1.4 Severity table coded (no cascade; red critical, orange minor), with tests
+- [x] 3.1.1.5 "notas" checked against the user's goal (head and figure)
+  - notas now asks place, sign, figure, puntillos and adorno-or-not: it goes down on every run (try2 0.965 -> 0.947)
+- [x] 3.1.1.6 Keep rule checked with a bootstrap and written as final
+  - Final rule leads on notas (`lab/experiments/keep_rule.py`); on the fixed truths and the user's severity: try2 0.757 / 0.972 / 0.964; m5 kept over try2 (0.790 / 0.977 / 0.971), m3 dropped
+- [x] 3.1.1.7 dev split; every earlier val run measured again
+- [x] 3.1.1.8 Check of 10 diffs by an Opus agent with no memory
+  - Done by a Sonnet agent (the user's cost rule) on 16 crops: no wrong color; grace-note figures made minor; mark items (clef, key, bar) are listed in words, not drawn
 ### Subphase 3.1.2: Research and the route to GPT-6.2
-- [ ] 3.1.2.1 `codex exec` runner: pixel check, token log, fixed context cut
-- [ ] 3.1.2.2 Web research: vision LLMs on notation, prompting, cheap calls, fast head detectors
-- [ ] 3.1.2.3 Small trials on 20 dev crops (prompt, greyed margins, tiles, Terra, 4 crops per call)
-- [ ] 3.1.2.4 `phase-3.1/research-ranking.md`
+- [x] 3.1.2.1 `codex exec` runner: pixel check, token log, fixed context cut
+  - Fixed context 19 450 -> 1 113 input tokens per call (Cursor: 62 000 to 73 000); 4 to 5 s per short call; 8 of 9 pitches right; the meter read with no call. The account is ChatGPT Plus, not Pro: a 5-hour window was filled on 2026-12-07
+- [x] 3.1.2.2 Web research: vision LLMs on notation, prompting, cheap calls, fast head detectors
+- [x] 3.1.2.3 Small trials on 20 dev crops (prompt, greyed margins, tiles, Terra, 4 crops per call)
+  - Widened by the user to OpenCode Go models, Haiku and the OCR's geometry as text (v6): Sol v6 critical 36 -> 6, notas .910 -> .997 against Sol v1; Argon v6 equal; Luna, Haiku, Qwen, GLM, MiniMax dropped as readers. v2 to v5 built, not run (v6 leaves 3 of 20 crops with a critical error; Plus window kept)
+- [x] 3.1.2.4 `phase-3.1/research-ranking.md`
 ### Subphase 3.1.3: An annotation the LLM reads well
 - [ ] 3.1.3.1 Format rules ranked by the LLM errors they cause
 - [ ] 3.1.3.2 The LLM view and its converter, round trip on every train truth
 - [ ] 3.1.3.3 The edit form (a list of edits on layer 1's reading)
 - [ ] 3.1.3.4 Prompts compared on dev; the best once on val
 - [ ] 3.1.3.5 Format change, only if a rule of the format is the cause
+- [ ] 3.1.3.6 One image per call: líneas read in order, the ctx in force as text, smaller images (the user, 2026-12-08)
 ### Subphase 3.1.4: Layer 1: every notehead, fast
 - [ ] 3.1.4.1 Where the heads are lost, by cause
 - [ ] 3.1.4.2 Heads F1 0.99 on val

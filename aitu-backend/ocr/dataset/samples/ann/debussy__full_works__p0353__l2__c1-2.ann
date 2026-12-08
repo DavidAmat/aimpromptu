@@ -1,16 +1,16 @@
 ann 1
-ctx U=treble L=bass X=treble key=0
+ctx U=treble L=treble X=bass key=0
 clef U treble
-clef X treble
-clef L bass
+clef L treble
+clef X bass
 8va U start
-8vb L start
-U: #C5,#C6:16 dn b1 L: #C2,#C3:16 up b2
-U: D5,D6:16 dn b1 L: D2,D3:16 up b2
-U: D5,D6:4 dn L: D2,D3:4 up
-U: G5,G6:8 dn L: G2,G3:8 up
+8vb X start
+U: #C5,#C6:16 dn b1 X: #C2,#C3:16 up b2
+U: D5,D6:16 dn b1 X: D2,D3:16 up b2
+U: D5,D6:4 dn X: D2,D3:4 up
+U: G5,G6:8 dn X: G2,G3:8 up
 bar
-U: E5,E6:8 dn L: E2,E3:8 up
-U: A5,A6:4 dn L: A2,A3:4 up
-U: F5,F6:8 dn L: F2,F3:8 up
+U: E5,E6:8 dn X: E2,E3:8 up
+U: A5,A6:4 dn X: A2,A3:4 up
+U: F5,F6:8 dn X: F2,F3:8 up
 bar

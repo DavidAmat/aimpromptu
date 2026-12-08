@@ -1,4 +1,4 @@
 ann 1
-ctx U=treble L=bass key=1b
-U: A4,D5,F5:1 L: F1,F2:1
+ctx U=bass L=bass key=1b
+U: C3,F3,A3:1 L: F1,F2:1
 bar final
