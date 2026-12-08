@@ -1,0 +1,2 @@
+{"type":"error","timestamp":1796677230875,"sessionID":"ses_test0002","error":{"type":"provider.no-route","message":"Model unavailable: opencode-go/qwen3.8-flash"}}
+{"type":"retry","timestamp":1796677231000,"sessionID":"ses_test0002","messageID":"msg_2","attempt":1,"nextRetryAt":1796677236000,"error":{"type":"rate-limited","message":"Rate limit reached for the 5-hour window"}}
