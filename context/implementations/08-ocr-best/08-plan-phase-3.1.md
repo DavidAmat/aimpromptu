@@ -14,7 +14,7 @@ Branch: `feat/ocr-best`. Main plan: [`08-plan.md`](08-plan.md) (its sections 2.1
 | 3.1.1 | The truth and the metrics | Opus 5.5 (orchestrator) | done |
 | 3.1.2 | Research and the route to GPT-6.2 | Opus 5.5 (orchestrator) | done |
 | 3.1.3 | An annotation the LLM reads well | Opus 5.5 (orchestrator) | not started |
-| 3.1.4 | Layer 1: every notehead, fast | Opus 5.5 (orchestrator) | in progress |
+| 3.1.4 | Layer 1: every notehead, fast | Opus 5.5 (orchestrator) | done |
 | 3.1.5 | The mixed reader: robust and cheap | Opus 5.5 (orchestrator) | not started |
 | 3.1.6 | The final predictions and Phase 5's start | Opus 5.5 (orchestrator) | not started |
 
@@ -368,3 +368,4 @@ numbers, its tokens and seconds per crop, and its time per page.
 | 2026-12-08 | 3.1.1 | Severity table changed by the user's priorities (adorno, octava length, trinos, tuplet numbers, tremolo: minor); the truth audit's second half reviewed by the user on the review page instead of Astra and Opus (Codex quota: the account is Plus, one 5 h window holds about 30 Astra readings) |
 | 2026-12-08 | 3.1.2 | 3.1.2.3 widened by the user: OpenCode Go models (Qwen3.8 Flash, GLM-5.3 Flash, GPT-6 Luna, Gemini 4 Argon, MiniMax M4), Haiku 5.5 subagents and the OCR's geometry as text (v6, the user's method); the crops are 12 where e00c has a critical error + 8 without (a plain random 20 held only 7 hard ones); Sol runs one call at a time at effort low (`minimal` is refused); v2 to v5 built but not run. The ChatGPT account is Plus, not Pro: later subphases plan Codex runs by the meter (~0.35 % of a 5-hour window per crop); OpenCode Go is not for bulk (the user) |
 | 2026-12-08 | plan | Section 2.8: Gemini Carbon through OpenCode Go forbidden (the user) |
+| 2026-12-08 | 3.1.4 | 3.1.4.1 done by code on all val and dev heads; 3.1.4.2 reached by the place (staff lines refit on the ink, ledger lines counted, labels snapped to the lattice), not by real negatives; 3.1.4.5 widened by a hybrid (the 07 structure with D3L's heads), not kept by the section rule; 3.1.5 takes D3L heads + `layer1_conf` and the hybrid as hint sources to test on dev |

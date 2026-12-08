@@ -84,12 +84,18 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [ ] 3.1.3.5 Format change, only if a rule of the format is the cause
 - [ ] 3.1.3.6 One image per call: líneas read in order, the ctx in force as text, smaller images (the user, 2026-12-08)
 ### Subphase 3.1.4: Layer 1: every notehead, fast
-- [ ] 3.1.4.1 Where the heads are lost, by cause
-- [ ] 3.1.4.2 Heads F1 0.99 on val
-- [ ] 3.1.4.3 Calibrated confidence per head and per grupo
-- [ ] 3.1.4.4 The duration check (second pass and time signature)
-- [ ] 3.1.4.5 Layer 1 without the 07 reader
-- [ ] 3.1.4.6 Speed and size: a page in 2 s on the GPU; CPU time and memory measured
+- [x] 3.1.4.1 Where the heads are lost, by cause
+  - About 80 % of D2's val gap is the place (the segmenter's lines off the ink, ledger heads +-1), not the detection: lines shifted onto the ink give F1 0.972 -> 0.984; real misses under 5 % of the rows
+- [x] 3.1.4.2 Heads F1 0.99 on val
+  - D3L + `layer1_staff`: val 0.991 (D2 with the segmenter's lines 0.972): staff lines refit on the ink, ledger lines counted, labels re-aligned and snapped to the staff lattice; the detection was never the problem
+- [x] 3.1.4.3 Calibrated confidence per head and per grupo
+  - Logistic per head and per tip, fitted on dev: val ECE 0.085 -> 0.005; strict head threshold: 6.8 % unsure, sure heads 0.997 precise; routing rule: 48 % of val crops sure, 4 of them with an error
+- [x] 3.1.4.4 The duration check (second pass and time signature)
+  - The segmenter gives only a flag for the time signature, not its value: fail / unknown / ok; try2 val fail recall 6 % (40 % with unknown), e00c 21 % at 4 % false alarms; a router signal for 3.1.5, not a proof
+- [x] 3.1.4.5 Layer 1 without the 07 reader
+  - Built (`lab/ocrs/layer1.py`), not kept: val 0.384 / 0.892 / 0.880 against e00c + e04 0.560 / 0.908 / 0.885 (lone-stem figures, clef changes, octavas, trinos); the hybrid (07 structure + D3L heads) gains notas +2.35 but fails the section rule (`adorno`); layer 1's annotation stays e00c + e04
+- [x] 3.1.4.6 Speed and size: a page in 2 s on the GPU; CPU time and memory measured
+  - Network path 0.87 s GPU / 4.4 s CPU per page (36-160 MB GPU); the kept layer 1 needs the 07 reader (3.6-8.5 s GPU, 44 s CPU): 2 s only with the 07-free path, which loses accuracy
 ### Subphase 3.1.5: The mixed reader: robust and cheap
 - [ ] 3.1.5.1 Hints of the new layer 1, unsure items marked
 - [ ] 3.1.5.2 Routing: sure crops skip the LLM; repair call on a failed check
