@@ -14,6 +14,8 @@ read in a source, not measured here. Metrics: the severity rule of 3.1.1 (accura
 | **Sol low + the OCR's geometry as text (v6)** | **.990** | **.997** | **17** | **6** | 0.35 % of a window, 11.5 s |
 | (all of dev, 150 crops) Sol v1 / Sol v6 / e00c | .966 / .974 / .899 | .964 / .973 / .848 | 117 / 117 / 97 of 150 | 733 / 554 / 3 053 | keep rule v1 -> v6: DROP (73 % of resamples) |
 | **(all of dev) Sol v3, one 2x tile per pentagrama** / v2 greyed margins | **.976** / .965 | **.978** / .960 | **119** / 118 of 150 | **456** / 788 | v1 -> v3: **KEEP** (97.4 %); v1 -> v2: DROP; v6 -> v3: DROP (72 %) |
+| **(all of dev) Sol v3 + 3.1.3's post step** (fold of a head written twice) / v1 + post / v6 + post | **.995** / .985 / .989 | **.996** / .982 / .987 | **138** / 136 / 135 of 150 | **90** / 356 / 258 | v1 + post -> v3 + post: KEEP (notas 95.0 %) |
+| **val (243 crops, once) Sol v3 / v3 + post** / try2 + post / m5 + post | **.976 / .988** / .986 / .989 | **.970 / .983** / .981 / .987 | 196 / 215 of 243 | 600 / 305 / 382 / 267 | v3 + post vs try2 + post KEEP (acc .896 vs .824); vs m5 + post DROP (notas -0.4) |
 | Argon v6 (OpenCode Go) | .990 | .997 | 17 | 6 | $0.05 (Go: ~57 crops per 5 hours) |
 | Haiku 5.5 v6 / Luna v6 | .915 / .908 | .856 / .833 | 12 / 13 | 86 / 93 | cheap, but no better than e00c |
 | Qwen3.8 Flash, GLM-5.3 Flash, MiniMax M4 | pitch check 1/9, 2/9, 3/6 | | | | slow (1-4 min per call) |

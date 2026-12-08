@@ -285,3 +285,40 @@ not Pro ($100): short limits. v1-v5 on Codex are not run unless the meter shows 
   same. A few crops hold most of the critical errors. Taking the better of v3 and v6 crop by crop would give 359 critical, an upper
   bound. Open for 3.1.3 / 3.1.5: tiles and geometry text together (v3 + v6), not run.
 - `trials.build_crop`: the docstring went back to the top (the v1 fallback of v2/v3 had been put above it).
+- **With 3.1.3's post step** (`lab.llmview.post`: a head written twice folded, line-start clefs added; code only, no calls), applied to the
+  same dev answers (runs `phase31-sol-<v>-post-dev`, answers in the session scratchpad):
+
+| dev, Sol low + post | acc | intra | notas | strict acc | strict intra | notas place | critical | minor | crops no critical |
+|---|---|---|---|---|---|---|---|---|---|
+| v1 + post | .889 | .985 | .982 | .636 | .921 | .992 | 356 | 2 330 | 136 |
+| v6 + post | .877 | .989 | .987 | .593 | .909 | .986 | 258 | 2 556 | 135 |
+| v2 + post | .871 | .982 | .977 | .604 | .901 | .976 | 438 | 2 565 | 134 |
+| **v3 + post** | **.906** | **.995** | **.996** | **.659** | **.926** | .987 | **90** | **2 180** | **138** |
+
+  Keep rule: v3 -> v3 + post KEEP (100 % on all three); v1 + post -> v3 + post **KEEP** (notas 95.0 %, just at the line; intra 94.8 %);
+  v6 + post -> v3 + post DROP (notas 91.9 %); v1 + post -> v6 + post DROP (notas 64.5 %; ruido loses). The post step changes 21-22 of
+  150 crops. **v3 + post passes the target notas 0.99 on dev.** The val run of v3 gives v3 and v3 + post from the same calls.
+- v8 (v3 + the geometry text, `trials.py --variant v8`; 20 v3 prompts are byte for byte the same after the change) is queued on dev after
+  the val run, in the window of 23:05 (log `runs/phase31/dev-run-v8.log`).
+
+## 11. Sol v3 once on val (2026-12-08, 18:11-23:15)
+
+- 243 crops; 129 before the 5-hour window reached 97 % (18:3x), then the driver slept to 23:05 and did the other 114 (115 calls, 1
+  repair). Weekly 57 -> 73 %. Two crops whose compases do not fit the geometry got the v1 inputs (rachmaninoff concerto 3 p0010 l6 c1,
+  p0018 l3 c1). Runs `phase31-sol-v3-val` and `phase31-sol-v3-post-val` (3.1.3's post step on the same answers: 28 crops by dedupe, 9 by
+  line start). Baselines with the post step made the same way: `phase31-mixed-try2-hints-val-m31-post`, `phase31-mixed-m5-judge-val-m31-post`.
+
+| val, 243 crops, 695 samples | acc | intra | notas | strict acc | strict intra | notas place | critical | crops no critical |
+|---|---|---|---|---|---|---|---|---|
+| e00c | .571 | .908 | .885 | .403 | .796 | .916 | 2 229 | 142 |
+| try2 (Phase 4, one call) | .757 | .972 | .964 | | | | | |
+| **Sol v3** | **.816** | **.976** | **.970** | .637 | .905 | .973 | 600 | 196 |
+| try2 + post | .824 | .986 | .981 | | | | 382 | |
+| m5 + post (several calls and a judge) | .849 | .989 | .987 | | | | 267 | |
+| **Sol v3 + post** | **.896** | **.988** | **.983** | .688 | .916 | .986 | 305 | 215 |
+
+- Keep rule on val: try2 -> v3 KEEP (accuracy +5.9, 99.2 %; notas +0.6, 86 %); try2 + post -> v3 + post KEEP (accuracy +7.2, 100 %;
+  notas +0.2, 70 %); m5 + post -> v3 + post **DROP** (notas -0.42 points; accuracy +4.8, 97.8 %); v3 -> v3 + post KEEP (100 %).
+- So on val Sol v3 + post is the best single-call reader (accuracy .896), but its notas .983 does not reach 0.99 and stays under m5 + post
+  (.987, several calls per crop). The dev .996 did not hold (dev 150 crops is easier and smaller than val).
+- v8 started by itself after val (the queue) and was stopped at 23:15 before its first call, waiting for the user's yes.
