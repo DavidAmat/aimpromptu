@@ -1,0 +1,149 @@
+{
+ "prompt": "/home/david/Documents/projects/music/aimpromptu/aitu-backend/ocr/lab/granular/pilot_prompt_grupos.md",
+ "answer_format": "a JSON list, one object per tile, in the file `answers_file`",
+ "batches": [
+  {
+   "batch": 1,
+   "answers_file": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/answers/batch-1.json",
+   "tiles": [
+    {
+     "tile": 1,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/1.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/1.num.png"
+    },
+    {
+     "tile": 4,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/4.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/4.num.png"
+    },
+    {
+     "tile": 7,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/7.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/7.num.png"
+    },
+    {
+     "tile": 10,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/10.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/10.num.png"
+    },
+    {
+     "tile": 13,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/13.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/13.num.png"
+    },
+    {
+     "tile": 16,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/16.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/16.num.png"
+    },
+    {
+     "tile": 19,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/19.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/19.num.png"
+    },
+    {
+     "tile": 22,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/22.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/22.num.png"
+    },
+    {
+     "tile": 25,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/25.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/25.num.png"
+    }
+   ]
+  },
+  {
+   "batch": 2,
+   "answers_file": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/answers/batch-2.json",
+   "tiles": [
+    {
+     "tile": 2,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/2.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/2.num.png"
+    },
+    {
+     "tile": 5,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/5.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/5.num.png"
+    },
+    {
+     "tile": 8,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/8.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/8.num.png"
+    },
+    {
+     "tile": 11,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/11.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/11.num.png"
+    },
+    {
+     "tile": 14,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/14.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/14.num.png"
+    },
+    {
+     "tile": 17,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/17.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/17.num.png"
+    },
+    {
+     "tile": 20,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/20.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/20.num.png"
+    },
+    {
+     "tile": 23,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/23.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/23.num.png"
+    }
+   ]
+  },
+  {
+   "batch": 3,
+   "answers_file": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/answers/batch-3.json",
+   "tiles": [
+    {
+     "tile": 3,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/3.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/3.num.png"
+    },
+    {
+     "tile": 6,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/6.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/6.num.png"
+    },
+    {
+     "tile": 9,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/9.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/9.num.png"
+    },
+    {
+     "tile": 12,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/12.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/12.num.png"
+    },
+    {
+     "tile": 15,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/15.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/15.num.png"
+    },
+    {
+     "tile": 18,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/18.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/18.num.png"
+    },
+    {
+     "tile": 21,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/21.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/21.num.png"
+    },
+    {
+     "tile": 24,
+     "clean": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/24.png",
+     "numbered": "/mnt/ssd2/aimpromptu/ocr/granular/pilots/grupos/24.num.png"
+    }
+   ]
+  }
+ ]
+}

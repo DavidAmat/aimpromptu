@@ -1,0 +1,158 @@
+# Categories of the granular dataset (plan 08-plan-phase-3B.md section 2.3, slugs of README.md section 2).
+# categoria: slug, name (Spanish, for the review page), subgrupos, rasgos (filters, not levels), labels (box labels of its detector).
+# "labels" at the end: every box label with a colour readable on a white page.
+# `texto` (2026-12-09, the user): fingering digits, tuplet numbers, dynamics, words. Found only as text so that it is not taken for something
+# else, and ignored. It is a label of every categoria (box main: false when the element of the tile is another thing) and the element of
+# otros/texto. `tr` and the trino zigzag are signs (otros/trino-*); an octava is its number AND its dashed line, never a number alone.
+
+categorias:
+  - slug: figuras-sueltas
+    name: Figuras sueltas
+    subgrupos:
+      - {slug: redonda, name: redonda}
+      - {slug: blanca, name: blanca}
+      - {slug: negra, name: negra}
+      - {slug: corchea, name: corchea}
+      - {slug: semicorchea, name: semicorchea}
+      - {slug: fusa-o-semifusa, name: fusa o semifusa}
+      - {slug: acorde, name: acorde}
+      - {slug: misma-nota-dos-lados, name: la misma nota a los dos lados del palo}
+    rasgos:
+      - {slug: con-puntillo, name: con puntillo}
+      - {slug: palo-arriba, name: palo arriba}
+      - {slug: palo-abajo, name: palo abajo}
+      - {slug: en-lineas-adicionales, name: en líneas adicionales}
+    labels: [cabeza, palo, gancho, puntillo, texto]
+
+  - slug: grupos
+    name: Grupos
+    subgrupos:
+      - {slug: 2-corcheas, name: 2 corcheas}
+      - {slug: 3-corcheas, name: 3 corcheas}
+      - {slug: mas-de-3-corcheas, name: más de 3 corcheas}
+      - {slug: 2-semicorcheas, name: 2 semicorcheas}
+      - {slug: 3-semicorcheas, name: 3 semicorcheas}
+      - {slug: mas-de-3-semicorcheas, name: más de 3 semicorcheas}
+      - {slug: corchea-y-semicorchea, name: 1 corchea y 1 semicorchea}
+      - {slug: corcheas-y-semicorcheas, name: corcheas y semicorcheas}
+      - {slug: fusas-y-semifusas, name: fusas y semifusas}
+      - {slug: otros, name: otros}
+    rasgos:
+      - {slug: inclinadas-arriba, name: líneas gruesas inclinadas hacia arriba}
+      - {slug: inclinadas-abajo, name: líneas gruesas inclinadas hacia abajo}
+      - {slug: varias-paralelas, name: varias líneas gruesas paralelas}
+      - {slug: muy-juntas, name: líneas gruesas muy juntas}
+      - {slug: palos-arriba-y-abajo, name: palos arriba y abajo}
+      - {slug: entre-manos, name: entre las dos manos}
+      - {slug: con-alteracion, name: con alteración}
+      - {slug: con-silencio, name: con silencio en medio}
+      - {slug: cruza-la-barra, name: que cruza la barra}
+    labels: [grupo, cabeza, palo, linea-gruesa, texto]
+
+  - slug: silencios
+    name: Silencios
+    subgrupos:
+      - {slug: redonda-o-blanca, name: redonda o blanca}
+      - {slug: negra, name: negra}
+      - {slug: corchea, name: corchea}
+      - {slug: semicorchea, name: semicorchea}
+      - {slug: fusa-o-mas-corta, name: fusa o más corta}
+    rasgos:
+      - {slug: con-puntillo, name: con puntillo}
+    labels: [silencio, puntillo, ligadura, texto]
+
+  - slug: alteraciones
+    name: Alteraciones
+    subgrupos:
+      - {slug: sostenido, name: sostenido}
+      - {slug: bemol, name: bemol}
+      - {slug: becuadro, name: becuadro}
+      - {slug: doble-sostenido, name: doble sostenido}
+      - {slug: doble-bemol, name: doble bemol}
+    rasgos:
+      - {slug: pequena, name: pequeña}
+      - {slug: entre-parentesis, name: entre paréntesis}
+      - {slug: dentro-de-grupo, name: dentro de un grupo}
+      - {slug: en-acorde, name: en un acorde}
+    labels: [alteracion, texto]
+
+  - slug: puntillos
+    name: Puntillos
+    subgrupos:
+      - {slug: puntillo, name: puntillo}
+      - {slug: doble-puntillo, name: doble puntillo}
+      - {slug: picado, name: picado (no es puntillo)}
+    rasgos: []
+    labels: [puntillo, picado, texto]
+
+  - slug: claves
+    name: Claves
+    subgrupos:
+      - {slug: clave-de-sol, name: clave de sol}
+      - {slug: clave-de-fa, name: clave de fa}
+    rasgos:
+      - {slug: inicio-de-linea, name: al inicio de línea}
+      - {slug: medio-de-linea, name: en medio de la línea}
+      - {slug: pequena, name: pequeña}
+    labels: [clave, texto]
+
+  - slug: armadura
+    name: Armadura
+    subgrupos:
+      - {slug: sostenidos, name: sostenidos}
+      - {slug: bemoles, name: bemoles}
+      - {slug: cambio-con-becuadros, name: cambio de armadura con becuadros}
+    rasgos:
+      - {slug: inicio-de-linea, name: al inicio de línea}
+      - {slug: medio-de-linea, name: en medio de la línea}
+    labels: [armadura, signo-armadura, texto]
+
+  - slug: notas-de-adorno
+    name: Notas de adorno
+    subgrupos:
+      - {slug: figuras, name: figuras}
+      - {slug: grupos, name: grupos}
+    rasgos:
+      - {slug: con-alteracion, name: con alteración}
+    labels: [cabeza, palo, gancho, linea-gruesa, grupo, alteracion, texto]
+
+  - slug: octavas
+    name: Octavas
+    subgrupos:
+      - {slug: 8va, name: 8va}
+      - {slug: 8vb, name: 8vb}
+      - {slug: 15ma-o-15mb, name: 15ma o 15mb}
+    rasgos:
+      - {slug: linea-entera, name: la línea termina dentro del crop}
+      - {slug: llega-al-borde, name: la línea llega al borde del crop}
+    labels: [octava-numero, octava-linea, texto]
+
+  - slug: otros
+    name: Otros
+    subgrupos:
+      - {slug: trino-tr, name: trinos (tr)}
+      - {slug: trino-zigzag, name: trinos (zigzag)}
+      - {slug: ligadura, name: ligaduras (se ignoran; no son silencios)}
+      - {slug: texto, name: texto (cifrados, números de tresillo, palabras; se ignora)}
+      - {slug: otros, name: otros}
+    rasgos: []
+    labels: [trino, ligadura, texto]
+
+labels:
+  - {slug: cabeza, color: "#1f5fd1"}          # blue
+  - {slug: palo, color: "#1e9e3a"}            # green
+  - {slug: gancho, color: "#e07b00"}          # orange
+  - {slug: puntillo, color: "#d6249f"}        # magenta
+  - {slug: grupo, color: "#6a3fc4"}           # violet
+  - {slug: linea-gruesa, color: "#c8102e"}    # red
+  - {slug: silencio, color: "#0e9aa7"}        # teal
+  - {slug: alteracion, color: "#a05a00"}      # brown
+  - {slug: picado, color: "#7a8a00"}          # olive
+  - {slug: clave, color: "#2d2d2d"}           # near black
+  - {slug: armadura, color: "#00875a"}        # emerald
+  - {slug: signo-armadura, color: "#e0245e"}  # pink red
+  - {slug: octava-numero, color: "#b8860b"}   # dark gold
+  - {slug: octava-linea, color: "#5b7083"}    # slate
+  - {slug: trino, color: "#4b2e83"}           # indigo
+  - {slug: ligadura, color: "#8a8a8a"}        # grey
+  - {slug: texto, color: "#a9a9a9"}           # light grey (text is ignored: it is found only so that nothing else is taken for it)

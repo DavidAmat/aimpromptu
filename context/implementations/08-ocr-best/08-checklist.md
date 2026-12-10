@@ -77,12 +77,18 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Widened by the user to OpenCode Go models, Haiku and the OCR's geometry as text (v6): Sol v6 critical 36 -> 6, notas .910 -> .997 against Sol v1; Argon v6 equal; Luna, Haiku, Qwen, GLM, MiniMax dropped as readers. v2 to v5 built, not run (v6 leaves 3 of 20 crops with a critical error; Plus window kept)
 - [x] 3.1.2.4 `phase-3.1/research-ranking.md`
 ### Subphase 3.1.3: An annotation the LLM reads well
-- [ ] 3.1.3.1 Format rules ranked by the LLM errors they cause
-- [ ] 3.1.3.2 The LLM view and its converter, round trip on every train truth
-- [ ] 3.1.3.3 The edit form (a list of edits on layer 1's reading)
+- [x] 3.1.3.1 Format rules ranked by the LLM errors they cause
+  - Done by code on every critical difference (`lab/llmview/rules_rank.py`): one head with two stems written twice (4.1 ignored stem, 5.4 `=`) is 35 % of Sol's critical rows in every run
+- [x] 3.1.3.2 The LLM view and its converter, round trip on every train truth
+  - Round trip on all 1 421 truths: 0 critical; the view saves only ~29 output tokens per crop (images and geometry text are the cost)
+- [x] 3.1.3.3 The edit form (a list of edits on layer 1's reading)
+  - D16 on dev60: 0.745 / 0.981 / 0.976 (left-bar insertions removed), 248 critical against B16's 52: DROP; a correction of e00c keeps e00c's errors.
 - [ ] 3.1.3.4 Prompts compared on dev; the best once on val
-- [ ] 3.1.3.5 Format change, only if a rule of the format is the cause
-- [ ] 3.1.3.6 One image per call: líneas read in order, the ctx in force as text, smaller images (the user, 2026-12-08)
+  - Dev done (rounds 1-2): B16 wins (one image, 16 px per staff space, full `.ann`, post); val243 pass ready (`runs/phase31/llmview/val/go.sh`), waits for the weekly Codex window (72 %, reset 2026-12-14).
+- [x] 3.1.3.5 Format change, only if a rule of the format is the cause
+  - No format change: code folds the reader's form (`dedupe.py`: try2 val notas .964 -> .981, m5 .971 -> .987, no truth changes) and adds the line-start clefs (`linestart.py`); three format edges written in `08-annotation-format.md`
+- [x] 3.1.3.6 One image per call: líneas read in order, the ctx in force as text, smaller images (the user, 2026-12-08)
+  - One clean image at 16 px per staff space: -36 % credit per call, same notas on dev60; the ctx chain (`ctx_after`) proved on 130 pairs; dev and val use the given ctx (crops are not consecutive)
 ### Subphase 3.1.4: Layer 1: every notehead, fast
 - [x] 3.1.4.1 Where the heads are lost, by cause
   - About 80 % of D2's val gap is the place (the segmenter's lines off the ink, ledger heads +-1), not the detection: lines shifted onto the ink give F1 0.972 -> 0.984; real misses under 5 % of the rows
@@ -108,6 +114,46 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [ ] 3.1.6.2 The frozen reader on train, dev, val and test (test read once)
 - [ ] 3.1.6.3 The final report and the review page for the user
 - [ ] 3.1.6.4 Phase 4 closed as replaced; W5b ready
+
+## Phase 3B: A granular dataset and one detector per casuística (Opus 5.5; plan [`08-plan-phase-3B.md`](08-plan-phase-3B.md))
+
+### 3B.1 The granular dataset
+- [x] 3B.1.1 categories.yaml and the sample format, with a validator and tests
+  - `lab/granular/schema.py` (validator + CLI), 21 tests; the sample rules in `dataset/granular/README.md`; label `picado` added
+- [x] 3B.1.2 the OCR of today on every pasajes train and dev crop
+  - `lab/granular/run_ocr.py`: 1 020 crops with a truth in 385 s (0.38 s a crop, net 0.25 s), 1 failure; same JSON as the viewer on dev (checked)
+- [x] 3B.1.3 the matcher of truth and OCR boxes
+  - `match.py` + `marks.py`, 42 + 19 tests; train: grupos 2 276 full / 205 failed, claves 686, armadura 432; silencio candidates 995 (about 88 % real by a code filter), not 1 900
+- [x] 3B.1.4 the Haiku pilot on 25 grupos (gate G1)
+  - Haiku 10/25 -> dropped (the user); GPT-6.2 Sol low 23/25 on the same tiles; the user's G1 review: one línea-gruesa box per grupo, every head has a palo
+- [x] 3B.1.5 the Haiku labels at scale (failed grupos, silencios)
+  - Done by Sol (low) instead of Haiku: 995 silencio candidates -> 930 silencios, 43 ligaduras, 22 other; grupo failures left out (no head or no palo in the ink: Sol cannot place them)
+- [x] 3B.1.6 tiles, boxes on the ink, rasgos, splits
+  - `lab/granular/tiles.py`: 5 769 samples (4 378 / 696 / 695) from 12 102 full records, 0 validator errors; silencios added in 3B.1.5; `muy-juntas` off (gap not measured on real tiles)
+- [x] 3B.1.7 the review page (grid of 3 columns, port 8103)
+  - `lab/granular/review.py` + `review_static/`, 9 tests; sets `main` and `pilots/<name>`; marks per set in `reviews.jsonl`
+- [x] 3B.1.8 the orchestrator's check and the user's review (gate G2); granular 1 frozen
+  - G2 first pass (2026-12-09): palos and grupos rejected by the user; rework in notes section 5
+  - [x] systems.py (the band of the crop's own system), with tests
+  - [x] palos strict (Opus 5.5 subagent A + Sonnet workers): code checks at 0, the user's marks fixed
+    - Palos with a white row 1 057 -> 0; a broken print is rejected, never bridged (395 units lost)
+  - [x] grupos and the red box (Opus 5.5 subagent B + Sonnet workers): code checks at 0, the user's marks fixed
+    - Beams as parallelograms (`polys`), white in a red box 182 -> 0; 2 969 -> 2 673 grupos in the pool
+  - [x] `texto` label, the whole `tr`, the octava pack
+  - [x] rebuild, contact sheets checked, G2 again
+    - 6 506 samples; the user likes all but the alteraciones (2026-12-10)
+  - [x] alteraciones: every box whole, centred and tight on its sign ([`08-phase3B.1-alteraciones-prompt.md`](08-phase3B.1-alteraciones-prompt.md)), G2 again for them
+    - Done 2026-12-10 by a segmentation network of our own (`lab/granular/alteraciones.py`), the armaduras' signs too; the user's OK
+  - Granular 1 frozen: 6 431 samples (train 4 855, val 777, test 799)
+
+### 3B.2 One detector per casuística
+- [ ] 3B.2.1 to 3B.2.5 Grupos (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Silencios (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Claves and Armadura (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Octavas (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Alteraciones and Puntillos y números (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Figuras sueltas (gate G3)
+- [ ] 3B.2.1 to 3B.2.5 Notas de adorno and Otros (gate G3)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val

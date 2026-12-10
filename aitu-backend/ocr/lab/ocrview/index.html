@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>OCR de hoy: qué detecta</title>
+<style>
+  :root { --fg:#222; --mut:#777; --line:#ddd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:13px/1.4 system-ui, sans-serif; color:var(--fg); background:#f4f4f4; display:grid; grid-template-columns: 1fr 330px; height:100vh; }
+  #main { overflow:auto; }
+  #side { overflow:auto; border-left:1px solid var(--line); padding:8px 10px; background:#fff; }
+  #bar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:6px 10px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  #bar select, #bar input[type=text] { font-size:12px; max-width:250px; }
+  .tabs button { font-size:12px; } .tabs button.on { font-weight:700; }
+  h1 { font-size:15px; margin:0 8px 0 0; } h2 { font-size:13px; margin:12px 0 4px; }
+  #feed { padding:10px; display:flex; flex-direction:column; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .head { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; margin-bottom:6px; }
+  .cid { font-weight:600; }
+  .cas { color:#555; font-size:12px; margin-bottom:4px; }
+  .badge { display:inline-block; padding:0 5px; border-radius:3px; font-size:11px; }
+  .b-ok { background:#e3f5e3; color:#245; } .b-bad { background:#fde2e2; color:#922; } .b-07 { background:#eee; color:#555; }
+  .stage { position:relative; background:#fff; box-shadow:0 0 0 1px #ccc; }
+  .stage img { display:block; width:100%; height:100%; }
+  .stage svg { position:absolute; left:0; top:0; width:100%; height:100%; }
+  .scroll { overflow-x:auto; }
+  details { margin-top:6px; } summary { cursor:pointer; color:#335; }
+  .layers input { margin:0; }
+  .layers label { display:flex; align-items:center; gap:6px; padding:1px 0; cursor:pointer; }
+  .sw { width:14px; height:10px; border-radius:2px; display:inline-block; flex:none; }
+  .grp { font-weight:600; margin-top:8px; color:#444; }
+  .cnt { margin-left:auto; color:#999; font-size:11px; }
+  #tip { position:fixed; pointer-events:none; background:#222; color:#fff; padding:4px 6px; border-radius:4px; font-size:11.5px; display:none; max-width:340px; z-index:9; white-space:pre-line; }
+  pre { white-space:pre-wrap; font-size:11px; background:#f6f6f6; padding:6px; border-radius:4px; max-height:260px; overflow:auto; }
+  table { border-collapse:collapse; font-size:11.5px; }
+  td, th { border-bottom:1px solid #eee; padding:2px 6px; text-align:left; vertical-align:top; }
+  th { background:#f4f4f4; }
+  .num { text-align:right; font-variant-numeric: tabular-nums; }
+  .mut { color:var(--mut); }
+  #overview { padding:10px 14px; background:#fff; }
+  #more { margin:10px; }
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="bar">
+    <h1>OCR de hoy: qué detecta</h1>
+    <span class="tabs"><button id="tFeed" class="on">Ejemplos</button><button id="tOver">Métricas: dónde falla</button></span>
+    <select id="fSection"></select>
+    <select id="fSub"></select>
+    <select id="fSplit"><option value="">dev + val</option><option>dev</option><option>val</option></select>
+    <select id="fErr">
+      <option value="">todos los crops</option>
+      <option value="l1">con errores críticos de nuestro OCR</option>
+      <option value="l1ok">sin errores críticos de nuestro OCR</option>
+      <option value="head">con cabezas que faltan o sobran</option>
+    </select>
+    <select id="fKind"></select>
+    <input id="fText" type="text" placeholder="buscar por nombre">
+    <span>Zoom <input id="zoom" type="range" min="0.5" max="3" step="0.25" value="1" style="width:100px;vertical-align:middle"> <span id="zv">1x</span></span>
+    <label><input type="checkbox" id="labels" checked> etiquetas</label>
+    <b id="count"></b>
+  </div>
+  <div id="feed"></div>
+  <div id="overview" style="display:none"></div>
+</div>
+
+<div id="side">
+  <h2 style="margin-top:2px">Capas</h2>
+  <div class="mut">Una capa marcada se dibuja, y solo quedan los crops con al menos una detección de alguna capa marcada. El número es cuántos crops la tienen.</div>
+  <div style="margin:6px 0"><button id="all">todas</button> <button id="none">ninguna</button> <button id="def">por defecto</button></div>
+  <div class="layers" id="layers"></div>
+</div>
+<div id="tip"></div>
+
+<script>
+const LAYERS = [
+  // [key, nombre, color, grupo, por defecto, explicación]
+  ["staff", "Líneas del pentagrama", "#1f77b4", "Pentagrama", 1, "Segmentador + reajuste sobre la tinta (reglas)"],
+  ["foreign", "Pentagramas de otra línea u ossia", "#999999", "Pentagrama", 0, "Reglas sobre la tinta"],
+  ["ledger", "Líneas adicionales", "#17becf", "Pentagrama", 1, "Reglas sobre la tinta. Discontinua = estimada, no vista en la tinta"],
+  ["ctxzone", "Zona de clave y armadura (inicio de línea)", "#f2d64b", "Pentagrama", 0, "Segmentador"],
+  ["bars", "Barras de compás", "#2b7a2b", "Pentagrama", 1, "Segmentador"],
+  ["heads", "Cabezas de tamaño normal", "#2ca02c", "Notas", 1, "Red propia (D3L). Etiqueta = nota propuesta con la clave en vigor"],
+  ["small", "Cabezas pequeñas (adorno)", "#e0119b", "Notas", 1, "Red propia: clase 'pequeña'. El tamaño de la caja sale de la clase, no se mide"],
+  ["unsure", "Cabezas dudosas (confianza baja)", "#ff7f0e", "Notas", 1, "Confianza calibrada (3.1.4)"],
+  ["stems", "Palos", "#d62728", "Figuras", 1, "Reglas sobre la tinta, al lado de cada cabeza"],
+  ["counts", "Ganchos / líneas gruesas en la punta del palo", "#8c564b", "Figuras", 0, "Red propia + tinta"],
+  ["stemmask", "Palos: máscara de la red", "#0096ff", "Figuras", 0, "Red propia (canal de palos)"],
+  ["grupos", "Grupos (palos unidos por líneas gruesas)", "#9467bd", "Grupos", 1, "Reglas sobre la tinta. Etiqueta = líneas gruesas de cada palo"],
+  ["beammask", "Líneas gruesas: máscara de la red", "#e67800", "Grupos", 0, "Red propia (canal de líneas gruesas)"],
+  ["signs", "Alteraciones (♯ ♭ ♮ 𝄪 𝄫)", "#c4001d", "Alteraciones", 1, "Red propia (5 signos × normal/pequeño)"],
+  ["dots", "Puntillos", "#000000", "Puntillos y números", 1, "Red propia"],
+  ["digits", "Números de tresillo", "#008080", "Puntillos y números", 1, "Red propia: ve que hay un número, no lee cuál"],
+  ["clefs", "Claves en medio de la línea (nuestras)", "#3949ab", "Claves", 1, "Reglas sobre la tinta (manchas), sin red"],
+  ["c07", "Claves (lector 07)", "#5c6bc0", "Claves", 0, "Lector de la implementación 07"],
+  ["k07", "Armadura y cambios de armadura (lector 07)", "#6d4c41", "Armadura", 1, "Nuestro OCR no tiene detector de armadura"],
+  ["g07", "Notas de adorno (lector 07)", "#ff00ff", "Notas de adorno", 0, "Lector 07"],
+  ["o07", "Octavas (lector 07)", "#00897b", "Octavas", 1, "Nuestro OCR no tiene detector de octavas"],
+  ["t07", "Trinos (lector 07)", "#ad1457", "Otros", 1, "Nuestro OCR no tiene detector de trinos"],
+  ["h07", "Cabezas (lector 07)", "#555555", "Otros", 0, "Lector 07, para comparar con las nuestras"],
+  ["herr", "Cabezas que faltan (✕) o sobran (○) frente a la verdad", "#ff0000", "Comparación con la verdad", 0, "Auditoría de cabezas de 3.1.4 (D3L)"],
+];
+const SIGN_TXT = {"#":"♯", "b":"♭", "n":"♮", "x":"𝄪", "bb":"𝄫"};
+const KEY_TXT = k => k === 0 ? "sin alteraciones" : (k > 0 ? `${k}♯` : `${-k}♭`);
+const KIND_ES = {figure:"figura", head:"cabeza", sign:"alteración", clef:"clave", size:"tamaño", puntillos:"puntillos", key:"armadura",
+  octava:"octava", trino:"trino", bar:"barra", ctx:"contexto", grace:"adorno", tuplet:"tresillo", place:"altura",
+  "head-extra":"cabeza de más", "head-missing":"cabeza que falta", number:"número de tresillo", unreadable:"ilegible", armadura:"armadura", barra:"barra"};
+const es = k => KIND_ES[k] || k;
+const $ = id => document.getElementById(id);
+let ALL = [], VIEW = [], SHOWN = 0;
+const PAGE = 20;
+const on = {}; LAYERS.forEach(l => on[l[0]] = !!l[4]);
+const col = Object.fromEntries(LAYERS.map(l => [l[0], l[2]]));
+
+// how many detections of a layer a crop has
+function has(d, k) {
+  const r = d.r07;
+  switch (k) {
+    case "staff": return (d.staffs || []).length;
+    case "foreign": return (d.foreign || []).length;
+    case "ledger": return (d.ledgers || []).length;
+    case "ctxzone": return d.ctxzone ? 1 : 0;
+    case "bars": return (d.bars || []).length;
+    case "heads": return (d.heads || []).filter(h => !h.small).length;
+    case "small": return (d.heads || []).filter(h => h.small).length;
+    case "unsure": return (d.heads || []).filter(h => !h.sure).length;
+    case "stems": case "counts": case "stemmask": return (d.stems || []).length;
+    case "grupos": case "beammask": return (d.grupos || []).length;
+    case "signs": return (d.signs || []).length;
+    case "dots": return (d.dots || []).length;
+    case "digits": return (d.digits || []).length;
+    case "clefs": return (d.clefs || []).length;
+    case "c07": return r ? r.clefs.length : 0;
+    case "k07": return r ? r.keys.length : 0;
+    case "g07": return r ? r.grace.length : 0;
+    case "o07": return r ? r.octavas.length : 0;
+    case "t07": return r ? r.trills.length : 0;
+    case "h07": return r ? r.heads.length : 0;
+    case "herr": return (d.head_errors || []).length;
+  }
+  return 0;
+}
+
+function layerUI() {
+  let g = "", h = "";
+  const base = baseView();
+  for (const [k, name, c, grp, , why] of LAYERS) {
+    if (grp !== g) { h += `<div class="grp">${grp}</div>`; g = grp; }
+    const n = base.filter(d => has(d, k)).length;
+    h += `<label title="${why}"><input type="checkbox" data-k="${k}" ${on[k] ? "checked" : ""}><span class="sw" style="background:${c}"></span>${name}<span class="cnt">${n}</span></label>`;
+  }
+  $("layers").innerHTML = h;
+  $("layers").querySelectorAll("input").forEach(i => i.onchange = () => { on[i.dataset.k] = i.checked; feed(); });
+}
+$("all").onclick = () => { LAYERS.forEach(l => on[l[0]] = true); layerUI(); feed(); };
+$("none").onclick = () => { LAYERS.forEach(l => on[l[0]] = false); layerUI(); feed(); };
+$("def").onclick = () => { LAYERS.forEach(l => on[l[0]] = !!l[4]); layerUI(); feed(); };
+
+function errs(d) { const c = {}; for (const e of d.errors.l1) c[e.kind] = (c[e.kind] || 0) + 1; return c; }
+
+function filters() {
+  const secs = {}, kinds = new Set();
+  for (const d of ALL) { for (const x of d.samples) (secs[x.section] = secs[x.section] || new Set()).add(x.sub); d.errors.l1.forEach(e => kinds.add(e.kind)); }
+  $("fSection").innerHTML = `<option value="">todas las secciones (casuísticas)</option>` + Object.keys(secs).sort().map(s => `<option>${s}</option>`).join("");
+  const subs = () => { const s = $("fSection").value; const all = s ? [...secs[s]] : Object.values(secs).flatMap(x => [...x]);
+    $("fSub").innerHTML = `<option value="">todas las subsecciones</option>` + [...new Set(all)].sort().map(x => `<option>${x}</option>`).join(""); };
+  subs();
+  $("fKind").innerHTML = `<option value="">cualquier tipo de error</option>` + [...kinds].sort().map(k => `<option value="${k}">error de ${es(k)}</option>`).join("");
+  $("fSection").onchange = () => { subs(); refresh(); };
+  ["fSub", "fSplit", "fErr", "fKind"].forEach(i => $(i).onchange = refresh);
+  $("fText").oninput = refresh;
+}
+function refresh() { layerUI(); feed(); if ($("overview").style.display !== "none") overview(); }
+
+// the filters of the top bar only
+function baseView() {
+  const s = $("fSection").value, sub = $("fSub").value, sp = $("fSplit").value, e = $("fErr").value, k = $("fKind").value, t = $("fText").value.trim();
+  return ALL.filter(d => (!s || d.samples.some(x => x.section === s && (!sub || x.sub === sub))) && (s || !sub || d.samples.some(x => x.sub === sub))
+    && (!sp || d.split === sp) && (!t || d.id.includes(t))
+    && (!e || (e === "l1" && d.errors.l1.length) || (e === "l1ok" && !d.errors.l1.length) || (e === "head" && (d.head_errors || []).length))
+    && (!k || d.errors.l1.some(x => x.kind === k)));
+}
+
+function feed() {
+  const keys = LAYERS.map(l => l[0]).filter(k => on[k]);
+  VIEW = baseView().filter(d => keys.some(k => has(d, k)));
+  $("count").textContent = `${VIEW.length} crops`;
+  $("feed").innerHTML = "";
+  SHOWN = 0;
+  more();
+}
+function more() {
+  const z = +$("zoom").value;
+  const end = Math.min(SHOWN + PAGE, VIEW.length);
+  const frag = document.createDocumentFragment();
+  for (let i = SHOWN; i < end; i++) frag.appendChild(card(VIEW[i], z));
+  const old = $("more"); if (old) old.remove();
+  $("feed").appendChild(frag);
+  SHOWN = end;
+  if (SHOWN < VIEW.length) { const b = document.createElement("button"); b.id = "more"; b.textContent = `ver ${Math.min(PAGE, VIEW.length - SHOWN)} más (quedan ${VIEW.length - SHOWN})`; b.onclick = more; $("feed").appendChild(b); io.observe(b); }
+}
+const io = new IntersectionObserver(es_ => { for (const e of es_) if (e.isIntersecting && e.target.id === "more") { io.unobserve(e.target); more(); } }, { root: document.getElementById("main"), rootMargin: "800px" });
+
+function card(d, z) {
+  const c = document.createElement("div"); c.className = "card";
+  const n = d.errors.l1.length, n7 = d.errors["07"].length, he = (d.head_errors || []).length;
+  const row = e => `<tr><td>${es(e.kind)}${e.sub ? " · " + e.sub : ""}</td><td>${e.truth || "—"}</td><td>${e.read || "—"}</td></tr>`;
+  const nh = (d.heads || []).length, sm = (d.heads || []).filter(h => h.small).length, un = (d.heads || []).filter(h => !h.sure).length;
+  c.innerHTML = `<div class="head"><span class="cid">${d.id.replace(/__/g, " · ")}</span><span class="mut">${d.split}</span>
+      <span class="badge ${n ? "b-bad" : "b-ok"}" title="errores críticos de nuestro OCR frente a la verdad">nuestro OCR: ${n} errores</span>
+      <span class="badge b-07" title="errores críticos del OCR 07">OCR 07: ${n7}</span>${he ? `<span class="badge b-bad">cabezas falta/sobra: ${he}</span>` : ""}</div>
+    <div class="cas">${d.samples.map(x => `<b>${x.section} / ${x.sub}</b>`).join(" · ")}</div>
+    <div class="scroll"><div class="stage" style="width:${d.W * z}px;height:${d.H * z}px"><img loading="lazy" src="../../crops/dataset/${d.image}"><svg viewBox="0 0 ${d.W} ${d.H}">${svg(d, z)}</svg></div></div>
+    <details><summary>detalles: ${nh} cabezas (${sm} pequeñas, ${un} dudosas), ${(d.stems || []).length} palos, ${(d.grupos || []).length} grupos, ${(d.signs || []).length} alteraciones; errores y verdad</summary>
+      ${d.samples.map(x => `<div><b>${x.section} / ${x.sub}</b>: <span class="mut">${x.shows}</span></div>`).join("")}
+      <div class="mut">Contexto dado (no detectado): ${d.ctx}. ${d.r07 ? "Lector 07: " + (d.r07.keys.map(k => (k.change ? "cambio de armadura " : "armadura ") + KEY_TXT(k.key)).join(", ") || "sin armadura en el crop") : "Lector 07: sin lectura de esta página"}</div>
+      <h2>Errores críticos de nuestro OCR (${n})</h2>${n ? `<table><tr><th>tipo</th><th>verdad</th><th>leído</th></tr>${d.errors.l1.map(row).join("")}</table>` : `<div class="mut">ninguno</div>`}
+      <h2>Errores críticos del OCR 07 (${n7})</h2>${n7 ? `<table><tr><th>tipo</th><th>verdad</th><th>leído</th></tr>${d.errors["07"].map(row).join("")}</table>` : `<div class="mut">ninguno</div>`}
+      <h2>Verdad (anotación)</h2><pre>${d.truth || "—"}</pre></details>`;
+  return c;
+}
+
+document.addEventListener("mousemove", e => { const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { $("tip").style.display = "none"; return; }
+  $("tip").textContent = t.dataset.tip; $("tip").style.display = "block"; $("tip").style.left = (e.clientX + 12) + "px"; $("tip").style.top = (e.clientY + 12) + "px"; });
+$("zoom").oninput = () => { $("zv").textContent = $("zoom").value + "x"; feed(); };
+$("labels").onchange = feed;
+
+function svg(d, z) {
+  const L = $("labels").checked;
+  const fs = 12 / Math.min(Math.max(z, 0.75), 2) * 1.1;
+  let s = "";
+  const box = (x0, y0, x1, y1, c, tip, extra = "") => `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="${c}" stroke-width="1.6" ${extra} data-tip="${tip}"/>`;
+  const txt = (x, y, t, c, anchor = "start") => L ? `<text x="${x}" y="${y}" fill="${c}" font-size="${fs}" font-weight="600" text-anchor="${anchor}" paint-order="stroke" stroke="#fff" stroke-width="3">${t}</text>` : "";
+  if (d.fail) s += `<text x="10" y="20" fill="red" font-size="14">${d.fail}</text>`;
+  if (on.ctxzone && d.ctxzone) { const [x0, y0, x1, y1] = d.ctxzone; s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="${col.ctxzone}" opacity="0.25" data-tip="Zona de clave y armadura del inicio de línea (segmentador). Aquí no se buscan notas."/>`; }
+  if (on.staff) for (const st of d.staffs || []) { st.lines.forEach((l, k) => s += `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${col.staff}" stroke-width="1.2" opacity="0.8" data-tip="Pentagrama ${st.name}, línea ${5 - k} (clave dada: ${st.clef})"/>`);
+    s += txt(st.lines[0][0] + 2, st.lines[0][1] - 4, `${st.name} (${st.clef === "treble" ? "sol" : st.clef === "bass" ? "fa" : st.clef})`, col.staff); }
+  if (on.foreign) for (const st of d.foreign || []) st.forEach(l => s += `<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${col.foreign}" stroke-width="1.2" stroke-dasharray="4 3" data-tip="Pentagrama que no es de este crop (otra línea, ossia, ejemplo)"/>`);
+  if (on.ledger) for (const l of d.ledgers || []) s += `<line x1="${l.x0}" y1="${l.y}" x2="${l.x1}" y2="${l.y}" stroke="${col.ledger}" stroke-width="2" ${l.found ? "" : 'stroke-dasharray="3 2"'} data-tip="Línea adicional ${l.found ? "vista en la tinta" : "estimada (no vista)"}"/>`;
+  if (on.bars) for (const b of d.bars || []) s += `<line x1="${b.x}" y1="0" x2="${b.x}" y2="${d.H}" stroke="${col.bars}" stroke-width="2" opacity="0.6" data-tip="Barra de compás (segmentador)${b.kind ? ": " + b.kind : ""}"/>`;
+  if (on.beammask) s += `<image href="masks/${d.id}.beam.png" x="0" y="0" width="${d.W}" height="${d.H}"/>`;
+  if (on.stemmask) s += `<image href="masks/${d.id}.stem.png" x="0" y="0" width="${d.W}" height="${d.H}"/>`;
+  if (on.grupos) (d.grupos || []).forEach((g, k) => { s += box(g.x0, g.y0, g.x1, g.y1, col.grupos, `Grupo ${k + 1}: ${g.n} palos unidos.\nLíneas gruesas por palo: ${g.counts}\nPalos: ${g.up.map(u => u ? "arriba" : "abajo").join(", ")}`, 'stroke-dasharray="6 3" rx="4"');
+    s += txt(g.x0 + 2, g.y0 - 3, `grupo ${k + 1}: ${g.counts}`, col.grupos); });
+  if (on.stems) for (const st of d.stems || []) s += `<line x1="${st.x}" y1="${st.y0}" x2="${st.x}" y2="${st.y1}" stroke="${col.stems}" stroke-width="2.4" data-tip="Palo ${st.up ? "hacia arriba" : "hacia abajo"}\nlíneas gruesas: izq ${st.left}, der ${st.right}; ganchos ${st.flags}\ncabezas: ${st.heads.length}"/>`;
+  if (on.counts) for (const st of d.stems || []) { const n = Math.max(st.left, st.right, st.flags); s += txt(st.x + 3, st.up ? st.tip - 3 : st.tip + fs + 2, n ? (st.flags && !st.left && !st.right ? `${st.flags}g` : `${st.left}|${st.right}`) : "0", col.counts); }
+  for (const h of d.heads || []) {
+    const lay = h.small ? "small" : "heads"; if (!on[lay] && !(on.unsure && !h.sure)) continue;
+    const c = on[lay] ? col[lay] : col.unsure;
+    const tip = `Cabeza ${h.kind === "filled" ? "negra (rellena)" : h.kind === "hollow" ? "blanca (hueca)" : "redonda"}${h.small ? ", PEQUEÑA (adorno)" : ""}\nPentagrama ${h.staff}, posición ${h.place} (0 = línea de abajo)\nNota propuesta: ${h.name} con clave de ${h.clef === "treble" ? "sol" : "fa"}; con la otra clave: ${h.if_other_clef}\nscore de la red ${h.score}${h.sure ? "" : " · DUDOSA"}`;
+    if (on[lay]) s += `<ellipse cx="${h.x}" cy="${h.y}" rx="${h.w / 2}" ry="${h.h / 2}" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="1.6" data-tip="${tip}"/>`;
+    if (!h.sure && on.unsure) s += box(h.x - h.w / 2 - 3, h.y - h.h / 2 - 3, h.x + h.w / 2 + 3, h.y + h.h / 2 + 3, col.unsure, tip, 'stroke-dasharray="3 2"');
+    if (on[lay]) s += txt(h.x + h.w / 2 + 2, h.y + fs / 3, h.name, c);
+  }
+  if (on.signs) for (const g of d.signs || []) { const fl = g.text === "b" || g.text === "bb", w = 14, hh = fl ? 30 : 34, yc = fl ? g.y - 4 : g.y;
+    s += box(g.x - w, yc - hh / 2, g.x + w, yc + hh / 2, col.signs, `Alteración: ${g.name}${g.small ? " (pequeña)" : ""}`) + txt(g.x, yc - hh / 2 - 2, SIGN_TXT[g.text] + (g.small ? "·p" : ""), col.signs, "middle"); }
+  if (on.dots) for (const p of d.dots || []) s += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="none" stroke="${col.dots}" stroke-width="1.6" data-tip="Puntillo"/>`;
+  if (on.digits) for (const p of d.digits || []) s += box(p.x - 9, p.y - 11, p.x + 9, p.y + 11, col.digits, "Número de tresillo (la red no lee el valor)") + txt(p.x, p.y - 13, "n", col.digits, "middle");
+  if (on.clefs) for (const c of d.clefs || []) s += box(c.x - 20, c.y0, c.x + 20, c.y1, col.clefs, `Clave de ${c.clef === "treble" ? "sol" : "fa"} en ${c.staff} (mancha de tinta, sin red)`) + txt(c.x, c.y0 - 3, c.clef === "treble" ? "clave sol" : "clave fa", col.clefs, "middle");
+  const r = d.r07;
+  if (r) {
+    if (on.c07) for (const c of r.clefs) s += box(c.x - 22, c.y0 - 20, c.x + 22, c.y1 + 20, col.c07, `Lector 07: clave de ${c.clef === "treble" ? "sol" : "fa"} en ${c.staff}`, 'stroke-dasharray="2 2"') + txt(c.x, c.y1 + 32, `07: ${c.clef === "treble" ? "sol" : "fa"}`, col.c07, "middle");
+    if (on.k07) for (const k of r.keys) s += `<line x1="${k.x}" y1="0" x2="${k.x}" y2="${d.H}" stroke="${col.k07}" stroke-width="2" stroke-dasharray="8 4" data-tip="Lector 07: ${k.change ? "CAMBIO de armadura" : "armadura"}: ${KEY_TXT(k.key)}"/>` + txt(k.x + 3, d.H - 6, `${k.change ? "cambio " : ""}armadura ${KEY_TXT(k.key)}`, col.k07);
+    if (on.o07) for (const o of r.octavas) s += `<path d="M${o.x0} ${o.y} H${o.x1} v8" fill="none" stroke="${col.o07}" stroke-width="2" stroke-dasharray="6 3" data-tip="Lector 07: ${o.kind} en ${o.staff}"/>` + txt(o.x0, o.y - 3, o.kind, col.o07);
+    if (on.t07) for (const t of r.trills) { const y0 = Math.max(t.y - 16, 0); s += box(t.x0, y0, t.x1, y0 + 32, col.t07, `Lector 07: trino (${t.kind})`) + txt(t.x0 + 2, y0 + 26, t.kind, col.t07); }
+    if (on.g07) for (const g of r.grace) s += `<circle cx="${g.x}" cy="${g.y}" r="11" fill="none" stroke="${col.g07}" stroke-width="2" data-tip="Lector 07: nota de adorno (${g.grace})"/>`;
+    if (on.h07) for (const h of r.heads) s += `<path d="M${h.x - 6} ${h.y} h12 M${h.x} ${h.y - 6} v12" stroke="${col.h07}" stroke-width="2" data-tip="Lector 07: cabeza${h.sign ? " con " + SIGN_TXT[h.sign] : ""}${h.grace ? " (adorno)" : ""}"/>`;
+  }
+  if (on.herr) for (const e of d.head_errors || []) {
+    const t = `${e.what === "missing" ? "FALTA esta cabeza (está en la verdad)" : "SOBRA esta cabeza (no está en la verdad)"}\npentagrama ${e.staff}, posición ${e.place}${e.approx ? " (x aproximada)" : ""}\ncausa: ${e.cause}`;
+    s += e.what === "missing" ? `<path d="M${e.x - 10} ${e.y - 10} l20 20 M${e.x + 10} ${e.y - 10} l-20 20" stroke="${col.herr}" stroke-width="3" data-tip="${t}"/>`
+                             : `<circle cx="${e.x}" cy="${e.y}" r="16" fill="none" stroke="${col.herr}" stroke-width="3" data-tip="${t}"/>`;
+  }
+  return s;
+}
+
+function overview() {
+  const base = baseView(), sec = $("fSection").value;
+  const by = {}, kinds = {};
+  for (const d of base) {
+    const c = errs(d);
+    const keys = [...new Set(d.samples.filter(x => !sec || x.section === sec).map(x => sec ? x.sub : x.section))];
+    for (const s of keys) {
+      const b = by[s] = by[s] || { crops: 0, ok: 0, l1: {} };
+      b.crops++; if (!d.errors.l1.length) b.ok++;
+      for (const [k, v] of Object.entries(c)) { b.l1[k] = (b.l1[k] || 0) + v; kinds[k] = (kinds[k] || 0) + v; }
+    }
+  }
+  const ks = Object.keys(kinds).sort((a, b) => kinds[b] - kinds[a]);
+  const rows = Object.entries(by).sort((a, b) => (a[1].ok / a[1].crops) - (b[1].ok / b[1].crops));
+  $("overview").innerHTML = `
+  <h2>Qué detecta hoy el OCR, y con qué calidad (val, 243 crops)</h2>
+  <table><tr><th>Elemento</th><th>Detector</th><th>Calidad medida</th></tr>
+  <tr><td>Líneas del pentagrama</td><td>segmentador + reajuste sobre la tinta (reglas)</td><td>tras el reajuste, 0.6 % de los pentagramas tienen alguna zona desviada más de 0.15 espacios</td></tr>
+  <tr><td>Cabezas (dónde está cada nota)</td><td>red propia D3L</td><td><b>F1 0.991</b> (casi todas las cabezas se encuentran)</td></tr>
+  <tr><td>Nota propuesta (altura)</td><td>posición en el pentagrama + clave dada</td><td>incluida en el F1 de arriba</td></tr>
+  <tr><td>Cabezas pequeñas (adorno)</td><td>red propia (clase "pequeña")</td><td>50 errores de tamaño en 14 crops</td></tr>
+  <tr><td>Palos, grupos, ganchos → figura</td><td>reglas sobre la tinta</td><td><b>el punto más débil</b>: 509 figuras mal en 90 crops</td></tr>
+  <tr><td>Alteraciones</td><td>red propia</td><td>30 errores en 18 crops</td></tr>
+  <tr><td>Puntillos</td><td>red propia</td><td>55 errores en 24 crops (el doble puntillo cuenta como uno)</td></tr>
+  <tr><td>Claves en medio de la línea</td><td>manchas de tinta (sin red)</td><td>71 claves que faltan en 49 crops</td></tr>
+  <tr><td>Clave y armadura al inicio de línea</td><td><b>no se detectan</b>: vienen dadas por el dataset</td><td>—</td></tr>
+  <tr><td>Cambios de armadura, octavas, trinos</td><td><b>sin detector propio</b> (solo el lector 07)</td><td>sin medir por separado</td></tr>
+  <tr><td>Número de tresillo</td><td>red propia: ve que hay número, no lee el valor</td><td>—</td></tr>
+  </table>
+  <h2>Dónde falla nuestro OCR, por ${sec ? "subsección" : "sección"} (${base.length} crops de los filtros; errores críticos)</h2>
+  <table><tr><th>${sec ? "subsección" : "sección"}</th><th class="num">crops</th><th class="num">sin error</th>${ks.map(k => `<th class="num">${es(k)}</th>`).join("")}</tr>
+  ${rows.map(([s, b]) => `<tr><td>${s}</td><td class="num">${b.crops}</td><td class="num">${Math.round(100 * b.ok / b.crops)} %</td>${ks.map(k => `<td class="num">${b.l1[k] || ""}</td>`).join("")}</tr>`).join("")}
+  </table>
+  <p class="mut">"Nuestro OCR" = red propia + reglas (sin el lector 07 ni LLM). Un crop cuenta en cada sección de sus casuísticas. Los números de la tabla de calidad vienen de las notas de 3.1.4.</p>`;
+}
+function showTab(t) { $("overview").style.display = t === "over" ? "block" : "none"; $("feed").style.display = t === "over" ? "none" : "flex";
+  $("tOver").classList.toggle("on", t === "over"); $("tFeed").classList.toggle("on", t !== "over"); if (t === "over") overview(); }
+$("tOver").onclick = () => showTab("over");
+$("tFeed").onclick = () => showTab("feed");
+
+(async () => {
+  ALL = await (await fetch("all.json")).json();
+  filters();
+  const m = location.hash.match(/crop=([^&]+)/); if (m) $("fText").value = decodeURIComponent(m[1]);
+  const zz = location.hash.match(/zoom=([0-9.]+)/); if (zz) { $("zoom").value = zz[1]; $("zv").textContent = zz[1] + "x"; }
+  layerUI(); feed();
+})();
+</script>
+</body>
+</html>

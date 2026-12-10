@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de granular</title>
+<link rel="stylesheet" href="/review.css">
+</head>
+<body>
+<header id="top">
+  <div class="row">
+    <h1>Granular</h1>
+    <label>Conjunto <select id="f-set"></select></label>
+    <label>Categoría <select id="f-categoria"></select></label>
+    <label>Subgrupo <select id="f-subgrupo"></select></label>
+    <label>Rasgo <select id="f-rasgo"></select></label>
+    <label>Origen <select id="f-source"></select></label>
+    <label>Estado <select id="f-status"></select></label>
+    <label>Partición <select id="f-split"></select></label>
+    <label class="check"><input type="checkbox" id="f-marked"> solo marcadas</label>
+    <label class="check"><input type="checkbox" id="f-boxes" checked> ver cajas</label>
+    <label class="check"><input type="checkbox" id="f-texto" checked> ver texto (gris)</label>
+    <label class="check"><input type="checkbox" id="f-tags" checked> etiquetas</label>
+    <button id="f-clear" type="button">Quitar filtros</button>
+    <span id="count" role="status" aria-live="polite"></span>
+  </div>
+  <div id="chips" class="row"></div>
+  <div id="legend" class="row"></div>
+</header>
+<main>
+  <div id="grid"></div>
+  <div id="empty" hidden>Nada con estos filtros.</div>
+  <div id="sentinel"></div>
+</main>
+<script src="/review.js"></script>
+</body>
+</html>
