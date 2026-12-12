@@ -1,0 +1,121 @@
+"""The pilot sets of the checker (Phase 3B.3.4) and their inputs.
+
+    cd aitu-backend && PYTHONPATH=ocr taskset -c 29-31 uv run python -m lab.granular.checker.sets [--variant v1]
+
+- ``p30``: 30 granular val crops, one planted error each from 3B.3.3's ``planted-val.jsonl``, 5 per kind of the closed list (figure, place,
+  alteracion, puntillo, lost-note, extra-note); clave and bar are left out (the checker has no correction for them).
+- ``c10``: 10 other granular val crops, the truth unchanged (every correction there breaks something right).
+- ``real`` (``--set real``): the 190 granular val crops as 3B.3.2's reader read them from 3B.3.1's real scenes
+  (``/mnt/ssd2/aimpromptu/ocr/granular/reader/real/<crop>.ann`` + ``.boxes.json``), copied here (the reader rewrites its files in place).
+
+Per crop, ``inputs/<set>/<variant>/<crop>/``: ``proposed.ann``, ``planted.json`` (the record, or null), ``boxes.json`` (``boxmap`` on the
+proposed text, as the reader would give it), and the files of ``inputs.build``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+from pathlib import Path
+
+from lab.granular.checker import boxmap as bm
+from lab.granular.checker import inputs as inp
+
+ROOT = Path("/mnt/ssd2/aimpromptu/ocr/granular/checker")
+PLANTED = Path("/mnt/ssd2/aimpromptu/ocr/granular/checks/planted-val.jsonl")
+KINDS = ("figure", "place", "alteracion", "puntillo", "lost-note", "extra-note")
+SEED = 20261212
+
+
+def draw(seed: int = SEED) -> dict[str, list[dict]]:
+    rows: dict[str, dict[str, dict]] = {}
+    for line in open(PLANTED):
+        r = json.loads(line)
+        rows.setdefault(r["crop"], {})[r["kind"]] = r
+    crops = sorted(rows)
+    rng = random.Random(seed)
+    rng.shuffle(crops)
+    p30, used = [], set()
+    for k in KINDS:
+        n = 0
+        for c in crops:
+            if c in used or k not in rows[c]:
+                continue
+            p30.append(rows[c][k])
+            used.add(c)
+            n += 1
+            if n == 5:
+                break
+    c10 = []
+    for c in crops:
+        if c not in used:
+            any_row = next(iter(rows[c].values()))
+            c10.append({"crop": c, "kind": None, "truth": any_row["truth"], "planted": any_row["truth"], "record": None})
+            used.add(c)
+        if len(c10) == 10:
+            break
+    return {"p30": p30, "c10": c10}
+
+
+DOUBT_VARIANTS = ("v3",)  # variants whose prompt lists the sure doubts of 3B.3.3
+
+
+def sure_doubts(text: str) -> list[dict]:
+    """The doubts of 3B.3.3 (``lab.granular.checks.doubts``) marked sure, saved with the inputs."""
+    from lab.granular.checks.doubts import doubts
+
+    return [d for d in doubts(text) if d.get("sure")]
+
+
+READER_REAL = Path("/mnt/ssd2/aimpromptu/ocr/granular/reader/real")
+
+
+def build_real(variant: str, name: str = "real") -> None:
+    """The reader's real annotations of granular val, with its box files (copied: the source is rewritten by later scene versions)."""
+    out = ROOT / "inputs" / name / variant
+    for bpath in sorted(READER_REAL.glob("*.boxes.json")):
+        crop = bpath.name[: -len(".boxes.json")]
+        boxes = json.loads(bpath.read_text())
+        text = boxes.get("text") or (READER_REAL / f"{crop}.ann").read_text()
+        d = out / crop
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "proposed.ann").write_text(text)
+        (d / "planted.json").write_text("null\n")
+        (d / "boxes.json").write_text(json.dumps(boxes, ensure_ascii=False) + "\n")
+        r = inp.build(crop, text, boxes, d, variant=variant, doubts=sure_doubts(text) if variant in DOUBT_VARIANTS else None)
+        print(f"{name} {crop} images={len(r['images'])} labels_bad={r.get('label_failures')} chars={len(r['prompt'])}", flush=True)
+
+
+def build_set(name: str, items: list[dict], variant: str) -> None:
+    out = ROOT / "inputs" / name / variant
+    for it in items:
+        crop = it["crop"]
+        d = out / crop
+        d.mkdir(parents=True, exist_ok=True)
+        text = it["planted"]
+        (d / "proposed.ann").write_text(text)
+        (d / "planted.json").write_text(json.dumps(it["record"], ensure_ascii=False, indent=1) + "\n")
+        boxes = bm.boxmap(text, bm.load_ocr(crop))
+        (d / "boxes.json").write_text(json.dumps(boxes, ensure_ascii=False) + "\n")
+        r = inp.build(crop, text, boxes, d, variant=variant, doubts=sure_doubts(text) if variant in DOUBT_VARIANTS else None)
+        print(f"{name} {crop} kind={it['kind']} images={len(r['images'])} labels_bad={r.get('label_failures')} chars={len(r['prompt'])}",
+              flush=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--variant", default="v1")
+    ap.add_argument("--set", default="pilot", choices=("pilot", "real"))
+    a = ap.parse_args()
+    if a.set == "real":
+        build_real(a.variant)
+        return
+    sets = draw()
+    for name, items in sets.items():
+        build_set(name, items, a.variant)
+        (ROOT / "inputs" / name / f"{name}.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items))
+
+
+if __name__ == "__main__":
+    main()
