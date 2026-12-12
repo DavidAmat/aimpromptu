@@ -15,7 +15,7 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
 | 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
 | 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | done (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 done 2026-12-12: G4 not accepted) |
-| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | in progress (started 2026-12-12 20:50; plan in section 7) |
+| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | 3B.4.0 to 3B.4.6 done, 3B.4.7 at gate G5 (2026-12-13; notes `08-implementation-phase-3B.4.md`) |
 
 Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
@@ -416,3 +416,4 @@ Sections 1, 2 and 6.0 still apply, with the changes of 7.1.
 | 2026-12-12 | 3B.3.1 | No bar-line detector: the segmenter's bar lines are 199 of 203 right on granular val; every change of the scene judged by the reader's measure of 3B.3.2 on real scenes; the shared scenes are promoted only by the orchestrator (trials in `granular/scene/trial-*`) |
 | 2026-12-12 | 3B.3.5 | The whole chain measured once on granular test and pasajes val (0.751 / 0.968 / 0.948, below Sol v3's 0.896 / 0.988 / 0.983); G4 page with marks on port 8104; `scene-5` (a head between staves follows its ledger lines) after the once-measures |
 | 2026-12-12 | 3B.4 | Section 7 written: 3B.4.0 (shared base) + six families with an Opus 5.5 supervisor each (owned folders, post hoc scene steps, rule checks) + 3B.4.7 (scene-6, gate G5); `src/aitu_backend/sheet/engrave/` open to 3B.4.6 as an option off by default |
+| 2026-12-13 | 3B.4 | Integration order grupos before adornos (3B.4.2 gives heads back only to grupos still in the scene); scene-6 = the pentagramas scenes -> grupos -> zoom -> adornos -> parity; the checker keeps every correction kind but `sign`, with the place guard |

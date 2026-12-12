@@ -30,6 +30,9 @@ Spacing options (3B.4.6; both off by default: without them the three files are w
   scale (one staff space is as wide on screen in both: the image has 24 px a staff space, the SVG 10) and the image shifted
   sideways so that its first column of heads stands exactly over the first column of the drawing (``anchor``, ``svg_x``), with
   one faint vertical tick between the two at that x.
+
+Tags (3B.4.7, off by default; without ``--tags`` the three files are written byte for byte as before): ``--tags FILE`` = ``{"intro": "<one line>", "labels": [["key", "label in Spanish"], ...],
+"crops": {"<crop>": ["key", ...]}}``; every crop item gets ``tags`` (the keys), the header an intro line and one filter button per label (with the number of crops), every card and the dialog the labels as small chips.
 """
 
 from __future__ import annotations
@@ -122,9 +125,10 @@ def build(
     images: Path = DEFAULT_IMAGES,
     layout: bool = False,
     original_above: bool = False,
+    tags: dict | None = None,
 ) -> dict:
     """Write the page; return its data (``numbers``, ``counts``, ``crops``, ``warnings``). ``layout`` / ``original_above``:
-    the spacing options of the module docstring (``original_above`` implies ``layout``)."""
+    the spacing options of the module docstring (``original_above`` implies ``layout``); ``tags``: the tags of the module docstring (None: no tags)."""
     layout = layout or original_above
     ids = crops if crops is not None else sorted(p.stem for p in readings.glob("*.ann"))
     out.mkdir(parents=True, exist_ok=True)
@@ -176,6 +180,8 @@ def build(
                 **extra_item,
             }
         )
+        if tags is not None:
+            items[-1]["tags"] = list(tags.get("crops", {}).get(cid, []))
     g = aggregate(rows)["global"]
     items.sort(key=lambda d: (-d["critical"], -d["minor"], d["id"]))
     # right crops: no difference at all; with a critical error: the first group
@@ -196,6 +202,10 @@ def build(
     }
     if layout:
         data["options"] = {"layout": True, "original_above": original_above}
+    if tags is not None:
+        data["tags"] = [list(t) for t in tags.get("labels", [])]
+        if tags.get("intro"):
+            data["intro"] = tags["intro"]
     blob = json.dumps(data, ensure_ascii=False)
     (out / "data.json").write_text(blob + "\n", encoding="utf-8")
     page = PAGE.replace("__TITLE__", html.escape(title)).replace(
@@ -203,6 +213,8 @@ def build(
     )
     if layout:
         page = page.replace("</style>", SPACING_CSS + "</style>", 1).replace("</script></body></html>", "</script><script>" + SPACING_JS + "</script></body></html>")
+    if tags is not None:
+        page = page.replace("</style>", TAGS_CSS + "</style>", 1).replace("</script></body></html>", "</script><script>" + TAGS_JS + "</script></body></html>")
     (out / "index.html").write_text(page, encoding="utf-8")
     return data
 
@@ -288,6 +300,47 @@ show = function (d) {
     const rows = $('dlgin').querySelectorAll('.row'), r = rows[d.linea ? 1 : 0];
     r.innerHTML = `<div class="stk"><h4>el pasaje (arriba) y la lectura (abajo), a la misma escala y alineados en la primera columna</h4>${stage(d)}</div>`;
   }
+};
+"""
+
+TAGS_CSS = r"""
+.intro { margin: 0 0 8px; font-size: 14px; color: #333; max-width: 1400px; }
+.tags { flex: none; padding: 3px 10px; background: #fafafa; min-height: 0; }
+.tags:empty { display: none; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; margin: 1px 4px 1px 0; border-radius: 10px; background: #e8eefc; color: #234; border: 1px solid #b9c6ea; }
+#tagbar button { font: inherit; padding: 3px 10px; border: 1px solid #888; background: #fff; border-radius: 4px; cursor: pointer; margin-right: 4px; }
+#tagbar button.on { background: #234; color: #fff; border-color: #234; }
+"""
+
+TAGS_JS = r"""
+// 3B.4.7: the tags of the user's kinds of faults (D.tags = [[key, label]], D.crops[i].tags = [key]): chips, filter buttons, an intro line
+const TG = D.tags || [], TGL = Object.fromEntries(TG.map(t => [t[0], t[1]]));
+const chips = d => (d.tags || []).map(k => `<span class="tag">${esc(TGL[k] || k)}</span>`).join('');
+if (D.intro) { const p = document.createElement('p'); p.className = 'intro'; p.textContent = D.intro; document.querySelector('header h1').after(p); }
+D.crops.forEach((d, i) => grid.children[i].querySelector('.line').insertAdjacentHTML('afterend', `<div class="tags">${chips(d)}</div>`));
+const tagbar = document.createElement('div');
+tagbar.id = 'tagbar'; tagbar.className = 'bar';
+tagbar.innerHTML = '<span>Filtrar por lo que cambió:</span> ' + TG.map(([k, l]) => `<button data-f="tag:${esc(k)}">${esc(l)} (${D.crops.filter(d => (d.tags || []).includes(k)).length})</button>`).join('');
+document.querySelector('header').appendChild(tagbar);
+const baseSetFilter = setFilter;
+setFilter = function (f) {
+  const bs = tagbar.querySelectorAll('button');
+  if (f.startsWith('tag:')) {
+    curFilter = f;
+    ['crit', 'all', 'marked'].forEach(k => $('f-' + k).classList.remove('on'));
+    bs.forEach(b => b.classList.toggle('on', b.dataset.f === f));
+    const k = f.slice(4);
+    grid.querySelectorAll('.frame').forEach(e => e.style.display = (D.crops[+e.dataset.i].tags || []).includes(k) ? '' : 'none');
+  } else {
+    bs.forEach(b => b.classList.remove('on'));
+    baseSetFilter(f);
+  }
+};
+tagbar.querySelectorAll('button').forEach(b => b.onclick = () => setFilter(b.dataset.f));
+const showTags = show;
+show = function (d) {
+  showTags(d);
+  if ((d.tags || []).length) $('dlgin').querySelector('.line2').insertAdjacentHTML('beforeend', chips(d));
 };
 """
 
@@ -489,11 +542,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--images", type=Path, default=DEFAULT_IMAGES, help="the folder of the crop images")
     ap.add_argument("--layout", action="store_true", help="draw each reading at the original's x (its <crop>.boxes.json) and show the position error")
     ap.add_argument("--original-above", action="store_true", help="the crop image above the drawing, same scale, first column aligned (implies --layout)")
+    ap.add_argument("--tags", type=Path, default=None, help="a JSON file with the intro line, the tag labels (Spanish) and the tags of each crop (see the module docstring)")
     a = ap.parse_args(argv)
     ids = None
     if a.crops is not None:
         ids = [x.strip() for x in a.crops.read_text().splitlines() if x.strip() and not x.startswith("#")]
-    d = build(a.readings, a.out, a.title, ids, a.truths, a.images, a.layout, a.original_above)
+    tags = json.loads(a.tags.read_text(encoding="utf-8")) if a.tags else None
+    d = build(a.readings, a.out, a.title, ids, a.truths, a.images, a.layout, a.original_above, tags)
     n, c = d["numbers"], d["counts"]
     print(f"accuracy {n['accuracy']:.4f}  intra {n['intra']:.4f}  notas {n['notas']:.4f}")
     print(
