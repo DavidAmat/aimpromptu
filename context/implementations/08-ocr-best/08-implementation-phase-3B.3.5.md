@@ -116,3 +116,9 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 6.5. Orchestrator: Op
   the granular sets hold less of (assumption: not measured).
 - Sonnet 5.5 calls of the subphase: gval 253 + gtest 241 + pval 378 = **872**; no Haiku, no GPT-6.2 Sol, no OpenCode.
 - G4 page: http://192.168.0.112:8104/g4-pval-final/ (marks to `granular/full/g4-reviews.jsonl`).
+
+## 9. Gate G4 (2026-12-12): the user's review
+- The user looked at the pasajes val page and did not accept the result: 6 marks / comments and a message (pentagramas missed, invented notas de adorno, dense passages need zoom,
+  grupos with faint palos, a wrong place on a clean print, bad crops, and the rendering must keep the original's spacing). All of it, verbatim, in
+  [`08-phase3B.4-prompt.md`](08-phase3B.4-prompt.md), the prompt of the next phase (a new session: Opus 5.5 orchestrator, Opus 5.5 supervisors per family of faults, Sonnet 5.5 workers).
+- G4 server (port 8104) left running for the next session.
