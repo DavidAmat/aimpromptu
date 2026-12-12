@@ -93,3 +93,8 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - One crop worse: gtrain liszt rhapsodies p0109 l2 c2 (0 -> 2): parity moves a small grace head on a ledger line C6 -> D6 (wrong). To fix in `fix/place/parity.py` (small heads).
 - Rules: dropped to 0: grupo-faint-palo, grupo-chord-split, grupo-shared-palo-no-head, place-phantom-ledger, adorno-on-palo, place-staff-cut-short, place-text-vs-scene; above 0: zoom-beam-pair (gtrain 11, pdev 1), grupo-too-tall (gval 2), puntillo-over-head, rendering-position. `base4/<set>/rules/` refreshed.
 - Time a línea: gval 133 ms, gtrain 196 ms, pdev 316 ms (zoom 72-189 ms of it, GPU).
+
+### 6.2 Fixes before the final run (Sonnet worker, 2026-12-13 ~02:15)
+- Parity demanded a ledger line on both sides; two small grace heads with a line faint on one side were moved a step too far (gtrain liszt p0109 l2 h54 C6 -> D6; liszt p0025 l3 h26). Rule `small_one_side` in `fix/place/parity.py`: a small head keeps its place when a line shows on one side (chosen among 4 variants by the measure: parity alone gval 52 3/0, pdev 167 3/0, gtrain 527 15/0). Orchestrator looked at the p0109 before / after picture: right.
+- Reader `ctx_of` skips `extra == "footnote"` staffs (a re-read of the 190 base4 gval crops is byte for byte the same).
+- **scene-6 now** (reader only, against base4): gval 0.8842 / 0.9917 / 0.9891, 43 critical (7 / 0); gtrain 0.7913 / 0.9838 / 0.9809, 322 (41 / 0); pdev 0.7820 / 0.9868 / 0.9807, 75 (8 / 0); pdev bench 1 050 -> 485. **0 crops worse on every set.** 191 tests pass.

@@ -156,8 +156,8 @@ def build(root: Path, order: str | None = None) -> str:
           "Violations of each rule on the readings and scenes of each (`rules.run`).", ""]
     L += rule_table(root, chosen, pent if have_pent else None)
     L += ["", "## 6. What looked wrong", "",
-          "- gtrain `liszt__rhapsodies__p0109__l2__c2` is worse (0 -> 2 critical) with either input and either order. The chain changes two things in its grace group: zoom `F6:32 -> F6:16` (right: the truth is 16) and "
-          "parity `C6 -> D6` (wrong: the truth is `C6:16 up b3 gr`; a small head on ledger lines moved a step). The fault is in `fix/place/parity.py` (3B.4.5): small grace heads whose ledger line is short or thin. Not edited here.",
+          "- No crop is worse than base4 on gval, gtrain or pdev, with either input and either order. gtrain `liszt__rhapsodies__p0109__l2__c2` (0 -> 2 with the first parity step) was a small grace head on a ledger line "
+          "that showed on one side only, moved `C6 -> D6`; `fix/place/parity.py` now keeps a small head with a line on one side (`small_one_side`; the same fix for liszt p0025 l3 h26 on pdev and gtrain).",
           "- The two orders give the same numbers; their scenes differ in 9 gtrain and 6 pdev líneas (0 in gval).", ""]
     return "\n".join(L) + "\n"
 

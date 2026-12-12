@@ -94,6 +94,22 @@ def test_a_line_on_one_side_only_is_no_ledger_line():
     assert len(moves) == 1 and moves[0]["place"] in (9, 11)
 
 
+def test_a_small_head_keeps_its_place_with_a_line_on_one_side():
+    # a grace head: its ledger line is short, often broken or faint on one side (gtrain liszt rhapsodies p0109 l2, p0025 l3)
+    im = image(ledger_y=None)
+    im[int(Y10) - 1 : int(Y10) + 2, X : X + 60] = 0
+    sc = scene(head(im, Y10), 10)
+    sc["heads"][0]["small"] = True
+    assert P.apply_to_scene(sc, im, {"d_min": 0.0})[1] == []  # one side shows a line: kept, whatever the float place says
+    assert len(P.apply_to_scene(sc, im, {"d_min": 0.0, "small_one_side": 0})[1]) == 1  # both sides asked, as for any head
+    # no line on either side: a small head moves as any other
+    im2 = image(ledger_y=None)
+    sc2 = scene(head(im2, Y10 - SP / 2), 12)
+    sc2["heads"][0]["small"] = True
+    new, moves = P.apply_to_scene(sc2, im2)
+    assert new["heads"][0]["place"] == 11 and len(moves) == 1
+
+
 def test_the_tie_goes_toward_the_staff():
     assert P.new_place(10, 10.0) == 9 and P.new_place(-2, -2.0) == -1 and P.new_place(10, 10.9) == 11 and P.new_place(-2, -2.9) == -3
 

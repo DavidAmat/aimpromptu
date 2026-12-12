@@ -2,7 +2,8 @@
 
 A post hoc step on the scene (scene JSON + image in, scene JSON out; the step is the switch: not running it is the base). For each head with an even place beyond the five lines (place <= -2 or >= 10):
 look at the ink just left and right of the head's box for a ledger line at the head's height; a real line runs on BOTH sides of its head. No line on both sides -> the place moves one step to the odd place nearest
-the float place of the ink (``Ink.place_in`` on the chain of ledger lines), a tie toward the staff. A head with a line through it keeps its place.
+the float place of the ink (``Ink.place_in`` on the chain of ledger lines), a tie toward the staff. A head with a line through it keeps its place. A small head (a grace head) keeps its place when a line shows on ONE side
+(``small_one_side``, 3B.4.7): its ledger line is short and often faint or broken on the other side.
 
     cd aitu-backend && PYTHONPATH=ocr CUDA_VISIBLE_DEVICES= taskset -c 26-27 .venv/bin/python -m lab.granular.fix.place.parity --split val --src <scene root> --out <trial folder>
 
@@ -35,6 +36,8 @@ THR = 40.0  # grey levels of contrast of a row over its background: a line (as `
 RAW_MIN = 60.0  # grey levels of mean ink in the row on the WEAKER side: a real ledger line runs on both sides of its head, a stem or a beam edge on one
 D_MIN = 0.3  # half spaces: the ink's float place must stand at least this far from the even place (the scene rounded it to that place: a float within 0.3 of it is a head on a line the chain found; calibration: 0 of 21 fixed heads
 # on train + val, one at 0.02, stood nearer than 0.3 while 71 of 75 broken heads did, the chain's line being there even where the strips see none)
+SMALL_ONE_SIDE = 1.0  # 1: a small head (grace, ``small`` in the scene) keeps its place when a line shows on ONE side: its ledger line is short and often broken or faint on the other side (gtrain liszt rhapsodies p0109 l2 h54 and p0025 l3 h26,
+# moved wrongly with the both-sides test; one side only for every head lost 2 of 3 gval fixes, 1 of 3 on pdev and 5 of 15 on train, so it stays a rule of small heads); 0: both sides, as any head
 PX_STEP = 2.0  # px between the columns of a strip
 MIN_COLS = 3  # a strip with fewer columns (the image's edge) shows no line: a real line must run on both sides
 OUTSIDE_MIN, OUTSIDE_MAX = -2, 10  # even places on a ledger line: <= -2 below the staff, >= 10 above it (0 and 8 are the staff's own outer lines)
@@ -46,6 +49,7 @@ DEFAULTS = {
     "thr": THR,
     "raw_min": RAW_MIN,
     "d_min": D_MIN,
+    "small_one_side": SMALL_ONE_SIDE,
 }
 
 
@@ -110,6 +114,8 @@ def apply_to_scene(scene: dict, img: np.ndarray, params: dict | None = None):
         ln = ic.lines_at(si, cx)
         sp = (ln[4] - ln[0]) / 4
         on, r, raw = line_through(ic, b, sp, p)
+        if h.get("small") and p["small_one_side"]:
+            on = max(r) >= p["thr"] and max(raw) >= p["raw_min"]
         if on:
             continue
         p0 = float(ic.place_in(si, ic.chain(si, cx, cy, 0.5 * (b[2] - b[0])), cx, cy))

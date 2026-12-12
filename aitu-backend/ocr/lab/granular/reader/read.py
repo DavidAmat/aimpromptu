@@ -348,8 +348,9 @@ def _staff_names(staffs: list[dict], names) -> dict[int, tuple[str, bool]]:
 
 def ctx_of(scene: dict, x: float, names=None) -> str:
     """The ctx line in force at x of a línea scene: the clef of each pentagrama (the last `claves` item at or left of x; at the start of the línea
-    the first one printed) and the armadura (the last one at or left of x; the first one when it is printed before the first head)."""
-    staffs = scene.get("staffs") or []
+    the first one printed) and the armadura (the last one at or left of x; the first one when it is printed before the first head).
+    A footnote staff (``extra == "footnote"``, added by 3B.4.1) is no pentagrama of the ctx: it gets no name, as with a given ctx (the reader skips it)."""
+    staffs = [s for s in scene.get("staffs") or [] if s.get("extra") != "footnote"]
     mapping = _staff_names(staffs, names)
     heads_x = [(_box(h) or [0, 0, 0, 0]) for h in scene.get("heads") or []]
     first_head = min(((b[0] + b[2]) / 2 for b in heads_x), default=math.inf)

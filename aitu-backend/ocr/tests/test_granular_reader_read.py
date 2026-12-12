@@ -711,6 +711,20 @@ def test_ctx_of_clefs_and_key_in_force():
     assert ctx_of(sb.sc, 700) == "ctx U=bass X=bass,small key=3b"
 
 
+def test_ctx_of_skips_a_footnote_staff():
+    sb = SB(small=(2,), n=3)
+    sb.clef(100, 0, "clave-de-sol")
+    sb.clef(100, 1, "clave-de-fa")
+    sb.clef(100, 2, "clave-de-sol")
+    sb.head(400, 4)
+    assert ctx_of(sb.sc, 500) == "ctx U=treble L=bass X=treble,small key=0"  # a small third staff is named X
+    sb.sc["staffs"][2]["extra"] = "footnote"  # added by 3B.4.1: not a pentagrama of the ctx
+    assert ctx_of(sb.sc, 500) == "ctx U=treble L=bass key=0"
+    assert ctx_of(sb.sc, 500, ["U", "L"]) == "ctx U=treble L=bass key=0"
+    sb.sc["staffs"][2]["extra"] = "ossia"  # any other extra staff is named as before
+    assert ctx_of(sb.sc, 500) == "ctx U=treble L=bass X=treble,small key=0"
+
+
 # ------------------------------------------------------------------------------------------------ 12. boxes.json
 
 
