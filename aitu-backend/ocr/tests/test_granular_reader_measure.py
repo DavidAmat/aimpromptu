@@ -105,3 +105,60 @@ def test_split_guard_and_workers_cap(tmp_path):
     assert M.MAX_WORKERS == 3
     s = M.run(crops()[:2], scenes=str(tmp_path / "perfect"), name="w", identity=True, workers=99, out_root=tmp_path / "runs")
     assert s["crops"] == 2
+
+
+def test_scene_root_flag_leaves_the_shared_real_folder_alone(tmp_path):
+    """A temporary scene root with one copied val crop scene gives the numbers of the default root, and reader/real/ is not touched."""
+    import shutil
+
+    from aitu_ocr.metrics import compare, metrics
+
+    from lab.granular.reader.read import crop_bounds, read
+
+    default = M.DEFAULT_SCENE_ROOT
+    if not (default / "index-val.json").exists():
+        pytest.skip("no real scenes")
+    index = json.loads((default / "index-val.json").read_text())
+    crop = None
+    for c in P.crops_of("val"):
+        e = index["crops"].get(c)
+        if e and (default / "lineas-val" / f"{e['linea']}.json").exists():
+            crop = c
+            break
+    if crop is None:
+        pytest.skip("no val crop with a real scene")
+    e = index["crops"][crop]
+    root = tmp_path / "scene"
+    (root / "lineas-val").mkdir(parents=True)
+    shutil.copy(default / "lineas-val" / f"{e['linea']}.json", root / "lineas-val")
+    (root / "index-val.json").write_text(json.dumps({**index, "crops": {crop: e}, "lineas": [e["linea"]]}))
+    shared = DATA / "reader" / "real"
+    before = {p.name: p.stat().st_mtime_ns for p in shared.glob(f"{crop}.*")}
+
+    s = M.run([crop], scenes="real", name="root", split="val", out_root=tmp_path / "runs", scene_root=root)
+    assert s["scene_root"] == str(root) and s["scenes_out"] == str(tmp_path / "runs" / "root" / "real")
+    assert (tmp_path / "runs" / "root" / "real" / f"{crop}.ann").exists()
+    assert {p.name: p.stat().st_mtime_ns for p in shared.glob(f"{crop}.*")} == before
+
+    # the same crop on the default root, in memory (nothing written)
+    ri = M.real_inputs(crop, "val")
+    lo, hi = crop_bounds(ri["linea"], ri["box"])
+    ann, _ = read(ri["linea"], P._crops()[crop]["ctx"], lo, hi)
+    from aitu_ocr.annotation import write
+
+    want = metrics(compare((P.ANN / f"{crop}.ann").read_text(), write(ann)))
+    for k in ("accuracy", "accuracy (intra-muestra)", "accuracy (notas)"):
+        assert s["all"][k] == pytest.approx(want[k], abs=1e-6)
+
+    # causes and draw read the scenes from the root of the run
+    from lab.granular.reader import draw as D
+
+    assert D.draw_crop("root", crop, s, tmp_path / "runs" / "root" / "draw").exists()
+
+
+def test_scene_root_env(monkeypatch):
+    monkeypatch.setenv("AITU_SCENE_ROOT", "/tmp/somewhere")
+    assert str(M.resolve_scene_root()) == "/tmp/somewhere"
+    assert str(M.resolve_scene_root("/x")) == "/x"
+    monkeypatch.delenv("AITU_SCENE_ROOT")
+    assert M.resolve_scene_root() == M.DEFAULT_SCENE_ROOT

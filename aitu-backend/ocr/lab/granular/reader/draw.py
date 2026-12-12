@@ -43,11 +43,11 @@ def _lines(path: Path) -> list[str]:
 def draw_crop(run: str, crop: str, summary: dict, out_dir: Path) -> Path:
     scenes = summary["scenes"]
     split = summary.get("split") or "val"
-    sdir = M.scenes_dir(scenes)
+    sdir = Path(summary["scenes_out"]) if summary.get("scenes_out") else M.scenes_dir(scenes)
     real = Path(str(scenes)).name == "real"
     perfect = M._load_scene(crop, "perfect" if real else scenes)
     if real:
-        ri = M.real_inputs(crop, split)
+        ri = M.real_inputs(crop, split, summary.get("scene_root"))
         scene, dx, dy = ri["crop_scene"], *ri["shift"]
         lbars = ri["linea"]["bars"]
         bar_x = lambda i: (lbars[i]["x"] - dx) if i is not None and 0 <= i < len(lbars) else None  # noqa: E731

@@ -136,15 +136,23 @@ def diff_rows(c, crop: str, complete) -> list[dict]:
 
 # ------------------------------------------------------------------ the real scenes of 3B.3.1
 
-SCENE_ROOT = DATA / "scene"
+DEFAULT_SCENE_ROOT = DATA / "scene"
+SCENE_ROOT = DEFAULT_SCENE_ROOT  # kept for old callers; `scene_root` arguments win
+
+
+def resolve_scene_root(flag=None) -> Path:
+    """`--scene-root`, else the env AITU_SCENE_ROOT, else the default root (holds index-<split>.json, lineas-<split>/, crops-<split>/)."""
+    import os
+
+    return Path(flag or os.environ.get("AITU_SCENE_ROOT") or DEFAULT_SCENE_ROOT)
 
 
 class MissingScene(Exception):
     """The real scene of a crop is not written (yet)."""
 
 
-def _index(split: str) -> dict:
-    p = SCENE_ROOT / f"index-{split}.json"
+def _index(split: str, root=None) -> dict:
+    p = Path(root or DEFAULT_SCENE_ROOT) / f"index-{split}.json"
     if not p.exists():
         raise MissingScene(f"{p} does not exist")
     return json.loads(p.read_text())
@@ -165,12 +173,13 @@ def _shift_box(v, dx, dy):
     return v
 
 
-def real_inputs(crop: str, split: str) -> dict:
+def real_inputs(crop: str, split: str, root=None) -> dict:
     """The línea scene, the crop's box and shift, and the crop scene (the línea cut to the crop) of a val crop; MissingScene when not written."""
-    e = _index(split)["crops"].get(crop)
+    root = Path(root or DEFAULT_SCENE_ROOT)
+    e = _index(split, root)["crops"].get(crop)
     if e is None:
         raise MissingScene("not in the index")
-    lp = SCENE_ROOT / f"lineas-{split}" / f"{e['linea']}.json"
+    lp = root / f"lineas-{split}" / f"{e['linea']}.json"
     if not lp.exists():
         raise MissingScene(f"{lp.name} not written")
     linea = json.loads(lp.read_text())
@@ -189,7 +198,7 @@ def real_inputs(crop: str, split: str) -> dict:
 
 def run_crop(args):
     """(crop, scenes, identity, reader, split) -> a result dict; the Comparison is returned too (it pickles)."""
-    crop, scenes, identity, reader, split = args
+    crop, scenes, identity, reader, split, root, out_scenes = args
     truth_text = (P.ANN / f"{crop}.ann").read_text()
     truth = parse(truth_text)
     row = P._crops()[crop]
@@ -202,7 +211,7 @@ def run_crop(args):
     crop_scene, bar_x = perfect, None
     if real:
         try:
-            ri = real_inputs(crop, split)
+            ri = real_inputs(crop, split, root)
         except MissingScene as e:
             return {"crop": crop, "missing": str(e)}
         crop_scene = ri["crop_scene"]
@@ -237,7 +246,7 @@ def run_crop(args):
             error = traceback.format_exc()
             reading_text = write(_empty_reading(truth))
             boxes = None
-        d = scenes_dir(scenes)
+        d = Path(out_scenes)
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{crop}.ann").write_text(reading_text)
         if boxes is not None:
@@ -269,13 +278,17 @@ def _scores(results) -> dict:
 
 
 def run(crops: list[str], scenes: str = "perfect", name: str = "run", identity: bool = False, reader=None,
-        workers: int = 1, split: str = "val", out_root: Path = RUNS) -> dict:
+        workers: int = 1, split: str = "val", out_root: Path = RUNS, scene_root=None) -> dict:
     """Measure `crops`; write the run folder; return the summary dict. `reader` replaces `read` (tests)."""
     workers = max(1, min(int(workers), MAX_WORKERS))
     out = out_root / name
     out.mkdir(parents=True, exist_ok=True)
-    scenes_dir(scenes).mkdir(parents=True, exist_ok=True)
-    jobs = [(c, scenes, identity, reader, split) for c in crops]
+    root = resolve_scene_root(scene_root)
+    is_real = Path(str(scenes)).name == "real"
+    # the shared reader/real/ files (read by 3B.3.4) change only on the default scene root
+    out_scenes = out / "real" if (is_real and root != DEFAULT_SCENE_ROOT) else scenes_dir(scenes)
+    out_scenes.mkdir(parents=True, exist_ok=True)
+    jobs = [(c, scenes, identity, reader, split, str(root), str(out_scenes)) for c in crops]
     t0 = time.time()
     if workers == 1 or reader is not None:
         raw = [run_crop(j) for j in jobs]
@@ -321,7 +334,7 @@ def run(crops: list[str], scenes: str = "perfect", name: str = "run", identity: 
                 if "outside the crop" not in row.get("why", ""):
                     reader_crit_in[row["crop"]] += 1
     summary = {
-        "name": name, "split": split, "scenes": str(scenes), "identity": identity, "crops": len(results),
+        "name": name, "split": split, "scenes": str(scenes), "scene_root": str(root), "scenes_out": str(out_scenes), "identity": identity, "crops": len(results),
         "missing_scenes": len(missing), "missing_crops": [m[0] for m in missing[:400]],
         "complete_crops": len(complete), "read_errors": len(errors), "differences": len(all_rows),
         "critical_rows": sum(1 for r in all_rows if r["severity"] == CRITICAL),
@@ -355,6 +368,8 @@ def main(argv=None):
     ap.add_argument("--name", required=True)
     ap.add_argument("--crops", default=None, help="comma separated crop ids")
     ap.add_argument("--workers", type=int, default=2, help=f"processes, at most {MAX_WORKERS}")
+    ap.add_argument("--scene-root", default=None, help="the root of the real scenes (index-<split>.json, lineas-<split>/, crops-<split>/); "
+                    "default: env AITU_SCENE_ROOT, else the shared root. A non-default root writes the readings to runs/<name>/real/")
     ap.add_argument("--identity", action="store_true", help="the truth as the reading: must give 1.0 and no differences")
     a = ap.parse_args(argv)
     crops = a.crops.split(",") if a.crops else P.crops_of(a.split)
@@ -362,7 +377,7 @@ def main(argv=None):
         if P.split_of(c) != a.split:
             print(f"{c}: split is {P.split_of(c)!r}, not {a.split}", file=sys.stderr)
             return 2
-    s = run(crops, a.scenes, a.name, a.identity, workers=a.workers, split=a.split)
+    s = run(crops, a.scenes, a.name, a.identity, workers=a.workers, split=a.split, scene_root=a.scene_root)
     print(format_summary(s))
     return 0
 

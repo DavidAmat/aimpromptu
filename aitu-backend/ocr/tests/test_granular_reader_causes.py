@@ -112,7 +112,7 @@ def test_causes_in_a_perfect_run_and_draw(tmp_path):
 
 
 def test_missing_real_scenes_are_counted(tmp_path, monkeypatch):
-    monkeypatch.setattr(M, "_index", lambda split: {"crops": {}})
+    monkeypatch.setattr(M, "_index", lambda split, root=None: {"crops": {}})
     crops = P.crops_of("val")[:3]
     s = M.run(crops, scenes="real", name="m", reader=lambda *a: None, split="val", out_root=tmp_path / "runs")
     assert s["missing_scenes"] == 3 and s["crops"] == 0
