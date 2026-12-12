@@ -9,7 +9,7 @@ Contract of the scene: `aitu-backend/ocr/lab/granular/scene/README.md`.
   `test_llmview*`, `lab/experiments/log.md`, `08-annotation-format.md`, `08-plan-phase-3.1.md`, `08-implementation-subphase-3.1.3.md`), the guideline moves, galleries,
   the loose `aitu-backend/*.png`.
 - At the end, commit the shared `08-checklist.md` and `08-plan-phase-3B.md` whole: they hold the uncommitted lines of 3B.3.4 (its own commit 6078ba0b) too.
-- **Left from 3B.2: the user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`).**
+- **Left from 3B.2: the user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`).** Done 2026-12-12: all good.
 - The scene is per **línea**; a crop scene is cut from it (never the detectors run on a crop). The reader (3B.3.2) adopted the contract as it is (2026-12-12) and
   reads the línea scene, cutting the compases of a crop itself: the index gives each crop's box in línea pixels.
 - The scene holds decisions, not candidates: each detector's own final threshold.
@@ -140,4 +140,4 @@ Contract of the scene: `aitu-backend/ocr/lab/granular/scene/README.md`.
   --worker-gpu-mb 6000 --resume`. Open: the OOM retry could drop to one page in flight by itself.
 - Tests: all 869 granular tests pass (5 skipped), CPU.
 - Left for later (not blocking 3B.3.5): the 46 critical rows of run `final-val` (head figure 17, extra 8, missing 7, sign 7, puntillos 5, octava extra 1, key missing 1), the orphans of a missed palo
-  (thick print: debussy p0125, p0158), a dense grace chord (rachmaninoff pc3 p0008 l5), the user's review of Octavas and Alteraciones (3B.2).
+  (thick print: debussy p0125, p0158), a dense grace chord (rachmaninoff pc3 p0008 l5); the user's review of Octavas and Alteraciones (3B.2) is done (all good, 2026-12-12).

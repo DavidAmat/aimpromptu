@@ -153,11 +153,11 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Detector done, granular test 103 of 104, reviewed by the user (2026-12-10); the viewer layer done in 3B.3.1.4
 - [x] 3B.2.1 to 3B.2.5 Claves and Armadura (gate G3)
   - Detector done, granular test 182 of 187 whole crops (the 5 misses are wrong truths); the user's OK (2026-12-10, one miss fixed); the viewer layer done in 3B.3.1.4
-- [ ] 3B.2.1 to 3B.2.5 Octavas (gate G3)
-  - Detector done, granular test 10 of 11 (the other is a wrong truth); the viewer layer done in 3B.3.1.4; the user's review is left
-- [ ] 3B.2.1 to 3B.2.5 Alteraciones and Puntillos y números (gate G3)
+- [x] 3B.2.1 to 3B.2.5 Octavas (gate G3)
+  - Detector done, granular test 10 of 11 (the other is a wrong truth); the viewer layer done in 3B.3.1.4; the user's OK (2026-12-12)
+- [x] 3B.2.1 to 3B.2.5 Alteraciones and Puntillos y números (gate G3)
   - Puntillos y números: detector done, granular test puntillos 144 of 146, numbers 11 of 22 (corrected after: 99 of 138 in folds over the train PDFs, no fingering); the user's OK (2026-12-11; a number only when it is sure: 88 of 138 in the folds, no fingering); the viewer layer done in 3B.3.1.4
-  - Alteraciones: detector done, granular test 497 of 498 signs found (488 with the place right); the viewer layer done in 3B.3.1.4; the user's review is left. Puntillos y números: the second session
+  - Alteraciones: detector done, granular test 497 of 498 signs found (488 with the place right); the viewer layer done in 3B.3.1.4; the user's OK (2026-12-12). Puntillos y números: the second session
 - [x] 3B.2.1 to 3B.2.5 Figuras sueltas (gate G3)
   - Detector done, granular test 120 of 125 (whole crops 495 of 505); the user's OK at G3 (2026-12-11); the viewer layer done in 3B.3.1.4 (notes: `08-implementation-phase-3B.2-b.md`)
 - [x] 3B.2.1 to 3B.2.5 Notas de adorno and Otros (gate G3)
@@ -167,7 +167,7 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 3B.3.1 One pass of all the detectors (the scene)
   - `scene-4` on granular val and train; the reader on val 0.8632 / 0.9896 / 0.9842 (first scenes 0.8316 / 0.9807 / 0.9730), 1.21 s a línea
   - [x] 3B.3.1.0 Phase 3B.2 committed
-    - The user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`) is still left
+    - The user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`) done after: all good (2026-12-12)
   - [x] 3B.3.1.1 The first scenes, in the first hour
     - Contract `lab/granular/scene/README.md` adopted by 3B.3.2; val written (169 líneas, 190 crops, `scene-2`), train running; the segmenter's bar lines 199 of 203 right on val
   - [x] 3B.3.1.2 Conflicts between detectors
