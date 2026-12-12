@@ -12,7 +12,7 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 |---|---|---|
 | 3B.4.0 | this file, section 3 | done 2026-12-12 ~21:25; supervisors told the base is final |
 | 3B.4.1 | `08-implementation-phase-3B.4.1.md` | started |
-| 3B.4.2 | `08-implementation-phase-3B.4.2.md` | started |
+| 3B.4.2 | `08-implementation-phase-3B.4.2.md` | done 2026-12-12 ~22:45 (`fix.adornos.chain:apply` ready) |
 | 3B.4.3 | `08-implementation-phase-3B.4.3.md` | started |
 | 3B.4.4 | `08-implementation-phase-3B.4.4.md` | started |
 | 3B.4.5 | `08-implementation-phase-3B.4.5.md` | done 2026-12-12 ~22:00 (parity step ready to promote; checker guard for 3B.4.7) |
@@ -41,3 +41,14 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - **Checker guard** `fix/place/guard.py` (for 3B.4.7): refuses a checker `place` correction when the scene's place is sure; gval4 0 of 8 refused; on pval (a look) it refuses both breaks and one fix.
 - Rules `fix/place/rules.py`: `place-phantom-ledger` (gval 3 -> 0, gtrain 30 -> 0, pdev 8 -> 0), `place-staff-cut-short` (35 in p0406), `place-text-vs-scene`. Note: the "Rule violations base -> new" lines of `base4.posthoc` compare against a base rules run made before other families wrote their `rules.py`; run every rule on the base again in 3B.4.7.
 - Left: odd-to-even ledger cases (gval 1, gtrain 5), ledger lines on one side only; reader `boxes.json` not updated when `_repair` drops a head (1 crop of 965, text right). 1 Sonnet worker.
+- 2026-12-12 ~22:10, from 3B.4.2: grupos dropped as adorno vs perfect scenes (judgeable ones): gval 12 of 12 real adornos, gtrain 63 of 64 (only liszt p0025 l3 is a normal run). The adorno detector fires on that run because the 27-head cross-staff grupo is not taken as one unit and the in_time guard (more than 8 small heads in a chain) counts per pentagrama. 3B.4.4 told: restore strictly, dissolve the adorno figuras of a restored grupo. **Order in 3B.4.7: grupos restore before the adornos step** (3B.4.2's step gives heads back only to grupos still in the scene). Small head boxes: `fix/adornos/place.py` refits boxes thinner than 0.45 space.
+- 2026-12-12 ~22:20, from 3B.4.3 (zoom step v1 on base4: gval 58 -> 58 critical, gtrain 573 -> 524, pdev 176 -> 130, pdev bench 1 050 -> 852, no crop worse): liszt p0025 l3 again (handled by 3B.4.4's restore); pdev liszt p0114 l1 c1, a worn print with faint palos and hollow-read heads on ledger lines, to 3B.4.4; slashed adorno figuras read as small "4" (gval rachmaninoff p0008 l5 c4, 5 rows; pdev 5 rows), to 3B.4.2.
+- 2026-12-12 ~22:35, from 3B.4.2: the slashed adornos of rachmaninoff pc3 p0008 l5 c4 are a grace chord of 5 small heads; one head was kept as adorno, 4 became orphans written as "4" units. Rule `chord` of `fix/adornos/step.py` joins them (crop critical 12 -> 8). Final step: `lab.granular.fix.adornos.chain:apply` (trials `fix/adornos/trials/final-<set>`).
+
+### 3B.4.2 (adornos), 2026-12-12 ~22:45
+- Main cause of invented adornos: a mark on another note's palo (a beam stub, a fingering "3", a slur end) read as a small head; the user's beethoven p0357 l8 is a third-beam stub of a fusa (orchestrator looked at `fix/adornos/pics/p0357-a0.png`: right). None of the 304 printed adornos of gval+gtrain shares a palo with a normal note, so the test is clean.
+- **Silencios de fusa are not the cause**: 0 adorno heads on a known or predicted silencio in gval, gtrain or pdev.
+- Small notes (schumman p0175 l3): a small chord head left out of its chord, so its puntillo went to a unit of its own; a big and a small head side by side taken as one note printed twice.
+- Step `lab.granular.fix.adornos.chain:apply` (post hoc, rules `palo`, `nopalo`, `chord`, `same_note` + `place.py` refit of small boxes thinner than 0.45 space; 0.012 s a línea; switches off = identity on 169 gval líneas): gval 58 -> 54 critical, gtrain 573 -> 563, pdev 176 -> 172, 0 crops worse (orchestrator checked `trials/final-<set>/measure.md`). pdev bench unseen 120 -> 88.
+- Rules `fix/adornos/rules.py`: `adorno-on-palo` gtrain 6 -> 0, pdev 1 -> 0; `adorno-small-head` gtrain 4 -> 3, pdev 4 -> 1 (one false alarm, mozart h30); `puntillo-over-head` 2 -> 2; the user's pval cases are caught (looked at in memory).
+- Open: chopin p0095 h32; rachmaninoff p0008 h132 place and its sharp; small in-time runs written `gr` instead of `sm` (minor). Order: after 3B.4.4's restore. 2 Sonnet workers.

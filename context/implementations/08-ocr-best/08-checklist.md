@@ -206,7 +206,8 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 3B.4.0 The shared base: scene-5 on granular val and train, pasajes dev scenes and readings, the runner of the rule checks
   - gval 0.8684 / 0.9900 / 0.9848, gtrain 0.7617, pdev (133 crops, the 17 granular test crops removed) 0.7594 / 0.9757 / 0.9521 (reader, per crop); `base4.posthoc` and `rules.run`
 - [ ] 3B.4.1 Pentagramas (a detector of five parallel lines) and the crops made wrong (listed, out of the measures)
-- [ ] 3B.4.2 Invented notas de adorno, small notes, silencios de fusa, puntillos on small notes
+- [x] 3B.4.2 Invented notas de adorno, small notes, silencios de fusa, puntillos on small notes
+  - Invented adornos are marks on another note's palo (beam stubs, fingering, slur ends), not silencios de fusa (0 cases); post hoc step: gval critical 58 -> 54, gtrain 573 -> 563, pdev 176 -> 172, 0 crops worse
 - [ ] 3B.4.3 Dense passages: detectors on enlarged tiles with an overlap
 - [ ] 3B.4.4 Grupos and palos: faint palos inside a grupo, chords joined by a grupo
 - [x] 3B.4.5 A head at a wrong place on a clean print: the cause traced step by step
