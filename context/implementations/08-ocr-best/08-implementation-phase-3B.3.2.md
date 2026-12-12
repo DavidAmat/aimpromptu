@@ -86,6 +86,7 @@ other items, the differing truth and read lines under it). Tests: 100 passed (re
 | `real-val-r1` | 0.1684 / 0.8211 / 0.9631 | 0.1870 / 0.8281 / 0.9794 | 105 / 467 / 16 |
 | `real-val-r2` (línea-start clefs and key only in a crop that starts the línea) | 0.7737 / 0.9683 / 0.9631 | | |
 | `real-val-r4`, `real-val-r5` (signs by height, below) | 0.8316 / 0.9809 / 0.9733 | 0.9024 / 0.9915 / 0.9879 | 78 / 7 / 15 |
+| `real-val-r6`, `real-val-r7` (3B.3.1's `scene-2`: adorno `left` / `right`, number `heads`; `causes.py` fixed: an extra head the scene puton another place is the scene's) | 0.8316 / 0.9807 / 0.9730 | 0.9024 / 0.9915 / 0.9879 | 84 / 2 / 15 |
 | `perfect-val-r3` (same code) | 0.9947 / 0.9983 / 0.9981 | 1.0 / 1.0 / 1.0 | 0 / 3 / 3 |
 | train perfect (worker's run, same code) | 0.9875 / 0.9990 / 0.9988 | 1.0 / 1.0 / 1.0 | |
 
@@ -105,7 +106,9 @@ other items, the differing truth and read lines under it). Tests: 100 passed (re
 Scene-caused critical rows (r5, sent to 3B.3.1 with `causes.csv`): head figure 34, head sign 18, head missing 10, head extra 7, puntillos 5,
 octava 2 + 1 extra, key missing 1; minor: grupo membership 109, size 39, stems 6, number missing 5.
 
-Reader-caused rows (critical 7, minor 55), none a general rule left:
+Reader-caused rows in `real-val-r7` (critical 2, minor 57), none a general rule left. The 2 critical: a sign in
+`rachmaninoff__piano_concerto_no3__p0008__l5__c4` (the real sign matches the perfect one) and an extra octava in
+`liszt__rhapsodies__p0035__l1__c3-4`, both incomplete crops. In `real-val-r5` (before the `causes.py` fix) the reader had 7:
 - `head:extra` 5, `octava:extra` 1: in incomplete crops (`rachmaninoff__piano_concerto_no3__p0008__l5__c4`, `liszt__rhapsodies__p0007__l3__c2`,
   `liszt__rhapsodies__p0035__l1__c3-4`) or after a head the scene put at a wrong place (`debussy__full_works__p0119__l6__c3`).
 - `head:grupo` 33 (minor): 19 in the two crops above; consequences of wrong heads, signs or places, not of the grupo logic.

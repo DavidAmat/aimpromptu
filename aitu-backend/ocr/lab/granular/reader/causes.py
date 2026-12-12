@@ -377,7 +377,14 @@ class Causes:
             rid = self._read_head(row)
             if rid is None:
                 return "unknown", "the read head has no box"
-            return ("reader", "extra head of a matched real head") if rid in self.inv else ("detector", "extra real head")
+            if rid not in self.inv:
+                return "detector", "extra real head"
+            pid = self.inv[rid]
+            if "place" in self.d["heads"][pid]["fields"]:
+                return "detector", "real head on another place than the perfect one"
+            if self.P.heads[pid].get("est"):
+                return "perfect-est", "estimated head"
+            return "reader", "extra head of a matched real head"
         if what == "tie":
             return "no-detector", "ties have no detector"
         pid = self._perfect_head(row["truth_line"], row.get("_t_staff"), row.get("_t_place"))

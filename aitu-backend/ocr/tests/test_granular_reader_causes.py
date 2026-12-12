@@ -116,3 +116,27 @@ def test_missing_real_scenes_are_counted(tmp_path, monkeypatch):
     crops = P.crops_of("val")[:3]
     s = M.run(crops, scenes="real", name="m", reader=lambda *a: None, split="val", out_root=tmp_path / "runs")
     assert s["missing_scenes"] == 3 and s["crops"] == 0
+
+
+def test_extra_head_cause(scenes):
+    sc = next(s for s in scenes.values() if len(s["heads"]) > 4 and not any(h.get("est") for h in s["heads"]) and s["perfect"]["complete"])
+    h = sc["heads"][1]
+    part = sc["perfect"]["head_truth"][h["id"]]["part"]
+    row = _row("head:extra", read_line=5, _r_staff=part, _r_name="C4")
+
+    def boxes_of(head):
+        return {"heads": [{"line": 4, "part": part, "name": "C4", "box": head["box"], "id": head["id"]}]}
+
+    # the read head is a real head that matches a perfect head at the same place: the reader wrote it twice
+    assert C.Causes(sc, sc, boxes_of(h)).of(row)[0] == "reader"
+    # the real scene put the head on another place than the perfect one: the scene's fault
+    real = copy.deepcopy(sc)
+    rh = real["heads"][1]
+    rh["place"] += 1
+    rh["box"] = [rh["box"][0], rh["box"][1] - 10, rh["box"][2], rh["box"][3] - 10]
+    assert C.Causes(real, sc, boxes_of(rh)).of(row) == ("detector", "real head on another place than the perfect one")
+    # a real head with no perfect partner
+    real = copy.deepcopy(sc)
+    rh = real["heads"][1]
+    rh["box"] = [v + 200 if i % 2 == 0 else v for i, v in enumerate(rh["box"])]
+    assert C.Causes(real, sc, boxes_of(rh)).of(row)[0] == "detector"
