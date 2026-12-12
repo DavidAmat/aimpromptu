@@ -19,13 +19,15 @@ and MINOR (orange `#e80`: only the drawing).
 
 `draw(comparison, crop=None, width=None) -> str | None` (the SVG; None when nothing can be drawn) never raises;
 `drawing_error()` gives the error of the last `draw` (None when it drew). `diff(comparison) -> Drawing` gives both.
+`layout=` (3B.4.6; off by default): the reading's `<crop>.layout.json`: the reading is drawn at the original's relative x
+(`aitu_ocr.drawing.places_of`; a missing head, with no x of its own, stands between its neighbours).
 """
 
 from __future__ import annotations
 
 from dataclasses import replace
 
-from aitu_ocr.drawing import Drawing, render
+from aitu_ocr.drawing import Drawing, places_of, render
 from aitu_ocr.metrics import Comparison, diff_marks
 from aitu_ocr.second_pass import second_pass
 
@@ -51,16 +53,16 @@ def drawing_error() -> str | None:
     return _last_error
 
 
-def draw(comparison: Comparison, crop=None, *, width: float | None = None) -> str | None:
+def draw(comparison: Comparison, crop=None, *, width: float | None = None, layout: dict | None = None) -> str | None:
     """The diff drawing of one crop as the text of one SVG element, or None when nothing can be drawn (the reason:
     `drawing_error()`). `crop` is not needed: the drawing takes the natural width of its content."""
     global _last_error
-    d = diff(comparison, width=width)
+    d = diff(comparison, width=width, layout=layout)
     _last_error = d.error
     return d.svg or None
 
 
-def diff(c: Comparison, *, width: float | None = None) -> Drawing:
+def diff(c: Comparison, *, width: float | None = None, layout: dict | None = None) -> Drawing:
     """The diff drawing and its problems (those of the second pass of the reading). Never raises."""
     try:
         truth = second_pass([c.truth])
@@ -101,7 +103,13 @@ def diff(c: Comparison, *, width: float | None = None) -> Drawing:
         if marks.missing:
             _add_missing(sheet, note_of, truth, marks.missing)
             coloured = True
-        out = render(sheet, width=width, colors=COLORS if coloured else None)
+        places = None
+        if layout is not None:
+            try:
+                places = places_of([c.read], note_of, sheet, layout)
+            except Exception:  # a layout that does not fit: drawn as before
+                places = None
+        out = render(sheet, width=width, colors=COLORS if coloured else None, places=places)
         out.problems = read.problems + out.problems
         return out
     except Exception as exc:  # never raise: the runner shows the error

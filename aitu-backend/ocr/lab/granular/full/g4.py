@@ -19,6 +19,17 @@ buttons "mal" (red border: the reading has an error the page did not mark, or a 
 "comentario" (a text, saved on blur or Enter); every change is saved at once through ``POST mark``. The controls show
 only when ``GET marks`` answers, so the static page on 8099 stays as it was. The crop images load from
 ``window.G4_IMAGES`` (set by the server) or else from the relative path of ``data.json``.
+
+Spacing options (3B.4.6; both off by default: without them the three files are written byte for byte as before):
+
+* ``--layout``: every reading is drawn at the original's relative x (``diff_drawing.diff(comparison, layout=...)``, the layout =
+  ``lab.granular.fix.spacing.layout.load(<readings>/<crop>.ann)``, built from ``<crop>.boxes.json``; a crop with none is drawn as
+  before and the card says so) and the line of numbers of the card adds the position error of the drawing (mean / max, staff
+  spaces, ``fix.spacing.measure.positions`` + ``crop_stats``).
+* ``--original-above`` (implies ``--layout``): the grid and the dialog show, in one pane, the crop image ABOVE the drawing at one
+  scale (one staff space is as wide on screen in both: the image has 24 px a staff space, the SVG 10) and the image shifted
+  sideways so that its first column of heads stands exactly over the first column of the drawing (``anchor``, ``svg_x``), with
+  one faint vertical tick between the two at that x.
 """
 
 from __future__ import annotations
@@ -30,13 +41,76 @@ import os
 import sys
 from pathlib import Path
 
-from aitu_ocr.diff_drawing import draw, drawing_error
+from aitu_ocr.diff_drawing import diff, draw, drawing_error
+from aitu_ocr.drawing import PX_PER_SPACE
 from aitu_ocr.metrics import ACCURACY, CRITICAL, INTRA, NOTAS, aggregate, compare
 from lab.bench import SEVERITY_ES, _bad_lines, _items_es, _pre
 
 OCR_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_TRUTHS = OCR_ROOT / "dataset" / "samples" / "ann"
 DEFAULT_IMAGES = Path("/mnt/ssd2/aimpromptu/ocr/crops/dataset")
+
+
+#: The engine's margin (staff spaces) in front of its x: the SVG's x of an engine x is ``x + ENGINE_MARGIN``
+#: (``aitu_backend.sheet.engrave.svg.to_svg`` adds ``eng.margin``, 3.0 in ``frames.draw``, to every x).
+ENGINE_MARGIN = 3.0
+#: Staff spaces between the image of the original and the drawing in the stacked view.
+STACK_GAP = 2.5
+CROP_SPACE = 24.0  # the crop images have 24 px a staff space (``layout["space"]``)
+
+
+def svg_x(x_engine: float, margin: float = ENGINE_MARGIN) -> float:
+    """The x (staff spaces from the left edge of the SVG) of an x of the engine's coordinates; on screen, ``PX_PER_SPACE`` px each."""
+    return x_engine + margin
+
+
+def anchor(drawing, layout: dict) -> tuple[float, float] | None:
+    """(x of the original's first column of heads in the crop image, x of the drawing's same column in the engine's coordinates),
+    both in staff spaces; None when the layout has no column with an x or the drawing has no places.
+    The first column = the first of ``layout["columns"]`` with an ``x`` (its centre, crop px / ``space``). Its frame in the drawing
+    is the one whose place (``Drawing.places[0]``, the left edge of a head) lies at that x; the drawn x = the median of its heads
+    (``Drawing.heads``) within half a staff space of where the place puts them (the engine adds one lead, the median over the frames of
+    drawn x - place, to every place)."""
+    from aitu_backend.sheet.engrave import layout as L
+
+    cols = [c for c in layout.get("columns", []) if c.get("x") is not None]
+    if not cols or drawing.places is None or not drawing.places[0]:
+        return None
+    x_orig = cols[0]["x"] / float(layout.get("space", CROP_SPACE))
+    # the engine puts the places after its own lead (clef, signs): the drawn x of a place = the place + one offset
+    by_frame: dict[int, list[float]] = {}
+    for (f, _, _), v in (drawing.heads or {}).items():
+        by_frame.setdefault(f, []).extend(v)
+    med = lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else (sorted(v)[len(v) // 2 - 1] + sorted(v)[len(v) // 2]) / 2
+    centres = {f: v + L.HEAD_W / 2 for f, v in drawing.places[0].items()}
+    offs = [med(by_frame[f]) - c for f, c in centres.items() if f in by_frame]
+    off = med(offs) if offs else 0.0
+    frame = min(centres, key=lambda f: (abs(centres[f] - x_orig), f))
+    if abs(centres[frame] - x_orig) > 0.5:
+        return None
+    near = [x for x in by_frame.get(frame, []) if abs(x - centres[frame] - off) <= 0.5]
+    return x_orig, med(near) if near else centres[frame] + off
+
+
+def stack_box(svg_text: str, img_size: tuple[int, int], anch: tuple[float, float]) -> dict:
+    """The stacked view of one crop, all in staff spaces: ``W``, ``H`` of the stage; ``img`` and ``svg`` = [left, top, width, height]
+    (the image above, the drawing below, the image shifted so that ``anch`` coincide); ``tick`` = [x, top, height]."""
+    import re
+
+    m = re.match(r'<svg[^>]*\swidth="([-0-9.eE+]+)"[^>]*\sheight="([-0-9.eE+]+)"', svg_text)
+    sw, sh = float(m.group(1)) / PX_PER_SPACE, float(m.group(2)) / PX_PER_SPACE
+    iw, ih = img_size[0] / CROP_SPACE, img_size[1] / CROP_SPACE
+    x_orig, x_draw = anch
+    shift = svg_x(x_draw) - x_orig  # left edge of the image minus left edge of the drawing
+    base = min(0.0, shift)
+    il, sl = shift - base, 0.0 if base == 0 else -base
+    top = ih + STACK_GAP
+    r = lambda v: round(v, 4)
+    return {
+        "W": r(max(il + iw, sl + sw)), "H": r(top + sh),
+        "img": [r(il), 0.0, r(iw), r(ih)], "svg": [r(sl), r(top), r(sw), r(sh)],
+        "tick": [r(sl + svg_x(x_draw)), r(ih + 0.2), r(STACK_GAP - 0.4)],
+    }
 
 
 def build(
@@ -46,8 +120,12 @@ def build(
     crops: list[str] | None = None,
     truths: Path = DEFAULT_TRUTHS,
     images: Path = DEFAULT_IMAGES,
+    layout: bool = False,
+    original_above: bool = False,
 ) -> dict:
-    """Write the page; return its data (``numbers``, ``counts``, ``crops``, ``warnings``)."""
+    """Write the page; return its data (``numbers``, ``counts``, ``crops``, ``warnings``). ``layout`` / ``original_above``:
+    the spacing options of the module docstring (``original_above`` implies ``layout``)."""
+    layout = layout or original_above
     ids = crops if crops is not None else sorted(p.stem for p in readings.glob("*.ann"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "svg").mkdir(exist_ok=True)
@@ -66,12 +144,19 @@ def build(
             warnings.append(f"{cid}: no reading (compared as unreadable)")
         c = compare(truth, read or "")
         rows.append((cid, "all", "all", c))
-        svg = draw(c)
-        has_svg = svg is not None
-        if has_svg:
-            (out / "svg" / f"{cid}.svg").write_text(svg, encoding="utf-8")
+        extra_item: dict = {}
+        if layout:
+            svg, extra_item = _spaced(cid, c, readings, read, images, original_above, warnings)
+            has_svg = svg is not None
+            if has_svg:
+                (out / "svg" / f"{cid}.svg").write_text(svg, encoding="utf-8")
         else:
-            warnings.append(f"{cid}: the drawing failed: {drawing_error()}")
+            svg = draw(c)
+            has_svg = svg is not None
+            if has_svg:
+                (out / "svg" / f"{cid}.svg").write_text(svg, encoding="utf-8")
+            else:
+                warnings.append(f"{cid}: the drawing failed: {drawing_error()}")
         bad_t, bad_r, min_t, min_r = _bad_lines(c)
         words = _items_es(c)
         extra = (
@@ -88,6 +173,7 @@ def build(
                 "truth": _pre(truth, bad_t, min_t),
                 "read": _pre(read, bad_r, min_r) if read is not None else "",
                 "note": extra,
+                **extra_item,
             }
         )
     g = aggregate(rows)["global"]
@@ -108,14 +194,102 @@ def build(
         "crops": items,
         "warnings": warnings,
     }
+    if layout:
+        data["options"] = {"layout": True, "original_above": original_above}
     blob = json.dumps(data, ensure_ascii=False)
     (out / "data.json").write_text(blob + "\n", encoding="utf-8")
     page = PAGE.replace("__TITLE__", html.escape(title)).replace(
         "__DATA__", blob.replace("</", "<\\/")
     )
+    if layout:
+        page = page.replace("</style>", SPACING_CSS + "</style>", 1).replace("</script></body></html>", "</script><script>" + SPACING_JS + "</script></body></html>")
     (out / "index.html").write_text(page, encoding="utf-8")
     return data
 
+
+def _spaced(cid, c, readings: Path, read, images: Path, original_above: bool, warnings: list[str]):
+    """(svg or None, extra fields of the crop's item) of the option ``--layout``: the drawing at the original's x, the position
+    error (``pos``: {mean, max, heads, missing}), ``layout`` (False: no layout, drawn as before) and, with ``original_above``,
+    ``stack`` (``stack_box``) when the image and the first column can be aligned."""
+    from lab.granular.fix.spacing import layout as LY
+    from lab.granular.fix.spacing import measure as MS
+
+    rp = readings / f"{cid}.ann"
+    lay = LY.load(rp) if rp.is_file() else None
+    d = diff(c, layout=lay)
+    if not d.svg:
+        warnings.append(f"{cid}: the drawing failed: {d.error}")
+    item: dict = {"layout": lay is not None, "pos": None, "stack": None}
+    if lay is None:
+        warnings.append(f"{cid}: no layout (no boxes file): drawn as before")
+        return d.svg or None, item
+    bx = readings / f"{cid}.boxes.json"
+    try:
+        st = MS.crop_stats(MS.positions(read, json.loads(bx.read_text()), lay))
+        if st["mean_all"] is not None:
+            item["pos"] = {"mean": st["mean_all"], "max": st["max_all"], "heads": st["heads"], "missing": st["missing"]}
+    except Exception as e:  # noqa: BLE001 - the numbers are an extra: the page still shows the drawing
+        warnings.append(f"{cid}: position error not measured: {type(e).__name__}: {str(e)[:120]}")
+    if original_above and d.svg:
+        png = images / f"{cid}.png"
+        anch = anchor(d, lay)
+        if not png.is_file():
+            warnings.append(f"{cid}: no crop image: not stacked")
+        elif anch is None:
+            warnings.append(f"{cid}: no first column to align: not stacked")
+        else:
+            from PIL import Image
+
+            with Image.open(png) as im:
+                item["stack"] = stack_box(d.svg, im.size, anch)
+    return d.svg or None, item
+
+
+SPACING_CSS = r"""
+.stage { position: relative; width: min(100cqw, calc(100cqh * var(--w) / var(--h))); aspect-ratio: var(--w) / var(--h); }
+.stage > * { position: absolute; display: block; }
+.stage img { max-width: none; max-height: none; object-fit: fill; border: 0; }
+.stage .tick { width: 1px; background: rgba(0, 110, 200, .35); }
+.pane.stack { container-type: size; }
+.pos { color: #06c; } .nolay { color: #999; font-weight: 400; }
+dialog .row > div.stk { flex-basis: 100%; }
+dialog .stage { width: min(100%, calc(100vh * var(--w) / var(--h))); }
+"""
+
+SPACING_JS = r"""
+// 3B.4.6: the position error on the line of numbers and the stacked view (the original above the drawing, one scale)
+const posTxt = d => d.pos ? `<span class="pos">posición ${d.pos.mean.toFixed(2)} / máx ${d.pos.max.toFixed(2)}</span>`
+  : (d.layout === false ? '<span class="nolay">sin layout</span>' : '');
+function stage(d) {
+  const k = d.stack, pc = (v, t) => (100 * v / t).toFixed(4) + '%', box = (b, W, H) =>
+    `left:${pc(b[0], W)};top:${pc(b[1], H)};width:${pc(b[2], W)};height:${pc(b[3], H)}`;
+  return `<div class="stage" style="--w:${k.W};--h:${k.H}">` +
+    `<img loading="lazy" src="${IMG}/${d.id}.png" alt="" style="${box(k.img, k.W, k.H)}">` +
+    `<img class="svg" loading="lazy" src="svg/${d.id}.svg" alt="" style="${box(k.svg, k.W, k.H)}">` +
+    `<div class="tick" style="left:${pc(k.tick[0], k.W)};top:${pc(k.tick[1], k.H)};height:${pc(k.tick[2], k.H)}"></div></div>`;
+}
+D.crops.forEach((d, i) => {
+  const el = grid.children[i], ln = el.querySelector('.line');
+  const t = posTxt(d);
+  if (t) ln.insertAdjacentHTML('afterbegin', t);
+  if (d.stack && d.svg) {
+    const panes = el.querySelectorAll('.pane');
+    panes[1].remove();
+    panes[0].className = 'pane stack';
+    panes[0].innerHTML = stage(d);
+  }
+});
+const showBase = show;
+show = function (d) {
+  showBase(d);
+  const t = posTxt(d);
+  if (t) $('dlgin').querySelector('.line2').insertAdjacentHTML('beforeend', t);
+  if (d.stack && d.svg) {
+    const rows = $('dlgin').querySelectorAll('.row'), r = rows[d.linea ? 1 : 0];
+    r.innerHTML = `<div class="stk"><h4>el pasaje (arriba) y la lectura (abajo), a la misma escala y alineados en la primera columna</h4>${stage(d)}</div>`;
+  }
+};
+"""
 
 PAGE = r"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
@@ -313,11 +487,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--title", default="Resultado del OCR")
     ap.add_argument("--truths", type=Path, default=DEFAULT_TRUTHS, help="the folder of the truths <crop>.ann")
     ap.add_argument("--images", type=Path, default=DEFAULT_IMAGES, help="the folder of the crop images")
+    ap.add_argument("--layout", action="store_true", help="draw each reading at the original's x (its <crop>.boxes.json) and show the position error")
+    ap.add_argument("--original-above", action="store_true", help="the crop image above the drawing, same scale, first column aligned (implies --layout)")
     a = ap.parse_args(argv)
     ids = None
     if a.crops is not None:
         ids = [x.strip() for x in a.crops.read_text().splitlines() if x.strip() and not x.startswith("#")]
-    d = build(a.readings, a.out, a.title, ids, a.truths, a.images)
+    d = build(a.readings, a.out, a.title, ids, a.truths, a.images, a.layout, a.original_above)
     n, c = d["numbers"], d["counts"]
     print(f"accuracy {n['accuracy']:.4f}  intra {n['intra']:.4f}  notas {n['notas']:.4f}")
     print(

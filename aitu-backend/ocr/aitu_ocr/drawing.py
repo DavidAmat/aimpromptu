@@ -5,6 +5,9 @@
 - `to_png(svg, scale=3) -> bytes`;
 - `pair(crop_png, svg, height=None) -> bytes`: the crop above, the drawing below, at one staff space;
 - `overlaps(engraving(sheet))`: the signs, heads, stems and líneas gruesas that share ink (review 2, review 3).
+- `layout=` (`draw`, `render`; implementation 08, 3B.4.6; off by default): the printed x of the crop (its
+  `<crop>.layout.json`, `places`) -> the columns, grace notes and bar lines drawn at the original's relative x
+  (`frames.Options.place`); `Drawing.heads` then holds the drawn x of each head (`head_xs`).
 
 Command: ``python -m aitu_ocr.drawing a.ann [b.ann ...] [--svg F] [--png F] [--pair CROP.png OUT.png] [--width N]
 [--overlaps]``.
@@ -41,13 +44,16 @@ class Drawing:
     error: str | None = None
     width: float | None = None  # the staff width used, in staff spaces
     sheet: object = None  # the app Sheet that was drawn
+    # with a layout: (frame, midi, staff) -> the drawn x of the centres of the heads of that note, in staff spaces
+    heads: dict | None = None
+    places: tuple | None = None  # with a layout: (place, grace_place, bar_place) given to the engine
 
 
-def natural_width(sheet) -> float:
+def natural_width(sheet, places: tuple | None = None) -> float:
     """The engine's own natural width of the whole sheet on one line (header, lead, gaps, end), in staff spaces."""
     from aitu_backend.sheet.engrave import frames as E
 
-    lay = E.plan(sheet, E.Options(width=10_000.0, frame_numbers=False))
+    lay = E.plan(sheet, _options(10_000.0, places))
     if not lay.columns:
         return 30.0
     return float(E._line_width(lay, 0, len(lay.columns)))
@@ -58,30 +64,69 @@ def draw(
     *,
     width: float | None = None,
     colors: dict | None = None,
+    layout: dict | list[dict | None] | None = None,
 ) -> Drawing:
     """The drawing of one annotation, or of consecutive crops. `width` in staff spaces; None: the natural width of
-    the content on one line (at most `MAX_WIDTH`). `colors` (a style per class) goes to the engine.
+    the content on one line (at most `MAX_WIDTH`). `colors` (a style per class) goes to the engine. `layout`: the
+    `<crop>.layout.json` of each annotation (one dict, or a list with None for a crop with none): the drawing keeps
+    the original's horizontal proportions (`places`); None: the drawing of before.
     """
     try:
         anns = annotations if isinstance(annotations, list) else [annotations]
         result = second_pass(anns)
     except Exception as exc:  # a drawing error is reported, never raised
         return Drawing(error=f"{type(exc).__name__}: {exc}")
-    out = render(result.sheet, width=width, colors=colors)
+    places = None
+    if layout is not None:
+        try:
+            places = places_of(anns, result.note_of, result.sheet, layout)
+        except Exception as exc:  # a layout that does not fit: drawn as before, and said
+            result.problems.append(Problem("layout", "warning", None, None, f"{type(exc).__name__}: {exc}"))
+    out = render(result.sheet, width=width, colors=colors, places=places)
     out.problems = result.problems + out.problems
     return out
 
 
-def render(sheet, *, width: float | None = None, colors: dict | None = None) -> Drawing:
-    """The drawing of an app `Sheet` (as `draw` does after the second pass). Never raises."""
+def _options(width: float, places: tuple | None):
+    from aitu_backend.sheet.engrave.frames import Options
+
+    if places is None:
+        return Options(width=width, frame_numbers=False)
+    place, grace_place, bar_place = places
+    extra = {"clearance": PLACE_CLEARANCE} if place and PLACE_CLEARANCE is not None else {}
+    need = getattr(places, "need", None)
+    if place and need:
+        extra["place_need"] = need
+    return Options(
+        width=width, frame_numbers=False, place=place, grace_place=grace_place, bar_place=bar_place, **extra
+    )
+
+
+def render(
+    sheet, *, width: float | None = None, colors: dict | None = None, places: tuple | None = None
+) -> Drawing:
+    """The drawing of an app `Sheet` (as `draw` does after the second pass). `places`: (place, grace_place,
+    bar_place) of `places_of`. Never raises."""
     out = Drawing()
     try:
         from aitu_backend.sheet.engrave.frames import Options, render_frames
 
         if width is None:
-            width = min(MAX_WIDTH, natural_width(sheet) + SLACK)
+            width = min(MAX_WIDTH, natural_width(sheet, places) + SLACK)
+            if places is not None:
+                width = _one_line_width(sheet, places, width)
         out.width = width
         out.sheet = sheet
+        if places is not None:
+            from aitu_backend.sheet.engrave import frames as E
+            from aitu_backend.sheet.engrave.svg import to_svg
+
+            lay = E.plan(sheet, _options(width, places))
+            eng = E.draw(lay)
+            out.svg = to_svg(eng, px_per_space=PX_PER_SPACE, note_ids=False, colors=colors)
+            out.heads = head_xs(eng)
+            out.places = places
+            return out
         kwargs = {}
         if colors is not None:
             if "colors" in inspect.signature(render_frames).parameters:
@@ -100,6 +145,224 @@ def render(sheet, *, width: float | None = None, colors: dict | None = None) -> 
         out.svg = rendered.svg
     except Exception as exc:  # a drawing error is reported, never raised
         out.error = f"{type(exc).__name__}: {exc}"
+    return out
+
+
+# ------------------------------------------------------------------ the original's x (3B.4.6)
+
+#: The most (staff spaces) `_one_line_width` adds to the natural width to keep a placed drawing on one line.
+ONE_LINE_MAX = 4.0
+
+
+def _one_line_width(sheet, places: tuple, width: float) -> float:
+    """The least width >= `width` (to 0.02 staff space) at which the engine draws a placed sheet on one line. With
+    `Options.bar_place` the room after the last column is the printed one, smaller than that of the other columns, and
+    the engine's line breaker (`frames._break_lines`, which asks every column's own room after it) breaks a line that
+    fits at its natural width (chopin etudes p0126 l4 c1: 29.844 natural, one line from 30.14). `width` itself when it
+    is one line, when it is the one-line limit `MAX_WIDTH`, or when no width up to `ONE_LINE_MAX` more is one line."""
+    from aitu_backend.sheet.engrave import frames as E
+
+    def lines(w: float) -> int:
+        return len(E.plan(sheet, _options(w, places)).lines)
+
+    if width >= MAX_WIDTH or lines(width) <= 1:
+        return width
+    hi = width + ONE_LINE_MAX
+    if lines(hi) > 1:
+        return width
+    lo = width
+    while hi - lo > 0.02:
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if lines(mid) <= 1 else (mid, hi)
+    return hi
+
+#: Between the x of two consecutive crops drawn with layouts, in staff spaces (their x are not comparable).
+CROP_GAP = 3.0
+#: The least paper between the glyphs of two neighbouring columns when the drawing keeps the print's x (the engine's
+#: own is `SpacingModel.clearance`, 0.3; None: that one). 0.05 (3B.4.6, gval: mean error 0.165 -> 0.096 staff space, no overlap more).
+PLACE_CLEARANCE: float | None = 0.05
+
+
+def places_of(anns: list, note_of: dict, sheet, layout) -> tuple[dict, dict, dict]:
+    """The printed x of the columns, grace slots and bar lines of the second pass's sheet, in staff spaces, from the
+    layout of each annotation (`<crop>.layout.json`: `space` px per staff space; `columns` [{"line": 0-based text
+    line, "x": centre of its heads that are not notas de adorno, "graces": {pentagrama: centre of its notas de
+    adorno}}]; `bars` [{"line", "x0"}]; x in crop pixels). A column's x is that of the left edge of a normal head (the
+    engine's), a grace slot's that of a small head.
+    -> (`place` {frame: x}, `grace_place` {(frame, staff): x}, `bar_place` {frame: x})."""
+    from aitu_backend.sheet.engrave import layout as L
+
+    from aitu_ocr.annotation import Column, parse
+
+    lays = layout if isinstance(layout, list) else [layout]
+    place: dict[int, list[float]] = {}
+    grace: dict[tuple[int, int], list[float]] = {}
+    bars: dict[int, float] = {}
+    by_col: dict[tuple[int, int], list] = {}
+    for key, n in note_of.items():
+        if n.frame is not None:
+            by_col.setdefault(key[:2], []).append((key, n))
+    offset = 0.0
+    bar_frames = sorted(f for f, _ in sheet.bar_lines)
+    for ai, (a, lay) in enumerate(zip(anns, lays)):
+        if lay is None:
+            continue
+        a = parse(a) if isinstance(a, str) else a
+        space = float(lay.get("space", 24.0))
+        cols = {c["line"]: c for c in lay.get("columns", [])}
+        far = 0.0
+        frame_after: list[tuple[int, int]] = []  # (text line, frame) of each column
+        for ci, col in enumerate(a.columns):
+            rec = cols.get((col.line or 0) - 1)
+            notes = by_col.get((ai, ci), [])
+            mains = [n for _, n in notes if not n.grace]
+            if mains:
+                frame_after.append(((col.line or 0) - 1, min(n.frame for n in mains)))
+            if rec is None:
+                continue
+            if rec.get("x") is not None and mains:
+                x = rec["x"] / space + offset
+                place.setdefault(min(n.frame for n in mains), []).append(x - L.HEAD_W / 2)
+                far = max(far, x)
+            for (_, _, staff, _, _), n in notes:
+                gx = (rec.get("graces") or {}).get(staff)
+                if n.grace and gx is not None:
+                    x = gx / space + offset
+                    grace.setdefault((n.frame, n.staff), []).append(x - L.HEAD_W * L.GRACE_SCALE / 2)
+                    far = max(far, x)
+        for b in lay.get("bars", []):
+            nxt = [f for ln, f in frame_after if ln > b["line"]]
+            if nxt:
+                f = min(nxt)
+                f = next((g for g in bar_frames if g <= f and g > max([ff for ln, ff in frame_after if ln < b["line"]], default=-1)), None)
+            else:
+                last = max([f for _, f in frame_after], default=None)
+                f = next((g for g in bar_frames if last is not None and g > last), None)
+            if f is not None:
+                bars[f] = b["x0"] / space + offset
+                far = max(far, b["x0"] / space + offset)
+        offset = far + CROP_GAP
+    med = lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else sum(sorted(v)[len(v) // 2 - 1 : len(v) // 2 + 1]) / 2
+    out = Places(({f: med(v) for f, v in place.items()}, {k: med(v) for k, v in grace.items()}, bars))
+    if PLACE_TUCK and out[0]:
+        out.need = tucked_needs(sheet, out)
+    return out
+
+
+class Places(tuple):
+    """(place, grace_place, bar_place) of `places_of`, and `need`: the least gaps found by `tucked_needs` (or None)."""
+
+    need: dict | None = None
+
+
+#: Tuck the glyphs as the print does (`tucked_needs`): on, the least gap, the step and the rounds of the search, the
+#: white a sign keeps from other ink.
+PLACE_TUCK = True
+TUCK_FLOOR = 0.5
+TUCK_STEP = 0.15
+TUCK_ROUNDS = 16
+TUCK_WHITE = 0.05
+
+
+def tucked_needs(sheet, places: tuple) -> dict | None:
+    """The least gap after each column that the drawn ink needs, found on the drawing itself (3B.4.6): the engine's own
+    least gaps are horizontal (the right side of a column against the left side of the next, at any height), so a run
+    whose signs a printer tucks under the head before them (a scale with alteraciones) is drawn wider than its print.
+    Start from the printed gap (at least `TUCK_FLOOR`, at most the engine's least gap) wherever the print is tighter
+    than the engine, draw, find the ink that overlaps (`overlaps`: heads, signs, stems, líneas gruesas, puntillos,
+    flags; a sign within `TUCK_WHITE` of other ink), and open the gap where each overlap stands by `TUCK_STEP`, until
+    nothing overlaps (at most `TUCK_ROUNDS` drawings; a gap still in an overlap then takes the engine's least gap).
+    -> {column frame: least gap} for `frames.Options.place_need`, or None when the engine's gaps fit the print."""
+    import bisect
+
+    from aitu_backend.sheet.engrave import frames as E
+
+    place = places[0]
+    base = Places(tuple(places))
+    lay0 = E.plan(sheet, _options(10_000.0, base))
+    cols = lay0.columns
+    n = len(cols)
+    frames = [c.frame for c in cols]
+    cap = {frames[k]: lay0.mins[k] for k in range(n - 1)}
+    need: dict[int, float] = {}
+    for k in range(n - 1):
+        a, b = place.get(frames[k]), place.get(frames[k + 1])
+        if a is None or b is None:
+            continue
+        gap = max(TUCK_FLOOR, b - a)
+        if gap < cap[frames[k]] - 1e-6:
+            need[frames[k]] = gap
+    if not need:
+        return None
+    for _ in range(TUCK_ROUNDS):
+        trial = Places(tuple(places))
+        trial.need = need
+        lay = E.plan(sheet, _options(10_000.0, trial))
+        eng = E.draw(lay)
+        hits = overlaps(eng, more=True) + overlaps(eng, TUCK_WHITE)
+        xs = [c.x for c in lay.columns]
+        opened = False
+        for _, _, x, _ in hits:
+            f = _gap_of(xs, frames, need, x)
+            if f is not None:
+                need[f] += TUCK_STEP
+                if need[f] >= cap[f]:
+                    del need[f]
+                opened = True
+        if not hits or not opened:
+            break
+    else:  # still overlapping after the last round: those gaps go back to the engine's
+        trial = Places(tuple(places))
+        trial.need = need
+        lay = E.plan(sheet, _options(10_000.0, trial))
+        eng = E.draw(lay)
+        xs = [c.x for c in lay.columns]
+        for _, _, x, _ in overlaps(eng, more=True) + overlaps(eng, TUCK_WHITE):
+            for _ in range(3):
+                f = _gap_of(xs, frames, need, x)
+                if f is not None:
+                    need.pop(f)
+    return need or None
+
+
+def _gap_of(xs: list[float], frames: list[int], need: dict, x: float) -> int | None:
+    """The tucked gap (a key of `need`) that an overlap at `x` asks to open: the gap where it stands (less than half a
+    head right of a column's x is the gap before it), else the next one on the right (the sign of a later column
+    reaches back past a column), else the one on the left; None when none of them is tucked."""
+    import bisect
+
+    n = len(xs)
+    k = min(max(bisect.bisect_right(xs, x - L_HEAD_HALF()) - 1, 0), n - 2)
+    for j in (k, k + 1, k - 1, k + 2):
+        if 0 <= j < n - 1 and frames[j] in need:
+            return frames[j]
+    return None
+
+
+def L_HEAD_HALF() -> float:
+    """Half a normal head: an overlap less than this right of a column's x belongs to the gap before it (the stem or
+    the sign of that column against the column before)."""
+    from aitu_backend.sheet.engrave import layout as L
+
+    return L.HEAD_W / 2
+
+
+def head_xs(eng) -> dict[tuple[int, int, int], list[float]]:
+    """The drawn x of the centre of every notehead of an engraving that names its note (`Prim.ref`, grace notes
+    too), in staff spaces: {(frame, midi, staff): [x, ...]} (one note drawn twice, or merged unisons: several)."""
+    from aitu_backend.sheet.engrave.glyphs import box
+
+    out: dict[tuple[int, int, int], list[float]] = {}
+    for sysm in eng.systems:
+        for p in sysm.prims:
+            if p.kind != "g" or not p.ref or not p.data[0].startswith("notehead"):
+                continue
+            name, x, _, sc, _ = p.data
+            b = box(name)
+            for ref in p.ref.split():
+                parts = ref.split(":")
+                staff = int(parts[2]) if len(parts) > 2 else p.staff
+                out.setdefault((int(parts[0]), int(parts[1]), staff), []).append(x + (b.left + b.right) * sc / 2)
     return out
 
 
@@ -228,6 +491,9 @@ OVERLAP_AREA = {
     (LEDGER, SIGN): 0.01,
     (BEAM, HEAD): 0.02,  # a línea gruesa over a head (review 3: "las líneas de las semifusas ... pasan por encima de ese do")
 }
+#: `overlaps(more=True)` (3B.4.6): a puntillo and a flag (their glyph boxes) on a head or a sign.
+DOT, FLAG = "dot", "flag"
+MORE_AREA = {(DOT, HEAD): 0.01, (DOT, SIGN): 0.01, (FLAG, HEAD): 0.02, (FLAG, SIGN): 0.02}
 #: A stem cuts a head when it passes this far inside the head's sides (a stem stands on the side of its own heads).
 STEM_INSIDE = 0.2
 
@@ -263,8 +529,9 @@ class Ink:
         return ok
 
 
-def _inks(eng) -> list[Ink]:
-    """The signs, heads, stems, ledger lines and líneas gruesas of an engraving (`frames.draw`)."""
+def _inks(eng, more: bool = False) -> list[Ink]:
+    """The signs, heads, stems, ledger lines and líneas gruesas of an engraving (`frames.draw`); `more`: also its
+    puntillos and flags (3B.4.6)."""
     from aitu_backend.sheet.engrave import vrv
     from aitu_backend.sheet.engrave.glyphs import box
 
@@ -281,6 +548,15 @@ def _inks(eng) -> list[Ink]:
                 continue
             if p.kind == "g":
                 name, x, y, s, rot = p.data
+                if more and not rot and (name.startswith("augmentationDot") or name.startswith("flag")):
+                    b = box(name)
+                    out.append(
+                        Ink(
+                            DOT if name.startswith("augmentationDot") else FLAG, si, x + b.left * s, y + dy - b.top * s,
+                            x + b.right * s, y + dy - b.bottom * s,
+                        )
+                    )
+                    continue
                 if rot or not (name.startswith("accidental") or name.startswith("notehead")):
                     continue
                 b = box(name)
@@ -295,6 +571,9 @@ def _inks(eng) -> list[Ink]:
                         sy = -1 if a[0] == "N" else 1  # y down: north is smaller y
                         cuts.append((sx, sy, x + ax * s, y + dy - ay * s))
                 out.append(Ink(SIGN if name.startswith("accidental") else HEAD, si, x0, y0, x1, y1, tuple(cuts)))
+            elif more and p.kind == "e" and not p.cls:  # the engine draws a puntillo as a circle (`layout.Pen.e`), not as a glyph
+                cx, cy, r = p.data
+                out.append(Ink(DOT, si, cx - r, cy + dy - r, cx + r, cy + dy + r))
             elif p.kind == "p" and "beam" in p.cls.split() and len(p.data) >= 3:
                 xs, ys = [q[0] for q in p.data], [q[1] + dy for q in p.data]
                 pts = tuple((q[0], q[1] + dy) for q in p.data)
@@ -335,13 +614,15 @@ def _cuts_head(stem: Ink, head: Ink) -> bool:
     return inside and min(stem.y1, head.y1) - max(stem.y0, head.y0) > STEM_INSIDE
 
 
-def overlaps(eng, white: float = 0.0) -> list[tuple[str, int, float, float]]:
+def overlaps(eng, white: float = 0.0, more: bool = False) -> list[tuple[str, int, float, float]]:
     """The overlaps of signs with signs, heads, stems and ledger lines, of stems through heads, of heads with heads and
     of líneas gruesas with heads (``"beam-head"``), in an engraving: (``"sign-head"`` ..., system, x, y) of each. Every
     drawn element is a box (a sign's box with Verovio's cut-out corners, a head's ellipse, a stem's line, a línea
     gruesa's parallelogram); two elements overlap when they share ink. ``white`` > 0: a sign
-    also overlaps a head, a stem or a ledger line that stands less than this far from it (a sign that touches)."""
-    inks = _inks(eng)
+    also overlaps a head, a stem or a ledger line that stands less than this far from it (a sign that touches).
+    ``more`` (3B.4.6): also a puntillo or a flag on a head or a sign (``"dot-head"``, ``"flag-sign"`` ...)."""
+    inks = _inks(eng, more)
+    area = {**OVERLAP_AREA, **MORE_AREA} if more else OVERLAP_AREA
     if white:
         grown = []
         for a in inks:
@@ -356,7 +637,7 @@ def overlaps(eng, white: float = 0.0) -> list[tuple[str, int, float, float]]:
             if a.system != b.system or a.x1 <= b.x0 or b.x1 <= a.x0 or a.y1 <= b.y0 or b.y1 <= a.y0:
                 continue
             kinds = tuple(sorted((a.kind, b.kind)))
-            if kinds not in OVERLAP_AREA and kinds != (HEAD, STEM):
+            if kinds not in area and kinds != (HEAD, STEM):
                 continue
             if white and (SIGN not in kinds or kinds == (SIGN, SIGN)):
                 continue
@@ -364,7 +645,7 @@ def overlaps(eng, white: float = 0.0) -> list[tuple[str, int, float, float]]:
                 stem, head = (a, b) if a.kind == STEM else (b, a)
                 hit = _cuts_head(stem, head)
             else:
-                hit = _shared(a, b) >= OVERLAP_AREA[kinds]
+                hit = _shared(a, b) >= area[kinds]
             if hit:
                 x, y = (max(a.x0, b.x0) + min(a.x1, b.x1)) / 2, (max(a.y0, b.y0) + min(a.y1, b.y1)) / 2
                 found.append((f"{kinds[0]}-{kinds[1]}", a.system, round(x, 2), round(y, 2)))

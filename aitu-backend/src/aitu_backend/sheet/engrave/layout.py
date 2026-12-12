@@ -274,6 +274,10 @@ class Chord:
     # inside those grace notes, (slot, staff, clef glyph, room, frame): the clef stands before that slot.
     grace_cross: frozenset = frozenset()
     grace_clefs: tuple = ()
+    # ``grace_target`` (the frames engine's ``Options.grace_place`` only; implementation 08, 3B.4.6): the x of the
+    # head of each grace slot relative to the chord's x, as printed (None: no target); :func:`_grace_positions` puts
+    # the grace notes as near to it as their own room lets them, never nearer their note than without it
+    grace_target: tuple = ()
 
     @property
     def rest(self) -> bool:
@@ -1130,7 +1134,51 @@ def _grace_positions(c: Chord) -> list[float]:
             right -= room
     if c.grace_clefs:
         c.grace_clef_x = clefs
-    return xs[::-1]
+    xs = xs[::-1]
+    if c.grace_target and not c.grace_clefs and len(c.grace_target) == len(xs):
+        xs = _placed_graces(c, xs)
+    return xs
+
+
+def fit_places(targets: list[float], weights: list[float], mins: list[float]) -> list[float]:
+    """The x of each item, in order, as near to its target as it can be (least squares, ``weights`` > 0) with
+    ``x[i + 1] - x[i] >= mins[i]``: an isotonic regression (pool adjacent violators) of the targets less the running
+    sum of the least gaps. A run of items printed closer than they can be drawn is drawn around its own middle."""
+    run = [0.0]
+    for g in mins:
+        run.append(run[-1] + g)
+    blocks: list[list[float]] = []  # [mean, weight, count]
+    for y, w in zip((t - r for t, r in zip(targets, run)), weights):
+        blocks.append([y, w, 1])
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            m2, w2, c2 = blocks.pop()
+            m1, w1, c1 = blocks.pop()
+            blocks.append([(m1 * w1 + m2 * w2) / (w1 + w2), w1 + w2, c1 + c2])
+    z = [m for m, _, c in blocks for _ in range(int(c))]
+    return [a + b for a, b in zip(z, run)]
+
+
+def _placed_graces(c: Chord, xs: list[float]) -> list[float]:
+    """The grace notes at their printed x (``Chord.grace_target``): each step between two of them at least the one
+    drawn without targets, the last one never nearer its note than without targets."""
+    t = [c.x + v if v is not None else x for v, x in zip(c.grace_target, xs)] + [xs[-1]]
+    w = [1.0 if v is not None else 1e-3 for v in c.grace_target] + [1e6]
+    steps = [b - a for a, b in zip(xs, xs[1:])] + [0.0]
+    return fit_places(t, w, steps)[:-1]
+
+
+def grace_extra(c: Chord) -> float:
+    """The room the printed x of a chord's grace notes (``Chord.grace_target``) adds left of it."""
+    if not c.grace_target or not c.grace_heads:
+        return 0.0
+    keep = c.grace_target
+    c.grace_target = ()
+    try:
+        plain = _grace_positions(c)
+    finally:
+        c.grace_target = keep
+    placed = _grace_positions(c)
+    return max(0.0, plain[0] - placed[0]) if plain and placed else 0.0
 
 
 #: A printed sheet (review 3): the white on each side of a clef change inside grace notes across the hands.

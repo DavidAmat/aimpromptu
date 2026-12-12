@@ -208,6 +208,16 @@ class Options:
     key_line: bool = False  # a thin double line before an armadura change inside a line
     frame_numbers: bool = True  # the frame marks: dashed lines with their frame numbers (module notes)
     print_room: bool = True  # a printed sheet: the room of a column by what is printed in it (False: by time, as before)
+    # the x of the print (implementation 08, 3B.4.6; staff spaces, any origin; None: off, the drawing of before):
+    # ``place`` {column frame: x of its normal heads' left edge}, ``grace_place`` {(grace frame, staff): x of the
+    # grace head's left edge}, ``bar_place`` {bar line frame: x where its ink starts} (:func:`_placed_gaps`)
+    place: dict | None = None
+    grace_place: dict | None = None
+    bar_place: dict | None = None
+    # with ``place``: {column frame: the least gap after that column that its glyphs need}, in place of the engine's own
+    # horizontal estimate (a caller that checks the drawn ink for overlaps, as ``aitu_ocr.drawing`` does: a sign tucked
+    # under the head before it in a run, as printed); bar lines, pads and octava strokes still add their room
+    place_need: dict | None = None
 
 
 @dataclass
@@ -1000,6 +1010,8 @@ def _plan(sheet: Sheet, opts: Options | None = None) -> Layout:
         L._extents(c)
     for column in {id(c.column): c.column for c in chords if getattr(c, "column", None)}.values():
         L._column_accidentals_vrv(column)  # the signs of the voices of a column are placed together
+    if opts.place is not None and opts.grace_place:
+        _grace_targets(chords, opts.place, opts.grace_place)
     cols_of: dict[int, list[Chord]] = defaultdict(list)
     for c in chords:
         cols_of[int(c.time)].append(c)
@@ -1181,7 +1193,10 @@ def _plan(sheet: Sheet, opts: Options | None = None) -> Layout:
                 need = max(col.rights.get(s, 0.0) + nxt.lefts.get(s, 0.0) for s in staves)
                 floor = L.HEAD_W
             nat.append(g + (model.accidental if nxt.accidental else 0.0))
-            mins.append(max(need, floor) + clearance)
+            if opts.place is not None and opts.place_need and col.frame in opts.place_need:
+                mins.append(opts.place_need[col.frame])
+            else:
+                mins.append(max(need, floor) + clearance)
             if closing:  # the bar line and a little space on each side of it
                 w = _bar_width(closing) + 2 * BAR_PAD
                 nat[-1] += w
@@ -1238,8 +1253,68 @@ def _plan(sheet: Sheet, opts: Options | None = None) -> Layout:
     lay.extra_beams, lay.stretches, lay.stretches2 = extra_beams, stretches, stretches2
     lay.bar_shift, lay.rest_lead = bar_shift, rest_lead
     lay.tail_clefs = tail_clefs
+    if opts.place is not None:
+        _placed_gaps(lay)
     lay.lines = _break_lines(lay, frames)
     return lay
+
+
+def _grace_targets(chords: list[Chord], place: dict, grace_place: dict) -> None:
+    """``Options.grace_place``: the printed x of each grace slot relative to the printed x of its chord's column
+    (``Chord.grace_target``), and the room it adds left of the chord."""
+    for c in chords:
+        frames_g = list(getattr(c, "grace_frames", []) or [])
+        if not c.grace_heads or c.grace_clefs or _apart(c.staff) or not (len(frames_g) == len(c.graces) == len(c.grace_heads)):
+            continue
+        main = place.get(int(c.time))
+        if main is None:
+            continue
+        tg = tuple(
+            grace_place[(g, slot[0].staff)] - main if slot and (g, slot[0].staff) in grace_place else None
+            for g, slot in zip(frames_g, c.graces)
+        )
+        if any(v is not None for v in tg):
+            c.grace_target = tg
+            c.left += L.grace_extra(c)
+
+
+def _placed_gaps(lay: Layout) -> None:
+    """``Options.place`` (implementation 08, 3B.4.6: the drawing of a print keeps its horizontal proportions): the
+    columns as near to their printed x as the least gaps let them (:func:`layout.fit_places`; a column with no x
+    keeps today's gap to the one before), the bar lines of ``Options.bar_place`` moved left towards their printed x
+    (never into the ink of the column before), the line's end at the printed x of its closing bar line."""
+    opts, cols = lay.opts, lay.columns
+    n = len(cols)
+    t = [opts.place.get(col.frame) for col in cols]
+    known = [i for i, v in enumerate(t) if v is not None]
+    if n < 2 or not known:
+        return
+    w = [1.0 if v is not None else 1e-3 for v in t]
+    for i in range(known[0] - 1, -1, -1):
+        t[i] = t[i + 1] - max(lay.nat[i], lay.mins[i])
+    for i in range(known[0] + 1, n):
+        if t[i] is None:
+            t[i] = t[i - 1] + max(lay.nat[i - 1], lay.mins[i - 1])
+    x = L.fit_places(t, w, lay.mins[: n - 1])
+    for i in range(n - 1):
+        lay.nat[i] = x[i + 1] - x[i]
+    bars = opts.bar_place or {}
+    frames = [col.frame for col in cols]
+    for f, _ in lay.sheet.bar_lines:
+        if f not in bars:
+            continue
+        k = bisect.bisect_left(frames, f)
+        if 0 < k < n and lay.bar_at.get(k):
+            kind = lay.bar_at[k]
+            at = x[k] - cols[k].left - BAR_PAD - _bar_width(kind)
+            lowest = x[k - 1] + cols[k - 1].right + BAR_PAD
+            shift = min(max(at - bars[f], 0.0), max(at - lowest, 0.0))
+            lay.bar_shift[k] = max(lay.bar_shift.get(k, 0.0), shift)
+        elif k >= n and lay.end_bar:
+            w_end = _bar_width(_line_end_kind(lay.end_bar))
+            room = bars[f] + w_end - L.BAR_W / 2 - x[-1]
+            lay.ends[-1] = (max(room, lay.ends[-1][1]), lay.ends[-1][1])
+            lay.nat[-1] = lay.ends[-1][0]
 
 
 def _pair(sheet: Sheet) -> tuple[int, ...]:

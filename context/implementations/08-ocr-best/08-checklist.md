@@ -214,7 +214,8 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Post hoc step (restore, join, chord, extend, share, bridge): gval critical 58 -> 53, gtrain 573 -> 505, pdev 176 -> 136, no crop worse; the user's debussy p0351 chords joined
 - [x] 3B.4.5 A head at a wrong place on a clean print: the cause traced step by step
   - The user's chopin crop was broken by the LLM checker, not the reader (a guard for 3B.4.7); main reader cause: a head beyond the last ledger line put one step too far (parity step: gval critical 58 -> 52, gtrain 573 -> 531, pdev bench 1 050 -> 989)
-- [ ] 3B.4.6 The spacing of the rendering: the original's x carried into the drawing, checked by our OCR on our rendering
+- [x] 3B.4.6 The spacing of the rendering: the original's x carried into the drawing, checked by our OCR on our rendering
+  - Engine options off by default (the app unchanged): head x error gval 1.08 -> 0.08 staff spaces, pdev 1.68 -> 0.23; our heads network on our rendering agrees (gval 0.10)
 - [ ] 3B.4.7 All together (scene-6, checker), every rule check, gate G5
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
