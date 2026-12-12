@@ -11,6 +11,8 @@ SP = 24.0
 SMALL_R = (0.78, 0.82)   # a head narrower and lower than these fractions of the median head of the image is small (a nota de adorno)
 SMALL_W = 18.5       # px: a head box narrower than this is a nota de adorno (normal heads are 25 to 34 px wide)
 THR_HEAD = 0.3
+HAIR_W = 0.55   # a stroke lighter than this fraction of a staff line's ink is a hairline (a barline drawn thin), never the palo of a hollow head (3B.3.1: the barline that touches a chord of redondas)
+HAIR_HEAD = 1.5 * SP   # ... and the heads are as wide as a redonda's (a whole note: 1.5 spaces; a blanca's are 1.25): of the 11 hollow palos under HAIR_W on val, the 4 of redondas have heads of 37 to 40 px, the 7 faint stems of blancas 32 to 35
 
 
 def key(b): return tuple(round(float(v), 1) for v in b)
@@ -75,9 +77,22 @@ def units(img: np.ndarray, staffs, G: dict, ic=None, thr_head: float = THR_HEAD,
                 nxt.append(hi)
             if not nxt: break
             for hi in nxt: mine[pi].append(hi); own[hi] = pi
+    hair = set()   # a palo that is a hairline beside a chord of hollow heads: a barline that touches redondas, not a palo (``hairline``)
+    if ic is not None:
+        hv = {pi: hairline(ic, p["box"], [heads[h]["box"] for h in mine[pi]], True) for pi, p in enumerate(palos) if mine[pi]}   # True / False / None (no clear row to weigh: the palo lies between its own heads)
+        for pi, v in hv.items():
+            if v is None:   # the same line goes on in the same column: a palo that stands on the line of one that is a hairline (the other piece of the same barline) is one too
+                px = 0.5 * (palos[pi]["box"][0] + palos[pi]["box"][2])
+                v = any(w and abs(0.5 * (palos[o]["box"][0] + palos[o]["box"][2]) - px) <= 4 and max(palos[o]["box"][1], palos[pi]["box"][1]) - min(palos[o]["box"][3], palos[pi]["box"][3]) <= 3 * SP for o, w in hv.items() if o != pi)
+                if v and not all(RD_hollow(ic, heads[h]["box"]) for h in mine[pi]): v = False
+            if v:
+                p = palos[pi]; dropped.append({"item": "palo", "rule": "hairline-barline", "box": [round(x, 1) for x in p["box"]], "score": p["score"], "heads": [heads[h]["box"] for h in mine[pi]]})
+                for hi in mine[pi]: own.pop(hi, None)
+                mine[pi] = []; hair.add(pi)
     out = []
     pent = lambda b: ic.place(0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3]))[0] if ic is not None else 0
     for pi, p in enumerate(palos):
+        if pi in hair: continue
         if not mine[pi]:
             # why a palo has no head: the other stem of a grupo's head, the second stem of a figura's head (one head, two palos), a head not sure enough (0.15 to 0.3), or nothing (an orphan)
             why = "orphan"
@@ -102,8 +117,25 @@ def units(img: np.ndarray, staffs, G: dict, ic=None, thr_head: float = THR_HEAD,
         else: g["h"].append(hi)
     for g in groups:
         hb = [heads[o]["box"] for o in g["h"]]; pk = ink_palo(ic, hb) if ic is not None else None
+        if pk is not None and hairline(ic, pk[0], hb): dropped.append({"item": "palo", "rule": "hairline-barline", "box": [round(v, 1) for v in pk[0]], "score": 0.0, "heads": hb}); pk = None   # the same hairline found again on the ink
         out.append({"heads": hb, "palo": pk[0] if pk else None, "up": pk[1] if pk else None, "pent": g["pent"], "shared": False, "ink_palo": bool(pk), "score": float(min(heads[o]["score"] for o in g["h"]))})
     return out, [{"box": c["box"], "score": c["score"]} for c in small], dropped
+
+
+def RD_hollow(ic, b) -> bool:
+    from . import read as RD
+    return RD.head_fill(ic, b) < 0.5 and b[2] - b[0] >= HAIR_HEAD
+
+
+def hairline(ic, palo, hb, none_ok: bool = False):
+    """the palo of a chord of HOLLOW heads is a hairline: its ink across is under ``HAIR_W`` of a staff line's (the thin barline a print draws against the last chord of a line: the heads are redondas, which have no palo).
+    Only hollow chords (the middle of every head white) of redonda-wide heads (``HAIR_HEAD``) are looked at: a filled head, or a blanca, keeps its palo whatever the print. ``none_ok``: None when the palo has no row
+    clear of its heads to weigh (a palo that lies between its own heads), else False"""
+    lw = ic.line_weight()
+    if lw <= 0 or not all(RD_hollow(ic, b) for b in hb): return False
+    w = ic.stroke_weight(0.5 * (palo[0] + palo[2]), palo[1], palo[3], hb)
+    if w is None: return None if none_ok else False
+    return w < HAIR_W * lw
 
 
 def linked(a, b) -> bool:

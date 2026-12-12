@@ -41,6 +41,31 @@ class RuleReader:
         return n, fb, 0.5
 
 
+def stroke_count(ic, palo, up, heads, L=4.4 * SP, cols=(3, 4, 5, 6, 7)):
+    """the number of strokes (ganchos or trémolo strokes) that leave the right side of a palo near its free end, counted on the ink: the runs of ink (3 px or more thick) that a column a few px right of the stem
+    crosses between the tip and 4.4 spaces towards the heads (rows of staff lines, of the heads and of a línea gruesa far wider than a stroke left out), the most common count over the columns. -> (count, [counts])"""
+    edge = stem_edge(ic, palo); tip = palo[1] if up else palo[3]
+    y0, y1 = (int(tip - 0.3 * SP), int(min(tip + L, palo[3]))) if up else (int(max(tip - L, palo[1])), int(tip + 0.3 * SP))
+    y0, y1 = max(0, y0), min(ic.H, y1); res = []
+    ink = ic.nll
+    for d in cols:
+        x = int(round(edge)) + d
+        if not 0 <= x < ic.W: continue
+        col = ink[y0:y1, x].copy()
+        for b in heads: col[max(0, int(b[1] - 3) - y0):max(0, int(b[3] + 3) - y0)] = False if b[0] - 6 <= x <= b[2] + 6 else col[max(0, int(b[1] - 3) - y0):max(0, int(b[3] + 3) - y0)]
+        n = 0; run = 0
+        for v in col:
+            if v: run += 1
+            else:
+                if run >= 3: n += 1
+                run = 0
+        if run >= 3: n += 1
+        res.append(n)
+    if not res: return 0, []
+    vals, cnt = np.unique(res, return_counts=True)
+    return int(vals[int(np.argmax(cnt))]), res
+
+
 def stem_edge(ic, palo):
     """x of the right edge of the stem (the thin ink run at the middle of the palo)"""
     x = int(round(0.5 * (palo[0] + palo[2]))); y0, y1 = int(palo[1]), int(palo[3]); es = []

@@ -92,6 +92,9 @@ An alteración = the sostenido, bemol, becuadro, doble sostenido or doble bemol 
 - Dense acordes are the hard case: signs staggered, touching one another, the heads, the palos or a slur. Every sign counts.
 - The truth of a crop lists every alteración of its notes when the matcher read the whole crop: know what is complete before counting a detection as wrong; otherwise it is `unknown`.
 - The user's hard rules are checked by code on EVERY prediction.
+- 3B.3.1 (second pass): the network is run again on the image enlarged 1.35 x (`predict.second_pass`); the candidates there that are SMALL (height under 0.8 of the typical one of their kind) replace the small ones of the first pass
+  that they stand on and are added where the first pass saw nothing; a normal-sized candidate of the first pass always has the say. A sign of small print (a cadenza) is seen at 0.5 to 0.96 there, at 0.2 to 0.6 on the normal image.
+  A small sign whose ink box is a few px under the shortest sign of its kind is grown back by at most 2.9 px a side inside the network's own box (the faint tips of its strokes are not ink). Output items of this pass carry `"enl": true`.
 
 ## 9. Puntillos y números: what is predicted and measured (second session)
 One JSON per image: `{"puntillos": [{"box": [x0, y0, x1, y1], "of": "nota"|"silencio", "head": [box] or null, "order": 1|2, "pentagrama": 0, "score": 0.98}],
@@ -117,6 +120,9 @@ A figura suelta = one unit (the heads of one palo, or the redondas of one acorde
 - A redonda has no palo; a clean head with a palo broken by the print has one. The truth of a crop is complete (every unit is in its `.ann`), so on whole crops a figura that no truth unit explains is an error, except
   where the matcher failed (then `unknown`).
 - The user's hard rules are checked by code on EVERY prediction: a box whole, tight, nothing else in it; nothing of another pentagrama; a palo is one run of ink from its head, its box centred on it.
+- 3B.3.1: a palo of a chord of HOLLOW heads as wide as a redonda's (38 px: a whole note is 1.5 spaces wide, a blanca 1.25) whose ink across is under 0.55 of a staff line's (`assemble.hairline`) is a hairline, the barline a print draws
+  against the last chord of a line, not a palo: the heads are redondas (`dropped`: `hairline-barline`; the heads of that line go together as one chord by their column). A palo is moved from 2 to 3 ganchos by `readnet.NetReader.recount`
+  when the ink says three strokes on at least 4 of the 5 columns probed beside the palo's free end (`read.stroke_count`) and the flag spans 2.7 spaces or more.
 - **A printed note is never lost** (the orchestrator, 2026-12-10, after 83 real notes were dropped on the 169 val líneas): a palo that the print left faint or broken keeps its figura, with `"palo_broken": true` and the palo box
   from the head to its far end over the collinear pieces. A rule may flag or correct a figura; it drops one only when the thing is not a note. Every head the network is sure of ends in a grupo, a figura, `small` or `dropped` with its reason.
 - `same_note`: two heads at the same `place`, side by side and touching, each with its palo (or one palo between them): two figuras, both with `same_note` true (also when one of the two heads is of a grupo). The truth writes only the

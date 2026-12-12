@@ -235,7 +235,7 @@ class Detector:
     def grupos(self, img, staffs, gstaffs=None):
         return self.fd.grupos(img, staffs, gstaffs)
 
-    def detect(self, img: np.ndarray, staffs=None, G0: dict | None = None, G1: dict | None = None, gstaffs=None, alts=None) -> dict:
+    def detect(self, img: np.ndarray, staffs=None, G0: dict | None = None, G1: dict | None = None, gstaffs=None, alts=None, F0: dict | None = None) -> dict:
         """``img`` grey uint8 at 24 px per space; ``staffs`` list of ``claves.rules.Staff`` (the OCR's, the segmenter's or None: found on the image); ``G0`` / ``G1``: cached outputs of the Grupos detector on
         the image / on the enlarged image (moved back to the original pixels)"""
         if staffs is None: staffs = CR.find_staffs(img)
@@ -247,7 +247,8 @@ class Detector:
         d = build(img, staffs, G0, G1, self.fd.reader, E, stE, s, ic, icE, self.cfg, alts, self.tip)
         d["alts_raw"] = alts
         # which figuras of the Figuras detector's output (the same call the reader makes) are adornos: the reader takes them out
-        F0 = self.fd.detect(img, staffs, grupos=G0); ah = [h["box"] for a in d["adornos"] for m in a["members"] for h in m["heads"]]
+        if F0 is None: F0 = self.fd.detect(img, staffs, grupos=G0)   # ``F0``: the Figuras output already computed on this image and ``G0`` (speed only)
+        ah = [h["box"] for a in d["adornos"] for m in a["members"] for h in m["heads"]]
         d["figuras_de_adorno"] = [i for i, f in enumerate(F0["figuras"]) if any(abs(ctr(h["box"])[0] - ctr(b)[0]) <= 7 and abs(ctr(h["box"])[1] - ctr(b)[1]) <= 7 for h in f["heads"] for b in ah)]
         return d
 

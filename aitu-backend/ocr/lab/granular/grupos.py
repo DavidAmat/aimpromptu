@@ -79,6 +79,7 @@ class Grupo:
     gap: float | None = None  # the narrowest white between two levels (px)
     thick: float = 0.0
     review: str = ""  # what a person should look at (the ink is sure, the truth's counts say something else)
+    more: tuple | None = None  # a refusal "levels: N bands for n" with N > n: (k, N, n) = the ink shows N bars between members k and k + 1, the counts say n
 
 
 class BeamImage:
@@ -100,6 +101,17 @@ class BeamImage:
         self.S = S
         self.lw = im.lw
         self._T = {}
+        self._memo = {}  # results that depend on this ink and on what the key holds only (the count hypotheses of one grupo share them)
+        self._grid = {}
+        self._Sp = None
+
+    @property
+    def Sp(self) -> np.ndarray:
+        """``S`` with one row of white all round: an index clipped to [-1, H] and [-1, W] (+ 1) reads white outside the image."""
+        if self._Sp is None:
+            self._Sp = np.zeros((self.H + 2, self.W + 2), bool)
+            self._Sp[1:-1, 1:-1] = self.S
+        return self._Sp
 
     def bar(self) -> float | None:
         """The usual thickness (px) of one bar in this crop: the commonest vertical run of the long thick ink; None when there is too little."""
@@ -114,6 +126,7 @@ class BeamImage:
                     k[o - min(off), c] = 1
                 long |= cv2.morphologyEx(T, cv2.MORPH_OPEN, k)
             long = (long > 0) & (T > 0)
+            long = long[:, long.any(0)]  # (only the columns with ink: the lengths of the vertical runs are all that is read)
             d = np.diff(np.pad(long.astype(np.int8), ((1, 1), (0, 0))), axis=0).T
             t = np.nonzero(d == -1)[1] - np.nonzero(d == 1)[1]
             t = t[(t >= 7) & (t <= 20)]
@@ -159,6 +172,51 @@ def _y_range(m: Member, tol: int) -> tuple[int, int]:
     return (int(m.tip) - tol, int(m.y_edge)) if m.up else (int(m.y_edge), int(m.tip) + tol)
 
 
+def _hits(bi: BeamImage, T: np.ndarray, key, xs: np.ndarray, x0, xn, ya: np.ndarray, yb: np.ndarray, fill: float) -> np.ndarray:
+    """For every line (ya, yb) (whole rows, float32) the number of the columns ``xs`` on which the thick ink ``T`` lies under it: float64 (n,); 0 for a line that has
+    too few to reach ``fill`` (the caller drops it, whatever the number). The count of a line depends on the ink, ``key`` (T, the columns, the first and the last palo)
+    and the line only, so the count hypotheses of one grupo, that ask for the same lines again, read it from ``bi._grid[key]`` (a table of H x H counts: 255 = not counted yet,
+    128 + k = at most k) and count only the new ones, a few columns at a time, giving up the lines that have missed too many."""
+    n = len(xs)
+    need = next((c for c in range(n + 1) if c / n >= fill), n + 1)  # the least count that reaches ``fill``
+    g = bi._grid.get(key)
+    if g is None:
+        if len(bi._grid) >= 24:
+            bi._grid.clear()
+        g = bi._grid[key] = np.full((bi.H, bi.H), 255, np.uint8)
+    ia, ib = ya.astype(np.intp), yb.astype(np.intp)
+    c = g[ia, ib]
+    todo = (c == 255) | ((c >= 128) & (c.astype(np.int16) - 128 >= need))  # not counted, or counted only as "at most k" with k enough
+    new = np.flatnonzero(todo)
+    if new.size:
+        t = ((xs - x0) / (xn - x0)).astype(np.float32)
+        a, b = ya[new], yb[new]
+        order = np.concatenate([np.arange(i, n, 4) for i in range(4)])
+        cuts = [0, min(8, n), min(16, n), n]
+        hits = np.zeros(new.size, np.int32)
+        alive = np.arange(new.size)
+        for lo, hi in zip(cuts, cuts[1:]):
+            if lo == hi:
+                continue
+            cols = order[lo:hi]
+            aa, bb = a[alive], b[alive]
+            ys = np.rint(aa[:, None] + (bb - aa)[:, None] * t[cols][None, :]).astype(np.int32).clip(0, bi.H - 1)
+            hits[alive] += T[ys, xs[cols][None, :]].sum(1)
+            if hi < n:
+                miss = hi - hits[alive]
+                gone = miss > n - need  # it can no longer reach ``fill``
+                if gone.any():
+                    dead = alive[gone]
+                    c[new[dead]] = 128 + (n - miss[gone])
+                    g[ia[new[dead]], ib[new[dead]]] = c[new[dead]]
+                    alive = alive[~gone]
+        c[new[alive]] = hits[alive]
+        g[ia[new[alive]], ib[new[alive]]] = hits[alive]
+    out = c.astype(np.float64)
+    out[(c >= 128) & (c < 255)] = 0.0
+    return out
+
+
 def _lines(bi: BeamImage, ms, h: int, tol: int = 4, fill: float = FILL_LINE):
     """Every (y at the first palo, y at the last one) that is a straight bar through all the palos: (ya (n,), yb (n,), worst fill (n,))."""
     T = bi.T(h)
@@ -185,15 +243,14 @@ def _lines(bi: BeamImage, ms, h: int, tol: int = 4, fill: float = FILL_LINE):
         xs = _columns_between(ms, k)
         if len(xs) < 3:
             continue
+        key = (h, int(xs[0]), len(xs), x0, xn)
         if len(xs) > 40:
             xs = xs[np.linspace(0, len(xs) - 1, 40).round().astype(int)]
         keep = worst >= fill
         ya, yb, worst = ya[keep], yb[keep], worst[keep]
         if not len(ya):
             break
-        t = ((xs - x0) / (xn - x0)).astype(np.float32)
-        ys = np.rint(ya[:, None] + (yb - ya)[:, None] * t[None, :]).astype(np.int32).clip(0, bi.H - 1)
-        worst = np.minimum(worst, T[ys, np.broadcast_to(xs, ys.shape)].mean(1))
+        worst = np.minimum(worst, _hits(bi, T, key, xs, x0, xn, ya, yb, fill) / float(len(xs)))
     keep = worst >= fill
     ya, yb, worst = ya[keep], yb[keep], worst[keep]
     # a line whose ink goes on past both ends is a staff line
@@ -227,16 +284,25 @@ class Straight:
     def y(self, x):
         return self.ya + self.s * (np.asarray(x, float) - self.x0)
 
-    def at(self, xs, ds: float = 0.0):
-        """``ds``: an extra slope around the middle of ``xs``."""
+    def at(self, xs, ds: float = 0.0, r0: int = 0, r1: int | None = None):
+        """``ds``: an extra slope around the middle of ``xs``. ``r0``, ``r1``: only the rows ``D[r0:r1]``."""
         xs = np.asarray(xs, int)
         yc = self.y(xs + 0.5) + ds * (xs - xs.mean())
-        ys = np.rint(yc[None, :] + self.D[:, None] - 0.5).astype(int)
-        good = (ys >= 0) & (ys < self.bi.H) & (xs >= 0)[None, :] & (xs < self.bi.W)[None, :]
-        out = np.zeros(ys.shape, bool)
-        xx = np.broadcast_to(xs, ys.shape)
-        out[good] = self.bi.S[ys[good], xx[good]]
-        return out
+        ys = np.rint(yc[None, :] + self.D[r0:r1, None] - 0.5).astype(int)
+        bi = self.bi
+        return bi.Sp[np.clip(ys, -1, bi.H) + 1, (np.clip(xs, -1, bi.W) + 1)[None, :]]  # (outside the image: white)
+
+    def profs(self, xs, dss, r0: int = 0, r1: int | None = None) -> np.ndarray:
+        """``[prof(xs, ds, r0, r1) for ds in dss]`` in one go: (len(dss), rows)"""
+        xs = np.asarray(xs, int)
+        bi = self.bi
+        yc = self.y(xs + 0.5)[None, :] + np.asarray(dss, float)[:, None] * (xs - xs.mean())[None, :]
+        ys = np.rint(yc[:, None, :] + self.D[None, r0:r1, None] - 0.5).astype(int)
+        return bi.Sp[np.clip(ys, -1, bi.H) + 1, (np.clip(xs, -1, bi.W) + 1)[None, None, :]].sum(2) / float(len(xs))
+
+    def prof(self, xs, ds: float = 0.0, r0: int = 0, r1: int | None = None) -> np.ndarray:
+        """``at(xs, ds, r0, r1).mean(1)``"""
+        return self.at(xs, ds, r0, r1).sum(1) / float(len(xs))
 
 
 def _bands(prof: np.ndarray, D: np.ndarray, fill: float = FILL_BAND, peak: float = 0.76, min_t: float = 5) -> list[list[float]]:
@@ -308,6 +374,95 @@ def _levels(bands, n: int, unit: float | None, top: float | None = None):
     return out
 
 
+def _turn(bi: BeamImage, x0, xn, A: float, B: float, allx: np.ndarray) -> tuple[float, float]:
+    """The base line (x0, A) - (xn, B) turned until the bands are sharpest (the turn only: a shift does not change the sharpness)."""
+    key = ("turn", A, B, x0, xn, allx.tobytes())
+    r = bi._memo.get(key)
+    if r is None:
+        reach = int(0.6 * SP)
+        da = np.arange(-24, 25) / 2
+        ya, yb = A + da, B - da
+        s = (yb - ya) / max(xn - x0, 1e-6)
+        xs = np.asarray(allx, int)
+        yc = (ya[:, None] + s[:, None] * ((xs + 0.5)[None, :] - x0)) + 0.0 * (xs - xs.mean())[None, :]
+        D = np.arange(-reach, reach + 1)
+        xc = (np.clip(xs, -1, bi.W) + 1)[None, None, :]
+
+        def rows(sel, d0, d1):  # the share of ink of the rows D[d0:d1] of the turns ``sel``
+            ys = np.rint(yc[sel][:, None, :] + D[None, d0:d1, None] - 0.5).astype(int)
+            return bi.Sp[np.clip(ys, -1, bi.H) + 1, xc].sum(2) / float(len(xs))
+
+        sel = np.flatnonzero(rows(slice(None), reach - 2, reach + 3).min(1) >= 0.8)  # a bar at the base line
+        pr = rows(sel, 0, len(D))
+        best = None
+        for i, p_ in zip(sel, pr):
+            q = _sharp(p_)
+            if best is None or q > best[0]:
+                best = (q, float(ya[i]), float(yb[i]))
+        r = (A, B) if best is None else (best[1], best[2])
+        if len(bi._memo) >= 512:
+            bi._memo.clear()
+        bi._memo[key] = r
+    return r
+
+
+def _trimmer(bi: BeamImage, lines: np.ndarray, D: np.ndarray, unit):
+    def trim(b):
+        a, c = b
+        ia, ic = int(a - D[0]), int(c - D[0])
+        n = 0
+        while n < bi.lw + 1 and ia + n < ic and lines[ia + n]:
+            n += 1
+        m = 0
+        while m < bi.lw + 1 and ic - 1 - m > ia and lines[ic - 1 - m]:
+            m += 1
+        t = (c - a)
+        want = 0.36 * SP if unit is None else 0.9 * unit
+        if n and t - n >= want:
+            a += n
+            t -= n
+        if m and t - m >= want:
+            c -= m
+        return [a, c]
+
+    return trim
+
+
+def _packs(bi: BeamImage, st: Straight, ms, pairs, small: bool, unit, inward: int, min_t, reach: int):
+    """The levels of every pair of palos read on the straightened ink: (a bar has a hole, the rows that are staff lines, which pairs have a bar beyond the palos' tips, [(ds, chain, xs, bands) per pair])."""
+    D = st.D
+    for xs in pairs:
+        if len(xs) and _longest(~st.at(xs, 0.0, reach - 3, reach + 4).any(0)) > HOLE:
+            return True, None, None, None
+    # rows of the straightened ink that go on past both ends of the grupo are staff lines: they do not thicken a bar
+    ext = np.concatenate([np.arange(int(ms[0].box[0]) - 34, int(ms[0].box[0]) - 10), np.arange(int(ms[-1].box[2]) + 10, int(ms[-1].box[2]) + 34)])
+    lines = st.prof(ext) >= 0.8 if abs(st.s) < 0.04 else np.zeros(len(D), bool)
+    trim = _trimmer(bi, lines, D, unit)
+    outward: list[bool] = []
+    seed = 0.0
+    packs = []
+    for k, xs in enumerate(pairs):
+        if len(xs) < 4:
+            packs.append(None)
+            continue
+        ds_best = 0.0
+        if len(xs) >= 30:
+            dss = (-0.03, -0.015, 0.0, 0.015, 0.03)
+            r0, r1 = reach - int(0.7 * SP), reach + int(0.7 * SP) + 1
+            prs = st.profs(xs, dss, r0, r1)
+            q = {ds: _sharp(pr) * (1.0 if ds else 1.15) if pr[int(0.7 * SP)] >= 0.75 else 0.0 for ds, pr in zip(dss, prs)}
+            ds_best = max(q, key=lambda d: (q[d], -abs(d)))
+        prof = st.prof(xs, ds_best)
+        bands = [trim(b) for b in _bands(prof, D, min_t=min_t)]
+        ch = _chain(bands, seed, inward)
+        if inward and ch:  # a bar just outside the base: the palos stop short of their own outer bar
+            o = _chain(bands, seed, 0)
+            extra = [b for b in o if (b[1] <= ch[0][0] if inward == 1 else b[0] >= ch[-1][1])]
+            outward.append(bool(extra) and max(b[1] - b[0] for b in extra) >= max(bi.lw + 4, 7))
+        packs.append((ds_best, ch, xs, bands))
+    return False, lines, outward, packs
+
+
 # ------------------------------------------------------------------------------------------------ one grupo
 
 
@@ -353,70 +508,22 @@ def _find(bi: BeamImage, members, small: bool, unit, debug, h: int, fill: float)
     allx = np.concatenate([p for p in pairs if len(p)]) if any(len(p) for p in pairs) else np.arange(int(x0), int(xn) + 1)
     if len(allx) > 160:
         allx = allx[np.linspace(0, len(allx) - 1, 160).round().astype(int)]
-    best = None
-    for da2 in range(-24, 25):  # turn the base until the bands are sharpest (the turn only: a shift does not change the sharpness)
-        da = da2 / 2
-        st = Straight(bi, x0, A + da, xn, B - da, int(0.6 * SP))
-        pr = st.at(allx).mean(1)
-        if pr[int(0.6 * SP) - 2:int(0.6 * SP) + 3].min() < 0.8:
-            continue
-        q = _sharp(pr)
-        if best is None or q > best[0]:
-            best = (q, A + da, B - da)
-    if best is not None:
-        A, B = best[1], best[2]
+    A, B = _turn(bi, x0, xn, A, B, allx)
     st = Straight(bi, x0, A, xn, B, reach)
     D = st.D
-    for xs in pairs:  # a bar has no hole: the bar of a tremolo cut by a chord, two bars that face each other
-        if len(xs) and _longest(~st.at(xs)[reach - 3:reach + 4].any(0)) > HOLE:
-            return Grupo(reason="no-beam: the bar has a hole")
     min_t = max(bi.lw + (1 if small else 2), 4 if small else 5)
-
-    # rows of the straightened ink that go on past both ends of the grupo are staff lines: they do not thicken a bar
-    ext = np.concatenate([np.arange(int(ms[0].box[0]) - 34, int(ms[0].box[0]) - 10), np.arange(int(ms[-1].box[2]) + 10, int(ms[-1].box[2]) + 34)])
-    lines = st.at(ext).mean(1) >= 0.8 if abs(st.s) < 0.04 else np.zeros(len(D), bool)
-
-    def trim(b):
-        a, c = b
-        ia, ic = int(a - D[0]), int(c - D[0])
-        n = 0
-        while n < bi.lw + 1 and ia + n < ic and lines[ia + n]:
-            n += 1
-        m = 0
-        while m < bi.lw + 1 and ic - 1 - m > ia and lines[ic - 1 - m]:
-            m += 1
-        t = (c - a)
-        want = 0.36 * SP if unit is None else 0.9 * unit
-        if n and t - n >= want:
-            a += n
-            t -= n
-        if m and t - m >= want:
-            c -= m
-        return [a, c]
-
-    # the levels of every pair
-    outward: list[bool] = []
-    seed = 0.0
-    packs = []
-    for k, xs in enumerate(pairs):
-        if len(xs) < 4:
-            packs.append(None)
-            continue
-        ds_best = 0.0
-        if len(xs) >= 30:
-            q = {}
-            for ds in (-0.03, -0.015, 0.0, 0.015, 0.03):
-                pr = st.at(xs, ds).mean(1)[reach - int(0.7 * SP):reach + int(0.7 * SP) + 1]
-                q[ds] = _sharp(pr) * (1.0 if ds else 1.15) if pr[int(0.7 * SP)] >= 0.75 else 0.0
-            ds_best = max(q, key=lambda d: (q[d], -abs(d)))
-        prof = st.at(xs, ds_best).mean(1)
-        bands = [trim(b) for b in _bands(prof, D, min_t=min_t)]
-        ch = _chain(bands, seed, inward)
-        if inward and ch:  # a bar just outside the base: the palos stop short of their own outer bar
-            o = _chain(bands, seed, 0)
-            extra = [b for b in o if (b[1] <= ch[0][0] if inward == 1 else b[0] >= ch[-1][1])]
-            outward.append(bool(extra) and max(b[1] - b[0] for b in extra) >= max(bi.lw + 4, 7))
-        packs.append((ds_best, ch, xs, bands))
+    pairs_key = tuple((int(p[0]), len(p)) if len(p) else None for p in pairs)
+    key = ("packs", A, B, x0, xn, reach, int(ms[0].box[0]), int(ms[-1].box[2]), pairs_key, small, unit, inward, min_t)
+    mm = bi._memo.get(key)  # what the straightened ink says depends on the counts of the members only through ``reach`` (and ``inward``)
+    if mm is None:
+        mm = _packs(bi, st, ms, pairs, small, unit, inward, min_t, reach)
+        if len(bi._memo) >= 512:
+            bi._memo.clear()
+        bi._memo[key] = mm
+    hole, lines, outward, packs = mm
+    if hole:  # a bar has no hole: the bar of a tremolo cut by a chord, two bars that face each other
+        return Grupo(reason="no-beam: the bar has a hole")
+    trim = _trimmer(bi, lines, D, unit)
     if debug is not None:
         debug.update(line=(x0, A, xn, B), packs=packs, st=st)
     if outward and all(outward):
@@ -463,7 +570,7 @@ def _find(bi: BeamImage, members, small: bool, unit, debug, h: int, fill: float)
             mixed = mixed or lv is not None
         if lv is None:
             why = f"levels: {len(ch)} bands {[round(b - a) for a, b in ch]} for {n} (bar {unit_g and round(unit_g)})"
-            return Grupo(reason=why)
+            return Grupo(reason=why, more=(k, len(ch), n) if len(ch) > n else None)
         lev_of.append((ds, lv, xs))
     if all(v is None for v in lev_of):
         return Grupo(reason="no-beam")
@@ -702,6 +809,26 @@ def _merge(bars: list[Bar]) -> list[Bar]:
     return out + [b for b in bars if b.stub]
 
 
+def _edge_points(bi: BeamImage, xs: np.ndarray, xa, xb, y0, y1, out: int, reach: int):
+    """The edge of a bar (from (xa, y0) to (xb, y1); ``out``: -1 the top one, 1 the bottom one) read on the columns ``xs``: (x + 0.5, row of the edge) of the columns that have one, as float arrays.
+    From 3 px inside the bar outwards to the first white row; a column whose ink goes on for ``reach + 4`` rows is not an edge."""
+    t = (xs + 0.5 - xa) / max(xb - xa, 1e-6)
+    e = y0 + t * (y1 - y0)  # the edge, a boundary between two rows
+    r = np.rint(e).astype(int) - (1 if out == 1 else 0)  # the last row inside
+    r0 = r - 3 * out
+    xc = np.clip(xs, -1, bi.W) + 1
+    ink = lambda rows, cols: bi.Sp[np.clip(rows, -1, bi.H) + 1, cols]  # noqa: E731  (outside the image: white)
+    ok0 = ink(r0, xc)
+    r1 = r0 - out
+    ok = ok0 | ink(r1, xc)
+    r0 = np.where(ok0, r0, r1)[ok]
+    xs, xc = xs[ok], xc[ok]
+    j = out * np.arange(1, reach + 5)
+    n = np.cumprod(ink(r0[:, None] + j[None, :], xc[:, None]), axis=1).sum(1)
+    keep = n < reach + 4
+    return xs[keep] + 0.5, (r0[keep] + out * n[keep] + (1 if out == 1 else 0)).astype(float)
+
+
 def _fit_edges(bi: BeamImage, bars: list[Bar], ms, reach: int = 9) -> None:
     """The top and the bottom edge of every long bar as a straight line through its own ink (a column at a palo, at a slur or at a touching level,
     where the ink goes on, does not count)."""
@@ -709,35 +836,18 @@ def _fit_edges(bi: BeamImage, bars: list[Bar], ms, reach: int = 9) -> None:
     new = []
     for bar in bars:
         (xa, ta), (xb, tb), (_, bb), (_, ba) = bar.poly
-        xs = np.array([x for x in range(int(np.ceil(xa)), int(np.floor(xb))) if not any(a <= x < b for a, b in stems)], int)
+        xs = np.arange(int(np.ceil(xa)), int(np.floor(xb)))
+        for a, b in stems:
+            xs = xs[~((a <= xs) & (xs < b))]
         if len(xs) < 8 or (bar.stub and len(xs) < 12):
             new.append(None)
             continue
         res = []
         for y0, y1, out in ((ta, tb, -1), (ba, bb, 1)):
-            xx, yy = [], []
-            for x in xs:
-                t = (x + 0.5 - xa) / max(xb - xa, 1e-6)
-                e = y0 + t * (y1 - y0)  # the edge, a boundary between two rows
-                r = int(np.rint(e)) - (1 if out == 1 else 0)  # the last row inside
-                # from 3 px inside outwards to the first white row
-                r0 = r - 3 * out
-                if not (0 <= r0 < bi.H and 0 <= x < bi.W) or not bi.S[r0, x]:
-                    r0 -= out
-                    if not (0 <= r0 < bi.H and 0 <= x < bi.W) or not bi.S[r0, x]:
-                        continue
-                q, n = r0, 0
-                while 0 <= q + out < bi.H and bi.S[q + out, x] and n < reach + 4:
-                    q += out
-                    n += 1
-                if n >= reach + 4:
-                    continue
-                xx.append(x + 0.5)
-                yy.append(q + (1 if out == 1 else 0))
+            xx, yy = _edge_points(bi, xs, xa, xb, y0, y1, out, reach)
             if len(xx) < max(6, 0.3 * len(xs)):
                 res.append(None)
                 continue
-            xx, yy = np.array(xx), np.array(yy, float)
             keep = np.abs(yy - (y0 + (xx - xa) / max(xb - xa, 1e-6) * (y1 - y0))) <= reach
             f = None
             for _ in range(4):
@@ -799,10 +909,12 @@ def white(g: Grupo) -> str:
     r = int(max(np.diff(np.r_[-1, rows, m.shape[0]]).max() - 1, 0))
     if r > GAP:
         return f"{r} rows of the red box with no beam"
-    d = np.diff(np.pad(m.astype(np.int8), ((1, 1), (0, 0))), axis=0)
-    for c in range(m.shape[1]):
-        s, e = np.flatnonzero(d[:, c] == 1), np.flatnonzero(d[:, c] == -1)
-        if len(s) > 1 and int((s[1:] - e[:-1]).max()) > GAP + 2:
-            return f"two bars {int((s[1:] - e[:-1]).max())} px apart in one column"
+    d = np.diff(np.pad(m.astype(np.int8), ((1, 1), (0, 0))), axis=0).T
+    (cs, rs), (_, re) = np.nonzero(d == 1), np.nonzero(d == -1)  # the starts and the ends of the runs of every column, column by column
+    same = cs[1:] == cs[:-1]
+    gap, col = (rs[1:] - re[:-1])[same], cs[1:][same]  # the white between two runs of one column
+    wide = gap > GAP + 2
+    if wide.any():  # the first column with such a white
+        return f"two bars {int(gap[col == col[wide][0]].max())} px apart in one column"
     n, _ = cv2.connectedComponents(cv2.dilate(m.astype(np.uint8), np.ones((GAP + 1, 3), np.uint8)))
     return "" if n == 2 else f"{n - 1} separate packs"

@@ -174,6 +174,20 @@ def decode(P: np.ndarray, img: np.ndarray, staffs, thr: float = 0.5, gap_sp: flo
     return {"octavas": out, "dropped": dropped}
 
 
+END_GAP = 1.3 * SP   # the dashes stop this close to the end of their pentagrama and have no hook: the octava goes on in the next línea (3B.3.1)
+END_GAP_HOOK = 6.0   # ... or 6 px when there is a hook (the "hook" of a line that runs into the end of the staff is the barline)
+
+
+def open_ends(pred: dict, staffs) -> dict:
+    """an octava whose dashes run into the end of their pentagrama (within ``END_GAP``, ``END_GAP_HOOK`` with a hook) is open at the end (``has_end`` false): the octava goes on in the next línea (the truth writes ``8va X start`` and no end:
+    liszt rhapsodies p0035, debussy full works p0375, 9 of the 36 octavas of val ran into the end of the staff with ``has_end`` true). The image's own border rule of ``finish`` stays"""
+    for o in pred["octavas"]:
+        p = o.get("pentagrama")
+        if not o["has_end"] or p is None or not staffs or not (0 <= p < len(staffs)): continue
+        if staffs[p].x1 - o["linea"][2] <= (END_GAP_HOOK if o["hook"] else END_GAP): o["has_end"] = False
+    return pred
+
+
 class Detector:
     def __init__(self, run: str, device: str = "cuda", amp: bool | None = None, max_px: int = 5_000_000):
         self.net = None if run == "imgcode" else load(run, device); self.device = device; self.amp = (device == "cuda") if amp is None else amp; self.max_px = max_px
@@ -183,8 +197,8 @@ class Detector:
         if staffs is None: staffs = RU.find_staffs(img)
         if self.net is None:
             from . import imgcode
-            return finish(decode(imgcode.maps(img), img, staffs, **kw), img)
-        return finish(decode(maps(self.net, img, self.device, self.amp, self.max_px), img, staffs, **kw), img)
+            return open_ends(finish(decode(imgcode.maps(img), img, staffs, **kw), img), staffs)
+        return open_ends(finish(decode(maps(self.net, img, self.device, self.amp, self.max_px), img, staffs, **kw), img), staffs)
 
 
 def main(argv=None):

@@ -242,16 +242,20 @@ class Detector:
     def grupos(self, img, staffs, gstaffs=None):
         return self.gr.predict(img, staffs=gstaffs if gstaffs is not None else (to_grupos_staffs(staffs) if staffs else None))
 
-    def more_heads(self, img, G, zoom: float = 1.35, thr: float = 0.7):
-        """``G`` with the heads that the Grupos network only sees when the image is enlarged (the notes of a small pentagrama: redondas of 19 px high): a sure head there that no head of ``G`` covers is added"""
+    def more_heads(self, img, G, zoom: float = 1.35, thr: float = 0.7, enlarged_heads=None):
+        """``G`` with the heads that the Grupos network only sees when the image is enlarged (the notes of a small pentagrama: redondas of 19 px high): a sure head there that no head of ``G`` covers is added.
+        ``enlarged_heads``: the ``cabezas`` of a Grupos read already made on the image enlarged by ``zoom`` (``cv2.resize`` cubic; pixels of the enlarged image); given, the enlarged image is not read again (speed only)"""
         from ..grupos import predict as GP
-        big = cv2.resize(img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC); found = []; W = big.shape[1]; step = 1000
-        for x0 in range(0, max(1, W), step):   # in pieces 1000 px wide with 160 px of margin: little GPU memory
-            a0, a1 = max(0, x0 - 160), min(W, x0 + step + 160); sub = big[:, a0:a1]
-            if sub.shape[1] < 32: continue
-            for c in GP.decode(self.gr.raw(sub), sub, find=False, repair=False)["cabezas"]:
-                cx = a0 + 0.5 * (c["box"][0] + c["box"][2])
-                if x0 <= cx < x0 + step: found.append({"box": [c["box"][0] + a0, c["box"][1], c["box"][2] + a0, c["box"][3]], "score": c["score"]})
+        found = []
+        if enlarged_heads is not None: found = [{"box": list(c["box"]), "score": c["score"]} for c in enlarged_heads]
+        else:
+            big = cv2.resize(img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC); W = big.shape[1]; step = 1000
+            for x0 in range(0, max(1, W), step):   # in pieces 1000 px wide with 160 px of margin: little GPU memory
+                a0, a1 = max(0, x0 - 160), min(W, x0 + step + 160); sub = big[:, a0:a1]
+                if sub.shape[1] < 32: continue
+                for c in GP.decode(self.gr.raw(sub), sub, find=False, repair=False)["cabezas"]:
+                    cx = a0 + 0.5 * (c["box"][0] + c["box"][2])
+                    if x0 <= cx < x0 + step: found.append({"box": [c["box"][0] + a0, c["box"][1], c["box"][2] + a0, c["box"][3]], "score": c["score"]})
         cb = [dict(c) for c in G.get("cabezas", [])]; n = 0
         for c in found:
             if c["score"] < thr: continue
@@ -261,12 +265,12 @@ class Detector:
             cb = [o for o in cb if o not in near]; cb.append({"box": [round(v, 1) for v in b], "score": c["score"], "big": True}); n += 1
         return {**G, "cabezas": cb, "heads_big": n}
 
-    def detect(self, img: np.ndarray, staffs=None, grupos: dict | None = None, gstaffs=None) -> dict:
+    def detect(self, img: np.ndarray, staffs=None, grupos: dict | None = None, gstaffs=None, enlarged_heads=None) -> dict:
         """``img`` grey uint8 at 24 px per space; ``staffs`` list of ``claves.rules.Staff`` (the OCR's, the segmenter's or None: found on the image); ``grupos`` = a cached output of the Grupos
         detector; ``gstaffs`` = the ``grupos.staffs.Staffs`` of the image for the Grupos detector (default: made from ``staffs``)"""
         if staffs is None: staffs = CR.find_staffs(img)
         G = grupos if grupos is not None else self.grupos(img, staffs, gstaffs)
-        G = self.more_heads(img, G)
+        G = self.more_heads(img, G, enlarged_heads=enlarged_heads)
         d = build(img, staffs, G, self.reader)
         d["grupos_n"] = len(G.get("grupos", [])); d["heads_big"] = G["heads_big"]
         return d

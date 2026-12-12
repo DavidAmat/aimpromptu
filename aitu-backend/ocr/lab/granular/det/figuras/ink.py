@@ -126,6 +126,28 @@ class Ink:
         if getattr(self, '_nll', None) is None: self._nll = R.T.remove_lines(self.loose, R.lines_of(self.staffs), self.lw) if self.staffs else self.loose
         return self._nll
 
+    def line_weight(self) -> float:
+        """ink weight of a staff line (px of black across it, median over the five lines of every pentagrama sampled along it); the unit of ``stroke_weight``"""
+        if getattr(self, '_lweight', None) is None:
+            ws = []
+            for s in self.staffs:
+                for x in range(int(s.x0) + 10, int(s.x1) - 10, 40):
+                    for k in range(5):
+                        y = int(round(s._at(k, x)))
+                        if 6 <= y < self.H - 6: ws.append(float(self.inkf[y - 5:y + 6, x].sum()) / 255.0)
+            self._lweight = float(np.median(ws)) if ws else 0.0
+        return self._lweight
+
+    def stroke_weight(self, x: float, y0: float, y1: float, boxes=(), half: int = 5):
+        """ink weight (px of black across the stroke, 255 = 1 px) of a vertical stroke at x between y0 and y1: the median over rows that are 8 px clear of the boxes and 4 px clear of staff lines; None with fewer than 4 rows"""
+        out = []; xi = int(round(x)); a, b = max(0, xi - half), min(self.W, xi + half + 1)
+        lines = [(s, k) for s in self.staffs for k in range(5) if s.x0 - 4 <= x <= s.x1 + 4]
+        for y in range(max(0, int(y0)) + 4, min(self.H, int(y1)) - 4, 2):
+            if any(bx[1] - 8 <= y <= bx[3] + 8 and bx[0] - 10 <= x <= bx[2] + 10 for bx in boxes): continue
+            if any(abs(s._at(k, x) - y) <= 4 for s, k in lines): continue
+            out.append(float(self.inkf[y, a:b].sum()) / 255.0)
+        return float(np.median(out)) if len(out) >= 4 else None
+
     def stem_run(self, x: float, ya: float, yb: float, up: bool) -> float:
         """fraction of the rows between ya and yb where the stem's column holds ink (the column nearest x that has ink, searched +- 3 px)"""
         a, b = int(min(ya, yb)), int(max(ya, yb)); a, b = max(0, a), min(self.H, b)

@@ -19,7 +19,7 @@
   .cid { font-weight:600; }
   .cas { color:#555; font-size:12px; margin-bottom:4px; }
   .badge { display:inline-block; padding:0 5px; border-radius:3px; font-size:11px; }
-  .b-ok { background:#e3f5e3; color:#245; } .b-bad { background:#fde2e2; color:#922; } .b-07 { background:#eee; color:#555; }
+  .b-ok { background:#e3f5e3; color:#245; } .b-bad { background:#fde2e2; color:#922; } .b-07 { background:#eee; color:#555; } .b-new { background:#fde0f7; color:#80006a; }
   .stage { position:relative; background:#fff; box-shadow:0 0 0 1px #ccc; }
   .stage img { display:block; width:100%; height:100%; }
   .stage svg { position:absolute; left:0; top:0; width:100%; height:100%; }
@@ -48,7 +48,7 @@
     <span class="tabs"><button id="tFeed" class="on">Ejemplos</button><button id="tOver">Métricas: dónde falla</button></span>
     <select id="fSection"></select>
     <select id="fSub"></select>
-    <select id="fSplit"><option value="">dev + val</option><option>dev</option><option>val</option></select>
+    <select id="fSplit"><option value="">dev + val</option><option>dev</option><option>val</option><option value="gv">granular val (con escena nueva)</option></select>
     <select id="fErr">
       <option value="">todos los crops</option>
       <option value="l1">con errores críticos de nuestro OCR</option>
@@ -69,6 +69,7 @@
   <h2 style="margin-top:2px">Capas</h2>
   <div class="mut">Una capa marcada se dibuja, y solo quedan los crops con al menos una detección de alguna capa marcada. El número es cuántos crops la tienen.</div>
   <div style="margin:6px 0"><button id="all">todas</button> <button id="none">ninguna</button> <button id="def">por defecto</button></div>
+  <div style="margin:6px 0"><button id="onlyNew">solo escena nueva</button> <button id="onlyOld">solo OCR de hoy</button></div>
   <div class="layers" id="layers"></div>
 </div>
 <div id="tip"></div>
@@ -100,7 +101,22 @@ const LAYERS = [
   ["t07", "Trinos (lector 07)", "#ad1457", "Otros", 1, "Nuestro OCR no tiene detector de trinos"],
   ["h07", "Cabezas (lector 07)", "#555555", "Otros", 0, "Lector 07, para comparar con las nuestras"],
   ["herr", "Cabezas que faltan (✕) o sobran (○) frente a la verdad", "#ff0000", "Comparación con la verdad", 0, "Auditoría de cabezas de 3.1.4 (D3L)"],
+  // the scene of 3B.3.1 (one layer per new detector); only the crops with a scene have them (filter "granular val")
+  ["s_grupos", "Grupos", "#e53935", "Escena nueva (3B.3.1)", 1, "Líneas gruesas (rojo), palos y cabezas del grupo"],
+  ["s_figuras", "Figuras sueltas", "#1e88e5", "Escena nueva (3B.3.1)", 1, "Cabeza(s), palo y gancho de una figura que no está en un grupo"],
+  ["s_adornos", "Notas de adorno", "#8e24aa", "Escena nueva (3B.3.1)", 1, "Figuras y grupos de adorno, con sus cabezas"],
+  ["s_silencios", "Silencios", "#00897b", "Escena nueva (3B.3.1)", 1, "Silencio y su puntillo"],
+  ["s_alteraciones", "Alteraciones", "#f57c00", "Escena nueva (3B.3.1)", 1, "Signo y línea fina a su cabeza"],
+  ["s_puntillos", "Puntillos", "#212121", "Escena nueva (3B.3.1)", 1, "Puntillo y línea fina a su cabeza o silencio"],
+  ["s_numeros", "Números", "#00acc1", "Escena nueva (3B.3.1)", 1, "Número, su corchete y las cabezas que cubre"],
+  ["s_claves", "Claves", "#3949ab", "Escena nueva (3B.3.1)", 1, "Claves de sol y de fa"],
+  ["s_armaduras", "Armaduras", "#6d4c41", "Escena nueva (3B.3.1)", 1, "Armadura y sus signos"],
+  ["s_octavas", "Octavas", "#7cb342", "Escena nueva (3B.3.1)", 1, "Número y línea de la octava"],
+  ["s_trinos", "Trinos", "#d81b60", "Escena nueva (3B.3.1)", 1, "Trino, su onda y su cabeza"],
+  ["s_orphans", "Huérfanas", "#ff00cc", "Escena nueva (3B.3.1)", 1, "Cabezas que ningún detector se llevó: hay que mirarlas"],
+  ["s_dropped", "Descartadas", "#9e9e9e", "Escena nueva (3B.3.1)", 0, "Lo que un detector o un conflicto quitó (por qué, al pasar el ratón)"],
 ];
+const SCENE_KEYS = LAYERS.filter(l => l[0].startsWith("s_")).map(l => l[0]);
 const SIGN_TXT = {"#":"♯", "b":"♭", "n":"♮", "x":"𝄪", "bb":"𝄫"};
 const KEY_TXT = k => k === 0 ? "sin alteraciones" : (k > 0 ? `${k}♯` : `${-k}♭`);
 const KIND_ES = {figure:"figura", head:"cabeza", sign:"alteración", clef:"clave", size:"tamaño", puntillos:"puntillos", key:"armadura",
@@ -108,7 +124,7 @@ const KIND_ES = {figure:"figura", head:"cabeza", sign:"alteración", clef:"clave
   "head-extra":"cabeza de más", "head-missing":"cabeza que falta", number:"número de tresillo", unreadable:"ilegible", armadura:"armadura", barra:"barra"};
 const es = k => KIND_ES[k] || k;
 const $ = id => document.getElementById(id);
-let ALL = [], VIEW = [], SHOWN = 0;
+let ALL = [], EXTRA = [], SCENE = {}, VIEW = [], SHOWN = 0;
 const PAGE = 20;
 const on = {}; LAYERS.forEach(l => on[l[0]] = !!l[4]);
 const col = Object.fromEntries(LAYERS.map(l => [l[0], l[2]]));
@@ -139,6 +155,7 @@ function has(d, k) {
     case "h07": return r ? r.heads.length : 0;
     case "herr": return (d.head_errors || []).length;
   }
+  if (k.startsWith("s_")) return d.scene ? (d.scene.layers[k] || []).length : 0;
   return 0;
 }
 
@@ -155,13 +172,15 @@ function layerUI() {
 }
 $("all").onclick = () => { LAYERS.forEach(l => on[l[0]] = true); layerUI(); feed(); };
 $("none").onclick = () => { LAYERS.forEach(l => on[l[0]] = false); layerUI(); feed(); };
+$("onlyNew").onclick = () => { LAYERS.forEach(l => on[l[0]] = l[0].startsWith("s_") && l[0] !== "s_dropped"); layerUI(); feed(); };
+$("onlyOld").onclick = () => { LAYERS.forEach(l => on[l[0]] = !l[0].startsWith("s_") && !!l[4]); layerUI(); feed(); };
 $("def").onclick = () => { LAYERS.forEach(l => on[l[0]] = !!l[4]); layerUI(); feed(); };
 
 function errs(d) { const c = {}; for (const e of d.errors.l1) c[e.kind] = (c[e.kind] || 0) + 1; return c; }
 
 function filters() {
   const secs = {}, kinds = new Set();
-  for (const d of ALL) { for (const x of d.samples) (secs[x.section] = secs[x.section] || new Set()).add(x.sub); d.errors.l1.forEach(e => kinds.add(e.kind)); }
+  for (const d of ALL.concat(EXTRA)) { for (const x of d.samples) (secs[x.section] = secs[x.section] || new Set()).add(x.sub); d.errors.l1.forEach(e => kinds.add(e.kind)); }
   $("fSection").innerHTML = `<option value="">todas las secciones (casuísticas)</option>` + Object.keys(secs).sort().map(s => `<option>${s}</option>`).join("");
   const subs = () => { const s = $("fSection").value; const all = s ? [...secs[s]] : Object.values(secs).flatMap(x => [...x]);
     $("fSub").innerHTML = `<option value="">todas las subsecciones</option>` + [...new Set(all)].sort().map(x => `<option>${x}</option>`).join(""); };
@@ -176,8 +195,8 @@ function refresh() { layerUI(); feed(); if ($("overview").style.display !== "non
 // the filters of the top bar only
 function baseView() {
   const s = $("fSection").value, sub = $("fSub").value, sp = $("fSplit").value, e = $("fErr").value, k = $("fKind").value, t = $("fText").value.trim();
-  return ALL.filter(d => (!s || d.samples.some(x => x.section === s && (!sub || x.sub === sub))) && (s || !sub || d.samples.some(x => x.sub === sub))
-    && (!sp || d.split === sp) && (!t || d.id.includes(t))
+  return (sp === "gv" ? ALL.concat(EXTRA).filter(d => d.scene) : ALL).filter(d => (!s || d.samples.some(x => x.section === s && (!sub || x.sub === sub))) && (s || !sub || d.samples.some(x => x.sub === sub))
+    && (!sp || sp === "gv" || d.split === sp) && (!t || d.id.includes(t))
     && (!e || (e === "l1" && d.errors.l1.length) || (e === "l1ok" && !d.errors.l1.length) || (e === "head" && (d.head_errors || []).length))
     && (!k || d.errors.l1.some(x => x.kind === k)));
 }
@@ -208,8 +227,10 @@ function card(d, z) {
   const row = e => `<tr><td>${es(e.kind)}${e.sub ? " · " + e.sub : ""}</td><td>${e.truth || "—"}</td><td>${e.read || "—"}</td></tr>`;
   const nh = (d.heads || []).length, sm = (d.heads || []).filter(h => h.small).length, un = (d.heads || []).filter(h => !h.sure).length;
   c.innerHTML = `<div class="head"><span class="cid">${d.id.replace(/__/g, " · ")}</span><span class="mut">${d.split}</span>
-      <span class="badge ${n ? "b-bad" : "b-ok"}" title="errores críticos de nuestro OCR frente a la verdad">nuestro OCR: ${n} errores</span>
-      <span class="badge b-07" title="errores críticos del OCR 07">OCR 07: ${n7}</span>${he ? `<span class="badge b-bad">cabezas falta/sobra: ${he}</span>` : ""}</div>
+      ${d.no_anatomy ? `<span class="badge b-07" title="crop granular: sus errores no se han medido en este visor">errores sin medir</span>`
+        : `<span class="badge ${n ? "b-bad" : "b-ok"}" title="errores críticos de nuestro OCR frente a la verdad">nuestro OCR: ${n} errores</span>
+      <span class="badge b-07" title="errores críticos del OCR 07">OCR 07: ${n7}</span>`}${he ? `<span class="badge b-bad">cabezas falta/sobra: ${he}</span>` : ""}
+      ${d.scene ? `<span class="badge b-new" title="escena nueva: ${Object.entries(d.scene.counts).filter(e => e[1]).map(e => e[0].slice(2) + " " + e[1]).join(", ")}">escena${d.scene.counts.s_orphans ? ": " + d.scene.counts.s_orphans + " huérfanas" : ""}</span>` : ""}</div>
     <div class="cas">${d.samples.map(x => `<b>${x.section} / ${x.sub}</b>`).join(" · ")}</div>
     <div class="scroll"><div class="stage" style="width:${d.W * z}px;height:${d.H * z}px"><img loading="lazy" src="../../crops/dataset/${d.image}"><svg viewBox="0 0 ${d.W} ${d.H}">${svg(d, z)}</svg></div></div>
     <details><summary>detalles: ${nh} cabezas (${sm} pequeñas, ${un} dudosas), ${(d.stems || []).length} palos, ${(d.grupos || []).length} grupos, ${(d.signs || []).length} alteraciones; errores y verdad</summary>
@@ -259,6 +280,7 @@ function svg(d, z) {
   if (on.dots) for (const p of d.dots || []) s += `<circle cx="${p.x}" cy="${p.y}" r="5" fill="none" stroke="${col.dots}" stroke-width="1.6" data-tip="Puntillo"/>`;
   if (on.digits) for (const p of d.digits || []) s += box(p.x - 9, p.y - 11, p.x + 9, p.y + 11, col.digits, "Número de tresillo (la red no lee el valor)") + txt(p.x, p.y - 13, "n", col.digits, "middle");
   if (on.clefs) for (const c of d.clefs || []) s += box(c.x - 20, c.y0, c.x + 20, c.y1, col.clefs, `Clave de ${c.clef === "treble" ? "sol" : "fa"} en ${c.staff} (mancha de tinta, sin red)`) + txt(c.x, c.y0 - 3, c.clef === "treble" ? "clave sol" : "clave fa", col.clefs, "middle");
+  if (d.scene) s += sceneSvg(d, z);
   const r = d.r07;
   if (r) {
     if (on.c07) for (const c of r.clefs) s += box(c.x - 22, c.y0 - 20, c.x + 22, c.y1 + 20, col.c07, `Lector 07: clave de ${c.clef === "treble" ? "sol" : "fa"} en ${c.staff}`, 'stroke-dasharray="2 2"') + txt(c.x, c.y1 + 32, `07: ${c.clef === "treble" ? "sol" : "fa"}`, col.c07, "middle");
@@ -274,6 +296,36 @@ function svg(d, z) {
                              : `<circle cx="${e.x}" cy="${e.y}" r="16" fill="none" stroke="${col.herr}" stroke-width="3" data-tip="${t}"/>`;
   }
   return s;
+}
+
+// The layers of the scene (3B.3.1), drawn over the crop in crop pixels. Lines of 3 px on the screen (non-scaling), one colour per layer.
+// Small view (zoom < 1.5): only the main element of each item is tagged; large view: every box (heads, palos...) too.
+function sceneSvg(d, z) {
+  const big = z >= 1.5, T = $("labels").checked, fs = 12 / Math.min(Math.max(z, 0.75), 2) * 1.1;
+  const NS = 'vector-effect="non-scaling-stroke"';
+  const q = t => String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const R = (b, c, w, tip, extra = "") => `<rect x="${b[0]}" y="${b[1]}" width="${b[2] - b[0]}" height="${b[3] - b[1]}" fill="${c}" fill-opacity="${extra.includes("FILL") ? 0.28 : 0}" stroke="${c}" stroke-width="${w}" ${NS} ${extra.replace("FILL", "")} data-tip="${q(tip)}"/>`;
+  const tag = (x, y, t, c) => (T && t) ? `<text x="${x}" y="${Math.max(y, fs)}" fill="${c}" font-size="${fs}" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3">${q(t)}</text>` : "";
+  let o = "";
+  for (const [k, , c] of LAYERS) {
+    if (!k.startsWith("s_") || !on[k]) continue;
+    for (const it of d.scene.layers[k] || []) {
+      const dropped = k === "s_dropped", orphan = k === "s_orphans";
+      const dash = dropped ? 'stroke-dasharray="6 4"' : "";
+      for (const poly of it.polys) o += `<polygon points="${poly.map(p => p.join(",")).join(" ")}" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="3" ${NS} data-tip="${q(it.tip)}"/>`;
+      if (it.path.length) o += `<polyline points="${it.path.map(p => p.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="3" ${NS} data-tip="${q(it.tip)}"/>`;
+      for (const lk of it.links) o += `<line x1="${lk.from[0]}" y1="${lk.from[1]}" x2="${lk.to[0]}" y2="${lk.to[1]}" stroke="${c}" stroke-width="1.5" ${NS} data-tip="${q(it.tip)}"/>`;
+      for (const p of it.parts) {
+        const sec = p.kind !== "head";  // secondary pieces (palos, ganchos, corchetes, ondas, signos): dashed
+        o += R(p.box, c, 3, p.tip || it.tip, sec ? 'stroke-dasharray="5 3"' : "");
+        if (big && p.tag) o += tag(p.box[0] + 1, p.box[1] - 3, p.tag, c);
+      }
+      // the item's own box: the main box of the simple elements; the groups and figures are drawn by their pieces
+      if (!it.polys.length && !it.path.length && (it.parts.every(p => p.kind !== "head") || orphan || dropped)) o += R(it.box, c, 3, it.tip, (orphan ? "FILL " : "") + dash);
+      o += tag(it.box[0], it.box[1] - 3, it.tag, c);
+    }
+  }
+  return o;
 }
 
 function overview() {
@@ -318,7 +370,13 @@ $("tFeed").onclick = () => showTab("feed");
 
 (async () => {
   ALL = await (await fetch("all.json")).json();
+  // optional files of scene_layers.py (the viewer works without them)
+  try { const r = await fetch("scene.json"); if (r.ok) SCENE = await r.json(); } catch (e) { SCENE = {}; }
+  try { const r = await fetch("extra.json"); if (r.ok) EXTRA = await r.json(); } catch (e) { EXTRA = []; }
+  for (const d of ALL.concat(EXTRA)) if (SCENE[d.id]) d.scene = SCENE[d.id];
+  if (!EXTRA.length && !Object.keys(SCENE).length) { SCENE_KEYS.forEach(k => on[k] = false); }
   filters();
+  if (/gv=1/.test(location.hash)) $("fSplit").value = "gv";
   const m = location.hash.match(/crop=([^&]+)/); if (m) $("fText").value = decodeURIComponent(m[1]);
   const zz = location.hash.match(/zoom=([0-9.]+)/); if (zz) { $("zoom").value = zz[1]; $("zv").textContent = zz[1] + "x"; }
   layerUI(); feed();

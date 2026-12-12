@@ -516,9 +516,45 @@ def _closed(img: np.ndarray, rows: int = CLOSE_ROWS) -> np.ndarray:
     return cv2.morphologyEx(img, cv2.MORPH_OPEN, np.ones((rows, 1), np.uint8))
 
 
+MAX_LEVEL = 4  # the most líneas gruesas a side can have (64ths)
+
+
+def find_raised(GR, bi, members, ink=None):
+    """``GR.find_grupo`` with the counts, and where the ink shows more bars between two neighbours than the counts say (the refusal "levels: N bands for n", N > n, N <= 4) and the net has N on
+    one side of that pair (the palo on the left has right = N or the palo on the right has left = N) the other side raised to N; then once more, until no pair is left.
+    Both sides below N (two grupos stacked, a slur beside the pack) are not touched: the ink alone is not believed against both counts.
+    A count taken from the net can be one low for a whole pair (the first palo of a long grupo of 64ths, 0/3 with 4 bars printed), the ink between two palos cannot be. Only an accepted
+    result counts (all pairs agree with the ink, the hard rule of ``det/README.md`` section 2.1 holds). -> (the result of ``find_grupo``, members with the counts that were accepted
+    or tried last, the list of (member position, side) raised). ``ink``: a dict that gets {(member position, side): the ink's count} for every raise, also when no result is accepted in the end (a
+    grupo whose palo is broken by the print is refused whatever the counts: the bars that were counted stay as the best count)."""
+    raised = []
+    ms = list(members)
+    for _ in range(len(ms)):
+        r = GR.find_grupo(bi, ms)
+        if r.ok or getattr(r, "more", None) is None:
+            break
+        k, N, n = r.more
+        if not (n < N <= MAX_LEVEL):
+            break
+        a, b = ms[k], ms[k + 1]
+        if max(a.right, b.left) != N:  # the net and the ink must agree on one side of the pair: the net has N on the palo's other side, so only this side of the pair is one low
+            break
+        na, nb = (max(a.right, N), max(b.left, N))
+        if (na, nb) == (a.right, b.left):
+            break
+        if na != a.right:
+            raised.append((k, "right"))
+        if nb != b.left:
+            raised.append((k + 1, "left"))
+        if ink is not None:
+            ink[(k, "right")], ink[(k + 1, "left")] = max(N, ink.get((k, "right"), 0)), max(N, ink.get((k + 1, "left"), 0))
+        ms[k], ms[k + 1] = GR.Member(a.box, a.up, a.y_edge, a.left, na), GR.Member(b.box, b.up, b.y_edge, nb, b.right)
+    return r, ms, raised
+
+
 def _search(GR, bi, g, ms, T, palos, max_hyp):
-    """The count hypotheses of a grupo, most probable first, against the ink ``bi`` with ``find_grupo``: (polys, red, pbox, refused, hypothesis number).
-    On success the members' counts are those of the hypothesis that agreed with the ink."""
+    """The count hypotheses of a grupo, most probable first, against the ink ``bi`` with ``find_grupo`` (and ``find_raised``): (polys, red, pbox, refused, hypothesis number).
+    On success the members' counts are those of the hypothesis that agreed with the ink; ``mm["raised"]`` lists the sides whose count the ink raised."""
     polys, red, refused, pbox, hyp = [], None, "", {}, 0
     tried = 0
     first_reason = ""
@@ -527,12 +563,16 @@ def _search(GR, bi, g, ms, T, palos, max_hyp):
             mm["left"], mm["right"] = l, r
         members = [GR.Member(tuple(int(round(v)) for v in palos[mm["k"]]["box"]), mm["up"], int(round(mm["y_edge"])), mm["left"], mm["right"]) for mm in ms]
         tried += 1
+        raised = []
         try:
-            r = GR.find_grupo(bi, members)
+            r, members, raised = find_raised(GR, bi, members, g.setdefault("ink", {}))
         except Exception as e:  # noqa: BLE001
             r = None
             refused = f"error: {type(e).__name__}"
         if r is not None and r.ok:
+            for pos, (mm, q) in enumerate(zip(ms, members)):
+                mm["left"], mm["right"] = q.left, q.right
+                mm["raised"] = [s_ for k_, s_ in raised if k_ == pos]
             polys = [{"level": b.level, "stub": bool(b.stub), "points": [[round(float(x), 1), round(float(y), 1)] for x, y in b.poly]} for b in r.bars]
             red = [float(v) for v in r.red]
             pbox = {mm["k"]: [float(v) for v in pb] for mm, pb in zip(ms, r.palos)}
@@ -694,11 +734,22 @@ def finish(grupos, palos, T, heads, m, img, find, max_hyp=24, staffs=None, repai
                 hyp_, lp = next(count_hypotheses(g, T, 1))
                 for mm, (l, r) in zip(ms, hyp_):
                     mm["left"], mm["right"] = l, r
+                for (pos, side), N in g.get("ink", {}).items():  # the bars the ink showed between two palos (find_raised): never fewer than those
+                    if ms[pos][side] < N:
+                        ms[pos][side] = N
+                        ms[pos].setdefault("raised", []).append(side)
+                g["raised"] = [[pos, side] for pos, mm in enumerate(ms) for side in mm.get("raised", ())]
             else:
                 for mm in ms:
                     t = T[mm["k"]]
-                    mm["conf"] = float(min(t["lp"][mm["left"]], t["rp"][mm["right"]]))
+                    lc, rc = float(t["lp"][mm["left"]]), float(t["rp"][mm["right"]])
+                    if "left" in mm.get("raised", ()):  # the ink counted it, the net did not: the count is as sure as the ink
+                        lc = max(lc, 0.5)
+                    if "right" in mm.get("raised", ()):
+                        rc = max(rc, 0.5)
+                    mm["conf"] = min(lc, rc)
                 g["score"] = min([g["score"]] + [mm["conf"] for mm in ms])
+                g["raised"] = [[pos, side] for pos, mm in enumerate(ms) for side in mm.get("raised", ())]
         units = [(ms, polys, red, pbox)]
         if not polys:
             if repair:
@@ -739,6 +790,8 @@ def finish(grupos, palos, T, heads, m, img, find, max_hyp=24, staffs=None, repai
                    "parts": {k: round(float(v), 3) for k, v in parts.items()}}
             if g.get("repaired"):
                 rec["repaired"] = g["repaired"]
+            if g.get("raised") and not g.get("cut"):
+                rec["raised"] = g["raised"]  # [member position, side]: the ink showed one more bar between two palos than the net's count
             if g.get("cut"):
                 rec["cut"] = True
             out.append(rec)

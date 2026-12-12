@@ -14,7 +14,7 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 |---|---|---|---|
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
 | 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
-| 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | in progress (3B.3.1 started 2026-12-12; 3B.3.2 started 2026-12-12; 3B.3.3 started 2026-12-12) |
+| 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | in progress (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 next) |
 
 Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
@@ -297,6 +297,8 @@ reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/gra
 - Then on the reader's real annotations of granular `val`, as soon as 3B.3.2 has them.
 
 ### 6.5 Subphase 3B.3.5: all together (one session, after the four)
+- **Read first:** `08-implementation-phase-3B.3.1.md` section 6 (the scene to use: version `scene-4`; the fast run `lab.granular.scene.run --workers 1 --pages-in-flight 3 --helpers 5`, 1.2 s a línea;
+  a big línea may need `--pages-in-flight 1 --worker-gpu-mb 6000`) and the notes of 3B.3.2 to 3B.3.4. Granular `test` and pasajes `val` scenes are written only by this subphase, each once.
 - Scene -> reader -> checks -> checker on granular `val`: what each step gains and costs (time, calls); then once on granular `test`; then **once on pasajes `val`**, against 0.896 / 0.988 / 0.983.
 - **Gate G4**: the user sees the result on a viewer page: the línea, the notes read, the errors first.
 
@@ -311,3 +313,4 @@ reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/gra
 | 2026-12-10 | 3B.1 | G2 second pass: only the alteraciones to redo ([`08-phase3B.1-alteraciones-prompt.md`](08-phase3B.1-alteraciones-prompt.md)); then granular 1 is frozen |
 | 2026-12-10 | 3B.1 | Alteraciones redone with a segmentation network (notes section 6.1); the user's OK; granular 1 frozen with 6 431 samples; its method (real signs pasted on real crops) is a model for the detectors of 3B.2 |
 | 2026-12-11 | 3B.3 | Planned: four subphases at once (scene, reader, checks, LLM checker), then 3B.3.5 |
+| 2026-12-12 | 3B.3.1 | No bar-line detector: the segmenter's bar lines are 199 of 203 right on granular val; every change of the scene judged by the reader's measure of 3B.3.2 on real scenes; the shared scenes are promoted only by the orchestrator (trials in `granular/scene/trial-*`) |

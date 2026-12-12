@@ -51,8 +51,19 @@ class NetReader:
                 p = float(ph[k]); k_ = k; k += 1
                 if p > 0.1 and p <= 0.5 and RD.head_fill(ic, b) < 0.5: p = 0.55   # the network is unsure and the middle of the head is white: hollow (the two val heads it got wrong)
                 out[ci]["hollow"].append(p); out[ci]["small"].append(float(ps[k_]))
-        for k, ci in enumerate(ti): out[ci]["g"] = pt[k]
+        for k, ci in enumerate(ti): out[ci]["g"] = self.recount(ic, cands[ci], pt[k], out[ci]["hollow"])
         return out
+
+    @staticmethod
+    def recount(ic, c, g, hollow):
+        """the network's gancho distribution ``g``, moved to 3 ganchos when the network says 2 and the ink says 3: a column a few px right of the stem crosses three strokes at the free end of a filled palo (every probed column but
+        one), the strokes spanning 2.7 spaces or more (a palo with three trémolo strokes or three ganchos: the 2 of the network is a stroke short; the strokes of a neighbour do not run in every column)"""
+        if g is None or int(np.argmax(g[:5])) != 2 or float(np.mean(hollow)) > 0.5: return g
+        n, res = RD.stroke_count(ic, c["palo"], c["up"], c["heads"])
+        if n != 3 or sum(1 for r in res if r == 3) < 4: return g
+        fb = RD.flag_box(ic, c["palo"], c["up"], c["heads"])
+        if fb is None or (fb[3] - fb[1]) < 2.7 * RD.SP: return g
+        g = np.array(g, dtype=float).copy(); g[3], g[2] = max(g[3], g[2]), min(g[3], g[2]); return g
 
 
 class RuleRead:

@@ -26,6 +26,8 @@ SP = 24.0
 MARGIN = 192
 KIND_OF = {i: k for i, k in enumerate(R.KINDS)}
 ARM_THR = 0.4   # score of an armadura of the Claves detector that vetoes the signs on it
+ENL = 1.35      # the second pass: the image enlarged by this factor, for the signs of small print (a cadenza, a run of small notes), which the network (trained on normal signs) misses
+ENL_SMALL = 0.8  # a sign found only on the enlarged image counts when it is small: its height, back in the image's pixels, is under this fraction of the typical height of its kind (``rules.TYPICAL_H``)
 
 
 class Ens(torch.nn.Module):
@@ -131,8 +133,14 @@ def build(items, img, staffs, nl=None, lw=3, arm=(), keep_score=0.1):
         tb = R.tight_box(nl, bx)
         if max(tb[0] - bx[0], tb[1] - bx[1], bx[2] - tb[2], bx[3] - tb[3]) > 3.0: bx = [float(v) for v in tb]   # not tight: shrunk to the ink (rule ``not-tight``)
         pent, place = R.place_of(bx, kind, staffs) if staffs else (None, None)
-        it = {"box": bx, "kind": kind, "pentagrama": pent, "place": place, "score": p["score"]}
+        it = {"box": bx, "kind": kind, "pentagrama": pent, "place": place, "score": p["score"], "enl": bool(p.get("enl"))}
         v = R.check_one(it, nl, staffs, H, W)
+        if v == ["size"] and p.get("enl") and R.SIZE[kind][2] * 0.9 * sp > bx[3] - bx[1] > 0.7 * R.SIZE[kind][2] * sp:
+            # a sign of small print read on the enlarged image whose ink box (the faint tips of its strokes are not ink) is a few px under the shortest sign of its kind: the box is grown back by up to 2.9 px a side
+            # (inside the network's own box, so the white border stays under the 3 px of ``not-tight``)
+            nb = [max(p["box"][0], bx[0] - 2.9), max(p["box"][1], bx[1] - 2.9), min(p["box"][2], bx[2] + 2.9), min(p["box"][3], bx[3] + 2.9)]
+            pent2, place2 = R.place_of(nb, kind, staffs) if staffs else (None, None); it2 = {**it, "box": nb, "pentagrama": pent2, "place": place2}
+            if not R.check_one(it2, nl, staffs, H, W): bx, it, v = nb, it2, []
         if v: drop(v[0], bx); continue
         if any(R.iou(bx, a["box"]) >= 0.3 or R.inside(bx, a["box"]) >= 0.5 for a in arm): drop("on-armadura", bx); continue
         clash = next((q for q in kept if R.iou(bx, q["box"]) > 0.3 or (R.inside(bx, q["box"]) > 0.6 and kind == q["kind"])), None)
@@ -150,14 +158,38 @@ def build(items, img, staffs, nl=None, lw=3, arm=(), keep_score=0.1):
         ref = max(ref, 0.0); small = (q["box"][3] - q["box"][1]) < 0.75 * max(ref, R.TYPICAL_H[q["kind"]] * sp * 0.9)
         try: parens = bool(T.parentheses_around(nl, [int(v) for v in q["box"]], lw))
         except Exception: parens = False
-        out.append({"box": _r(q["box"]), "kind": q["kind"], "small": bool(small), "parens": parens, "pentagrama": q["pentagrama"], "place": q["place"], "score": round(float(q["score"]), 4)})
+        out.append({"box": _r(q["box"]), "kind": q["kind"], "small": bool(small), "parens": parens, "pentagrama": q["pentagrama"], "place": q["place"], "score": round(float(q["score"]), 4), **({"enl": True} if q.get("enl") else {})})
     return {"alteraciones": out, "dropped": dropped}
 
 
+def _small(p, staffs):
+    """is the candidate a small sign: its height is under ``ENL_SMALL`` of the typical one of its kind at the pentagrama's size"""
+    b = p["box"]; cx, cy = 0.5 * (b[0] + b[2]), 0.5 * (b[1] + b[3]); pent = R.pent_of(staffs, cx, cy) if staffs else None
+    sp = max(8.0, staffs[pent].sp(cx)) if pent is not None else SP
+    return (b[3] - b[1]) < ENL_SMALL * R.TYPICAL_H[KIND_OF[p["cls"]]] * sp
+
+
+def second_pass(net, img, device, max_px, amp, min_score, first, staffs, zoom: float = ENL):
+    """``first`` (the candidates of the first pass) with the small signs read again on the image enlarged ``zoom`` times: the network was trained on normal signs, a sign of small print is seen better when it is
+    enlarged (liszt rhapsodies p0007: sostenidos of 0.21 to 0.6 become 0.5 to 0.96, and their boxes are taller). A candidate of the enlarged pass (its box back in the image's pixels) is taken when it is SMALL
+    (``_small``) and no normal-sized candidate of the first pass stands on it; the small candidates of the first pass that a small one of the enlarged pass stands on are replaced by it. Boxes of an armadura's class
+    (5 to 7) are never moved. Everything goes through ``build`` as before: its rules and duplicates decide"""
+    big = cv2.resize(img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC); mine = []
+    for p in predict_maps(net, big, device, max_px, amp, min_score):
+        if p["cls"] >= 5: continue
+        q = {**p, "box": [v / zoom for v in p["box"]], "enl": True}
+        if _small(q, staffs): mine.append(q)
+    on = lambda b, a: R.iou(b, a) >= 0.25 or R.inside(b, a) >= 0.5 or R.inside(a, b) >= 0.5
+    normal = [p for p in first if p["cls"] < 5 and not _small(p, staffs)]
+    mine = [q for q in mine if not any(on(q["box"], p["box"]) for p in normal)]
+    keep = [p for p in first if not (p["cls"] < 5 and _small(p, staffs) and any(on(p["box"], q["box"]) for q in mine))]
+    return keep + mine
+
+
 class Detector:
-    def __init__(self, run: str, device: str = "cuda", amp: bool | None = None, max_px: int = 6_000_000, min_score: float = 0.05, claves: str = "r3,r4"):
+    def __init__(self, run: str, device: str = "cuda", amp: bool | None = None, max_px: int = 6_000_000, min_score: float = 0.05, claves: str = "r3,r4", enlarge: bool = True):
         self.net = load(run, device); self.device = device; self.amp = (device == "cuda") if amp is None else amp; self.max_px = max_px; self.min_score = min_score
-        self.claves_run = claves; self._claves = None
+        self.claves_run = claves; self._claves = None; self.enlarge = enlarge
 
     @property
     def claves(self):
@@ -180,6 +212,7 @@ class Detector:
         if staffs is None: staffs = R.find_staffs(img)
         if arm is None: arm = self.arm_of(img, staffs)
         items = predict_maps(self.net, img, self.device, self.max_px, self.amp, self.min_score)
+        if self.enlarge: items = second_pass(self.net, img, self.device, self.max_px, self.amp, self.min_score, items, staffs)
         r = build(items, img, staffs, arm=arm, keep_score=keep_score); r["arm"] = [{"box": _r(a["box"])} for a in arm]
         return r
 

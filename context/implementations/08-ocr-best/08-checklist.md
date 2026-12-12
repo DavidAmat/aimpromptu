@@ -147,39 +147,57 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Granular 1 frozen: 6 431 samples (train 4 855, val 777, test 799)
 
 ### 3B.2 One detector per casuística
-- [ ] 3B.2.1 to 3B.2.5 Grupos (gate G3)
-  - Detector done, granular test 232 of 236 (whole crops 404 of 440); the user's OK at G3 (2026-12-10); the viewer layer is left
-- [ ] 3B.2.1 to 3B.2.5 Silencios (gate G3)
-  - Detector done, granular test 103 of 104, reviewed by the user (2026-12-10); the viewer layer is left
-- [ ] 3B.2.1 to 3B.2.5 Claves and Armadura (gate G3)
-  - Detector done, granular test 182 of 187 whole crops (the 5 misses are wrong truths); the user's OK (2026-12-10, one miss fixed); the viewer layer is left
+- [x] 3B.2.1 to 3B.2.5 Grupos (gate G3)
+  - Detector done, granular test 232 of 236 (whole crops 404 of 440); the user's OK at G3 (2026-12-10); the viewer layer done in 3B.3.1.4
+- [x] 3B.2.1 to 3B.2.5 Silencios (gate G3)
+  - Detector done, granular test 103 of 104, reviewed by the user (2026-12-10); the viewer layer done in 3B.3.1.4
+- [x] 3B.2.1 to 3B.2.5 Claves and Armadura (gate G3)
+  - Detector done, granular test 182 of 187 whole crops (the 5 misses are wrong truths); the user's OK (2026-12-10, one miss fixed); the viewer layer done in 3B.3.1.4
 - [ ] 3B.2.1 to 3B.2.5 Octavas (gate G3)
-  - Detector done, granular test 10 of 11 (the other is a wrong truth); the user's review and the viewer layer are left
+  - Detector done, granular test 10 of 11 (the other is a wrong truth); the viewer layer done in 3B.3.1.4; the user's review is left
 - [ ] 3B.2.1 to 3B.2.5 Alteraciones and Puntillos y números (gate G3)
-  - Puntillos y números: detector done, granular test puntillos 144 of 146, numbers 11 of 22 (corrected after: 99 of 138 in folds over the train PDFs, no fingering); the user's OK (2026-12-11; a number only when it is sure: 88 of 138 in the folds, no fingering); the viewer layer is left
-  - Alteraciones: detector done, granular test 497 of 498 signs found (488 with the place right); the user's review and the viewer layer are left. Puntillos y números: the second session
-- [ ] 3B.2.1 to 3B.2.5 Figuras sueltas (gate G3)
-  - Detector done, granular test 120 of 125 (whole crops 495 of 505); the user's OK at G3 (2026-12-11); the viewer layer is left (notes: `08-implementation-phase-3B.2-b.md`)
-- [ ] 3B.2.1 to 3B.2.5 Notas de adorno and Otros (gate G3)
-  - Notas de adorno: detector done, granular test 27 of 28 (whole crops). Otros (trinos): detector done, granular test 19 of 19. The user's OK on both (2026-12-11); the viewer layers are left (3B.3.1.4)
+  - Puntillos y números: detector done, granular test puntillos 144 of 146, numbers 11 of 22 (corrected after: 99 of 138 in folds over the train PDFs, no fingering); the user's OK (2026-12-11; a number only when it is sure: 88 of 138 in the folds, no fingering); the viewer layer done in 3B.3.1.4
+  - Alteraciones: detector done, granular test 497 of 498 signs found (488 with the place right); the viewer layer done in 3B.3.1.4; the user's review is left. Puntillos y números: the second session
+- [x] 3B.2.1 to 3B.2.5 Figuras sueltas (gate G3)
+  - Detector done, granular test 120 of 125 (whole crops 495 of 505); the user's OK at G3 (2026-12-11); the viewer layer done in 3B.3.1.4 (notes: `08-implementation-phase-3B.2-b.md`)
+- [x] 3B.2.1 to 3B.2.5 Notas de adorno and Otros (gate G3)
+  - Notas de adorno: detector done, granular test 27 of 28 (whole crops). Otros (trinos): detector done, granular test 19 of 19. The user's OK on both (2026-12-11); the viewer layers done in 3B.3.1.4
 
 ### 3B.3 The reader from the detectors, and the LLM as a checker (3B.3.1 to 3B.3.4 at the same time)
-- [ ] 3B.3.1 One pass of all the detectors (the scene)
+- [x] 3B.3.1 One pass of all the detectors (the scene)
+  - `scene-4` on granular val and train; the reader on val 0.8632 / 0.9896 / 0.9842 (first scenes 0.8316 / 0.9807 / 0.9730), 1.21 s a línea
   - [x] 3B.3.1.0 Phase 3B.2 committed
     - The user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`) is still left
-  - [ ] 3B.3.1.1 The first scenes, in the first hour
-  - [ ] 3B.3.1.2 Conflicts between detectors
-  - [ ] 3B.3.1.3 Speed: 1.5 s a línea or less
-  - [ ] 3B.3.1.4 The viewer layers
-- [ ] 3B.3.2 The reader: scene to annotation
-  - [ ] 3B.3.2.1 The measure and the perfect scenes
-  - [ ] 3B.3.2.2 The reader
-  - [ ] 3B.3.2.3 The real scenes of granular val
-- [ ] 3B.3.3 The musical checks
-  - [ ] 3B.3.3.1 The planted errors (`checks/plant.py`) and the fixes (`checks/edits.py`), first: 3B.3.4 uses them
-  - [ ] 3B.3.3.2 The checks: annotation -> doubts
-  - [ ] 3B.3.3.3 Measured on the truths of granular train + val: false alarms per compás, what each check finds, fixes right 99 of 100
-- [ ] 3B.3.4 The LLM as a checker
+  - [x] 3B.3.1.1 The first scenes, in the first hour
+    - Contract `lab/granular/scene/README.md` adopted by 3B.3.2; val written (169 líneas, 190 crops, `scene-2`), train running; the segmenter's bar lines 199 of 203 right on val
+  - [x] 3B.3.1.2 Conflicts between detectors
+    - `scene/conflicts.py`: one owner per mark, orphans with their reason (66 on val, nearly all real notes with a missed palo), heads outside the pentagramas out; reader on val 0.8316 / 0.9807 / 0.9730 -> 0.8368 / 0.9822 / 0.9752
+  - [x] 3B.3.1.3 Speed: 1.5 s a línea or less
+    - 1.21 s a línea on all val (169 líneas in 204 s; pages in parallel, the enlarged Grupos read shared, `find_grupo` 5.8x faster with the same output); was 5.9 s
+  - [x] 3B.3.1.4 The viewer layers
+    - `lab/ocrview/scene_layers.py`: one layer per detector + orphans + dropped, the 190 granular val crops (165 added), http://192.168.0.112:8099/08/runs/ocrview/index.html#gv=1
+- [x] 3B.3.2 The reader: scene to annotation
+  - [x] 3B.3.2.1 The measure and the perfect scenes
+    - 832 perfect scenes (val 190, 123 complete; train 642); 40 of 3 214 val heads estimated; the measure gives 1.0 on the truth against itself
+  - [x] 3B.3.2.2 The reader
+    - val perfect scenes (never tuned on): 0.984 / 0.9975 / 0.9975; of 9 critical rows 8 are faults of the perfect scenes, 1 the reader's (the order of grace notes after a trino)
+  - [x] 3B.3.2.3 The real scenes of granular val
+    - scene-1 of 3B.3.1: 0.8316 / 0.9809 / 0.9733 (complete crops 0.9024 / 0.9915 / 0.9879); critical rows: 78 the scene's (listed to 3B.3.1), 7 the reader's (none a general rule), 15 of estimated perfect boxes
+- [x] 3B.3.3 The musical checks
+  - [x] 3B.3.3.1 The planted errors (`checks/plant.py`) and the fixes (`checks/edits.py`), first: 3B.3.4 uses them
+    - 8 kinds (the 7 of the plan + `bar`), 6 573 cases on train + val truths, `apply(planted, fix)` = truth in all; 3B.3.4 uses them
+  - [x] 3B.3.3.2 The checks: annotation -> doubts
+    - `checks/doubts.py`: 37 kinds in 3 rounds (octave pairs proposed by 3B.3.4), 23 sure; 1.4 ms a crop
+  - [x] 3B.3.3.3 Measured on the truths of granular train + val: false alarms per compás, what each check finds, fixes right 99 of 100
+    - Sure kinds find 25.2 % (train) / 24.7 % (val) of planted errors, FREQ-weighted (any kind 43-44 %); their union fires on 13.8 / 11.9 % of right compases; only the `same-head` fix is applied with no LLM (208/1 train, 54/0 val); place, a chord head and a missed sign stay for the LLM
+- [x] 3B.3.4 The LLM as a checker
+  - Kept: Sonnet 5.5, full pass + a second look at signs and adds + one call per sure doubt; real readings of granular val .832 / .981 / .973 -> .858 / .986 / .984 (critical 101 -> 65)
+  - [x] 3B.3.4.1 The inputs (crop, a patch per compás and pentagrama with the heads boxed and numbered, the listing), the closed list of corrections, the runner, the score
+  - [x] 3B.3.4.2 Pilot on 30 val crops with planted errors + 10 clean: errors fixed, right things broken (GPT-6.2 Sol low against Sonnet 5.5)
+    - Sonnet v2: 27 of 30 fixed, 1 clean crop broken; Sol low broke right notes ~5 times as often and was throttled (429)
+  - [x] 3B.3.4.3 One full compás against one doubt at a time (the doubts of 3B.3.3)
+    - Doubts inside the full prompt: DROP (right figures changed); one call per sure doubt: kept (real 12 fix / 1 break)
+  - [x] 3B.3.4.4 On the reader's real annotations of granular val
 - [ ] 3B.3.5 All together, pasajes val once (gate G4)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
