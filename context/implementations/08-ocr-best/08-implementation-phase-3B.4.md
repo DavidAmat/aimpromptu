@@ -13,7 +13,7 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 | 3B.4.0 | this file, section 3 | done 2026-12-12 ~21:25; supervisors told the base is final |
 | 3B.4.1 | `08-implementation-phase-3B.4.1.md` | started |
 | 3B.4.2 | `08-implementation-phase-3B.4.2.md` | done 2026-12-12 ~22:45 (`fix.adornos.chain:apply` ready) |
-| 3B.4.3 | `08-implementation-phase-3B.4.3.md` | started |
+| 3B.4.3 | `08-implementation-phase-3B.4.3.md` | done 2026-12-12 ~23:15 (`fix.zoom.posthoc:step` v2, `Cfg.reconcile`) |
 | 3B.4.4 | `08-implementation-phase-3B.4.4.md` | first report 2026-12-12 ~23:00 (`fix.grupos.step:step` ready); sent back for the debussy p0351 kind |
 | 3B.4.5 | `08-implementation-phase-3B.4.5.md` | done 2026-12-12 ~22:00 (parity step ready to promote; checker guard for 3B.4.7) |
 | 3B.4.6 | `08-implementation-phase-3B.4.6.md` | started |
@@ -58,3 +58,10 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Step `lab.granular.fix.grupos.step:step` = `restore` (a grupo dropped as adorno comes back when its orphans outnumber its adorno heads; fires on 1 línea) then `posthoc.apply` (`join`, `chord`, `extend`; about 17 ms a línea): gval 58 -> 53 critical (0.8684 -> 0.8789), gtrain 573 -> 512, pdev 176 -> 137 (0.7594 -> 0.7669; bench 1 050 -> 802), 0 crops worse (orchestrator checked `fix/grupos/fg4-<set>/measure.md`; looked at `examples/pval-beethoven-p0092-l2-join.png`: the faint-palo heads h15, h21, h22, h28 join their grupos, right).
 - Rules: `grupo-faint-palo` gval 2 -> 0, gtrain 17 -> 0, pdev 5 -> 0; `grupo-chord-split` 1 -> 0, 8 -> 0, 2 -> 0; older grupo rules a-e unchanged.
 - Assumed: `NEAR_SP` 2.5 spaces across pentagramas (because of the staff fault); `STEAL_FIGURAS` on in restore. Left: tight small beam counts; liszt p0114 l1 worn print; **the user's debussy p0351 kind** (a chord's second palo with its own beam to the next chord): sent back to 3B.4.4. Head boxes come from the Grupos network's `cabezas` refined by `det/figuras` `refine_head`. 3 Sonnet workers.
+
+### 3B.4.3 (zoom), 2026-12-12 ~23:15
+- Cause: small-note grupos read with one línea gruesa too few (pdev 45 rows "32 -> 16"): small heads are 0.6-0.7 of normal, the Grupos network works at 24 px a space, and the scene's `small` flag (relative to the línea) misses whole líneas of small notes. Small notes read right at zoom about 27 / head height (1.35 to 1.65); normal grupos break past 1.65.
+- Step `lab.granular.fix.zoom.posthoc:step` (dense parts = 3+ absolutely small heads within 6 spaces; tiles 32 spaces wide, 8 overlap, full height, zoom 27 / median head height in [1.2, 1.75]; Grupos decode per tile, SAHI-style merge keeping each palo from the tile where it is most central; only counts of members matched by palo are updated; v2 `Cfg.reconcile` makes facing beam counts of neighbours agree): gval 58 -> 58, gtrain 573 -> 522, pdev 176 -> 128 (bench v1 1 050 -> 852), 0 crops worse; accuracy per crop unchanged (improved crops keep other errors). 0.09-0.13 s a línea on average, dense líneas (8-10 %) 1.0-1.2 s. Orchestrator checked `b4-*-zoom-*-v2/measure.md` and looked at `pics/p0031_l4_v2_final.png` (liszt early p0031 l4: 16 -> 32 on three beams, right).
+- Rules `fix/zoom/rules.py`: `zoom-beam-pair` gtrain 23 -> 11, pdev 10 -> 1; `zoom-dup-member`, `zoom-figure-count` 0.
+- **A brief breach**: a scratch pval scene was written to draw liszt p0012 l2 (deleted by the supervisor, not used to tune; `fix/zoom/scratch/` checked empty by the orchestrator). The user's liszt p0015 may be only partly fixed (64ths read as 32, inner 4/2 subgroups as 4/3, from that scratch look).
+- Not done: Figuras and adornos on zoomed tiles; normal-size dense grupos (z 1.25 made gtrain worse, off); v3 multi-scale = v2 on gval/gtrain. Missed adorno figuras and p0025/p0114 belong to 3B.4.2 / 3B.4.4. 1 Sonnet worker. GPU claim renewed to 23:54 UTC.
