@@ -1,0 +1,6 @@
+# Crops of granular val whose truth looks wrong where the detector disagrees (found by eye on the drawn errors, 2026-12-10; ``measure.py`` reports the numbers without them next to the official ones).
+chopin__archive__piano_concerto_1__p0009__l6__c3      # T6 but a printed 3 (a 3 over six notes, two triplets under one beam): the .ann has n = the number of notes
+schumman__piano_works_3__p0049__l6__c2                # T6 located on a fingering digit "2" of a row "3 2 1"
+chopin__archive__nocturnes__p0088__l1__c4             # a real puntillo right of F3 that the truth does not write (merged head / ignored stem of the format)
+chopin__archive__variations__p0032__l3__c4            # two real puntillos (blancas) the truth does not write
+schubert__impromptus_moments_musicals__p0020__l5__c1  # a real puntillo right of B1 the truth does not write

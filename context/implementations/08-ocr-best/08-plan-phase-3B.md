@@ -13,10 +13,10 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 | Phase | Title | Model | Status |
 |---|---|---|---|
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
-| 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | not started |
-| 3B.3 | The reader from the detectors, and the LLM as a checker | to plan after 3B.2 | not planned |
+| 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
+| 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | in progress (3B.3.1 started 2026-12-12; 3B.3.2 started 2026-12-12; 3B.3.3 started 2026-12-12) |
 
-Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.
+Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
 ## 1. How this plan works
 
@@ -149,6 +149,11 @@ At a gate the session stops with a short message (the link, the counts, what to 
 | 2026-12-09 | Fingering digits, tuplet numbers and other text get the label `texto`, found only to be ignored; `tr` and the trino zigzag stay signs; an octava is only the number with its dashed line | The user's G2 review |
 | 2026-12-10 | Alteraciones are redone in a session of its own (Opus 5.5): each box whole, centred and tight on its sign, nothing else inside; the rest of granular is liked | The user's second G2 review |
 | 2026-12-10 | When a method does not work, stop tuning it: look at the problem as a whole and search the web for other kinds of methods (segmentation and others) | The user, after the beams drawn as shapes worked |
+| 2026-12-10 | A línea gruesa belongs to a grupo only if a palo of that grupo comes out of it; a grupo is shared between pentagramas only when palos of both come out of the same líneas gruesas (palos up and down); the pentagramas already found must be used to decide it | The user's G3 review of Grupos: red boxes that took the líneas gruesas of another pentagrama, "inaceptable" |
+| 2026-12-10 | Silencios started in parallel with Grupos; each page is cut into líneas and the detectors run on all of them in parallel | The user |
+| 2026-12-11 | A number of a tresillo or grupo is given only when it is certain that it belongs to the grupo; unsure = no number | "this numbering task is the most challenging task so I don't want it to become a real blocker" |
+| 2026-12-11 | Notas de adorno, Otros and the numbers: OK at G3, the small faults fixed with no new review | The user |
+| 2026-12-11 | The next subphases run in parallel, more than before | The user: the Claude subscription has room; speed up |
 | 2026-12-09 | Palos and grupos are redone by two Opus 5.5 subagents (web research first, Sonnet 5.5 workers for trials, checks with their own eyes), in a new session | The user, after G2 |
 
 ## 4. Phase 3B.1: The granular dataset
@@ -227,9 +232,73 @@ still fails and why.
 
 ## 6. Phase 3B.3: The reader from the detectors, and the LLM as a checker
 
-Planned after 3B.2, with the user. The idea of the user: code turns the detections into the annotation (pitch from place and clave, figure from
-palo, ganchos and líneas gruesas, grupos from the grupo detector, silencios removed); then an LLM receives the línea and zoomed patches with
-the boxes and the proposed notes, and only corrects small things. Measured on pasajes `val`, the dataset that 3B.1 and 3B.2 never touch.
+The idea of the user: code turns the detections into the annotation (pitch from place and clave, figure from palo, ganchos and líneas gruesas, grupos
+from the grupo detector, silencios removed); then an LLM receives the línea and zoomed patches with the boxes and the proposed notes, and only
+corrects small things.
+
+| Subphase | Title | Folder it owns | Depends on |
+|---|---|---|---|
+| 3B.3.1 | One pass of all the detectors (the **scene**) | `lab/granular/scene/`, `lab/ocrview/`, `lab/granular/det/` | nothing |
+| 3B.3.2 | The reader: scene -> annotation | `lab/granular/reader/` | nothing to start (perfect scenes); the real scenes of 3B.3.1 later |
+| 3B.3.3 | The musical checks: annotation -> doubts | `lab/granular/checks/` | nothing |
+| 3B.3.4 | The LLM as a checker: image + annotation -> corrections | `lab/granular/checker/` | nothing to start (truths with planted errors); the reader of 3B.3.2 later |
+| 3B.3.5 | All together, measured on pasajes `val`, and the user's gate G4 | all | 3B.3.1 to 3B.3.4 |
+
+### 6.0 Rules for the four sessions at once
+- The user (2026-12-11) asked for more parallel work: 3B.3.1 to 3B.3.4 run at the same time, one session (Opus 5.5) each, **in the same folder and branch**, with up to three Sonnet 5.5 subagents each. A wider fan-out
+  needs the user's word.
+- **Edit only the folder you own** (table above), your tests `ocr/tests/test_granular_<scene|reader|checks|checker>*.py`, your notes `08-implementation-phase-3B.3.N.md` and your lines of the checklist. Import the rest.
+  A fault in another session's folder: tell that session (SendMessage) or write it in your notes.
+- **Images.** The detectors never saw the 190 crops (169 líneas) of granular `val`: tune and measure there. Granular `test` (187 crops) and pasajes `val` are read once, by 3B.3.5 only. Pasajes `test` is never opened.
+  Granular `train` crops were seen by the detectors: use them for examples, never for a number.
+- **Metric**: `aitu_ocr/metrics` (accuracy / accuracy intra-muestra / accuracy notas, critical differences only). The number to beat on pasajes `val`: 0.896 / 0.988 / 0.983 (GPT-6.2 Sol v3 with the post step, 3.1.2).
+- **GPU**: the claim of kb-compute is shared (project `aimpromptu`): renew it when you need it, never release it while another session works. 4 GB a process. **CPU**: 3B.3.1 cores 16-22, 3B.3.2 23-25, 3B.3.3 26-28, 3B.3.4
+  29-31, 3 threads each; `sensors | grep Package` first, wait at 85 C or more. Never `pkill`.
+- No OpenCode. Opus never labels the dataset. GPT-6.2 Sol only through `lab/granular/sol.py` and its limit. `aitu-backend/src` untouched. `dataset/granular/` frozen.
+- Commit only your own paths at the end (`git commit -- <paths>`). No push.
+
+### 6.1 Subphase 3B.3.1: one pass of all the detectors (the scene)
+**Read first:** `lab/granular/det/README.md` (the contracts), `08-implementation-phase-3B.2.md`, `08-implementation-phase-3B.2-b.md`, `lab/granular/det/lineas.py`.
+- **3B.3.1.0** First, alone: look at the working tree and commit Phase 3B.2 (its first session is closed; ignore the loose `aitu-backend/*.png`). Say in the notes that the user's review of Octavas and of Alteraciones is left.
+- **3B.3.1.1** **In the first hour, because 3B.3.2 waits for it**: `lab/granular/scene/README.md` (the JSON of a scene) and a first, simple `Scene().read(img, staffs)` that calls every detector and puts the outputs together;
+  the scenes of the 190 crops and 169 líneas of granular `val`, and of the `train` crops, saved in `/mnt/ssd2/aimpromptu/ocr/granular/scene/`. The scene also has the pentagramas and the compases (bar lines) of the Phase 1
+  segmenter: there is no detector of bar lines, and a missing bar line is a critical error, so measure them too.
+- **3B.3.1.2** Conflicts, solved in one place: every printed mark has one owner. Notas de adorno take their heads out of Grupos and Figuras sueltas (`grupos_de_adorno`, `figuras_de_adorno`; `in_time` ones stay normal notes); the
+  signs of an armadura are no alteración; the dot of a silencio or of an octava is no puntillo; a digit of an octava is no number; a head in no grupo, figura nor adorno is listed as `orphan`, never lost in silence.
+- **3B.3.1.3** Speed: Grupos runs up to 4 times on a línea today (once per detector that needs its heads, at two scales): run it once per scale and share. Notas de adorno take 5.5 s a línea, Puntillos 1.6 s, the rest 0.1 to 0.2 s.
+  Target: 1.5 s a línea or less, líneas and pages in parallel.
+- **3B.3.1.4** The viewer layers of 3B.2.5 in `lab/ocrview/`, read from the scene.
+- The runs to load: Grupos `g234`; Silencios `r3,r5,r6`; Claves `r3` + `r4`; Octavas `final`; Alteraciones `r2`; Figuras `f4a,f4b,f4c` with `g234`; Puntillos `p2` with digits `d2` and numclf `c2`; Adornos tip `a1`; Otros `r3,r3s5,r3s6`
+  (its default is an older run). Always pass the segmenter's staffs: `find_staffs` is not reliable.
+
+### 6.2 Subphase 3B.3.2: the reader
+**Read first:** `08-annotation-format.md`; `lab/granular/det/README.md`; `lab/ocrs/baseline07_ann.py` (a page record -> the annotation of a crop: columns, voices, context line; the closest code) and `lab/ocrs/layer1_asm.py`.
+- **3B.3.2.1** The measure and **perfect scenes**: the truth of the granular crops, with the boxes of `/mnt/ssd2/aimpromptu/ocr/granular/match/`, written as a scene. A reader that is right gives the truth back: this separates the faults
+  of the reader from the faults of the detectors. Agree on the JSON with 3B.3.1 in the first hour (its README is the contract).
+- **3B.3.2.2** The reader: pitch (place, clave in force, armadura, alteración, octava), figure (grupo, figura, puntillos), columns across the hands, voices, notas de adorno, trinos, numbers, clef and armadura changes, bar lines.
+- **3B.3.2.3** On perfect scenes until the accuracy is 0.98 or more; then on the real scenes of granular `val`: every difference drawn and counted as "detector" or "reader", the reader's fixed, the detector's listed for 3B.3.1.
+- Known: both hands always carry the same armadura (when the counts differ, one corrects the other); the note of an alteración is its nearest head in pixels, not a computed place; a number of a grupo is given only when it is sure.
+
+### 6.3 Subphase 3B.3.3: the musical checks
+**Read first:** `08-annotation-format.md`; `08-implementation-subphase-3.1.4.md` sections 3 and 5 (`layer1_check.py`: a weak duration check, why); `lab/llmview/rules_rank.py`.
+- Code, no image, no network: an annotation in, a list of doubts out: `{"column", "pentagrama", "kind", "why", "fix" or null, "sure": true|false}`. Examples: the durations of the two hands of a compás do not agree; a grupo that fills no
+  whole beat; a note far from its neighbours (a lost octava or a wrong clave); two notes on one place; a column with too many heads for a hand; an alteración that repeats the armadura; a number that its grupo does not need.
+- Measure on the truths of granular `train` + `val`: **false alarms** (a check that fires on more than 2 % of right compases is `sure: false`) and, on truths with planted errors (one at a time: figure, place, alteración, clave,
+  puntillo, lost note, extra note), **what it finds**. A fix is applied with no LLM only when it is right 99 times of 100 there.
+- The planted errors are a tool for 3B.3.4 too: write them first (`checks/plant.py`), with frequencies like those of `08-implementation-subphase-3.1.3.md`.
+
+### 6.4 Subphase 3B.3.4: the LLM as a checker
+**Read first:** `08-implementation-subphase-3.1.2.md` and `3.1.3.md` (what helped and what did not: a 2x tile per pentagrama helped; geometry text and edits over a bad reading did not, because the edits kept the bad
+reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/granular/sol.py`.
+- The LLM gets: the línea, one zoomed patch per compás and pentagrama with the boxes, the proposed notes and the doubts of 3B.3.3. It answers **only with small corrections** (a closed list: change a place, a figure, an alteración, add or
+  remove a note), or "nothing". Each correction names its box. Code applies it and refuses what is not on the list.
+- Start on truths with planted errors (own simple ones, then `checks/plant.py`), 30 crops of granular `val`: count **errors fixed** and **right things broken**. A checker that breaks more than it fixes is not kept. Compare GPT-6.2 Sol (low)
+  and Sonnet 5.5; then one full compás against one doubt at a time.
+- Then on the reader's real annotations of granular `val`, as soon as 3B.3.2 has them.
+
+### 6.5 Subphase 3B.3.5: all together (one session, after the four)
+- Scene -> reader -> checks -> checker on granular `val`: what each step gains and costs (time, calls); then once on granular `test`; then **once on pasajes `val`**, against 0.896 / 0.988 / 0.983.
+- **Gate G4**: the user sees the result on a viewer page: the línea, the notes read, the errors first.
 
 ## 7. Change log
 
@@ -241,3 +310,4 @@ the boxes and the proposed notes, and only corrects small things. Measured on pa
 | 2026-12-09 | 3B.1 | G2 first pass: palos and grupos to be redone (system isolation, strict palos), text as `texto`, octava pack; handed off to a new session (notes section 5) |
 | 2026-12-10 | 3B.1 | G2 second pass: only the alteraciones to redo ([`08-phase3B.1-alteraciones-prompt.md`](08-phase3B.1-alteraciones-prompt.md)); then granular 1 is frozen |
 | 2026-12-10 | 3B.1 | Alteraciones redone with a segmentation network (notes section 6.1); the user's OK; granular 1 frozen with 6 431 samples; its method (real signs pasted on real crops) is a model for the detectors of 3B.2 |
+| 2026-12-11 | 3B.3 | Planned: four subphases at once (scene, reader, checks, LLM checker), then 3B.3.5 |

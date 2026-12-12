@@ -40,9 +40,11 @@ TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=u
 
 
 def order_key(sample: dict):
-    """Samples from the AI first, then a fixed pseudo-random order (stable between reloads and restarts)."""
+    """The samples with a numeric ``order`` first (smallest first); then samples from the AI; then a fixed pseudo-random order (stable between reloads and restarts)."""
     h = hashlib.sha1((SEED + str(sample.get("id"))).encode()).hexdigest()
-    return (0 if sample.get("source") == "haiku" else 1, h)
+    o = sample.get("order")
+    has = isinstance(o, (int, float)) and not isinstance(o, bool)
+    return (0 if has else 1, o if has else 0, 0 if sample.get("source") == "haiku" else 1, h)
 
 
 class Store:

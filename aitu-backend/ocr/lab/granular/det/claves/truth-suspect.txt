@@ -1,0 +1,5 @@
+# crops of granular val whose truth (a box of claves or armadura) looks wrong when drawn; the measure also reports the numbers without them (never instead of them)
+beethoven__piano_compositions_ii__p0269__l6__c1   # clave-de-fa box = the sharp of the armadura; clave-de-sol box wider than the clef
+beethoven__sonatas_32__p0213__l5__c1              # clave-de-fa box holds only the curve of the clef (no bulb, no dots)
+beethoven__sonatas_32__p0315__l5__c6              # clave-de-fa box holds only part of the clef
+debussy__full_works__p0096__l2__c1                # clave-de-sol box on the brace at the crop's left edge (x 0-33); the clef itself stands at x 64-128

@@ -148,12 +148,39 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 
 ### 3B.2 One detector per casuística
 - [ ] 3B.2.1 to 3B.2.5 Grupos (gate G3)
+  - Detector done, granular test 232 of 236 (whole crops 404 of 440); the user's OK at G3 (2026-12-10); the viewer layer is left
 - [ ] 3B.2.1 to 3B.2.5 Silencios (gate G3)
+  - Detector done, granular test 103 of 104, reviewed by the user (2026-12-10); the viewer layer is left
 - [ ] 3B.2.1 to 3B.2.5 Claves and Armadura (gate G3)
+  - Detector done, granular test 182 of 187 whole crops (the 5 misses are wrong truths); the user's OK (2026-12-10, one miss fixed); the viewer layer is left
 - [ ] 3B.2.1 to 3B.2.5 Octavas (gate G3)
+  - Detector done, granular test 10 of 11 (the other is a wrong truth); the user's review and the viewer layer are left
 - [ ] 3B.2.1 to 3B.2.5 Alteraciones and Puntillos y números (gate G3)
+  - Puntillos y números: detector done, granular test puntillos 144 of 146, numbers 11 of 22 (corrected after: 99 of 138 in folds over the train PDFs, no fingering); the user's OK (2026-12-11; a number only when it is sure: 88 of 138 in the folds, no fingering); the viewer layer is left
+  - Alteraciones: detector done, granular test 497 of 498 signs found (488 with the place right); the user's review and the viewer layer are left. Puntillos y números: the second session
 - [ ] 3B.2.1 to 3B.2.5 Figuras sueltas (gate G3)
+  - Detector done, granular test 120 of 125 (whole crops 495 of 505); the user's OK at G3 (2026-12-11); the viewer layer is left (notes: `08-implementation-phase-3B.2-b.md`)
 - [ ] 3B.2.1 to 3B.2.5 Notas de adorno and Otros (gate G3)
+  - Notas de adorno: detector done, granular test 27 of 28 (whole crops). Otros (trinos): detector done, granular test 19 of 19. The user's OK on both (2026-12-11); the viewer layers are left (3B.3.1.4)
+
+### 3B.3 The reader from the detectors, and the LLM as a checker (3B.3.1 to 3B.3.4 at the same time)
+- [ ] 3B.3.1 One pass of all the detectors (the scene)
+  - [x] 3B.3.1.0 Phase 3B.2 committed
+    - The user's review of Octavas (`octavas-nuevas`) and of Alteraciones (`alteraciones-nuevas`) is still left
+  - [ ] 3B.3.1.1 The first scenes, in the first hour
+  - [ ] 3B.3.1.2 Conflicts between detectors
+  - [ ] 3B.3.1.3 Speed: 1.5 s a línea or less
+  - [ ] 3B.3.1.4 The viewer layers
+- [ ] 3B.3.2 The reader: scene to annotation
+  - [ ] 3B.3.2.1 The measure and the perfect scenes
+  - [ ] 3B.3.2.2 The reader
+  - [ ] 3B.3.2.3 The real scenes of granular val
+- [ ] 3B.3.3 The musical checks
+  - [ ] 3B.3.3.1 The planted errors (`checks/plant.py`) and the fixes (`checks/edits.py`), first: 3B.3.4 uses them
+  - [ ] 3B.3.3.2 The checks: annotation -> doubts
+  - [ ] 3B.3.3.3 Measured on the truths of granular train + val: false alarms per compás, what each check finds, fixes right 99 of 100
+- [ ] 3B.3.4 The LLM as a checker
+- [ ] 3B.3.5 All together, pasajes val once (gate G4)
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val

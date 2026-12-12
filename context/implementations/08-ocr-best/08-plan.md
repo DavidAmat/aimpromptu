@@ -15,12 +15,14 @@ Branch: `feat/ocr-best`
 | 2 | Annotation, drawing and metrics | Fable 5.2 (orchestrator) | done (2026-11-30) |
 | 3 | The dataset | Opus 5.5 (orchestrator) | done (2026-12-05) |
 | 3.1 | A critical second look: the truth, the metrics and the reader | Opus 5.5 (one orchestrator per subphase) | not started. Plan: [`08-plan-phase-3.1.md`](08-plan-phase-3.1.md) |
+| 3B | A granular dataset and one detector per casuística | Opus 5.5 (orchestrator) | not started (2026-12-08). Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md). Phase 3.1 paused in the background |
 | 4 | The OCR and the feedback loop | Opus 5.5 (orchestrator) | stopped 2026-12-07: replaced by Phase 3.1 (the user). Tasks 4.1 to 4.3 done; 4.4 to 4.8 move to Phase 3.1. Notes: [`08-implementation-phase-4.md`](08-implementation-phase-4.md) |
 | 5 | The new OCR in the app | Opus 5.5 (orchestrator) | early tasks 5.1 and 5.3 done (W5a, 2026-11-30); waits for W5b, given by Phase 3.1 (subphase 3.1.6; [`08-handoffs.md`](08-handoffs.md) section 2b) |
 
 Order: 1 + 2 + 3 at the same time (3 opens its tasks through the gates of [`08-handoffs.md`](08-handoffs.md)), then 4, then 5. Phases 4 and 5
 wait in idle sessions and are woken by a message (section 2b of `08-handoffs.md`): early tasks first, the whole phase later. Phase 4's loop starts
 only after the user's word on the dataset gallery (task 3.8).
+**From 2026-12-08:** Phase 3B (its own plan, [`08-plan-phase-3B.md`](08-plan-phase-3B.md)) goes first; Phases 3.1, 4 and 5 are paused (the user).
 **From 2026-12-07:** Phase 3.1 (its own plan, [`08-plan-phase-3.1.md`](08-plan-phase-3.1.md)) replaces the rest of Phase 4; then Phase 5.
 
 ## 1. How this plan works
