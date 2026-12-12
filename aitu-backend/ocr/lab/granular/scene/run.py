@@ -4,7 +4,8 @@
     ... --workers 1 --pages-in-flight 3 --helpers 4      # líneas and pages in parallel (below)
 
 Writes ``<out>/lineas-<split>/<línea>.json`` + ``.png``, ``<out>/crops-<split>/<crop id>.json`` and ``<out>/index-<split>.json``
-(``{"lineas": [...], "crops": {crop id: {"linea", "box": the crop's box in línea pixels, "shift", "ncc"}}, "version", "written"}``). ``test`` is refused (3B.3.5 writes it).
+(``{"lineas": [...], "crops": {crop id: {"linea", "box": the crop's box in línea pixels, "shift", "ncc"}}, "version", "written"}``). ``test`` and ``pval`` (``C.EXTRA_SPLITS``) are
+accepted only with ``--crops-file`` (one crop id a line) and go through the write-once guard of ``full/once.py`` (a second run needs ``--again "<reason>"``); the driver ``full/run.py`` calls this.
 
 ``--workers 0`` (the default): one línea after the other in this process, ``--threads`` torch threads, everything in this process.
 ``--workers N`` (N >= 1): N worker processes, each owning a CUDA context (the card is shared with other jobs: one worker is 1.5 to 2.5 GB), each running ``--pages-in-flight`` pages at the same time
@@ -273,11 +274,21 @@ def main(argv=None) -> int:
     ap.add_argument("--no-share-enlarged", action="store_true", help="Figuras' more_heads reads the enlarged image by itself, in pieces (the old way)")
     ap.add_argument("--only-pdfs", default="")
     ap.add_argument("--max-lineas", type=int, default=0)
+    ap.add_argument("--crops-file", default="", help="the crops to write, one id a line (default: the crops of the granular split); needed for test and pval")
+    ap.add_argument("--again", default="", help="the reason, to run a write-once step (test, pval) a second time")
     ap.add_argument("--resume", action="store_true", help="keep the líneas already written by this version of the code (their crops are cut again)")
     a = ap.parse_args(argv)
-    if a.split not in C.SPLITS:
-        print(f"refused: split {a.split!r} (val and train only; granular test is written by 3B.3.5)", file=sys.stderr)
+    if a.split not in C.SPLITS and not (a.split in C.EXTRA_SPLITS and a.crops_file):
+        print(f"refused: split {a.split!r} (val and train; test and pval only with --crops-file, from the driver of 3B.3.5)", file=sys.stderr)
         return 2
+    if a.split in C.EXTRA_SPLITS:
+        from ..full import once
+
+        try:
+            once.claim(once.SPLIT_SET[a.split], "scene", a.again)
+        except once.OnceRefused as e:
+            print(f"refused: {e}", file=sys.stderr)
+            return 2
     from aitu_ocr.segment import load_page
 
     from ..det.lineas_measure import find_linea
@@ -288,7 +299,11 @@ def main(argv=None) -> int:
     (out / f"crops-{a.split}").mkdir(parents=True, exist_ok=True)
     rows = C.crop_rows()
     pdfs = tuple(x for x in a.only_pdfs.split(",") if x)
-    crops = [c for c in K.crops_of(a.split) if not pdfs or c.split("__p0")[0] in pdfs]
+    if a.crops_file:
+        listed = [x.strip() for x in Path(a.crops_file).read_text().splitlines() if x.strip()]
+    else:
+        listed = K.crops_of(a.split)
+    crops = [c for c in listed if not pdfs or c.split("__p0")[0] in pdfs]
     by_page = defaultdict(list)
     for c in crops:
         by_page[(rows[c]["pdf"], rows[c]["page"])].append(c)

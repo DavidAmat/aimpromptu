@@ -52,6 +52,9 @@ Python (`aitu-backend/ocr` on the path):
 - `"heads": [{"id": "h0", "box", "pentagrama", "place", "hollow": bool|null, "small": bool, "score", "owner": "grupo"|"figura"|"adorno"|"orphan", "of": "g0"|"f3"|"a1"|null}]`
   - `place` = half spaces from the bottom line of its pentagrama (0 = bottom line, 8 = top line, -2 = first ledger line below), computed once here with the ledger lines
     counted on the ink (`det/figuras/ink.Ink.place`, the logic of `lab/ocrs/layer1_staff.py`). The reader never computes it again.
+  - `pentagrama` of a head in the gap between two pentagramas (`scene-5`, `ledger.py`, switch `ledger.ON`): the pentagrama whose ledger lines in the ink reach it (every ledger line between the staff's edge and the head
+    found as a thin line, not the edge of a beam); when the ink shows both or neither, the pentagrama of the other heads of its own palo if they all stand in one of the two; else the nearest. The place is then counted in that
+    pentagrama. The heads moved are listed in `params.ledger` of the línea scene (head, old, new, why). One palo with heads inside both pentagramas (Debussy) is left as it is.
   - Every head the detectors are sure of is in this list exactly once. A head in no grupo, figura or adorno is `owner: "orphan"` and its id is also in `"orphans"`.
   - `why`: for an orphan the reason it has no unit (the detector's own reason for dropping it, e.g. `small-no-unit`, `chord-neighbour`; or `no-unit`, `small`, `en-grupo`, `unit-dropped`); `null` for any other head.
 - `"grupos": [{"id": "g0", "box", "score", "pentagramas": [0, 1], "members": [{"palo": box, "up": bool, "tip": [x, y], "heads": [ids], "left", "right", "figure": 8|16|32|64,

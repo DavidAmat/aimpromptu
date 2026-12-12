@@ -12,8 +12,9 @@ import numpy as np
 
 from ..det.puntillos.rules import near_pentagrama
 from . import conflicts as K
+from . import ledger as LG
 
-VERSION = "scene-4"
+VERSION = "scene-5"
 SP = 24.0
 MERGE_PX = 11.0  # the same printed head: centres this close (0.5 staff space = 12 px)
 SHARE_PX = 7.0  # the adornos' own "same head" (``adornos.predict.share``)
@@ -28,15 +29,16 @@ RUNS = {"grupos": "g234", "silencios": "r3,r5,r6", "claves": "r3,r4", "octavas":
         "adornos_tip": "a1", "otros": "r3,r3s5,r3s6"}
 
 
-def alt_head(a: dict, heads: list):
+def alt_head(a: dict, heads: list, moved: dict | None = None):
     """(distance, head id) of the head an alteración belongs to, or None: the nearest head to the right of the sign in its pentagrama, within ``ALT_REACH``; but when
     the nearest is not at the sign's own place and a head at that place stands in the same first column (at most ``ALT_SAME_COL`` farther right: a chord's heads are
-    staggered), that head."""
+    staggered), that head. ``moved``: head id -> the pentagrama it was taken from (``ledger``): a sign that stands in that pentagrama still belongs to it."""
     ax, ay = ctr(a["box"])
+    moved = moved or {}
     cands = []
     for h in heads:
         hx, hy = ctr(h["box"])
-        if hx <= ax or (a.get("pentagrama") is not None and h["pentagrama"] is not None and h["pentagrama"] != a["pentagrama"]):
+        if hx <= ax or (a.get("pentagrama") is not None and h["pentagrama"] is not None and h["pentagrama"] != a["pentagrama"] and moved.get(h["id"]) != a["pentagrama"]):
             continue
         d = math.hypot(hx - ax, hy - ay)
         if d <= ALT_REACH:
@@ -369,6 +371,21 @@ def build_scene(raw: dict, staffs, ic, image: dict, staff_meta=None, compases=No
             dropped.append({"detector": "scene", "item": "head", "why": out_why, "box": rb(it["box"]), "score": None if it["score"] is None else round(float(it["score"]), 4)})
     n_out: dict = {}  # unit -> why it lost a head (outside the pentagramas, ...): the reason its own drop gets when no head is left
 
+    # --- a head between two pentagramas goes to the pentagrama whose ledger lines reach it, else to the one of its palo (``ledger``, scene-5)
+    moved_heads = []
+    if LG.ON:
+        mates_of: dict = {}
+        for k, u in enumerate(units["grupo"]):
+            for m in u["members"]:
+                ix = [i for i in m["idx"] if T.h[i]["owner"] == "grupo" and T.h[i]["of"] == k]
+                for i in ix:
+                    mates_of.setdefault(i, ix)
+        for k, u in enumerate(units["figura"]):
+            ix = [i for i in u["idx"] if T.h[i]["owner"] == "figura" and T.h[i]["of"] == k]
+            for i in ix:
+                mates_of.setdefault(i, ix)
+        moved_heads = LG.apply(ic, T.h, mates_of)
+
     # --- a head that a unit lists but another owner holds (or that is outside the pentagramas): taken out of that unit
     def keep_idx(ix, owner, key):
         out = []
@@ -397,6 +414,7 @@ def build_scene(raw: dict, staffs, ic, image: dict, staff_meta=None, compases=No
     heads = [{"id": hid[i], "box": rb(T.h[i]["box"]), "pentagrama": T.h[i]["pent"], "place": T.h[i]["place"], "hollow": T.h[i]["hollow"], "small": bool(T.h[i]["small"]), "score": None if T.h[i]["score"] is None else round(float(T.h[i]["score"]), 4),
               "owner": T.h[i]["owner"] or "orphan", "of": None, "why": None} for i in order]
     by_id = {h["id"]: h for h in heads}
+    moved_ids = {hid[i]: T.h[i]["moved_from"] for i in range(len(T.h)) if T.h[i].get("moved_from") is not None and i in hid}
     ids = lambda ix: [hid[i] for i in ix]  # noqa: E731
     pents_of = lambda ix: sorted({T.h[i]["pent"] for i in ix if T.h[i]["pent"] is not None})  # noqa: E731
 
@@ -481,7 +499,9 @@ def build_scene(raw: dict, staffs, ic, image: dict, staff_meta=None, compases=No
         if K.is_armadura_sign(a["box"], sign_boxes):
             dropped.append({"detector": "scene", "item": "alteracion", "why": "armadura", "box": rb(a["box"]), "score": round(float(a["score"]), 4)})
             continue
-        best = alt_head(a, heads)
+        best = alt_head(a, heads, moved_ids)
+        if best and best[1] in moved_ids and a.get("pentagrama") == moved_ids[best[1]]:  # the head went to the other pentagrama: so did its sign
+            a = {**a, "pentagrama": by_id[best[1]]["pentagrama"], "place": by_id[best[1]]["place"]}
         alts.append({"id": f"al{len(alts)}", "box": rb(a["box"]), "kind": a["kind"], "small": bool(a.get("small", False)), "parens": bool(a.get("parens", False)), "pentagrama": a.get("pentagrama"), "place": a.get("place"), "head": best[1] if best else None,
                      "score": round(float(a["score"]), 4)})
 
@@ -561,7 +581,9 @@ def build_scene(raw: dict, staffs, ic, image: dict, staff_meta=None, compases=No
 
     scene = {"version": VERSION, "image": image, "staffs": staffs_json(staffs, staff_meta), "compases": compases or [], "bars": bars or [], "heads": heads, "grupos": grupos, "figuras": figuras, "adornos": adornos, "orphans": orphans,
              "silencios": sils, "alteraciones": alts, "puntillos": puntillos, "numeros": numeros, "claves": claves, "armaduras": armaduras, "octavas": octavas, "trinos": trinos, "dropped": dropped,
-             "params": params or {"runs": RUNS, "thresholds": THR}, "timing": timing or {}}
+             "params": dict(params or {"runs": RUNS, "thresholds": THR}), "timing": timing or {}}
+    if moved_heads:  # the heads that the ledger rule took to the other pentagrama of their gap (head id, from, to, why)
+        scene["params"]["ledger"] = [{"head": hid[c["i"]], "old": c["old"], "new": c["new"], "why": c["why"], "old_place": c["old_place"], "place": c["place"]} for c in moved_heads if c["i"] in hid]
     return jsonable(scene)
 
 

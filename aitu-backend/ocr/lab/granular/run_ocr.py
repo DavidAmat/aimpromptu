@@ -6,6 +6,8 @@ Resumable: a crop whose JSON exists is skipped (``--force`` redoes it); maps alr
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m lab.granular.run_ocr [--limit N] [--only SUBSTR] [--split train|dev]
 
+`--split val` (pasajes val, 3B.3.5: the OCR the checker's patches use for the staffs and bars) goes through the write-once guard of `full/once.py` (a second run needs `--again "<reason>"`).
+
 Output (``/mnt/ssd2/aimpromptu/ocr/granular/``): ``ocr/<crop>.json``, ``ocr/masks/<crop>.{beam,stem}.png``, ``ocr/index.json``
 (crop, split, n_heads, fail, map_source, seconds), ``maps/<crop>.npz``. The JSON adds ``beam_mask`` (the beam map's PNG, a path).
 """
@@ -68,7 +70,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="stop after N crops (counting the ones already done)")
     ap.add_argument("--only", default="", help="only crops whose id contains this")
-    ap.add_argument("--split", choices=("train", "dev"), default="")
+    ap.add_argument("--split", choices=("train", "dev", "val"), default="")
+    ap.add_argument("--again", default="", help="the reason, to run `--split val` a second time")
     ap.add_argument("--force", action="store_true", help="redo crops whose JSON exists")
     a = ap.parse_args()
     (OCR_DIR / "masks").mkdir(parents=True, exist_ok=True)
@@ -81,7 +84,15 @@ def main() -> None:
             r = json.loads(line)
             rows[r["id"]] = r
     ids = sorted(c for c, s in split.items() if s in ("train", "dev") and c in rows and (B.SAMPLES / "ann" / f"{c}.ann").is_file())
-    if a.split:
+    if a.split == "val":
+        from lab.granular.full import once, sets
+
+        try:
+            once.claim("pval", "ocr", a.again)
+        except once.OnceRefused as e:
+            sys.exit(f"refused: {e}")
+        ids = [c for c in sets.crops_of("pval") if c in rows]
+    elif a.split:
         ids = [c for c in ids if split[c] == a.split]
     if a.only:
         ids = [c for c in ids if a.only in c]

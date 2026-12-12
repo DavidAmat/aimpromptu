@@ -14,7 +14,7 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 |---|---|---|---|
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
 | 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
-| 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | in progress (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 next) |
+| 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | in progress (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 at gate G4 since 2026-12-12) |
 
 Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
@@ -314,3 +314,4 @@ reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/gra
 | 2026-12-10 | 3B.1 | Alteraciones redone with a segmentation network (notes section 6.1); the user's OK; granular 1 frozen with 6 431 samples; its method (real signs pasted on real crops) is a model for the detectors of 3B.2 |
 | 2026-12-11 | 3B.3 | Planned: four subphases at once (scene, reader, checks, LLM checker), then 3B.3.5 |
 | 2026-12-12 | 3B.3.1 | No bar-line detector: the segmenter's bar lines are 199 of 203 right on granular val; every change of the scene judged by the reader's measure of 3B.3.2 on real scenes; the shared scenes are promoted only by the orchestrator (trials in `granular/scene/trial-*`) |
+| 2026-12-12 | 3B.3.5 | The whole chain measured once on granular test and pasajes val (0.751 / 0.968 / 0.948, below Sol v3's 0.896 / 0.988 / 0.983); G4 page with marks on port 8104; `scene-5` (a head between staves follows its ledger lines) after the once-measures |

@@ -18,7 +18,8 @@ from . import assemble as A
 ROOT = Path("/mnt/ssd2/aimpromptu/ocr/granular/scene")
 CROPS_DIR = Path("/mnt/ssd2/aimpromptu/ocr/crops/dataset")
 TOL = 2.0
-SPLITS = ("val", "train")  # the granular test is written only by 3B.3.5
+SPLITS = ("val", "train")
+EXTRA_SPLITS = ("test", "pval")  # written only by 3B.3.5's driver (``full/run.py``), through its write-once guard, from an explicit crop list
 
 
 def linea_path(split: str, name: str, root: Path = ROOT) -> Path:
@@ -46,7 +47,7 @@ def crop_rows() -> dict:
 
 
 def _find_png(name: str, root: Path = ROOT):
-    for sp in SPLITS:
+    for sp in SPLITS + EXTRA_SPLITS:
         p = linea_path(sp, name, root).with_suffix(".png")
         if p.is_file():
             return cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)

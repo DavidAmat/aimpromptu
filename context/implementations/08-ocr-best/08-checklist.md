@@ -199,6 +199,8 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
     - Doubts inside the full prompt: DROP (right figures changed); one call per sure doubt: kept (real 12 fix / 1 break)
   - [x] 3B.3.4.4 On the reader's real annotations of granular val
 - [ ] 3B.3.5 All together, pasajes val once (gate G4)
+  - Done, waiting for the user at G4: pasajes val once 0.751 / 0.968 / 0.948 (bench; GPT-6.2 Sol v3 + post 0.896 / 0.988 / 0.983): not beaten. Granular val 0.895 / 0.992 / 0.992, granular test once 0.824 / 0.978 / 0.971 (per crop). 872 Sonnet 5.5 calls
+  - A head between the two staves goes to the staff its ledger lines reach (`scene-5`, the user's look at G4): granular val 0.8632 -> 0.8684 (reader); not in the once-measures
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val
