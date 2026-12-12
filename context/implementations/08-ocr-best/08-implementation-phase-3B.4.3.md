@@ -25,5 +25,16 @@ Code: `aitu-backend/ocr/lab/granular/fix/zoom/`; tests `aitu-backend/ocr/tests/t
 - `posthoc.apply_to_scene(scene, img, det, on)`: members of grupos and adorno grupos whose own heads are small, in a part: left / right / figure from the matched zoom member (one zoom member serves one base member; a side where the decoded piece ends but the base grupo goes on keeps the base count). `params.zoom` holds parts, zoom members, changes. `on=False` / CLI `--off`: byte-identical files (test).
 - `posthoc.step(scene, img)`: the form of `base4.posthoc --step lab.granular.fix.zoom.posthoc:step` (detector loaded once at the first part).
 
-## 4. Results
-(filled at the end)
+## 4. Results (base4, reader only; `base4.posthoc --step lab.granular.fix.zoom.posthoc:step`; outputs `Z/b4-<set>-v1`, `Z/b4-<set>-zoom-<set>-v2|v3`)
+| set | base | v1 | v2 (reconcile, default) | v3 (vote 0.9/1.0/1.1) |
+|---|---|---|---|---|
+| gval | .8684 / .9900 / .9848, 58 | = | = | = |
+| gtrain | .7617 / .9769 / .9643, 573 | .7617 / .9777 / .9676, 524 | .7617 / .9778 / .9677, 522 | = v2 |
+| pdev | .7594 / .9757 / .9521, 176 | .7594 / .9794 / .9655, 130 | .7594 / .9795 / .9661, 128 | = v2 |
+- No crop worse anywhere; better: gtrain 5, pdev 3 (liszt early p0031 l4 c1 49 -> 5). pdev bench critical 1050 -> 844 (v2). Accuracy per crop unchanged (the crops keep other errors).
+- v3 = v2 on all 2352 members in parts of gtrain, at about 3x the time: `scales` stays off.
+- Time per línea with parts (8-10 % of líneas): v2 1.03 s gval, 1.23 s gtrain; mean over all líneas 0.13 s.
+- Rules (`fix/zoom/rules.py`), base -> v2: zoom-beam-pair gval 1 -> 1, gtrain 23 -> 11, pdev 10 -> 1; dup-member, figure-count 0; box-outside 2 (base, unchanged). The other families' rule counts are unchanged (checked against `Z/rules-base-all`).
+- Picture: `Z/pics/p0031_l4_v2_final.png` (all three voices 32 after reconcile, as the truth).
+- A pval scratch scene was made once for a picture (against the brief) and deleted; no pval number exists. The user's p0015 is probably only partly fixed (about 10 members still 3/3 in that scratch read).
+- Workers: 1 Sonnet 5.5 (3 rounds).
