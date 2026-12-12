@@ -24,7 +24,7 @@ from ...scene import crop as C
 from . import geom as G
 
 VERSION = "fix-grupos-1"
-ON = {"join": True, "chord": True, "extend": True}
+ON = {"join": True, "chord": True, "extend": True, "share": True, "bridge": True}
 FIGURE = {1: 8, 2: 16, 3: 32, 4: 64}
 REFUSED = [C.ROOT, C.ROOT / "full", C.ROOT / "base4"]
 
@@ -69,7 +69,7 @@ def _chord_pass(s: dict, img, changes: list) -> int:
                 if nu.get("grupo") == g["id"] and k in nu.get("members", []):
                     nu["heads"] = list(nu["heads"]) + [h["id"]]
             _refresh(s, g, hbi)
-            changes.append({"rule": "chord", "grupo": g["id"], "member": k, "heads": [h["id"]], "from": "orphan", "by": why})
+            changes.append({"rule": "chord", "grupo": g["id"], "member": k, "heads": [h["id"]], "from": "orphan", "by": why, "_m": m})
             n += 1
             done = True
             break  # the member changed: look again
@@ -109,7 +109,7 @@ def _join_one(s: dict, u: dict, tgt) -> dict:
             ms.append(idx)
             nu["heads"] = list(nu["heads"]) + list(u["heads"])
         nu["members"] = sorted(set(ms))
-    return {"rule": "join", "grupo": g["id"], "member": idx, "heads": list(u["heads"]), "from": f"figura {u['figura']}" if u["figura"] else "orphan"}
+    return {"rule": "join", "grupo": g["id"], "member": idx, "heads": list(u["heads"]), "from": f"figura {u['figura']}" if u["figura"] else "orphan", "_m": m}
 
 
 def _extend_one(s: dict, u: dict, t: dict) -> dict:
@@ -154,7 +154,7 @@ def _extend_one(s: dict, u: dict, t: dict) -> dict:
             ms.append(idx)
             nu["heads"] = list(nu["heads"]) + list(u["heads"])
         nu["members"] = sorted(set(ms))
-    return {"rule": "extend", "grupo": g["id"], "member": idx, "heads": list(u["heads"]), "from": f"figura {u['figura']}" if u["figura"] else "orphan", "side": side, "beams": n}
+    return {"rule": "extend", "grupo": g["id"], "member": idx, "heads": list(u["heads"]), "from": f"figura {u['figura']}" if u["figura"] else "orphan", "side": side, "beams": n, "_m": m}
 
 
 def _extend_pass(s: dict, img, changes: list) -> int:
@@ -170,6 +170,61 @@ def _extend_pass(s: dict, img, changes: list) -> int:
                 break
         else:
             return n
+    return n
+
+
+def _share_pass(s: dict, changes: list) -> int:
+    """a member with no heads whose palo serves the heads of a member of the other direction holds them too (``shared_heads``; the owner of the heads stays); the reader writes them with ``=``"""
+    n = 0
+    for g, k, ids, src in G.share_targets(s):
+        m = g["members"][k]
+        m["heads"] = list(ids)
+        m["shared_heads"] = list(ids)
+        for nu in s["numeros"]:
+            if nu.get("grupo") == g["id"] and k in nu.get("members", []):
+                nu["heads"] = list(nu["heads"]) + list(ids)
+        changes.append({"rule": "share", "grupo": g["id"], "member": k, "heads": list(ids), "from": f"member {src[0]}.{src[1]}", "_m": m})
+        n += len(ids)
+    return n
+
+
+def _bridge_one(s: dict, t: dict) -> dict:
+    """a new member in the grupo of N at M's x: the chord's second palo (heads shared with M), the beam piece as polys, the counts by the ink; N's facing count"""
+    g, N, M, idx, up, x, ye, step, n = t["g"], t["N"], t["M"], t["idx"], t["up"], t["x"], t["y_end"], t["dir"], t["n"]
+    hbi = G.heads_by_id(s)
+    ys = [G.ctr(hbi[i]["box"])[1] for i in t["heads"]]
+    palo, tip = ([x - 2, ye, x + 2, max(ys)], [x, ye]) if up else ([x - 2, min(ys), x + 2, ye], [x, ye])
+    m = {"palo": [round(v, 1) for v in palo], "up": up, "tip": [round(v, 1) for v in tip], "heads": list(t["heads"]), "left": n if step < 0 else 0, "right": n if step > 0 else 0,
+         "figure": FIGURE.get(n, 64), "score": min(N["score"], M["score"]), "inferred": "bridge", "shared_heads": list(t["heads"])}
+    xN = t["xN"]
+    xa, xb = (x - 2, xN + 2) if step > 0 else (xN - 2, x + 2)
+    n_polys = len(g["polys"])
+    for k, (top, bot) in enumerate(t["runs"]):
+        f = lambda xp: t["slope"] * (xp - t["x_in"])  # noqa: E731
+        g["polys"].append({"level": k + 1, "stub": k + 1 > t["n_mid"], "points": [[round(xa, 1), round(top + f(xa), 1)], [round(xb, 1), round(top + f(xb), 1)], [round(xb, 1), round(bot + f(xb), 1)], [round(xa, 1), round(bot + f(xa), 1)]]})
+    if step > 0:
+        N["left"] = max(N.get("left", 0), t["n_mid"])
+    else:
+        N["right"] = max(N.get("right", 0), t["n_mid"])
+    g["members"].insert(idx, m)
+    _grow(g, m["palo"])
+    for poly in g["polys"][n_polys:]:
+        _grow(g, [min(p[0] for p in poly["points"]), min(p[1] for p in poly["points"]), max(p[0] for p in poly["points"]), max(p[1] for p in poly["points"])])
+    _refresh(s, g, hbi)
+    for nu in s["numeros"]:
+        if nu.get("grupo") == g["id"]:
+            nu["members"] = sorted(i + 1 if i >= idx else i for i in nu.get("members", []))
+    return {"rule": "bridge", "grupo": g["id"], "member": idx, "heads": list(t["heads"]), "from": f"member {t['M_g']['id']}.{t['M_g']['members'].index(M)}", "beams": n, "_m": m}
+
+
+def _bridge_pass(s: dict, img, changes: list) -> int:
+    n = 0
+    while img is not None:
+        ts = G.bridge_targets(s, img)
+        if not ts:
+            return n
+        changes.append(_bridge_one(s, ts[0]))
+        n += 1
     return n
 
 
@@ -192,6 +247,8 @@ def apply(scene: dict, img=None, on: dict | None = None):
     sw = dict(ON, **(on or {}))
     s = copy.deepcopy(scene)
     changes: list = []
+    if sw["share"]:
+        _share_pass(s, changes)
     if sw["chord"]:
         _chord_pass(s, img, changes)
     moved = 0
@@ -202,10 +259,13 @@ def apply(scene: dict, img=None, on: dict | None = None):
             break
     if moved and sw["chord"]:
         _chord_pass(s, img, changes)
+    if sw["bridge"] and _bridge_pass(s, img, changes) and sw["chord"]:
+        _chord_pass(s, img, changes)  # the orphans of a chord next to the new palo
     if changes:
         for c in changes:  # the member's index now (later inserts shift it)
             g = next(g for g in s["grupos"] if g["id"] == c["grupo"])
-            c["member"] = next(k for k, m in enumerate(g["members"]) if c["heads"][0] in m["heads"])
+            mm = c.pop("_m")
+            c["member"] = next(k for k, m in enumerate(g["members"]) if m is mm)
         s["params"] = dict(s.get("params") or {}, fix_grupos={"version": VERSION, "changes": changes})
     return s, changes
 
@@ -222,7 +282,7 @@ def run(split: str, src: Path, out: Path, on: dict | None = None, only: set | No
     by_linea: dict = {}
     for c, v in idx["crops"].items():
         by_linea.setdefault(v["linea"], []).append(c)
-    per_rule: dict = {"join": 0, "chord": 0, "extend": 0}
+    per_rule: dict = {"join": 0, "chord": 0, "extend": 0, "share": 0, "bridge": 0}
     all_changes, problems = {}, []
     for name in idx["lineas"]:
         if only is not None and name not in only:
@@ -231,7 +291,8 @@ def run(split: str, src: Path, out: Path, on: dict | None = None, only: set | No
         sc = json.loads(p.read_text())
         img = cv2.imread(str(p.with_suffix(".png")), cv2.IMREAD_GRAYSCALE)
         new, ch = apply(sc, img, on)
-        bad = [b for b in A.check_scene(new) if b not in set(A.check_scene(sc))]
+        shared = {i for g in new["grupos"] for m in g["members"] for i in m.get("shared_heads", [])}
+        bad = [b for b in A.check_scene(new) if b not in set(A.check_scene(sc)) and not (b.startswith("head ") and " held by " in b and b.split()[1] in shared)]  # a shared head is held by two members on purpose
         if bad:
             problems.append((name, bad[:5]))
         C.write_scene(new, ld / f"{name}.json", img)
@@ -254,7 +315,7 @@ def main(argv=None) -> int:
     ap.add_argument("--split", default="val", choices=C.SPLITS)
     ap.add_argument("--src", default=str(C.ROOT))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--off", default="", help="rules to switch off, comma separated: join,extend,chord")
+    ap.add_argument("--off", default="", help="rules to switch off, comma separated: join,extend,chord,share,bridge")
     a = ap.parse_args(argv)
     off = {x.strip() for x in a.off.split(",") if x.strip()}
     if off - set(ON):
@@ -262,7 +323,7 @@ def main(argv=None) -> int:
     t0 = time.perf_counter()
     r = run(a.split, Path(a.src), Path(a.out), {k: False for k in off})
     (Path(a.out) / f"fix-grupos-changes-{a.split}.json").write_text(json.dumps(r["changes"], indent=1))
-    print(f"{r['lineas']} líneas, heads moved: join {r['per_rule']['join']}, extend {r['per_rule']['extend']}, chord {r['per_rule']['chord']} in {len(r['changes'])} líneas, {time.perf_counter() - t0:.1f}s; problems: {len(r['problems'])}")
+    print(f"{r['lineas']} líneas, heads moved: join {r['per_rule']['join']}, extend {r['per_rule']['extend']}, share {r['per_rule']['share']}, bridge {r['per_rule']['bridge']}, chord {r['per_rule']['chord']} in {len(r['changes'])} líneas, {time.perf_counter() - t0:.1f}s; problems: {len(r['problems'])}")
     for p in r["problems"][:10]:
         print("  problem", p)
     return 0

@@ -271,3 +271,108 @@ def test_extend_off_gives_the_input_and_ink_beams():
     new, ch = P.apply(s, img, on={"extend": False})
     assert ch == [] and json.dumps(new) == json.dumps(s)
     assert G.ink_beams(img, 380, 100.0, True) == 2 and G.ink_beams(img, 380, 90.0, False) == 0
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ share and bridge
+
+
+def two_grupos(empty=True):
+    """g0 (made by ``make``: members h0 (x 100), h1, h2, palos up at the heads' right edge) and g1: a member with no heads whose palo goes DOWN from the left edge of h0 (x 85), and a member with its own head h5 at x 300,
+    y 330 (palo down at its left edge)"""
+    s = make([head("h5", 300, 330, "grupo", "g1", pent=0)])
+    m_empty = {"palo": [83.0, 260.0, 87.0, 340.0], "up": False, "tip": [85.0, 340.0], "heads": [], "left": 0, "right": 2, "figure": 16, "score": 0.5}
+    m5 = {"palo": [283.0, 330.0, 287.0, 340.0], "up": False, "tip": [285.0, 340.0], "heads": ["h5"], "left": 2, "right": 0, "figure": 16, "score": 0.7}
+    s["grupos"].append({"id": "g1", "box": [83, 260, 315, 343], "score": 0.7, "pentagramas": [0], "members": [m_empty, m5],
+                        "polys": [{"level": 1, "stub": False, "points": [[83.0, 328.0], [287.0, 328.0], [287.0, 340.0], [83.0, 340.0]]}]})
+    return s
+
+
+def test_share_a_member_with_no_heads_whose_palo_serves_the_heads_of_another_direction():
+    s = two_grupos()
+    new, ch = P.apply(s, on={"join": False, "chord": False, "bridge": False, "extend": False})
+    assert [(c["rule"], c["grupo"], c["member"], c["heads"]) for c in ch] == [("share", "g1", 0, ["h0"])]
+    m = new["grupos"][1]["members"][0]
+    assert m["heads"] == ["h0"] and m["shared_heads"] == ["h0"] and new["grupos"][0]["members"][0]["heads"] == ["h0"]
+    assert of_head(new, "h0")["owner"] == "grupo" and of_head(new, "h0")["of"] == "g0"  # the owner stays
+    assert [b for b in A.check_scene(new) if b not in A.check_scene(s)] == ["head h0 held by ['g0', 'g1']"]  # on purpose: the reader writes the head with =
+    assert [c["rule"] for c in P.apply(s, on={"join": False, "share": False, "chord": False, "bridge": False, "extend": False})[1]] == []
+
+
+def test_share_nothing_served_and_the_same_direction_stay():
+    s = two_grupos()
+    s["grupos"][1]["members"][0]["palo"] = [40.0, 260.0, 44.0, 340.0]  # far from every head
+    assert P.apply(s)[1] == []
+    s = two_grupos()
+    s["grupos"][1]["members"][0]["up"] = True  # the same direction as the member that holds h0: that palo is the other palo of the same stem, not a chord shared
+    s["grupos"][1]["members"][0]["palo"] = [112.0, 150.0, 116.0, 260.0]
+    assert [c for c in P.apply(s)[1] if c["rule"] == "share"] == []
+
+
+def test_share_numero_heads_follow():
+    s = two_grupos()
+    n = {"box": [80, 330, 300, 350], "n": 2, "bracket": [80, 330, 300, 345], "grupo": "g1", "members": [0, 1], "heads": ["h5"], "pentagrama": 0, "score": 0.9}
+    s["numeros"] = [n]
+    new, _ = P.apply(s, on={"join": False, "chord": False, "bridge": False, "extend": False})
+    assert sorted(new["numeros"][0]["heads"]) == ["h0", "h5"]
+
+
+def bridge_scene(extra_heads=()):
+    """g0: member M (heads h0, h1 stacked at x 100, palo up at the right edge); g1: member N (head h2 at x 400, palo down at its left edge x 385 from y 200 to the beam at y 342); the chord's second palo and the beam are in the ink"""
+    s = make([head("h2", 400, 200, "grupo", "g1", pent=0)] + list(extra_heads))
+    s["heads"] = [h for h in s["heads"] if h["id"] not in ("h1",)]
+    s["heads"].append(head("h1", 100, 224, "grupo", "g0"))
+    g0 = s["grupos"][0]
+    g0["members"] = [{"palo": [111.5, 100.0, 115.5, 224.0], "up": True, "tip": [113.5, 100.0], "heads": ["h0", "h1"], "left": 0, "right": 0, "figure": 8, "score": 0.8}]
+    g0["members"][0]["heads"] = ["h0", "h1"]
+    s["heads"] = [h for h in s["heads"] if h["id"] != "h2"] + [head("h2", 400, 200, "grupo", "g1", pent=0)]
+    h0 = of_head(s, "h0")
+    h0["box"] = [85, 187, 115, 213]
+    h0["owner"], h0["of"] = "grupo", "g0"
+    g0["box"] = [85, 100, 130, 237]
+    g0["polys"] = []
+    n = {"palo": [383.0, 200.0, 387.0, 342.0], "up": False, "tip": [385.0, 342.0], "heads": ["h2"], "left": 0, "right": 0, "figure": 8, "score": 0.7}
+    s["grupos"].append({"id": "g1", "box": [383, 187, 415, 342], "score": 0.7, "pentagramas": [0], "members": [n], "polys": []})
+    s["orphans"] = [h["id"] for h in s["heads"] if h["owner"] == "orphan"]
+    return s
+
+
+def bridge_img(beam_to=388, gap=None):
+    img = np.full((400, 700), 255, np.uint8)
+    img[224:342, 83:87] = 0  # the chord's second palo, down from the left edge of its heads
+    img[330:342, 83:beam_to] = 0  # the beam (12 px) to N's palo
+    img[200:342, 383:387] = 0  # N's palo
+    if gap:
+        img[330:342, gap[0]:gap[1]] = 255
+    return img
+
+
+def test_bridge_a_chords_second_palo_and_its_beam_to_another_grupo():
+    s = bridge_scene()
+    assert A.check_scene(s) == []
+    img = bridge_img()
+    new, ch = P.apply(s, img)
+    assert [(c["rule"], c["grupo"], c["member"], c["heads"]) for c in ch] == [("bridge", "g1", 0, ["h0", "h1"])]
+    g1 = new["grupos"][1]
+    m, n = g1["members"]
+    assert m["inferred"] == "bridge" and m["up"] is False and m["heads"] == ["h0", "h1"] and m["shared_heads"] == ["h0", "h1"]
+    assert (m["left"], m["right"], m["figure"]) == (0, 1, 8) and n["left"] == 1  # the counts by the ink; N's facing count
+    assert abs((m["palo"][0] + m["palo"][2]) / 2 - 85) <= 4 and m["palo"][3] > 335 and len(g1["polys"]) == 1 and g1["pentagramas"] == [0]
+    assert len(new["grupos"][0]["members"]) == 1  # M keeps its member
+    assert [c["rule"] for c in P.apply(new, img)[1]] == []  # a second run finds nothing: the heads are held by a member of that direction
+    assert [c["rule"] for c in P.apply(s, img, on={"bridge": False})[1]] == [] and json.dumps(P.apply(s, img, on={"bridge": False, "share": False})[0]) == json.dumps(s)
+
+
+def test_bridge_is_rejected_when_the_beam_reaches_nothing_or_a_head_is_in_the_way_or_no_image():
+    s = bridge_scene()
+    assert P.apply(s, bridge_img(beam_to=300))[1] == []  # the beam stops 85 px before N's palo
+    assert P.apply(s, bridge_img(gap=(200, 230)))[1] == []  # a gap of 30 px
+    assert P.apply(s)[1] == []  # no image
+    assert P.apply(bridge_scene([head("h9", 200, 335, "grupo", "g0")]), bridge_img())[1] == []  # a head on the beam
+    s = bridge_scene([head("h9", 72, 280, "grupo", "g0")])  # a head of another unit on the second palo
+    assert P.apply(s, bridge_img())[1] == []
+
+
+def test_bridge_is_rejected_when_the_second_palo_runs_inside_an_alteracion():
+    s = bridge_scene()
+    s["alteraciones"] = [{"id": "al0", "box": [78.0, 180.0, 100.0, 345.0], "kind": "sostenido", "small": False, "parens": False, "pentagrama": 0, "place": 0, "head": None, "score": 0.9}]
+    assert P.apply(s, bridge_img())[1] == []  # the "palo" and its "beam" are strokes of a sign

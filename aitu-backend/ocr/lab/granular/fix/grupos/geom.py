@@ -379,7 +379,7 @@ def follow_beam(img, g, end: str, sp: float = SP):
     return last if abs(last - xE) >= 0.5 * sp else None
 
 
-def beam_runs(img, x: float, outer_y: float, up: bool, sp: float = SP) -> list:
+def beam_runs(img, x: float, outer_y: float, up: bool, sp: float = SP, thick: float = BEAM_RUN) -> list:
     """the beams seen in the column x (the pixel of 2 of the 3 columns x-1..x+1 dark): from the outer beam y inward (down the page for palos up, up for palos down) the dark runs of at least 0.25 SP separated by white,
     stopping at a white gap longer than 0.5 SP (the first beam may start up to 0.8 SP from outer_y) -> [(y top, y bottom)] from the outer beam inward"""
     H, W = img.shape[:2]
@@ -412,7 +412,7 @@ def beam_runs(img, x: float, outer_y: float, up: bool, sp: float = SP) -> list:
         if gap > (0.8 if first else 0.5) * sp:
             break
         prev, first = b, False
-        if b - a >= BEAM_RUN * sp:
+        if b - a >= thick * sp:
             if up:
                 res.append((float(y0 + a), float(y0 + b)))
             else:
@@ -420,9 +420,9 @@ def beam_runs(img, x: float, outer_y: float, up: bool, sp: float = SP) -> list:
     return res
 
 
-def ink_beams(img, x: float, outer_y: float, up: bool, sp: float = SP) -> int:
+def ink_beams(img, x: float, outer_y: float, up: bool, sp: float = SP, thick: float = BEAM_RUN) -> int:
     """how many beams the ink shows in the column x from the outer beam y inward (``beam_runs``)"""
-    return len(beam_runs(img, x, outer_y, up, sp))
+    return len(beam_runs(img, x, outer_y, up, sp, thick))
 
 
 def extend_target(scene: dict, unit: dict, img, hbi: dict | None = None, cache: dict | None = None):
@@ -494,3 +494,247 @@ def extend_target(scene: dict, unit: dict, img, hbi: dict | None = None, cache: 
             idx = next((k for k, m in enumerate(g["members"]) if palo_x(m) > px), len(g["members"]))
             return {"g": g, "idx": idx, "side": side, "up": up, "px": px, "n": n_new, "end_count": max(1, n_mid), "line": line, "runs": runs, "x_run": px + d, "E": E, "N": N, "reached": reached}
     return None
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ share: a member with no heads whose palo serves the head of another member
+
+
+SHARE_EDGE = 8.0  # px: the head's edge on the palo (right edge for a palo up, left for down)
+SHARE_REACH = 0.5 * SP
+
+
+def share_targets(scene: dict, hbi: dict | None = None) -> list:
+    """the members with no heads whose palo serves heads that a member of another direction holds (rule 6: a chord with a palo up to one grupo and a palo down to another: the reader writes the head with ``=`` in both).
+    -> [(grupo, member index, [head ids], (source grupo id, source member index))]. A palo serves a head when the head's edge on its side stands within 8 px of the palo's x (``conflicts.palo_serves`` also counts) and the head's centre
+    lies in the palo's y range +- 0.5 SP; the chord: every head of the source member that the palo serves. A member with no heads and nothing served is not listed."""
+    hbi = hbi or heads_by_id(scene)
+    out = []
+    held = []  # (grupo, k, member) of the members with heads
+    for g in scene["grupos"]:
+        for k, m in enumerate(g["members"]):
+            if any(i in hbi for i in m["heads"]):
+                held.append((g, k, m))
+    for g in scene["grupos"]:
+        for k, m in enumerate(g["members"]):
+            if m["heads"]:
+                continue
+            p = m["palo"]
+            px = 0.5 * (p[0] + p[2])
+            up = bool(m["up"])
+            best = None
+            for g2, k2, q in held:
+                if bool(q["up"]) == up:
+                    continue
+                ids = []
+                for i in q["heads"]:
+                    h = hbi.get(i)
+                    if h is None:
+                        continue
+                    b = h["box"]
+                    cy = ctr(b)[1]
+                    if not (p[1] - SHARE_REACH <= cy <= p[3] + SHARE_REACH):
+                        continue
+                    edge = b[2] if up else b[0]
+                    if abs(edge - px) <= SHARE_EDGE or CF.palo_serves(b, p, reach=SHARE_REACH) is not None:
+                        ids.append(i)
+                if ids:
+                    d = min(abs((hbi[i]["box"][2] if up else hbi[i]["box"][0]) - px) for i in ids)
+                    if best is None or (len(ids), -d) > (len(best[2]), -best[4]):
+                        best = (g2, k2, ids, (g2["id"], k2), d)
+            if best is not None:
+                out.append((g, k, sorted(best[2], key=lambda i: ctr(hbi[i]["box"])[1]), best[3]))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ bridge: a chord's second palo and the beam that joins it to another grupo
+
+
+PALO2_MIN = 2.5 * SP  # the second palo goes away from the heads at least this
+PALO2_INK = 0.7
+PALO2_GAP = 6  # px of white allowed inside a palo
+BRIDGE_THICK = 0.35  # SP: a beam seen by the bridge is at least this thick (a staff line of a scan is 0.25 SP)
+BRIDGE_TOL = 0.3 * SP  # the beam meets a palo when it crosses its y range within this
+MAX_PALO2 = 14 * SP
+
+
+def _col2(img, x: int, ya: int, yb: int):
+    """bool per row (ya..yb, in that order; ya may be > yb: going up the page) of the 3 px column at x: at least 2 of the 3 pixels dark"""
+    H, W = img.shape[:2]
+    x0, x1 = max(0, x - 1), min(W, x + 2)
+    if ya <= yb:
+        r0, r1 = max(0, ya), min(H, yb + 1)
+        sub = img[r0:r1, x0:x1] < INK
+    else:
+        r0, r1 = max(0, yb), min(H, ya + 1)
+        sub = (img[r0:r1, x0:x1] < INK)[::-1]
+    if sub.size == 0:
+        return np.zeros(0, bool)
+    return sub.sum(axis=1) * 2 >= (x1 - x0)
+
+
+def second_palo(img, hs: list, down: bool, sp: float = SP):
+    """a palo of direction ``down`` (True: down the page) standing at the heads' left edge (down) or right edge (up), going away from the heads: -> (x, y start, y end) of the best 3 px column within +-4 px of the edge whose
+    ink holds on >= 70 % of the rows for at least 2.5 SP (gaps of up to 6 px crossed), or None"""
+    xs = [h["box"][0] for h in hs] if down else [h["box"][2] for h in hs]
+    edge = min(xs) if down else max(xs)
+    cy = [ctr(h["box"])[1] for h in hs]
+    y0 = int(round(max(cy) if down else min(cy)))
+    H = img.shape[0]
+    best = None
+    for dx in range(-4, 5):
+        x = int(round(edge)) + dx
+        col = _col2(img, x, y0, min(H - 1, y0 + int(MAX_PALO2)) if down else max(0, y0 - int(MAX_PALO2)))
+        idx = np.flatnonzero(col)
+        if len(idx) == 0 or idx[0] > PALO2_GAP:
+            continue
+        brk = np.flatnonzero(np.diff(idx) > PALO2_GAP)
+        last = int(idx[brk[0]]) if len(brk) else int(idx[-1])
+        n_dark = int((idx <= last).sum())
+        if last < PALO2_MIN or n_dark / (last + 1) < PALO2_INK:
+            continue
+        if best is None or last > best[0]:
+            best = (last, x)
+    if best is None:
+        return None
+    last, x = best
+    return x, y0, (y0 + last if down else y0 - last)
+
+
+def trace_beam(img, xs: float, yc: float, step: int, sp: float = SP):
+    """follow a beam in the ink from (xs, yc) in steps of 2 px (``step`` = +1 right, -1 left): at each column the dark run (< 140) of at least 0.3 SP nearest to the last centre, within +- 0.5 SP of it; the centre follows the run;
+    gaps up to 4 px are crossed -> [(x, y centre)] of the columns where the beam was found (the start included)"""
+    H, W = img.shape[:2]
+    pts = [(float(xs), float(yc))]
+    last_x, y = float(xs), float(yc)
+    need = max(1, int(round(0.3 * sp)))
+    x = xs
+    while True:
+        x += 2 * step
+        if not (0 <= int(round(x)) < W):
+            break
+        r0, r1 = max(0, int(round(y - 0.5 * sp))), min(H, int(round(y + 0.5 * sp)) + 1)
+        col = img[r0:r1, int(round(x))] < INK
+        best = None
+        run0 = None
+        for i, v in enumerate(list(col) + [False]):
+            if v and run0 is None:
+                run0 = i
+            elif not v and run0 is not None:
+                if i - run0 >= need:
+                    c = r0 + 0.5 * (run0 + i - 1)
+                    if best is None or abs(c - y) < abs(best - y):
+                        best = c
+                run0 = None
+        if best is not None:
+            y = best
+            last_x = x
+            pts.append((x, y))
+        elif abs(x - last_x) > FOLLOW_GAP:
+            break
+    return pts
+
+
+def _y_on(pts, x: float) -> float:
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    if xs[0] > xs[-1]:
+        xs, ys = xs[::-1], ys[::-1]
+    return float(np.interp(x, xs, ys))
+
+
+def _members(scene):
+    for g in scene["grupos"]:
+        for k, m in enumerate(g["members"]):
+            yield g, k, m
+
+
+def bridge_targets(scene: dict, img, hbi: dict | None = None) -> list:
+    """the chords of grupo members that have a second palo (the other direction, at the heads' other edge) ending in a beam that runs on to the palo of a member N of a grupo, and that no member holds -> list of
+    {"g": the grupo of N (the new member goes there), "N", "M", "M_g", "idx", "up", "x", "y_start", "y_end", "dir", "n", "n_mid", "pts", "runs", "slope", "xN"} (see ``bridge_one`` in posthoc).
+    Conditions: the palo >= 2.5 SP with >= 70 % ink; at its end a beam (a dark run >= 0.25 SP thick 10 px beside it) that ``trace_beam`` follows until it crosses the palo of N (within 0.3 SP of its y range; N is not M,
+    has heads in M's pentagrama or within NEAR_SP of M's heads); no head between; the new palo crosses no head; no member holds M's heads with that direction already."""
+    if img is None:
+        return []
+    hbi = hbi or heads_by_id(scene)
+    out = []
+    allm = list(_members(scene))
+    for g, k, M in allm:
+        hs = [hbi[i] for i in M["heads"] if i in hbi]
+        if not hs or any(h["pentagrama"] is None for h in hs):
+            continue
+        d = bool(M["up"])
+        down = d  # the second palo has the other direction: M up -> a palo down (at the left edge)
+        mids = {h["id"] for h in hs}
+        if any(bool(q["up"]) != d and mids <= set(q["heads"]) for g2, k2, q in allm if q is not M):
+            continue  # already there: a member of the other direction holds these heads
+        sp2 = second_palo(img, hs, down)
+        if sp2 is None:
+            continue
+        x, y0, ye = sp2
+        # a member (any grupo) with a palo of that direction at that x over that y range: it is a member already
+        lo, hi = min(y0, ye), max(y0, ye)
+        if any(bool(q["up"]) != d and abs(palo_x(q) - x) <= 5 and q["palo"][1] < hi and q["palo"][3] > lo for g2, k2, q in allm if q is not M):
+            continue
+        # the new palo crosses no head of another unit
+        mcx = float(np.mean([ctr(h["box"])[0] for h in hs]))
+        colw = COL * hw_of(hs[0])
+        if any(h["id"] not in mids and abs(ctr(h["box"])[0] - mcx) > colw and h["box"][0] < x + 2 and h["box"][2] > x - 2 and h["box"][1] < hi and h["box"][3] > lo for h in scene["heads"]):
+            continue  # (a head stacked in the chord's own column is the chord's)
+        # the second palo is no stroke of a sign: its column must not run inside an alteración's box for half its length or more (gtrain rachmaninoff pc3 p0027 l5: the left stroke and the bar of a sostenido)
+        if any(a["box"][0] - 2 <= x <= a["box"][2] + 2 and min(hi, a["box"][3]) - max(lo, a["box"][1]) >= 0.5 * (hi - lo) for a in scene.get("alteraciones") or []):
+            continue
+        my = float(np.mean([ctr(h["box"])[1] for h in hs]))
+        # the beam at the palo's end: from each side, the dark runs within 1.2 SP before the end and 0.4 SP after
+        found = None
+        for step in (1, -1):
+            xs = x + 10 * step
+            a, b = (ye - int(1.2 * SP), ye + int(0.4 * SP)) if down else (ye - int(0.4 * SP), ye + int(1.2 * SP))
+            col = _col2(img, int(round(xs)), a, b)
+            runs, st = [], None
+            for i, v in enumerate(list(col) + [False]):
+                if v and st is None:
+                    st = i
+                elif not v and st is not None:
+                    if i - st >= BRIDGE_THICK * SP:
+                        runs.append(a + 0.5 * (st + i - 1))
+                    st = None
+            for yc in runs:
+                pts = trace_beam(img, xs, yc, step)
+                if len(pts) < 3:
+                    continue
+                for g2, k2, N in sorted(allm, key=lambda t: abs(palo_x(t[2]) - x)):
+                    if N is M:
+                        continue
+                    xN = palo_x(N)
+                    if (xN - x) * step <= 6 or (xN - pts[-1][0]) * step > 4:
+                        continue
+                    yb = _y_on(pts, xN)
+                    if not (N["palo"][1] - BRIDGE_TOL <= yb <= N["palo"][3] + BRIDGE_TOL):
+                        continue
+                    nh = [hbi[i] for i in N["heads"] if i in hbi]
+                    if not any(h["pentagrama"] == hs[0]["pentagrama"] or abs(ctr(h["box"])[1] - my) <= NEAR_SP * SP for h in nh):
+                        continue
+                    band0, band1 = min(p[1] for p in pts) - 0.5 * SP, max(p[1] for p in pts) + 0.5 * SP
+                    xa, xz = min(x, xN), max(x, xN)
+                    nset = set(N["heads"])
+                    if any(h["id"] not in mids and h["id"] not in nset and xa + 6 < ctr(h["box"])[0] < xz - 6 and h["box"][1] < band1 and h["box"][3] > band0 for h in scene["heads"]):
+                        continue
+                    found = (step, xs, pts, g2, N, xN)
+                    break
+                if found:
+                    break
+            if found:
+                break
+        if not found:
+            continue
+        step, xs, pts, g2, N, xN = found
+        slope = (_y_on(pts, xN) - pts[0][1]) / (xN - xs) if xN != xs else 0.0
+        xin = x + 6 * step
+        outer = ye + slope * (xin - x)
+        runs = beam_runs(img, xin, outer, not down, SP, BRIDGE_THICK)
+        mid = 0.5 * (x + xN)
+        n_mid = ink_beams(img, mid, ye + slope * (mid - x), not down, SP, BRIDGE_THICK)
+        idx = next((j for j, m in enumerate(g2["members"]) if palo_x(m) > x), len(g2["members"]))
+        out.append({"g": g2, "N": N, "M": M, "M_g": g, "idx": idx, "up": not down, "x": float(x), "y_start": float(y0), "y_end": float(ye), "dir": step, "n": max(1, len(runs)), "n_mid": max(1, n_mid),
+                    "pts": pts, "runs": runs, "slope": slope, "xN": xN, "x_in": xin, "heads": [h["id"] for h in hs]})
+    return out

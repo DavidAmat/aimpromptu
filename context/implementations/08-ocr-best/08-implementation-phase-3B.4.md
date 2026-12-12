@@ -14,7 +14,7 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 | 3B.4.1 | `08-implementation-phase-3B.4.1.md` | started |
 | 3B.4.2 | `08-implementation-phase-3B.4.2.md` | done 2026-12-12 ~22:45 (`fix.adornos.chain:apply` ready) |
 | 3B.4.3 | `08-implementation-phase-3B.4.3.md` | done 2026-12-12 ~23:15 (`fix.zoom.posthoc:step` v2, `Cfg.reconcile`) |
-| 3B.4.4 | `08-implementation-phase-3B.4.4.md` | first report 2026-12-12 ~23:00 (`fix.grupos.step:step` ready); sent back for the debussy p0351 kind |
+| 3B.4.4 | `08-implementation-phase-3B.4.4.md` | done 2026-12-12 ~23:40 (`fix.grupos.step:step` with `share` and `bridge`, run fg6) |
 | 3B.4.5 | `08-implementation-phase-3B.4.5.md` | done 2026-12-12 ~22:00 (parity step ready to promote; checker guard for 3B.4.7) |
 | 3B.4.6 | `08-implementation-phase-3B.4.6.md` | started |
 
@@ -65,3 +65,4 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Rules `fix/zoom/rules.py`: `zoom-beam-pair` gtrain 23 -> 11, pdev 10 -> 1; `zoom-dup-member`, `zoom-figure-count` 0.
 - **A brief breach**: a scratch pval scene was written to draw liszt p0012 l2 (deleted by the supervisor, not used to tune; `fix/zoom/scratch/` checked empty by the orchestrator). The user's liszt p0015 may be only partly fixed (64ths read as 32, inner 4/2 subgroups as 4/3, from that scratch look).
 - Not done: Figuras and adornos on zoomed tiles; normal-size dense grupos (z 1.25 made gtrain worse, off); v3 multi-scale = v2 on gval/gtrain. Missed adorno figuras and p0025/p0114 belong to 3B.4.2 / 3B.4.4. 1 Sonnet worker. GPU claim renewed to 23:54 UTC.
+- 3B.4.4 follow-up (~23:40): the debussy p0351 kind = one chord on two palos of two grupos (truth `=` heads; truth units gval 7 / gtrain 39 / pdev 17). Causes: the second member is found but left with no heads (one owner a head; empty members gval 37, gtrain 108, pdev 41) -> switch `share`; the second palo not found (debussy) -> switch `bridge` (palo and beam in the ink; refused inside an alteración). Run fg6: critical gval 53, gtrain 505, pdev 136 (accuracy pdev 0.7744, gtrain 0.7741, gval 0.8789); minor stems + grupo rows gval 135 -> 93, gtrain 940 -> 786, pdev 336 -> 275; 0 crops worse against base4 (orchestrator checked `fg6-<set>/measure.md`) and looked at `examples/pval-debussy-p0351-l3-bridge.png`: the chord's down palo now joins the next chord by its beam, right. Rules `grupo-shared-palo-no-head` 7 / 34 / 17 -> 0. 111 tests.

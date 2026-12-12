@@ -149,3 +149,23 @@ def test_runner_on_a_real_crop_of_the_base_with_a_faint_palo_unit():
     assert len(fp) == 1 and fp[0]["heads"] == ["h26"]
     assert set(res["counts"]["grupos"]) >= set(R.RULES)
     assert R._grey("beethoven__sonatas_32__p0185__l7") is not None  # the ink is found by the línea's name
+
+
+def test_shared_palo_no_head_and_chord_second_palo_rules(monkeypatch):
+    from test_granular_fix_grupos_posthoc import bridge_img, bridge_scene, two_grupos  # noqa: PLC0415
+
+    lin = two_grupos()
+    vs = R.check(crop(lin, box=(0, 0, 1000, 600)), "", None)
+    sh = by_rule(vs, "grupo-shared-palo-no-head")
+    assert len(sh) == 1 and sh[0]["heads"] == ["h0"] and sh[0]["grupo"] == "g1" and sh[0]["member"] == 0
+    new, _ = PH.apply(lin)
+    assert not by_rule(R.check(crop(new, box=(0, 0, 1000, 600)), "", None), "grupo-shared-palo-no-head")
+    assert not by_rule(R.check(crop(lin, box=(600, 0, 1000, 600)), "", None), "grupo-shared-palo-no-head")  # the head is outside the crop
+    b = bridge_scene()
+    monkeypatch.setattr(R, "_grey", lambda name: bridge_img())
+    cs = by_rule(R.check(crop(b, box=(0, 0, 1000, 600)), "", None), "grupo-chord-second-palo")
+    assert len(cs) == 1 and cs[0]["heads"] == ["h0", "h1"] and cs[0]["grupo"] == "g1"
+    new, _ = PH.apply(b, bridge_img())
+    assert not by_rule(R.check(crop(new, box=(0, 0, 1000, 600)), "", None), "grupo-chord-second-palo")
+    monkeypatch.setattr(R, "_grey", lambda name: None)
+    assert not by_rule(R.check(crop(b, box=(0, 0, 1000, 600)), "", None), "grupo-chord-second-palo")  # no image: not testable

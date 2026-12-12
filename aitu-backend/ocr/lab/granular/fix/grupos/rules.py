@@ -6,6 +6,8 @@ in the crop's pixels. Nothing of ``scene`` is changed. The truth is never used.
 
 - ``grupo-faint-palo`` (rule 5): a head (or chord) that is in no grupo and that ``geom.join_target`` would put into one: it stands between two members of a grupo, alone in its pentagrama at that x.
 - ``grupo-chord-split`` (rule 6): an orphan head that ``geom.chord_target`` gives to a member of a grupo (stacked on its chord, in the column of its stem).
+- ``grupo-shared-palo-no-head`` (rule 6): a member with no heads whose palo serves the heads of a member of the other direction (``geom.share_targets``: what the ``share`` step fixes).
+- ``grupo-chord-second-palo`` (rule 6): a chord with a second palo and a beam to the palo of another grupo member that no member holds (``geom.bridge_targets``, needs the ink: what the ``bridge`` step finds).
 - the older rules of ``det/check_grupos.check_grupo`` on every grupo of the línea whose box centre lies in the crop's box: ``grupo-poly-no-palo`` (a), ``grupo-white-gap`` (b), ``grupo-palo-no-poly`` (c),
   ``grupo-other-pentagrama`` (d), ``grupo-too-tall`` (e).
 
@@ -33,6 +35,8 @@ GREY_CACHE = 4  # líneas kept: the runner calls once per crop and the crops of 
 RULES = {
     "grupo-faint-palo": "a head that is in no grupo but stands between two members of a grupo, alone in its pentagrama at that x (rule 5: the palo is faint)",
     "grupo-chord-split": "an orphan head stacked on the chord of a grupo member, in the column of its stem (rule 6: one member of the grupo)",
+    "grupo-shared-palo-no-head": "a grupo member with a palo but no heads, whose palo serves the heads that a member of the other direction holds (rule 6: the chord is in both grupos, the reader writes it with =)",
+    "grupo-chord-second-palo": "a chord of a grupo member that has a second palo (the other edge, the other direction) ending in a beam that runs to a member of another grupo, and no member holds it (rule 6: joined by the grupo)",
     "grupo-poly-no-palo": "a beam (linea gruesa) of a grupo that no palo of the grupo touches",
     "grupo-white-gap": "more than 14 px of white between two beams of a grupo, or beams that are not one pack",
     "grupo-palo-no-poly": "a palo of a grupo that touches no beam of it",
@@ -156,6 +160,19 @@ def check(scene: dict, reading: str, boxes: dict | None) -> list[dict]:
             continue
         g, k, why = t
         add("grupo-chord-split", f"orphan head {h['id']} belongs to member {k} of grupo {g['id']} ({why})", h["box"], heads=[h["id"]], grupo=g["id"], member=k, by=why)
+
+    # rule 6: a member with no heads whose palo serves the heads of another member
+    for g, k, ids, src in G.share_targets(lin, hbi):
+        if not all(_inside(G.ctr(hbi[i]["box"]), box) for i in ids):
+            continue
+        add("grupo-shared-palo-no-head", f"member {k} of grupo {g['id']} has no heads but its palo serves {','.join(ids)} (held by member {src[1]} of grupo {src[0]})", _union([hbi[i]["box"] for i in ids]), heads=list(ids), grupo=g["id"], member=k)
+
+    # rule 6: the second palo of a chord and its beam to another grupo
+    for t in G.bridge_targets(lin, grey, hbi):
+        if not all(_inside(G.ctr(hbi[i]["box"]), box) for i in t["heads"]):
+            continue
+        add("grupo-chord-second-palo", f"chord {','.join(t['heads'])} of grupo {t['M_g']['id']} has a second palo (x {t['x']:.0f}, {'up' if t['up'] else 'down'}) and a beam to member of grupo {t['g']['id']}: no member holds it",
+            _union([hbi[i]["box"] for i in t["heads"]]), heads=list(t["heads"]), grupo=t["g"]["id"])
 
     # the older rules on every grupo whose box centre is in the crop
     st = SampledStaffs(lin.get("staffs") or [])
