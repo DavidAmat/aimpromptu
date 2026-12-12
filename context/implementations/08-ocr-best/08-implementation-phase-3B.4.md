@@ -14,7 +14,7 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 | 3B.4.1 | `08-implementation-phase-3B.4.1.md` | started |
 | 3B.4.2 | `08-implementation-phase-3B.4.2.md` | done 2026-12-12 ~22:45 (`fix.adornos.chain:apply` ready) |
 | 3B.4.3 | `08-implementation-phase-3B.4.3.md` | started |
-| 3B.4.4 | `08-implementation-phase-3B.4.4.md` | started |
+| 3B.4.4 | `08-implementation-phase-3B.4.4.md` | first report 2026-12-12 ~23:00 (`fix.grupos.step:step` ready); sent back for the debussy p0351 kind |
 | 3B.4.5 | `08-implementation-phase-3B.4.5.md` | done 2026-12-12 ~22:00 (parity step ready to promote; checker guard for 3B.4.7) |
 | 3B.4.6 | `08-implementation-phase-3B.4.6.md` | started |
 
@@ -52,3 +52,9 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Step `lab.granular.fix.adornos.chain:apply` (post hoc, rules `palo`, `nopalo`, `chord`, `same_note` + `place.py` refit of small boxes thinner than 0.45 space; 0.012 s a línea; switches off = identity on 169 gval líneas): gval 58 -> 54 critical, gtrain 573 -> 563, pdev 176 -> 172, 0 crops worse (orchestrator checked `trials/final-<set>/measure.md`). pdev bench unseen 120 -> 88.
 - Rules `fix/adornos/rules.py`: `adorno-on-palo` gtrain 6 -> 0, pdev 1 -> 0; `adorno-small-head` gtrain 4 -> 3, pdev 4 -> 1 (one false alarm, mozart h30); `puntillo-over-head` 2 -> 2; the user's pval cases are caught (looked at in memory).
 - Open: chopin p0095 h32; rachmaninoff p0008 h132 place and its sharp; small in-time runs written `gr` instead of `sm` (minor). Order: after 3B.4.4's restore. 2 Sonnet workers.
+
+### 3B.4.4 (grupos), 2026-12-12 ~23:00
+- Causes (critical figure rows, base4, gval / gtrain / pdev): a head out of its grupo for a faint palo 4 / 58 / 30; a chord head out of its member 2 / 30 / 18; the beam past the last found member 2 / 3 / 2; the in-time grupo dropped as adorno (liszt p0025 l3) 27 in gtrain and pdev; wrong beam count (tight small beams) 6 / 93 / 47, not fixed (43 in liszt early p0031 l4).
+- Step `lab.granular.fix.grupos.step:step` = `restore` (a grupo dropped as adorno comes back when its orphans outnumber its adorno heads; fires on 1 línea) then `posthoc.apply` (`join`, `chord`, `extend`; about 17 ms a línea): gval 58 -> 53 critical (0.8684 -> 0.8789), gtrain 573 -> 512, pdev 176 -> 137 (0.7594 -> 0.7669; bench 1 050 -> 802), 0 crops worse (orchestrator checked `fix/grupos/fg4-<set>/measure.md`; looked at `examples/pval-beethoven-p0092-l2-join.png`: the faint-palo heads h15, h21, h22, h28 join their grupos, right).
+- Rules: `grupo-faint-palo` gval 2 -> 0, gtrain 17 -> 0, pdev 5 -> 0; `grupo-chord-split` 1 -> 0, 8 -> 0, 2 -> 0; older grupo rules a-e unchanged.
+- Assumed: `NEAR_SP` 2.5 spaces across pentagramas (because of the staff fault); `STEAL_FIGURAS` on in restore. Left: tight small beam counts; liszt p0114 l1 worn print; **the user's debussy p0351 kind** (a chord's second palo with its own beam to the next chord): sent back to 3B.4.4. Head boxes come from the Grupos network's `cabezas` refined by `det/figuras` `refine_head`. 3 Sonnet workers.
