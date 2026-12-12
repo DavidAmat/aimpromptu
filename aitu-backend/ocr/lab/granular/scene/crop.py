@@ -19,7 +19,7 @@ ROOT = Path("/mnt/ssd2/aimpromptu/ocr/granular/scene")
 CROPS_DIR = Path("/mnt/ssd2/aimpromptu/ocr/crops/dataset")
 TOL = 2.0
 SPLITS = ("val", "train")
-EXTRA_SPLITS = ("test", "pval")  # written only by 3B.3.5's driver (``full/run.py``), through its write-once guard, from an explicit crop list
+EXTRA_SPLITS = ("test", "pval", "pdev")  # test, pval: written only by 3B.3.5's driver (``full/run.py``), through its write-once guard, from an explicit crop list; pdev (pasajes dev, 3B.4.0): a tuning set, no guard
 
 
 def linea_path(split: str, name: str, root: Path = ROOT) -> Path:

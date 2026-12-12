@@ -202,6 +202,18 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - G4 reviewed (2026-12-12): not accepted; the user's faults go to Phase 3B.4 (`08-phase3B.4-prompt.md`). Measured: pasajes val once 0.751 / 0.968 / 0.948 (bench; GPT-6.2 Sol v3 + post 0.896 / 0.988 / 0.983): not beaten. Granular val 0.895 / 0.992 / 0.992, granular test once 0.824 / 0.978 / 0.971 (per crop). 872 Sonnet 5.5 calls
   - A head between the two staves goes to the staff its ledger lines reach (`scene-5`, the user's look at G4): granular val 0.8632 -> 0.8684 (reader); not in the once-measures
 
+### 3B.4 The faults of G4, and a rendering that keeps the original's spacing (plan section 7; supervisors at the same time)
+- [x] 3B.4.0 The shared base: scene-5 on granular val and train, pasajes dev scenes and readings, the runner of the rule checks
+  - gval 0.8684 / 0.9900 / 0.9848, gtrain 0.7617, pdev (133 crops, the 17 granular test crops removed) 0.7594 / 0.9757 / 0.9521 (reader, per crop); `base4.posthoc` and `rules.run`
+- [ ] 3B.4.1 Pentagramas (a detector of five parallel lines) and the crops made wrong (listed, out of the measures)
+- [ ] 3B.4.2 Invented notas de adorno, small notes, silencios de fusa, puntillos on small notes
+- [ ] 3B.4.3 Dense passages: detectors on enlarged tiles with an overlap
+- [ ] 3B.4.4 Grupos and palos: faint palos inside a grupo, chords joined by a grupo
+- [x] 3B.4.5 A head at a wrong place on a clean print: the cause traced step by step
+  - The user's chopin crop was broken by the LLM checker, not the reader (a guard for 3B.4.7); main reader cause: a head beyond the last ledger line put one step too far (parity step: gval critical 58 -> 52, gtrain 573 -> 531, pdev bench 1 050 -> 989)
+- [ ] 3B.4.6 The spacing of the rendering: the original's x carried into the drawing, checked by our OCR on our rendering
+- [ ] 3B.4.7 All together (scene-6, checker), every rule check, gate G5
+
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val
   - 2026-12-05: 370 rows on 156 of 157 wrong val crops (8 Sonnet readers), Opus audit of 20 rows (good enough to count by step) and 11 truth doubts (5 truths fixed). Structure after the heads is still the main error; new on val: normal runs read small, three-pentagrama líneas, the adapter's `~` and bar kinds (32 crops wrong only by them)

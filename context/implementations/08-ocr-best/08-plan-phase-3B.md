@@ -15,7 +15,7 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
 | 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
 | 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | done (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 done 2026-12-12: G4 not accepted) |
-| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | next ([`08-phase3B.4-prompt.md`](08-phase3B.4-prompt.md); the plan of the phase is written by its orchestrator) |
+| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | in progress (started 2026-12-12 20:50; plan in section 7) |
 
 Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
@@ -303,7 +303,106 @@ reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/gra
 - Scene -> reader -> checks -> checker on granular `val`: what each step gains and costs (time, calls); then once on granular `test`; then **once on pasajes `val`**, against 0.896 / 0.988 / 0.983.
 - **Gate G4**: the user sees the result on a viewer page: the línea, the notes read, the errors first.
 
-## 7. Change log
+## 7. Phase 3B.4: the faults of G4, and a rendering that keeps the original's spacing
+
+Prompt: [`08-phase3B.4-prompt.md`](08-phase3B.4-prompt.md) (the user's words, verbatim, sections 4.1 to 4.3; the families of faults, section 3). Written by the 3B.4 orchestrator on 2026-12-12.
+Sections 1, 2 and 6.0 still apply, with the changes of 7.1.
+
+| Subphase | Family of faults | Owner | Folders it owns (edit only these) | Cores |
+|---|---|---|---|---|
+| 3B.4.0 | The shared base | orchestrator + 1 Sonnet 5.5 | `lab/granular/base4/`, `lab/granular/rules/`, `scene/crop.py` (split `pdev`) | 16-17 |
+| 3B.4.1 | Pentagramas, and crops made wrong | Opus 5.5 supervisor | `lab/granular/fix/pentagramas/`, `fix/crops/` | 18-19 |
+| 3B.4.2 | Invented notas de adorno, small notes, silencios de fusa | Opus 5.5 supervisor | `lab/granular/det/adornos/`, `det/silencios/`, `det/puntillos/`, `fix/adornos/` | 20-21 |
+| 3B.4.3 | Dense passages: zoom | Opus 5.5 supervisor | `lab/granular/fix/zoom/` | 22-23 |
+| 3B.4.4 | Grupos and palos | Opus 5.5 supervisor | `lab/granular/det/grupos/`, `det/figuras/`, `fix/grupos/` | 24-25 |
+| 3B.4.5 | A head at a wrong place on a clean print | Opus 5.5 supervisor | `lab/granular/scene/` (but `crop.py`), `lab/granular/reader/`, `fix/place/` | 26-27 |
+| 3B.4.6 | The spacing of the rendering | Opus 5.5 supervisor | `aitu_ocr/drawing.py`, `aitu_ocr/diff_drawing.py`, `aitu_ocr/second_pass/`, `src/aitu_backend/sheet/engrave/` (opt-in only, 7.1), `lab/granular/full/g4.py`, `fix/spacing/` | 28-31 |
+| 3B.4.7 | All together, and gate G5 | orchestrator + Sonnet 5.5 | all | 16-31 |
+
+3B.4.0 and 3B.4.1 to 3B.4.6 start at once; 3B.4.7 after the six supervisors report.
+
+### 7.1 Rules for this phase
+- **Roles.** The orchestrator (Opus 5.5) plans, starts the supervisors, checks their reports with its own command and picture, merges, and is the only one who talks to the user. A **supervisor** (Opus 5.5) owns
+  one family: it studies the cases (zoomed drawings, with its own eyes), finds the cause, searches the web for other kinds of methods when a method keeps failing ("change method, don't tune"), gives the code
+  and the calibration trials to **Sonnet 5.5 workers** (at most 2 at the same time per supervisor), checks their results itself, and reports to the orchestrator. No Haiku, no Opus worker, no OpenCode, no GPT-6.2 Sol.
+- **Folders.** Edit only the folders of your row, your tests `ocr/tests/test_granular_fix_<family>*.py` (3B.4.6: also `test_drawing*.py`, `test_diff_drawing*.py` and the engine tests in `aitu-backend/tests/`),
+  your notes `08-implementation-phase-3B.4.N.md`. Import the rest. A fault in another family's folder: `SendMessage` to `main` (the orchestrator), never an edit.
+- **A change of the scene is a post hoc step** in your own folder: `scene JSON in -> scene JSON out` (as `scene/ledger_posthoc.py` of 3B.3.5), or for 3B.4.1 `staffs in -> staffs out` before the scene,
+  or for 3B.4.3 a scene of a línea built from tiles. Each step has a switch and is measured alone against the base of 3B.4.0. The shared scenes are promoted only by the orchestrator in 3B.4.7 (`scene-6`).
+  Trials go to `/mnt/ssd2/aimpromptu/ocr/granular/fix/<family>/`.
+- **Sets.** Tune and measure on granular `val` (190 crops) and granular `train` (examples, and a number with "train" next to it); for a pasajes-like number, pasajes `dev` (`pdev`, 3B.4.0; give the number on its
+  crops whose pages are not in granular train too). The user's crops of the prompt are pasajes `val`: look at their existing images and readings to understand the family (`/mnt/ssd2/aimpromptu/ocr/granular/full/pval/`,
+  the G4 page); never tune on them one by one, never write a new pval scene or measure. Granular `test` and pasajes `test` are not opened.
+- **The measure** of each change: the reader's measure (`aitu_ocr.metrics.aggregate`, accuracy / intra-muestra / notas, critical rows) on the readings **without the LLM checker** (no Sonnet calls for
+  readings until 3B.4.7), against the base, and the count of crops better / worse. A change that makes one row worse says why.
+- **Every hard rule of the user becomes a code check** (`fix/<family>/rules.py`: `check(scene, reading, boxes) -> [violation]`, collected by `lab/granular/rules/` of 3B.4.0) run on all outputs of each new
+  tool before a result is reported. The rules of this phase:
+  1. Five parallel staff lines in the línea are a pentagrama of the scene (3B.4.1).
+  2. A crop that cuts a pentagrama or a grupo is listed and left out of every measure (3B.4.1).
+  3. No nota de adorno without a small head clearly printed; no adorno box on a silencio (3B.4.2).
+  4. A puntillo belongs to a head of its own pentagrama and of its own size (small with small); a puntillo is never drawn over another head (3B.4.2, 3B.4.6).
+  5. A head between two members of a grupo, in a pentagrama where only that grupo stands at that x, belongs to the grupo even with a faint palo (3B.4.4).
+  6. Chords joined by the same líneas gruesas are in one grupo (3B.4.4).
+  7. In the rendering, the x order of the columns is the original's, and the spans and gaps keep the original's proportions within the limits of 7.8 (3B.4.6).
+- **Machine.** CPU: your cores (table), 3 threads (`taskset -c <cores>`), `sensors | grep Package` before a long job, wait at 85 C. GPU: one process per supervisor at a time, 4 GB at most, only with 6 GB free
+  (`nvidia-smi`); the kb-compute claim (project `aimpromptu`) is shared: renew it when you need it, never release it (the orchestrator releases at the end). Never `pkill`; stop only your own PIDs.
+- **`aitu-backend/src`**: only 3B.4.6, only `sheet/engrave/`, only as an option that is off by default (with it off, every engine test passes and the SVG is byte for byte the same on 50 annotations). Before
+  each edit there, check the full process list: if the app's backend runs, write to `main` and wait.
+- **Reports to the orchestrator**: what was measured and what was assumed, the numbers before / after, the paths, the rule checks and their counts, the pictures looked at, what failed. No commits; the
+  orchestrator commits each family's paths (`git commit -- <paths>`). No push.
+
+### 7.2 Subphase 3B.4.0: the shared base (orchestrator)
+- `scene-5` (the ledger rule of 3B.3.5) on granular `val` and `train` as the base scenes; `scene/crop.py` gets the split `pdev` (pasajes dev, `splits-3.1.csv`: 154 crops); the scenes of pdev (`scene-5`) and the
+  OCR of today for them; the readings; the measures (reader, per crop, and the bench on pdev); which pdev crops come from pages of granular train.
+- `lab/granular/rules/`: the runner of the rule checks (each family's `rules.py`), run on the base: the count per rule is the base of each family.
+- Output: `/mnt/ssd2/aimpromptu/ocr/granular/base4/` (`{gval,gtrain,pdev}/` scenes, readings, boxes, `measure.md`), the paths in `08-implementation-phase-3B.4.md`. The supervisors start before it ends: they
+  begin with the study of the cases, and with the `scene-4` readings of 3B.3.5 when they need a number at once.
+
+### 7.3 Subphase 3B.4.1: pentagramas, and crops made wrong
+- A **pentagrama detector**: a box over every set of five parallel staff lines of the línea (small ones, ossias, an extra staff under the piano with a title as "a)"), beside the segmenter's staffs, and the
+  staffs given to the scene. Measure: pentagramas found / missed / extra on granular val, train and pdev (truth: the `.ann` counts of pentagramas), then the reader on the crops with an extra pentagrama.
+- **Crops made wrong**: by code over all pasajes crops (train, dev, val, test: only the images and the crop boxes, never the truths of test): a crop whose border cuts a pentagrama (fewer than five lines inside,
+  or the ink of a staff line or of heads touching the top or bottom edge) or a grupo. Output: `fix/crops/bad-crops.csv` (crop, split, what is cut, who made it: the Phase 1 segmenter of líneas or the crop tool
+  of the dataset, from the crop records). These crops leave every measure (a filter the measures and the bench read). A short report and a page of the flagged crops for the user (3B.4.7).
+
+### 7.4 Subphase 3B.4.2: invented notas de adorno, small notes, silencios de fusa
+- Find why notas de adorno appear where none is printed (on the G4 readings, gval and train): a silencio de fusa missed and read as adorno, a small mark, an alteración, a beam of another grupo. Fix it in the
+  detector or with a post hoc filter; an adorno needs a small head the detectors see clearly (rule 3). The silencio detector is measured on fusas and shorter, which are the confusion.
+- Small notes read wrong: the place of a small head (the small head's own centre and staff lines, not the big head's rules), and the puntillos: a puntillo goes to the head of its pentagrama and size (rule 4).
+- Measure: invented adorno heads (extra note rows in adornos) and wrong adorno places, before / after, on gval, train and pdev.
+
+### 7.5 Subphase 3B.4.3: dense passages: zoom
+- Where small notes and many líneas gruesas crowd (a density measure from the scene: heads and beam ink per staff space), run the detectors on **enlarged tiles with an overlap** (keep the context, enlarge the
+  dense parts), map the boxes back to the línea and merge the duplicates in the overlap. Grupos and subgrupos inside adorno grupos (the count of líneas gruesas of each member: fusas read as semicorcheas).
+- Measure: figure rows of adorno grupos and of dense grupos, before / after; time per línea (the zoom runs only on dense parts).
+
+### 7.6 Subphase 3B.4.4: grupos and palos
+- Palos are a hint, not a law: a head between two members of a grupo, in a pentagrama where only that grupo stands, belongs to it even when its palo is faint (rule 5); infer the faint palo from the beam and the
+  head. Chords joined by the same líneas gruesas are in one grupo (rule 6).
+- Measure: the grupo rows (figure, missing / extra member) on gval, train and pdev; heads left out of a grupo (`orphan`) before / after.
+
+### 7.7 Subphase 3B.4.5: a head at a wrong place on a clean print
+- On clean prints the heads and staff lines are right in every benchmark, so the wrong place comes from a later step. Trace each wrong-place row of gval, train and pdev step by step (scene place, clave in force,
+  ledger lines, octava, the reader, the checker's corrections in 3B.3.5's final readings) and count the causes; fix the main ones at their step.
+- Measure: place rows (critical "nota" differences with the right figure), before / after, by cause.
+
+### 7.8 Subphase 3B.4.6: the spacing of the rendering
+- Carry the x of each column (the heads that stand on one vertical, both hands), of each grupo (its box) and of each silencio from the scene into the reading's side file (a `<crop>.layout.json` beside the
+  `.ann`, built from the reader's `boxes.json` and the scene; the `.ann` format does not change).
+- The drawing (second pass and engine, an option off by default) places the columns at the original's relative x: the distance between one vertical set of heads and the next, in both hands, scaled to the
+  engine's staff space; a grupo keeps its span and its members' relative x (not equidistant when a silencio or a chord pushes one); an adorno grupo is placed by the middle of its box, not note by note; the gap
+  between the last adorno note and the next big note is kept. The engine still adds room only where glyphs would touch.
+- **Check by OCR**: run our OCR on our own rendering (PNG at the crop's staff space) and compare its head x with the original's (after the scale): the error per crop (mean and max, in staff spaces) and the
+  columns out of order; a rendering whose positions differ shows a rendering error (rule 7: no column out of order; mean error at most 0.5 staff space, the limit to be set from the base).
+- Measure on gval and pdev (from the base readings): the position error before (today's engine spacing) and after. The G4 page shows the original above the new drawing at the same scale.
+
+### 7.9 Subphase 3B.4.7: all together, and gate G5 (orchestrator)
+- `scene-6` = `scene-5` + the post hoc steps of 3B.4.1 to 3B.4.5 that each made the measure better, in the order: staffs, zoom, adornos, grupos, place. The reader, the checker best-v2 (Sonnet 5.5) and the same-head
+  fix on gval and pdev; every rule check on all outputs (0 violations, or the list).
+- **Gate G5**: a page with marks (port 8104) with the user's own kinds of faults on gval and pdev crops: the original above the new drawing (3B.4.6), the errors first, the bad crops apart. One line on what to look at.
+- A new measure of pasajes val (scene, reader, checker, the same crops less the bad crops) only with the user's word, once.
+
+## 8. Change log
 
 | Date | Phase | Change |
 |---|---|---|
@@ -316,3 +415,4 @@ reading's errors); `lab/llmview/` (`edits.py`, `inputs.py`, `post.py`); `lab/gra
 | 2026-12-11 | 3B.3 | Planned: four subphases at once (scene, reader, checks, LLM checker), then 3B.3.5 |
 | 2026-12-12 | 3B.3.1 | No bar-line detector: the segmenter's bar lines are 199 of 203 right on granular val; every change of the scene judged by the reader's measure of 3B.3.2 on real scenes; the shared scenes are promoted only by the orchestrator (trials in `granular/scene/trial-*`) |
 | 2026-12-12 | 3B.3.5 | The whole chain measured once on granular test and pasajes val (0.751 / 0.968 / 0.948, below Sol v3's 0.896 / 0.988 / 0.983); G4 page with marks on port 8104; `scene-5` (a head between staves follows its ledger lines) after the once-measures |
+| 2026-12-12 | 3B.4 | Section 7 written: 3B.4.0 (shared base) + six families with an Opus 5.5 supervisor each (owned folders, post hoc scene steps, rule checks) + 3B.4.7 (scene-6, gate G5); `src/aitu_backend/sheet/engrave/` open to 3B.4.6 as an option off by default |
