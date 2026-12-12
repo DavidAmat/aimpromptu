@@ -114,3 +114,7 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Rules on the final: unchanged from 6.3. Pages checked by the orchestrator (screenshots via Playwright): http://192.168.0.112:8104/g5-final/ (298 crops; tags pentagramas 1, notas de adorno 3, zoom 3, grupos y palos 14, nota en sitio equivocado 5, corregido por la IA 28, la IA lo mejoró 18, la IA lo empeoró 9) and http://192.168.0.112:8104/g5-crops/ (3 crops, the cut edge marked).
 - GPU: the kb-compute claim `aimpromptu` (renewed by 3B.4.3 to 23:54 UTC) is left to end by itself, because another project's GPU job (docker `/opt/venv` python, 11 GB, started before this phase under the same project name) still runs; releasing would wake the KB on top of it.
 - Gate G5: waiting for the user.
+
+## 7. Round 2 (plan 7.10)
+- 2026-12-13: the user's G5 review: "en general, está muy bien"; 10 comments on `g5-final` (`full/g4-reviews.jsonl`): grupos and subgrupos (4 crops), adornos need a zoom (3), fused seconds (1), alteración of an ornament sign (1), spacing of the last notes (1). Only critical rows matter. The 3 bad crops confirmed. Pasajes val once after round 2, with at most about 50 checker calls.
+- Supervisors (Opus 5.5), started ~00:40: 3B.4.8 subgrupos `ab62b9585b1a4a6cc` (cores 18-21), 3B.4.9 adorno zoom `a403d8eedd511544f` (22-25), 3B.4.10 smaller cases `a90de648f881142ec` (26-29). Briefs `08-phase3B.4-briefs/3B.4.{8,9,10}.md`; base = scene-6 reader (gval 43, gtrain 322, pdev 75 critical).

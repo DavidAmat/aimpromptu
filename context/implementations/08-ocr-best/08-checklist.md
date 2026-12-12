@@ -218,7 +218,11 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 3B.4.6 The spacing of the rendering: the original's x carried into the drawing, checked by our OCR on our rendering
   - Engine options off by default (the app unchanged): head x error gval 1.08 -> 0.08 staff spaces, pdev 1.68 -> 0.23; our heads network on our rendering agrees (gval 0.10)
 - [ ] 3B.4.7 All together (scene-6, checker), every rule check, gate G5
-  - scene-6 + checker (no sign corrections, place guard) + same-head: gval critical 58 -> 40, pdev 176 -> 56 (bench 1 050 -> 374); G5 page on port 8104 waits for the user
+  - scene-6 + checker (no sign corrections, place guard) + same-head: gval critical 58 -> 40, pdev 176 -> 56 (bench 1 050 -> 374); G5 reviewed 2026-12-13: "muy bien", round 2 below; the 3 bad crops confirmed
+- [ ] 3B.4.8 Grupos and subgrupos (members of different figures in one grupo; staff lines are no líneas gruesas)
+- [ ] 3B.4.9 Notas de adorno with zoom (ganchos, thin líneas gruesas of small grupos)
+- [ ] 3B.4.10 Smaller cases (fused seconds in chords, alteraciones of ornaments, spacing of the last notes)
+- [ ] 3B.4.11 All together again (scene-7), gate G6, pasajes val once with at most about 50 checker calls
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val
