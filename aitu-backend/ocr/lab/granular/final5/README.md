@@ -16,3 +16,4 @@ the crop is stale (no checker; reader -> same-head) and listed in `stages.json`.
 With the guard off and scene-6 the final is byte for byte `final4/<set>/final`. `choose.py`: need = 3 per sure doubt + 4 per critical rule violation (not `rendering-*`) + 1 (+1 under 0.5) per low detector score
 (under 0.6, at most 4) + 0.25 log2(heads) only where there is some fact; never the truth. `budget.py` applies the stored answers only to the chosen crops and compares with no checker / all crops / the best N crops / random N.
 Tests: `ocr/tests/test_granular_final5*.py`.
+`page.py` (3B.4.11, gate G6): `python -m lab.granular.final5.page` writes `runs/g6-final/g4/` (the budget readings `scene7/budget/ncalls<=50/` of gval and pdev, original above the drawing, `CLEF_PLACE` on, the user's G5 crops first, Spanish tags by the step that changed each reading vs G5; its attribution trials, CPU, go to `<set>/scene7/attrib/`); test `ocr/tests/test_granular_final5_page.py`.
