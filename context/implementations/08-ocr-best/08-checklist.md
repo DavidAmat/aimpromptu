@@ -231,8 +231,13 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - dot of an ignored stem, repeat dots, small signs, arpegio pieces, 4 reader switches: gval 35 -> 34, gtrain 308 -> 277, pdev 70 -> 59; 4 worse crops are truths against format 4.1
 - [x] 3B.4.14 Heads missing or extra, and the frame (octavas, bar lines, claves, armaduras)
   - sameside, gap, keys, claves, octavas: gval 35 -> 29, gtrain 308 -> 275, pdev 70 -> 62, 0 crops worse
-- [ ] 3B.4.15 All together (scene-8), every rule check, gate G7
-  - scene-8: gval 35 -> 26, gtrain 308 -> 190, pdev 70 -> 44 (bench 451 -> 287); G7 page ready, waiting for the user
+- [x] 3B.4.15 All together (scene-8), every rule check, gate G7
+  - scene-8: gval 35 -> 26, gtrain 308 -> 190, pdev 70 -> 44 (bench 451 -> 287); G7 reviewed 2026-12-13: new measure rules, round 4
+- [x] 3B.4.16a The measure after G7: no ligadura, a puntillo minor, a hollow head in a grupo = the grupo's figure
+  - scene-7 -> scene-8 with the new measure: gval 30 -> 21, gtrain 256 -> 170, pdev 63 -> 43
+- [x] 3B.4.16 Small notes and dense passages (Opus specialist): `fix/small/chain.py:step`; critical gval 21 -> 20, gtrain 170 -> 140, pdev 43 -> 22, no crop worse; liszt p0114 19 -> 3; notes `08-implementation-phase-3B.4.16.md`
+- [x] 3B.4.17 Alignment and the symmetry of grupos (Opus specialist): stem-side columns (`COLUMNS_STEM`, off by default), critical rows unchanged (gval 21, pdev 43, gtrain 170), column rows 6/11/63 -> 4/4/55, symmetry broken 44/77/293 -> 36/58/243; p0016 chord back under La; notes `08-implementation-phase-3B.4.17.md`
+- [ ] 3B.4.18 All together (scene-9), the G8 page, gate G8. Done: scene-9 (critical gval 21 -> 20, gtrain 170 -> 140, pdev 43 -> 22, no crop worse), G8 page http://192.168.0.112:8104/g8-final/ (`lab/granular/scene9/page.py`). Open: the user's review of G8
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val

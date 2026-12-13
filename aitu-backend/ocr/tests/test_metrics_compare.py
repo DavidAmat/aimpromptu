@@ -149,7 +149,7 @@ CASES = [
     ("puntillo lost", B, sub(B, "~G5:8.", "~G5:8"), (11, 0, 11, 13, 0, 12)),
     ("gr/ read as normal", G, sub(G, "U: B4:8 gr/", "U: B4:8"), (5, 0, 5, 6, 0, 5)),
     ("sm read as gr", G, sub(G, "D5:4 sm", "D5:4 gr"), (5, 0, 5, 6, 0, 5)),
-    ("lost tie", B, sub(B, "~G5", "G5"), (11, 0, 11, 13, 0, 12)),
+    ("lost tie", B, sub(B, "~G5", "G5"), (11, 0, 11, 13, 0, 13)),  # a ligadura is not compared (gate G7)
     ("sub-grupo broken", S, S.replace("b1=2/1", "b1").replace("b1=1/2", "b1"), (8, 0, 8, 9, 0, 3)),
     (
         "grupo split in two",
@@ -226,10 +226,10 @@ CRITICAL = {
     "wrong sign": (10, 0, 12, 0, 0, "sign is critical; notas 10/11 (the old notas, by place, 11/11)"),
     "sign added": (10, 0, 12, 0, 0, "sign is critical"),
     "wrong figure outside a grupo": (10, 0, 12, 0, 0, "figure is critical"),
-    "puntillo lost": (10, 0, 12, 0, 0, "puntillos is critical"),
+    "puntillo lost": (11, 0, 13, 0, 1, "puntillos is minor (the user, gate G7): the sample is right"),
     "gr/ read as normal": (5, 0, 6, 0, 1, "adorno against a normal head is minor (the user: not so picky)"),
     "sm read as gr": (5, 0, 6, 0, 1, "gr against sm is minor"),
-    "lost tie": (11, 0, 13, 0, 1, "tie is minor: the sample is right"),
+    "lost tie": (11, 0, 13, 0, 1, "a ligadura is never a difference (the user, gate G7)"),
     "sub-grupo broken": (8, 0, 9, 0, 1, "grupo is minor: the sample is right"),
     "grupo split in two": (8, 0, 9, 0, 1, "grupo is minor"),
     "short línea on the wrong side": (5, 0, 6, 0, 1, "grupo (counts) is minor"),
@@ -275,7 +275,7 @@ def test_mutations_give_the_counts_written_by_hand(name, truth, read, counts):
         accuracy_strict(c) == 1 and accuracy_strict(compare(read, truth)) == 1
     )
     if ir == it and ie == 0:
-        assert name == "stem side wrong outside a grupo"
+        assert name in ("stem side wrong outside a grupo", "lost tie")  # (a ligadura: not compared)
 
 
 @pytest.mark.parametrize("name, truth, read, counts", CASES, ids=[c[0] for c in CASES])
@@ -321,7 +321,7 @@ def test_the_fields_of_wrong_heads():
     assert ("#F5", "wrong", ["sign"]) in states(compare(B, sub(B, "#F5", "bF5")))
     assert ("G5", "wrong", ["figure"]) in states(compare(B, sub(B, "U: G5:4", "U: G5:2")))
     assert ("~G5", "wrong", ["puntillos"]) in states(compare(B, sub(B, "~G5:8.", "~G5:8")))
-    assert ("~G5", "wrong", ["tie"]) in states(compare(B, sub(B, "~G5", "G5")))
+    assert ("~G5", "right", []) in states(compare(B, sub(B, "~G5", "G5")))  # ligaduras are not compared
     assert ("B4", "wrong", ["size"]) in states(compare(G, sub(G, "U: B4:8 gr/", "U: B4:8")))
     moved = states(compare(B, sub(B, "U: F5:8 up b1", "U: G5:8 up b1")))
     assert ("F5", "missing", []) in moved and ("E5", "wrong", ["grupo"]) in moved

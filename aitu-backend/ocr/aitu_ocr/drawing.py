@@ -336,6 +336,10 @@ TUCK_FLOOR = 0.5
 TUCK_STEP = 0.15
 TUCK_ROUNDS = 16
 TUCK_WHITE = 0.05
+#: 3B.4.17 (off): the tucking lets a sign touch or cross the ledger line of the note before it, as prints do (a sharp tucked under the
+#: head of the column before, on its ledger line): a "ledger-sign" overlap opens no gap, so the sign does not push its chord away
+#: from where the print aligns it (gval: grupos drawn unequal 44 -> 39 of 395 printed equal).
+TUCK_SIGN_LEDGER = False
 
 
 def tucked_needs(sheet, places: tuple) -> dict | None:
@@ -373,7 +377,7 @@ def tucked_needs(sheet, places: tuple) -> dict | None:
         trial.need = need
         lay = E.plan(sheet, _options(10_000.0, trial))
         eng = E.draw(lay)
-        hits = overlaps(eng, more=True) + overlaps(eng, TUCK_WHITE)
+        hits = _tuck_hits(eng)
         xs = [c.x for c in lay.columns]
         opened = False
         for _, _, x, _ in hits:
@@ -391,12 +395,21 @@ def tucked_needs(sheet, places: tuple) -> dict | None:
         lay = E.plan(sheet, _options(10_000.0, trial))
         eng = E.draw(lay)
         xs = [c.x for c in lay.columns]
-        for _, _, x, _ in overlaps(eng, more=True) + overlaps(eng, TUCK_WHITE):
+        for _, _, x, _ in _tuck_hits(eng):
             for _ in range(3):
                 f = _gap_of(xs, frames, need, x)
                 if f is not None:
                     need.pop(f)
     return need or None
+
+
+def _tuck_hits(eng) -> list:
+    """The overlaps that open a tucked gap: every one (``overlaps(more=True)`` and the signs within ``TUCK_WHITE``), less the
+    ``ledger-sign`` ones when ``TUCK_SIGN_LEDGER`` is on."""
+    hits = overlaps(eng, more=True) + overlaps(eng, TUCK_WHITE)
+    if TUCK_SIGN_LEDGER:
+        hits = [h for h in hits if h[0] != "ledger-sign"]
+    return hits
 
 
 def _gap_of(xs: list[float], frames: list[int], need: dict, x: float) -> int | None:

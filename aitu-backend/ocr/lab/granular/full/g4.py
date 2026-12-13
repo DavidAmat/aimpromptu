@@ -116,6 +116,44 @@ def stack_box(svg_text: str, img_size: tuple[int, int], anch: tuple[float, float
     }
 
 
+GRUPO_ROW = "el grupo de la unidad "
+COLLAPSE_AT = 3  # minor rows of one kind from this count on are one line
+
+
+def collapse_minor(items: list[list]) -> list[list]:
+    """The user's gate G7: few minor rows. The minor rows of one kind (a note's minor field such as `tamaño`, or the
+    grupo rows of the units) become one line when there are COLLAPSE_AT or more; the critical rows stay one a line,
+    first. `items` is ``[[is_critical, text], ...]``."""
+    crit = [it for it in items if it[0]]
+    kinds: dict[str, list[str]] = {}
+    order: list[str] = []
+    for is_crit, text in items:
+        if is_crit:
+            continue
+        if text.startswith(GRUPO_ROW):
+            k = "grupo"
+        elif " tiene mal: " in text and text.startswith("la nota "):
+            k = "nota:" + text.split(" tiene mal: ", 1)[1]
+        else:
+            k = "otro:" + text
+        if k not in kinds:
+            kinds[k] = []
+            order.append(k)
+        kinds[k].append(text)
+    out = list(crit)
+    for k in order:
+        rows = kinds[k]
+        if len(rows) < COLLAPSE_AT or k.startswith("otro:"):
+            out += [[False, t] for t in rows]
+        elif k == "grupo":
+            out.append([False, f"{len(rows)} unidades con otro grupo (otras barras o plicas; solo el dibujo)"])
+        else:
+            names = [t[len("la nota "):].split(" (", 1)[0] for t in rows]
+            shown = ", ".join(names[:6]) + (" ..." if len(names) > 6 else "")
+            out.append([False, f"{len(rows)} notas tienen mal: {k[5:]} ({shown})"])
+    return out
+
+
 def build(
     readings: Path,
     out: Path,
@@ -173,7 +211,7 @@ def build(
                 "minor": c.n_minor,
                 "svg": has_svg,
                 "linea": (images / f"{cid}.linea.png").is_file(),
-                "items": [[sev == CRITICAL, text] for sev, text in words],
+                "items": collapse_minor([[sev == CRITICAL, text] for sev, text in words]),
                 "truth": _pre(truth, bad_t, min_t),
                 "read": _pre(read, bad_r, min_r) if read is not None else "",
                 "note": extra,
@@ -304,7 +342,7 @@ show = function (d) {
 """
 
 TAGS_CSS = r"""
-.intro { margin: 0 0 8px; font-size: 14px; color: #333; max-width: 1400px; }
+.intro { margin: 0 0 8px; font-size: 14px; color: #333; max-width: 1400px; white-space: pre-line; }
 .tags { flex: none; padding: 3px 10px; background: #fafafa; min-height: 0; }
 .tags:empty { display: none; }
 .tag { display: inline-block; font-size: 12px; padding: 1px 8px; margin: 1px 4px 1px 0; border-radius: 10px; background: #e8eefc; color: #234; border: 1px solid #b9c6ea; }

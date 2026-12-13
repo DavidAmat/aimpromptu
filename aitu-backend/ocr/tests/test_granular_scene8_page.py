@@ -55,4 +55,5 @@ def test_known_crop_from_the_stored_readings():
         pytest.skip("scene-8 readings not on this machine")
     assert P.families_changed(s, c) == ["signos"]
     tags, why = P.tag_file({c: s})
-    assert tags["crops"][c] == ["signos", "peor", "dudosa", "gval"] and why[c]["crit7"] == 0 and why[c]["crit8"] == 1
+    # since gate G7 a puntillo is minor: the doubtful truth no longer makes the crop worse
+    assert tags["crops"][c] == ["signos", "dudosa", "gval"] and why[c]["crit7"] == 0 and why[c]["crit8"] == 0

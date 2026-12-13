@@ -148,7 +148,7 @@ def markdown(res: dict, title: str = "") -> str:
     return "\n".join(L) + "\n"
 
 
-EXPECT_GVAL = (0.8684, 0.9900, 0.9848)  # the 3B.3.5 ``scene-5`` trial number (ledger-val): the reader on granular val
+EXPECT_GVAL = (0.8789, 0.9910, 0.9860)  # the 3B.3.5 ``scene-5`` reading on granular val, measured with the rules of gate G7 (it was 0.8684 / 0.9900 / 0.9848, the trial number of ledger-val, before G7)
 
 
 def write_base(out: Path = ROOT) -> dict:

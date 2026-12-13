@@ -63,6 +63,7 @@ ADORNO_JOINS_OTHER = True  # a nota de adorno joins the column of a head of anot
 SECOND_DX_HEADS = 1.3  # ... and their centres are at most this many head widths apart (a diagonal, never two columns far apart)
 ADORNO_OWN_COLUMN = False  # 3B.4.10 (off): a nota de adorno does not join the column of a slow normal note (figure below ADORNO_OWN_FIGURE) of another pentagrama: it keeps a column of its own
 ADORNO_OWN_FIGURE = 16  # the figure from which a normal note of another pentagrama still shares the column of a nota de adorno that it overlaps (a quarter or an eighth does not)
+COLUMNS_STEM = False  # 3B.4.17 (off): the columns from the stem side of each unit (reader/columns.py): a head moved across its stem by a second never places its unit
 OVERLAP_HALF = 0.5  # share of the narrower head that two heads must overlap (more than) to stand on one vertical line (format 4.2)
 COLGANDO_HEADS = 1.0  # a nota colgando goes to the nearer stem of the grupo when their centres are at most one head width apart (format 4.3)
 SIGN_GAP_SS = (-0.3, 4.0)  # gap from a sign's right edge to the head's left edge (dense chords stagger their signs far to the left)
@@ -968,6 +969,9 @@ class _Reader:
     # -------------------------------------------------------------------------- 6. columns
 
     def columns(self) -> list[list[_U]]:
+        if COLUMNS_STEM:
+            from . import columns as _C
+            return _C.columns(self)
         sp = self.sp
         us = self.units
         n = len(us)

@@ -25,8 +25,12 @@ Choices where section 11 leaves the reading open:
 - Severity (Phase 3.1, subphase 3.1.1; sections 6 and 16 of `08-implementation-subphase-3.1.1.md`): every difference is
   `critical` (the notes, the value of the figures, the signs, the clefs, the armadura, the bar lines: heads missing or
   extra, `figure`, `puntillos`, `sign`, a clef, an armadura, an octava line missing, extra or of another kind, a bar
-  missing, extra or moved, the ctx) or `minor` (the rest: `tie`, `size`, `adorno`, `tremolo`, `column`, `stems`, grupo, a
-  bar kind, an octava line moved, every trino and tuplet-number difference). The strict
+  missing, extra or moved, the ctx) or `minor` (the rest: `puntillos`, `size`, `adorno`, `tremolo`, `column`, `stems`,
+  grupo, a bar kind, an octava line moved, every trino and tuplet-number difference).
+- The user's rules of 2026-12-13 (gate G7): a ligadura (`~`) is never a difference, not even a minor one, and it plays
+  no part in the pairing; a puntillo is minor (a missing dot is not critical); a hollow head (figure 1 or 2) inside a
+  grupo is written as a filled head of the grupo, so a hollow stem against the grupo's stem of the same head is no
+  difference (`_hollow_in_grupo`). The strict
   structures (`HeadResult.read`/`fields`, `extra_heads`, the item `state`) are kept, so the strict numbers are the
   old ones; on top of them each head has `critical` and `minor` lists, each item a `severity`, and the new metrics
   count only the critical differences. A *column shift* (an unmatched truth head and an unmatched read head with the
@@ -54,7 +58,7 @@ from aitu_ocr.annotation import (
 from aitu_ocr.annotation.model import OCTAVA_KINDS
 from aitu_ocr.annotation.write import head_text
 
-FIELDS = ("sign", "figure", "puntillos", "size", "tie", "grupo")
+FIELDS = ("sign", "figure", "puntillos", "size", "grupo")  # no "tie": ligaduras are not compared
 # A rest line (a column of silencios, review 3) is scored only when SCORE_RESTS is on. It is off while most truths
 # were written before the rest line existed: a reading that writes one would count an extra item. Turn it on once
 # the truths are read again.
@@ -360,7 +364,7 @@ def _likeness(t: _H, r: _H) -> int:
             sorted(f for f, _ in t.stems) == sorted(f for f, _ in r.stems),
             sorted(d for _, d in t.stems) == sorted(d for _, d in r.stems),
             t.unit.size == r.unit.size,
-            t.tie == r.tie,
+            True,  # (the ligadura: not compared; kept so a full match still scores 6)
             t.unit.stem == r.unit.stem,
         )
     )
@@ -454,21 +458,23 @@ def compare(truth: Annotation | str, read: Annotation | str) -> Comparison:
         if h.sign != r.sign:
             diff.append("sign")
         fig, dots = _stem_diff(h, r)
+        tremolo = _is_tremolo(T, R, h, r, hmap)
+        hollow = not tremolo and _hollow_in_grupo(T, R, h, r, hmap)
+        if fig and hollow:
+            fig = False
         if fig:
             diff.append("figure")
         if dots:
             diff.append("puntillos")
         if h.unit.size != r.unit.size:
             diff.append("size")
-        if h.tie != r.tie:
-            diff.append("tie")
         tg = T.head_grupos.get(h.id, set())
         if any(g not in gmap for g in tg) or {gmap[g] for g in tg} != R.head_grupos.get(rid, set()):
             diff.append("grupo")
             unit_key = (h.ref.column, h.ref.staff, h.ref.unit)
             if unit_key not in grupo_units:
                 grupo_units.append(unit_key)
-        critical, minor = _head_kinds(h, r, _is_tremolo(T, R, h, r, hmap))
+        critical, minor = _head_kinds(h, r, tremolo, hollow)
         res = HeadResult(h.ref, r.ref, diff, None, critical, minor)
         results.append(res)
         read_heads[(r.ref.column, r.ref.staff, r.ref.unit, r.ref.head)] = res
@@ -535,49 +541,72 @@ def _is_tremolo(T: _Side, R: _Side, th: _H, rh: _H, hmap: dict[int, int]) -> boo
     return all(h in hmap for h in heads) and {hmap[h] for h in heads} == set(R.unit_heads[rk])
 
 
+def _hollow_in_grupo(T: _Side, R: _Side, th: _H, rh: _H, hmap: dict[int, int]) -> bool:
+    """The user's rule (gate G7, 2026-12-13): a hollow head (figure 1 or 2) inside a grupo of corcheas or shorter is
+    written as a filled head of the grupo. True when the two heads differ only that way: once the hollow stems of a head
+    that is in a grupo on either side are dropped, the stems are equal; or both units are in a grupo and one of them is
+    hollow. A hollow unit with no grupo against a grupo is not this case (a blanca read as a grupo stays a figure, or a
+    `tremolo`)."""
+    def grouped(side: _Side, h: _H) -> bool:
+        return bool(side.head_grupos.get(h.id))
+
+    def keep(stems: list[tuple[int, int]]) -> list[tuple[int, int]]:
+        return sorted((f, d) for f, d in stems if f not in (1, 2))
+
+    if (grouped(T, th) or grouped(R, rh)) and keep(th.stems) and keep(th.stems) == keep(rh.stems):
+        return True
+    tu = T.units[(th.ref.column, th.ref.staff, th.ref.unit)]
+    ru = R.units[(rh.ref.column, rh.ref.staff, rh.ref.unit)]
+    if tu.grupo is None or ru.grupo is None:
+        return False
+    return (tu.figure in (1, 2)) != (ru.figure in (1, 2))
+
+
 def _size_adorno(a: str | None, b: str | None) -> bool:
     """A size change that makes or unmakes a nota de adorno (it takes no time): critical."""
     return (a in ADORNO) != (b in ADORNO)
 
 
-def _head_kinds(t: _H, r: _H, tremolo: bool = False) -> tuple[list[str], list[str]]:
+def _head_kinds(t: _H, r: _H, tremolo: bool = False, hollow: bool = False) -> tuple[list[str], list[str]]:
     """The critical and the minor differences of two paired heads (`grupo` apart: it is counted per unit).
 
     `tremolo`: the two units hold the same heads, one hollow (figure 1 or 2) with no grupo and the other in a grupo of
-    3 or more beams (figure 32 or more): a tremolo printed ambiguously, its figure difference is the minor `tremolo`."""
+    3 or more beams (figure 32 or more): a tremolo printed ambiguously, its figure difference is the minor `tremolo`.
+    `hollow`: a hollow head inside a grupo against the grupo's filled head (`_hollow_in_grupo`): no figure difference.
+    A puntillo difference is minor and a ligadura is not compared (the user's rules, gate G7)."""
     critical: list[str] = []
     minor: list[str] = []
     if t.sign != r.sign:
         critical.append("sign")
     if len(t.stems) == 1 and len(r.stems) == 1:
         fig, dots = _stem_diff(t, r)
+        if fig and hollow:
+            fig = False
         if fig and tremolo:
             minor.append("tremolo")
         elif fig:
             critical.append("figure")
         if dots:
-            critical.append("puntillos")
-    elif t.stems != r.stems:
+            minor.append("puntillos")
+    elif t.stems != r.stems and not hollow:
         # a key is struck once and held for its LONGEST stem: the sounding duration decides
         tl, rl = _longest(t.stems), _longest(r.stems)
         if _length(tl) != _length(rl):
             if tl[0] != rl[0]:
                 critical.append("figure")
             if tl[1] != rl[1]:
-                critical.append("puntillos")
-            if not critical:  # (cannot happen: two lengths differ only by figure or puntillos)
+                minor.append("puntillos")
+            if not critical and tl[1] == rl[1]:  # (cannot happen: two lengths differ only by figure or puntillos)
                 critical.append("figure")
         else:
             minor.append("stems")  # a second stem lost, added or changed under an equal longest duration
     if t.unit.size != r.unit.size:
         # a nota de adorno against a normal or small head is minor too (the user: not to be picky); named apart
         minor.append("adorno" if _size_adorno(t.unit.size, r.unit.size) else "size")
-    if t.tie != r.tie:
-        minor.append("tie")
-    if t.unit.size in ADORNO and r.unit.size in ADORNO and ("figure" in critical or "puntillos" in critical):
+    if t.unit.size in ADORNO and r.unit.size in ADORNO and ("figure" in critical or "puntillos" in minor):
         # two notas de adorno: they take no time, so their figure or puntillos is only the drawing
-        critical = [c for c in critical if c not in ("figure", "puntillos")]
-        minor.append("adorno-figure")
+        critical = [c for c in critical if c != "figure"]
+        minor = [m for m in minor if m != "puntillos"] + ["adorno-figure"]
     return critical, minor
 
 

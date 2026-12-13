@@ -114,10 +114,29 @@ def test_gr_against_gr_slash_and_sm_against_normal_are_minor():
     assert (accuracy(sm), accuracy_notas(sm), accuracy_intra(sm)) == (1, 1.0, 1.0)
 
 
-def test_a_tie_is_minor():
+def test_a_ligadura_is_never_a_difference():
+    # the user, gate G7 (2026-12-13): ligaduras are forgotten completely, not even a minor difference
     c = compare(B, sub(B, "~G5", "G5"))
-    assert [(h.truth.text, h.critical, h.minor) for h in c.heads if h.minor] == [("~G5", [], ["tie"])]
-    assert accuracy(c) == 1 and accuracy_strict(c) == 0
+    assert [h for h in c.heads if h.minor or h.critical or h.fields] == []
+    assert accuracy(c) == 1 and accuracy_strict(c) == 1 and c.n_minor == 0
+
+
+def test_a_puntillo_is_minor():
+    # the user, gate G7: a puntillo that is not read is not critical
+    c = compare(B, sub(B, "~G5:8.", "~G5:8"))
+    assert [(h.critical, h.minor) for h in c.heads if h.minor or h.critical] == [([], ["puntillos"])]
+    assert accuracy(c) == 1
+
+
+def test_a_hollow_head_inside_a_grupo_is_the_grupo_figure():
+    # the user, gate G7: a hollow head inside a grupo of corcheas is written filled, with the grupo's figure
+    t = W + "U: C4:16 up b1\nU: D4:16 up b1\nbar\n"
+    c = compare(t, W + "U: C4:2 up b1\nU: D4:16 up b1\nbar\n")
+    assert c.heads[0].critical == [] and accuracy(c) == 1
+    two = compare(t, W + "U: C4:16 up b1 =C4:2 dn\nU: D4:16 up b1\nbar\n")  # a second, hollow stem
+    assert two.heads[0].critical == [] and accuracy(two) == 1
+    alone = compare(W + "U: C4:2\nbar\n", W + "U: C4:16 up b1\nbar\n")  # a blanca with no grupo stays a figure
+    assert alone.heads[0].critical == ["figure"]
 
 
 # ---------------------------------------------------------------- the grupo: minor, once per unit
@@ -271,7 +290,7 @@ def test_the_extra_head_that_is_a_shift_partner_is_not_a_critical_extra():
 def test_aggregate_has_six_metrics_and_the_counts_of_differences():
     rows = [
         ("s1", "a", "x", compare(B, B)),
-        ("s2", "a", "x", compare(B, sub(B, "~G5", "G5"))),  # minor only
+        ("s2", "a", "x", compare(B, sub(B, "~G5:8.", "~G5:8"))),  # minor only (a puntillo)
         ("s3", "a", "y", compare(B, sub(B, "U: G5:4 L: E3:4", "U: G5:4"))),  # a head missing
     ]
     g = aggregate(rows)["global"]
@@ -300,8 +319,8 @@ def test_the_two_stems_of_a_head_may_be_written_in_either_order():
 def test_a_wrong_figure_in_one_of_the_two_stems_is_a_figure_difference():
     c = compare(TWO, W + "U: C4:16 up b1 =C4:16 dn b2\nbar\n")
     assert c.heads[0].critical == ["figure"] and accuracy(c) == 0
-    c = compare(TWO, W + "U: C4:16 up b1 =C4:8. dn b2\nbar\n")  # the same figures, a puntillo
-    assert c.heads[0].critical == ["puntillos"]
+    c = compare(TWO, W + "U: C4:16 up b1 =C4:8. dn b2\nbar\n")  # the same figures, a puntillo: minor (gate G7)
+    assert c.heads[0].critical == [] and "puntillos" in c.heads[0].minor
 
 
 def test_a_head_with_one_stem_against_two_stems_differs():
@@ -329,5 +348,5 @@ def test_the_longest_stem_with_a_puntillo():
     # 4 with a dot (3/8) against 2 (1/2) are different lengths; 4. and 8 + 4. : the longest stem decides
     t = W + "U: C4:4. dn b2 =C4:8 up b1\nbar\n"
     assert compare(t, W + "U: C4:8 up b1 =C4:4. dn b2\nbar\n").n_critical == 0  # order
-    c = compare(t, W + "U: C4:4 dn b2 =C4:8 up b1\nbar\n")  # the longest loses its puntillo
-    assert c.heads[0].critical == ["puntillos"]
+    c = compare(t, W + "U: C4:4 dn b2 =C4:8 up b1\nbar\n")  # the longest loses its puntillo: minor (gate G7)
+    assert c.heads[0].critical == [] and "puntillos" in c.heads[0].minor

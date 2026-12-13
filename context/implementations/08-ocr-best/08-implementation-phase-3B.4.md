@@ -179,4 +179,47 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Fresh rules on scene-7's readings (`scene8/<set>/identity/`, also identity of the chain: 35 / 308 / 70, 0 better / 0 worse) -> scene-8: every rule of the round-3 families to 0 or down (gtrain: figura-orphan-palo 10 -> 0, figura-own-voice 12 -> 0, puntillo-ignored-stem 17 -> 0, key-change-unread 7 -> 0, clef-dropped-start 3 -> 0, second-same-side 4 -> 0, figura-wrong-side-head 16 -> 13, gap-head-alone 11 -> 9); `rendering-position` gval 5 -> 5, gtrain 31 -> 32, pdev 9 -> 10 (the stored scene-7 counts were stale); `zoom-beam-pair` gtrain 11 -> 15: the 4 new flags are on crops made better (chopin polonaises p0074 l4 c1-2 2 -> 1, rachmaninoff c3 p0013 l7 c2 2 -> 1, rachmaninoff preludes p0094 l2 c1 6 -> 0 and c1-2 20 -> 0): the rule flags facing counts that the figuras steps changed away from the network's; a warning, not a user rule.
 - Tests (CPU): 304 passed (figuras, frame, signs, scene8 page, scene7, subgrupos, ornament, reader).
 - **G7 page** `http://192.168.0.112:8104/g7-final/` (`scene8/page.py`, Sonnet worker): 298 crops (gval 190 + pdev 133, 25 shared), scene-8 reader only; 64 critical / 635 minor rows, 205 crops right; tags figuras 6, cabezas y marco 8, puntillos y alteraciones 14, mejor 23, peor 3 (= the 3 gval doubtful truths, first), verdad dudosa 3. Orchestrator looked at the top and card 4 (`scratchpad/g7shots/`): original above, drawing below; liszt rhapsodies p0114 l1 c1 still 19 critical (worn small print).
-- Gate G7: waiting for the user.
+- Gate G7: reviewed by the user 2026-12-13 (section 9).
+
+## 9. Round 4 (plan 7.12)
+**The user's G7 review (2026-12-13)**, in short: "everything else is fine". Not errors: ligaduras (forget them completely); a hollow head inside a grupo written filled (their criterion); a puntillo not read (better if found, but not critical). The first 3 cards (the doubtful truths) are not critical. Faults: liszt rhapsodies p0114 l1 c1 ("a disaster": interlaced grupos of small notes, an E-natural read for a printed D-sharp, a head drawn as an isolated fusa instead of on its 3 beams, beams orange although right); chopin etudes p0095 l5 c1 (small notes missed); dense runs and notas de adorno get a note or a sign wrong now and then (zoom with a "small notes" hint); chopin variations p0016 l3 c1 (La, Sol, Fa# equally spaced, read with La and Sol close; an alteración must never move a chord's alignment). The user asked for Opus specialists for small notes and for the symmetry case, and for a clear line between critical and minor.
+
+**3B.4.16a, the measure (orchestrator)**: `aitu_ocr/metrics/compare.py`: no `tie` in `FIELDS`, the strict diff, the likeness (a constant) or the minor list; `puntillos` minor in both branches of `_head_kinds`; `_hollow_in_grupo` (a hollow stem of a head in a grupo dropped before comparing, or both units in a grupo with one hollow; a hollow unit with no grupo against a grupo stays a figure or a `tremolo`, and `tremolo` wins when both apply). Tests updated (`test_metrics_compare.py`, `test_metrics_severity.py`: new `test_a_ligadura_is_never_a_difference`, `test_a_puntillo_is_minor`, `test_a_hollow_head_inside_a_grupo_is_the_grupo_figure`), 139 metrics tests pass. Pinned numbers moved: `base4.measure.EXPECT_GVAL` 0.8684 / 0.9900 / 0.9848 -> 0.8789 / 0.9910 / 0.9860 (gval base4 58 -> 53 critical, 165 -> 167 right); the scene-8 page tag of beethoven p0216 l9 c1 loses `peor`.
+- Re-measure (`/mnt/ssd2/aimpromptu/ocr/granular/round4/remeasure/<set>-{identity,final}/`, `base4.measure` on the stored readings): scene-7 -> scene-8 gval 30 -> 21 (0.9105 / 0.9940 / 0.9929 -> 0.9316 / 0.9962 / 0.9950), gtrain 256 -> 170 (0.8224 / 0.9868 / 0.9853 -> 0.8692 / 0.9905 / 0.9899), pdev 63 -> 43 (0.8496 / 0.9907 / 0.9842 -> 0.9173 / 0.9942 / 0.9883).
+- The page: `full/g4.py:collapse_minor` (3 or more minor rows of one kind -> one line: "N unidades con otro grupo", "N notas tienen mal: tamaño (...)"); `aitu_ocr/diff_drawing.py`: a unit with only a grupo difference is no longer coloured (only a critical unit colours its stem and beams); tests in `test_diff_drawing_marks.py` updated.
+- `scene8/run8.py`: `run7` with the base moved to `scene8/<set>/final/` and the reader switches of 3B.4.13 on (`--no-reader-flags` off); refuses to write into `scene8/<set>/{final,identity}` and `scene8/g7`. No step: gval 21 -> 21 and pdev 43 -> 43, readings equal byte for byte (but `summary.json`).
+- Facts handed to the supervisors: liszt p0114 l1 c1 reads no head `sm` (truth 56 units `sm`), chord heads cut into whole notes (`A5:1`), interlaced grupos merged, `#D5` -> `D5`, `E6` -> `D6`; chopin variations p0016 l3 c1 puts the left-hand chord `C4,E4,xF4` in G5's column, not A5's (E4-xF4 is a second: a head on the other side of the stem).
+- Launched: 3B.4.16 (Opus 5.5, small notes and dense passages, cores 22-25, brief `08-phase3B.4-briefs/3B.4.16.md`) and 3B.4.17 (Opus 5.5, alignment and symmetry, cores 26-29, brief `3B.4.17.md`).
+
+### 9.1 3B.4.17 checked by the orchestrator
+
+- Report: `08-implementation-phase-3B.4.17.md`. Data: `/mnt/ssd2/aimpromptu/ocr/granular/fix/columns/`.
+- Hook: `reader/read.py` `COLUMNS_STEM = False` and the first lines of `_Reader.columns` call `reader/columns.py`; drawing switches `STEM_X`, `COLUMN_X="grupo"` (`fix/spacing/layout.py`) and `TUCK_SIGN_LEDGER` (`aitu_ocr/drawing.py`), all set by `fix/columns/flags.py`.
+- My own run (run8, pdev, `COLUMNS_STEM` on): critical 43 -> 43, 0 crops better, 0 worse.
+- chopin variations p0016 l3 c1: the reading now puts `C4,E4,xF4:8` in the column of `A5:16`, as the truth does; in the drawing La, Sol and Fa# are equispaced. Cause was the F4 printed right of the stem (overlap 0.745 with G5), not the double sharp.
+- Left for later: octava room in the engine (`src`), engine centring of tight runs, the adorno column decision for the user (format 4.4). Some drawings are worse where shifted voices become one column (rachmaninoff p0039, chopin sonatas p0072 l5 c5): to check on G8.
+
+### 9.2 3B.4.16 checked by the orchestrator
+
+- Report: `08-implementation-phase-3B.4.16.md`. Code: `lab/granular/fix/small/` (`chain.py:step` = size -> chords -> place -> signs -> heads). `reader/` untouched.
+- Specialist's numbers against scene-8: gval 21 -> 20, gtrain 170 -> 140, pdev 43 -> 22 critical, no crop worse; liszt p0114 l1 c1 19 -> 3, chopin etudes p0095 l5 c1 6 -> 3.
+- My own run (run8, pdev, out `round4/trials/pdev/check16`): 43 -> 22, better 3, worse 0. Example picture of liszt looked at: all heads small, 3 red left (the orphan G5/B5 of a missed up grupo and the worn #D5).
+- 8 truth rows the specialist thinks wrong (runs without `sm`): listed in its notes, section 8; for the user, never edited.
+- Not done: the puntillo request; the "white gap" ink test for small heads inside the staff (next to try).
+
+### 9.3 3B.4.18 scene-9 and the G8 page
+
+- scene-9 = scene-8 + `fix/small/chain.py:step` + `COLUMNS_STEM` (reader); the drawing switches of 3B.4.17 on the page and for the column rules. Readings: `/mnt/ssd2/aimpromptu/ocr/granular/round4/scene9/<set>/final/reader/`; with the drawing switches (same readings, byte for byte) `.../draw/`.
+- Command: `run8 --set <set> --step lab.granular.fix.small.chain:step --set-flag lab.granular.reader.read:COLUMNS_STEM=True --name scene9 --out round4/scene9/<set>/final --rules`.
+
+| Set | scene-8 accuracy / intra / notas | scene-9 | critical | better / worse |
+|---|---|---|---|---|
+| gval | 0.9316 / 0.9962 / 0.9950 | 0.9316 / 0.9963 / 0.9953 | 21 -> 20 | 1 / 0 |
+| gtrain | 0.8692 / 0.9905 / 0.9899 | 0.8754 / 0.9912 / 0.9919 | 170 -> 140 | 9 / 0 |
+| pdev | 0.9173 / 0.9942 / 0.9883 | 0.9173 / 0.9958 / 0.9944 | 43 -> 22 | 3 / 0 |
+
+- Column rules (scene-8 -> scene-9 with drawing switches; gval / pdev / gtrain): grupo-symmetry 44/77/293 -> 35/57/241; second-moves-column 1/3/29 -> 0/0/0; alteracion-moves-column 16/28/113 -> 18/23/88 (still many: the user's rule "an alteración never moves a chord" is not met yet); chord-off-other-hand 1/5/28 -> 1/4/28.
+- Small rules: small-head-read-normal gtrain 152 -> 1, pdev 90 -> 0, gval 6 -> 0.
+- G8 page: 298 crops, 36 critical rows, 235 crops right; changed crops first (pequeñas 5, columnas 5, mejor 4, none worse). Intro has the legend crítico / menor / no error (`scene9/page.py` INTRO; `full/g4.py` `.intro` now `white-space: pre-line`).
+- Looked at (original / scene-8 / scene-9, `round4/look9/`): rachmaninoff p0039 l1 c2, chopin sonatas p0072 l5 c5 (no visible change worth a note), chopin etudes p0095 l5 c1 (small run drawn small and spaced as the print), chopin variations p0016 l3 c1 (the chord under La).
+- Tests: whole suite passes (`test_granular_scene9_page.py` new).

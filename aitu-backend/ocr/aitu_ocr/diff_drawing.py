@@ -5,9 +5,10 @@ and MINOR (orange `#e80`: only the drawing).
 
 - a head of the reading with no partner in the truth (`wrong-place`), or with a critical field (sign, figure,
   puntillos, nota de adorno or not: `wrong-fields`): a red outline, its inside black when filled;
-- a head with only minor fields (`~`, a size that takes time, a column shift: `minor`): an orange outline;
+- a head with only minor fields (a puntillo, a size that takes time, a column shift: `minor`; a ligadura is never a
+  difference): an orange outline;
 - a unit with a wrong figure (`stem_wrong`, critical): its stem, flag and líneas gruesas in red (`wrong-grupo`),
-  its second stems (``stem2``) too; a unit with only a grupo difference (`minor`): the same in orange (`minor-grupo`);
+  its second stems (``stem2``) too; a unit with only a grupo difference (`minor`) is not coloured (gate G7);
 - a head of the truth that the reading missed (`missing`): drawn in red, head and stem, from its truth note (the
   second pass of the truth: its name, octave, octava line, figure, puntillos, stem side, size), with no grupo, no
   printed number and no trino, in the frame of the reading column it is aligned with, or in a new frame between the
@@ -91,10 +92,12 @@ def diff(c: Comparison, *, width: float | None = None, layout: dict | None = Non
             if mark is not None:
                 note_of[(0, h.ref.column, h.ref.staff, h.ref.unit, h.ref.head)].mark = mark
                 coloured = True
+        # only a critical unit (a wrong figure) colours its stem and líneas gruesas; a grupo difference alone is not
+        # coloured (the user, gate G7: beams drawn right must not look wrong); it stays in the list of rows
         unit_mark = {
-            (u.column, u.staff, u.unit): "wrong-grupo" if u.severity == "critical" else "minor-grupo"
+            (u.column, u.staff, u.unit): "wrong-grupo"
             for u in marks.units
-            if u.stem_wrong
+            if u.stem_wrong and u.severity == "critical"
         }
         for key, n in note_of.items():
             if key[1:4] in unit_mark:

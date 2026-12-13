@@ -3,7 +3,7 @@
 Counted in the SVG text. Red (critical: it changes what is played): heads with a red outline (`nh wrong-place`: no
 partner in the truth; `nh wrong-fields`: a critical field), heads drawn from the truth (`nh missing`) and stems with a
 wrong figure (`stem wrong-grupo`). Orange (minor: only the drawing): heads with only minor fields or a column shift
-(`nh minor`) and stems of a unit with only a grupo difference (`stem minor-grupo`).
+(`nh minor`). A unit with only a grupo difference is not coloured (gate G7); a ligadura is never a difference.
 """
 
 from __future__ import annotations
@@ -45,10 +45,10 @@ def frames_of(d, staff: int) -> dict[str, int]:
 
 def test_a_head_moved_one_step():
     """F5 read as G5: G5 has a red outline; F5 is drawn red (the two columns share no head, so they are not
-    aligned: F5 goes between the reading columns around it); the grupo of both units is wrong: orange stems."""
+    aligned: F5 goes between the reading columns around it); the grupo of both units is wrong: not coloured (G7)."""
     d = diff(compare(B, sub(B, "U: F5:8 up b1", "U: G5:8 up b1")))
     assert d.error is None
-    assert red(d.svg) == (1, 1, 0) and orange(d.svg) == (0, 2)
+    assert red(d.svg) == (1, 1, 0) and orange(d.svg) == (0, 0)
 
 
 def test_an_extra_head_in_a_column():
@@ -72,7 +72,7 @@ def test_a_missing_head_inside_a_column_is_drawn_in_that_column():
 def test_a_missing_column_gets_a_frame_of_its_own_between_its_neighbours():
     d = diff(compare(B, sub(B, "U: A5:16 dn b2\n", "")))
     assert red(d.svg) == (0, 1, 0)
-    assert orange(d.svg) == (0, 1)  # ~G5 is now a grupo of one stem: its stem is orange (a minor grupo difference)
+    assert orange(d.svg) == (0, 0)  # ~G5 is now a grupo of one stem: a minor grupo difference, not coloured (G7)
     u = sorted((n.frame, f"{n.step}{n.octave}", n.mark) for n in d.sheet.notes if n.staff == 1)
     i = next(k for k, x in enumerate(u) if x[2] == "missing")
     assert u[i][1] == "A5" and u[i - 1][1] == "G5" and u[i + 1][1] == "F5"
@@ -92,8 +92,8 @@ def test_a_missing_column_with_no_free_frame_moves_what_follows():
 
 def test_a_sub_grupo_broken():
     d = diff(compare(S, S.replace("b1=2/1", "b1").replace("b1=1/2", "b1")))
-    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 6)  # the grupo is minor
-    assert 'class="beam minor-grupo"' in d.svg
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 0)  # the grupo is minor: not coloured (G7)
+    assert 'minor-grupo' not in d.svg
 
 
 def test_a_grupo_split_in_two():
@@ -104,12 +104,12 @@ def test_a_grupo_split_in_two():
         .replace("E5:16 up b1=2/1", "E5:16 up b1")
     )
     d = diff(compare(S, read))
-    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 6)
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 0)
 
 
 def test_a_stem_side_wrong_in_a_grupo():
     d = diff(compare(B, sub(B, "U: F5:8 up b1", "U: F5:8 dn b1")))
-    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 2)
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 0)
 
 
 def test_a_head_with_a_critical_field_has_a_red_outline():
@@ -117,16 +117,16 @@ def test_a_head_with_a_critical_field_has_a_red_outline():
     assert red(d.svg) == (1, 0, 0) and orange(d.svg) == (0, 0)
     d = diff(compare(B, sub(B, "U: G5:4", "U: G5:2")))  # the figure: the head and its stem
     assert red(d.svg) == (1, 0, 1) and orange(d.svg) == (0, 0)
-    d = diff(compare(B, sub(B, "~G5:8.", "~G5:8")))  # puntillos
-    assert red(d.svg)[0] == 1
+    d = diff(compare(B, sub(B, "~G5:8.", "~G5:8")))  # puntillos: minor since gate G7 (orange)
+    assert red(d.svg)[0] == 0 and orange(d.svg)[0] == 1
     g = W + "U: B4:8 gr/\nU: C5:4\nbar\n"
     d = diff(compare(g, sub(g, "B4:8 gr/", "B4:8")))  # adorno against a normal head: minor (orange)
     assert red(d.svg)[0] == 0 and orange(d.svg)[0] == 1
 
 
 def test_a_head_with_only_minor_fields_has_an_orange_outline():
-    d = diff(compare(B, sub(B, "~G5", "G5")))  # tie
-    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
+    d = diff(compare(B, sub(B, "~G5", "G5")))  # a ligadura: never a difference (gate G7)
+    assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (0, 0)
     g = W + "U: B4:8 gr/\nU: C5:4 sm\nbar\n"
     d = diff(compare(g, sub(g, "C5:4 sm", "C5:4")))  # sm against normal
     assert red(d.svg) == (0, 0, 0) and orange(d.svg) == (1, 0)
@@ -142,7 +142,7 @@ def test_a_column_shifted_head_is_orange_and_nothing_is_drawn_missing():
 
 
 def test_a_head_with_a_critical_and_a_minor_field_is_red():
-    d = diff(compare(B, sub(B, "~G5:8.", "G5:8")))  # tie (minor) and puntillos (critical)
+    d = diff(compare(B, sub(B, "~G5:8.", "bG5:4")))  # sign and figure (critical), puntillos (minor)
     assert red(d.svg)[0] == 1 and orange(d.svg) == (0, 0)
 
 

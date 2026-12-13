@@ -83,8 +83,9 @@ def test_gval_is_the_3b35_scene5_number():
     r = BM.measure_set("gval", base4.reader_dir("gval"))
     g = r["all"]["global"]
     assert (round(g["accuracy"], 4), round(g["accuracy (intra-muestra)"], 4), round(g["accuracy (notas)"], 4)) == BM.EXPECT_GVAL
-    assert r["all"]["critical"] == 58 and r["all"]["crops_right"] == 165 and sum(r["all"]["critical_by_kind"].values()) == 58
-    assert sum(r["all"]["critical_by_group"].values()) == 58 and not r["missing_readings"]
+    # the rules of gate G7 (no ligadura, a puntillo minor): 58 critical and 165 crops right before them
+    assert r["all"]["critical"] == 53 and r["all"]["crops_right"] == 167 and sum(r["all"]["critical_by_kind"].values()) == 53
+    assert sum(r["all"]["critical_by_group"].values()) == 53 and not r["missing_readings"]
 
 
 def test_pdev_measure_and_bench_numbers():
@@ -94,7 +95,8 @@ def test_pdev_measure_and_bench_numbers():
     b = r["bench"]["all"]
     assert b["samples"] == 554 and b["crops"] == 133 and b["samples"] == r["bench"]["seen"]["samples"] + r["bench"]["unseen"]["samples"]
     stored = json.loads((BASE / "pdev" / "measure.json").read_text())
-    assert round(b["accuracy"], 4) == round(stored["bench"]["all"]["accuracy"], 4)
+    # the stored measure is of the rules before gate G7; the new rules (no ligadura, a puntillo minor) only forgive
+    assert round(b["accuracy"], 4) >= round(stored["bench"]["all"]["accuracy"], 4)
     md = BM.markdown(r)
     assert "unseen" in md and "The bench" in md
 
@@ -119,7 +121,7 @@ def test_posthoc_identity_step_gives_the_base_byte_for_byte(tmp_path):
     _idx, only = three_lineas()
     res = PH.run("gval", "identity", tmp_path / "t", step=lambda sc, img: sc, only=only)
     assert res["step"]["changed"] == 0 and res["compare"]["better"] == [] and res["compare"]["worse"] == []
-    assert res["new"]["all"]["critical"] == res["base"]["all"]["critical"] == 58
+    assert res["new"]["all"]["critical"] == res["base"]["all"]["critical"] == 53  # 58 before the rules of gate G7
     for c in base4.crops_of("gval"):
         assert (tmp_path / "t" / "reader" / f"{c}.ann").read_text() == (base4.reader_dir("gval") / f"{c}.ann").read_text()
     assert (tmp_path / "t" / "measure.md").read_text().startswith("# identity on gval")
