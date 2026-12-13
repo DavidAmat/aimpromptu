@@ -125,6 +125,9 @@ paste (the brief 04-4, sections 1.1 and 1.2).
 
 | File | Description |
 |---|---|
+| [implementations/09-ocr-fast/README.md](implementations/09-ocr-fast/README.md) | 09, the PDF reader made fast, big PDFs split into works, a classical music section: what it is, and every file |
+| [implementations/09-ocr-fast/09-plan.md](implementations/09-ocr-fast/09-plan.md) | **The plan of 09.** The measures, the models, seven phases |
+| [implementations/09-ocr-fast/09-checklist.md](implementations/09-ocr-fast/09-checklist.md) | 09: THE status lookup |
 | [implementations/08-ocr-best/README.md](implementations/08-ocr-best/README.md) | 08, the best OCR of piano sheets: what it is, and every file in the folder |
 | [implementations/08-ocr-best/08-plan.md](implementations/08-ocr-best/08-plan.md) | **The plan of 08.** The rules, the annotation requirements, the ontology, the three metrics, five phases |
 | [implementations/08-ocr-best/08-checklist.md](implementations/08-ocr-best/08-checklist.md) | 08: THE status lookup |
