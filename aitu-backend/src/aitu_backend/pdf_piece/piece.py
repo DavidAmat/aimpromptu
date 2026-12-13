@@ -1,4 +1,4 @@
-"""A piece made from the PDF of a printed piano sheet (implementation 07, Phase 7; plan section 4.4).
+"""A piece made from the PDF of a printed piano sheet (implementation 07, Phase 7; the reader of implementation 08, Phase 5).
 
 The flow, one piece per upload (the user's answer 1 of the first discussion):
 
@@ -6,15 +6,16 @@ The flow, one piece per upload (the user's answer 1 of the first discussion):
    and becomes a new project of the user's Personal Vault with one part of source kind ``pdf``, no audio and no
    notes yet. The PDF is kept as a temporary file of the part (``paths.pdf_source_path``), as a video is.
 2. :func:`picture`: a small picture of a page, for the page choice (cached in ``pdf/pages/``).
-3. :func:`read_and_write`, the job ``pdf-read:<part>``: the staff size of the whole PDF (``omr.pages.pdf_space``,
-   once), the chosen pages read in one call (``pdf_piece.reading.read_pdf``: on the GPU when it has room, else on
-   the CPU in a child process), then :func:`write`. :func:`stop` stops it after the page in progress (on the CPU
-   at once).
-4. :func:`write`: what a piece needs. ``notes.pmn`` from the reading (``omr.app.to_notes``: negra = 500 ms, the
-   reader's hands, saved as a whole), ``sheet.f1`` from ``omr.app.to_frames``, marked ``printed`` (kept as
-   printed, :mod:`aitu_backend.part_sheet.printed`; the AI does not write it), for the same ``handsRevision``, and
-   the piano sound of the notes (:mod:`.sound`). ``read.json`` keeps what was read. A second reading of the same
-   part replaces the notes and the sheet, as a new transcription does (the old ones go to the history).
+3. :func:`read_and_write`, the job ``pdf-read:<part>``: the reader's weights checked (``measure``), the chosen
+   pages read in one child process (``pdf_piece.reading.read_pdf``: on the GPU when it has room, else on the CPU;
+   one annotation per línea, :mod:`aitu_backend.ocr`), then :func:`write`. :func:`stop` stops it after the page in
+   progress.
+4. :func:`write`: what a piece needs. The second pass of implementation 08 (``ocr.reader.piece``) gives the notes
+   that sound and the sheet as printed. ``notes.pmn`` from its notes (negra = 500 ms, the hands of the print, saved
+   as a whole), ``sheet.f1`` from its sheet, marked ``printed`` (kept as printed,
+   :mod:`aitu_backend.part_sheet.printed`; the AI does not write it), for the same ``handsRevision``, and the piano
+   sound of the notes (:mod:`.sound`). ``read.json`` keeps what was read. A second reading of the same part
+   replaces the notes and the sheet, as a new transcription does (the old ones go to the history).
 
 A piece read from a PDF has no recording: its status is the one of From scratch (only the Sheet step,
 ``pieces.status``), and its Sheet tab plays the piano sound.
@@ -65,7 +66,7 @@ log = logging.getLogger(__name__)
 ENGINE = "pdf-reader"
 #: The largest PDF taken (a scanned book of a few hundred pages is 50 to 150 MB).
 MAX_BYTES = 300 * 1024 * 1024
-#: The most pages one piece reads (about 40 s each on the CPU).
+#: The most pages one piece reads (about 2 minutes each on the CPU).
 MAX_PAGES_READ = 60
 #: The widths a page picture is drawn at, in pixels.
 PICTURE_MIN, PICTURE_MAX = 80, 1600
@@ -82,17 +83,18 @@ class Stopped(RuntimeError):
 
 
 class PageNotRead(RuntimeError):
-    """The reader failed on a page (Phase 8): the message names the page in the user's words; the reader's own
-    error goes to the log. The reader fails today on a page with no staves (a title page, a page of text): a fault
-    of the reader, for the research (plan section 4.5)."""
+    """The reader found no music on the chosen pages, or it failed: the message says it in the user's words; the
+    reader's own error goes to the log. A page with no music (a title page, a page of text) gives no línea and no
+    error; only when no page gave music is the reading refused."""
 
-    def __init__(self, page: int | None) -> None:
+    def __init__(self, page: int | None, *, no_music: bool = False) -> None:
         self.page = page
-        where = f"Page {page}" if page is not None else "A page"
-        super().__init__(
-            f"{where} could not be read. If it holds no music (a title page, a page of text), "
-            "leave it out and read again."
-        )
+        if no_music:
+            message = "No music was found on these pages. Choose the pages with the staves and read again."
+        else:
+            where = f"Page {page}" if page is not None else "A page"
+            message = f"{where} could not be read. Leave it out and read again."
+        super().__init__(message)
 
 
 @dataclass(frozen=True)
@@ -112,12 +114,15 @@ class Written:
     notes: int
     device: str
     seconds: float
-    #: What ``to_frames`` had to change (onsets moved to a column of their own, beams cut, ...), by kind.
+    #: What the second pass found, by kind (``time-guess``, ``grupo-cut``, ...), and the líneas not read.
     changes: dict[str, Any] = field(default_factory=dict)
     #: What ``frames.check`` finds in the sheet (empty on a good reading).
     problems: list[str] = field(default_factory=list)
-    #: The research commit of the reader (``omr/SOURCE``).
+    #: The lab commit the reader was copied from (``ocr/granular/__init__.py``'s header).
     reader: str | None = None
+    #: The líneas read (one annotation each), and those that failed.
+    lineas: int = 0
+    failed_lineas: int = 0
 
 
 # ------------------------------------------------------------------ the upload
@@ -300,8 +305,7 @@ def pages_of(text: str | list[int], count: int) -> list[int]:
 def read_and_write(
     part_id: str, pages: list[int], *, reporter: BaseProgress | None = None
 ) -> Written:
-    """The job (module, step 3): ``measure`` (the staff size of the PDF), ``read`` (one tick per page), ``write``."""
-    from aitu_backend.omr import pages as omr_pages  # noqa: PLC0415 - OpenCV, pymupdf, scipy
+    """The job (module, step 3): ``measure`` (the reader's weights checked), ``read`` (one tick per page), ``write``."""
     from aitu_backend.pdf_piece import networks, reading  # noqa: PLC0415
 
     progress = default_reporter(reporter)
@@ -312,11 +316,7 @@ def read_and_write(
         flag = _stops.setdefault(part_id, threading.Event())
     try:
         with progress.stage("measure", total=1) as stage:
-            doc = omr_pages.open_pdf(source)
-            try:
-                space = omr_pages.pdf_space(doc)
-            finally:
-                doc.close()
+            networks.check()
             stage.advance(1)
         if flag.is_set():
             raise Stopped("The reading was stopped.")
@@ -330,7 +330,7 @@ def read_and_write(
                     raise Stopped("The reading was stopped.")
 
             try:
-                read = reading.read_pdf(source, pages, space=space, on_page=on_page)
+                read = reading.read_pdf(source, pages, on_page=on_page)
             except (Stopped, networks.NetworksError):
                 raise
             except Exception as exc:
@@ -340,9 +340,14 @@ def read_and_write(
                 raise PageNotRead(failed) from exc
         if flag.is_set():
             raise Stopped("The reading was stopped.")
+        if not any(ln.ann for ln in read.lineas):
+            if any(ln.error for ln in read.lineas):
+                failed = next(ln.page for ln in read.lineas if ln.error)
+                raise PageNotRead(failed)
+            raise PageNotRead(None, no_music=True)
         with progress.stage("write", total=1) as stage:
             written = write(
-                part_id, read.reading, pages=pages, device=read.device, seconds=read.seconds
+                part_id, read.lineas, pages=pages, device=read.device, seconds=read.seconds
             )
             stage.advance(1)
         return written
@@ -353,30 +358,39 @@ def read_and_write(
 
 
 def _reader_commit() -> str | None:
-    """The research commit the reader was copied from (the first line of ``omr/SOURCE``)."""
-    path = Path(__file__).resolve().parent.parent / "omr" / "SOURCE"
+    """The lab commit the reader was copied from (in the first line of every copied file: ``(lab commit <c>)``)."""
+    path = Path(__file__).resolve().parent.parent / "ocr" / "granular" / "__init__.py"
     try:
-        first = path.read_text(encoding="utf-8").splitlines()[0].split()
+        first = path.read_text(encoding="utf-8").splitlines()[0]
     except (OSError, IndexError):
         return None
-    return first[1][:12] if len(first) > 1 else None
+    _, mark, rest = first.partition("(lab commit ")
+    return rest.split(")")[0] if mark else None
 
 
 def write(
-    part_id: str, reading: Any, *, pages: list[int], device: str = "cpu", seconds: float = 0.0
+    part_id: str, lineas: list[Any], *, pages: list[int], device: str = "cpu", seconds: float = 0.0
 ) -> Written:
-    """What a piece needs from a reading (module, step 4), under the part's lock."""
+    """What a piece needs from the líneas of a reading (module, step 4), under the part's lock."""
     from aitu_backend.editing import history  # noqa: PLC0415 - history imports pipeline
-    from aitu_backend.omr import app  # noqa: PLC0415
+    from aitu_backend.ocr import reader as ocr_reader  # noqa: PLC0415
     from aitu_backend.part_sheet import build, edits, printed, store  # noqa: PLC0415
     from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+    from aitu_backend.pmn.columns import decode_hands  # noqa: PLC0415
     from aitu_backend.sheet.sheet import f1  # noqa: PLC0415
     from aitu_backend.sheet.sheet.frames import check  # noqa: PLC0415
 
-    converted = app.to_notes(reading)
-    sheet, changes = app.to_frames(reading)
+    result = ocr_reader.piece(lineas)
+    sheet = result.sheet
     sheet.printed = True
-    notes = converted.notes
+    changes: dict[str, Any] = {}
+    for p in result.problems:
+        changes[p.kind] = changes.get(p.kind, 0) + 1
+    failed = sum(1 for ln in lineas if ln.ann is None)
+    if failed:
+        changes["lineas-not-read"] = failed
+    body = result.pmn
+    hands = decode_hands(body["hand"]) if body["key"] else []
     events = [
         NoteEvent(
             midi_note=int(key) + LOWEST_MIDI,
@@ -385,7 +399,7 @@ def write(
             velocity=VELOCITY,
             hand={1: "right", 2: "left"}.get(int(hand)),
         )
-        for key, on, length, hand in zip(notes.key, notes.on_ms, notes.len_ms, notes.hand)
+        for key, on, length, hand in zip(body["key"], body["onMs"], body["lenMs"], hands)
     ]
     events.sort(key=lambda event: (event.start, event.midi_note))
     duration = max((event.end for event in events), default=0.0) + 0.5
@@ -442,11 +456,11 @@ def write(
         notes=len(events),
         device=device,
         seconds=round(float(seconds), 2),
-        changes={
-            k: v for k, v in changes.items() if k != "problems" and isinstance(v, (int, float, str))
-        },
+        changes=changes,
         problems=list(problems),
         reader=_reader_commit(),
+        lineas=sum(1 for ln in lineas if ln.ann is not None),
+        failed_lineas=failed,
     )
     try:
         payload = info(part_id)

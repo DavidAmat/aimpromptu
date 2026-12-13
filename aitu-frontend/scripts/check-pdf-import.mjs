@@ -87,21 +87,6 @@ const allLoaded = () =>
   }, null, { timeout: 30000 });
 
 try {
-  // 0. A PDF is closed for now (`src/state/pdfImport.ts`): not named, and refused in plain words.
-  await page.goto(`${base}/projects/new`);
-  await page.waitForSelector('text=Drop an audio or video file');
-  await page.locator('input[aria-label="Choose an audio or video file"]').setInputFiles(pdf);
-  const closed = await page.getByRole('alert').textContent({ timeout: 5000 }).catch(() => '');
-  check('with the PDF closed, a PDF is refused in plain words', /is not an audio or video file/.test(closed ?? '') && page.url().endsWith('/projects/new'), closed ?? '');
-  await page.goto(`${base}/projects`);
-  await page.waitForSelector('[role=list]');
-  await page.getByRole('button', { name: 'New project' }).click();
-  const closedItem = page.getByRole('menuitem', { name: /From source/ });
-  await closedItem.waitFor();
-  check('and From source does not name it', !/PDF/.test((await closedItem.textContent()) ?? ''));
-  // The rest of this check opens it for its own browser.
-  await page.evaluate(() => localStorage.setItem('aitu.pdfImport', '1'));
-
   // 1. The New project menu names the PDF.
   await page.goto(`${base}/projects`);
   await page.waitForSelector('[role=list]');

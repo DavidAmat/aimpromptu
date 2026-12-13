@@ -51,7 +51,7 @@ class ReadOut(BaseModel):
     job_id: str = Field(alias="jobId")
     status: str
     pages: list[int]
-    #: Where the networks will run: ``cuda`` (the GPU had room) or ``cpu`` (about 40 s a page).
+    #: Where the networks will run: ``cuda`` (the GPU had room, about 30 s a page) or ``cpu`` (about 2.5 min a page).
     device: str
 
 

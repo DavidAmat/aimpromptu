@@ -1,0 +1,224 @@
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+rest 8
+U: G4,G5:2. dn L: G1,G2:2. up
+U: nB4:8. dn b1
+U: C5:16 dn b1
+bar
+U: D5:4 dn
+U: D5:4 dn
+U: D5:4 dn
+U: C5:8. dn b2
+U: D5:16 dn b2
+bar
+U: E5:4. dn
+U: D5:8 dn
+rest 1
+U: C5:4 dn
+U: D5:8. dn b3
+U: C5:16 dn b3
+bar
+U: nB4:4 dn
+U: nA4:8. up b4
+U: B4:16 up b4
+U: C5:4 dn
+U: D5:8. dn b5
+U: E5:16 dn b5
+bar
+U: D5:2. dn
+rest 4
+U: D4,G4,nB4:8. up b6 L: G3:8. dn b7
+U: E4,G4,C5:16 up b6 L: G3:16 dn b7
+bar
+U: F4,G4,D5:4 up L: G3:4 dn
+U: F4,G4,D5:4 up L: G3:4 dn
+U: F4,G4,D5:4 up L: G3:4 dn
+U: E4,G4,C5:8. up b8 L: G3:4 dn
+U: F4,G4,D5:16 up b8
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: G4,E5:4.. dn L: G3:4 dn
+L: nA3:8. dn b1
+U: F4,G4,D5:16 up L: nB3:16 dn b1
+U: E4,G4,C5:4 up L: C4:4 dn
+U: F4,A4,D5:8. up b2 L: F3:8. dn b3
+U: E4,A4,C5:16 up b2 L: F3:16 dn b3
+bar
+U: D4,G4,nB4:4 up L: G3:4.. dn
+U: C4,G4,nA4:8. up b4
+U: D4,G4,B4:16 up b4 L: F3,G3:16 dn
+U: E4,G4,C5:4 up L: E3,G3:4 dn
+U: G4,E5:8. up b5 L: G2,G3:8. up b6
+U: F4,G4,D5:16 up b5 L: G2,G3:16 up b6
+bar
+U: E4,G4,C5:2. up L: C3,G3:2. dn
+U: D5:8. dn b7
+U: E5:16 dn b7
+bar
+U: F5:4 dn
+U: F5:4 dn
+U: F5:4 dn
+U: E5:8. dn b8
+U: D5:16 dn b8
+bar
+U: G5:4. dn
+U: F5:8 dn
+U: E5:4 dn
+U: D5:8. dn b9
+U: C5:16 dn b9
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: nB4:4 dn
+U: nA4:8. up b1
+U: B4:16 up b1
+rest 1
+U: C5:4 dn
+U: F5:8. dn b2
+U: E5:16 dn b2
+bar
+U: D5:2. dn
+rest 4
+U: F4,bB4,D5:8. up b3 L: B3:8. dn b4
+U: G4,B4,E5:16 up b3 L: B3:16 dn b4
+bar
+U: A4,B4,F5:4 dn L: B3:4 dn
+U: A4,B4,F5:4 dn L: B3:4 dn
+U: A4,B4,F5:4 dn L: B3:4 dn
+U: G4,B4,E5:8. dn b5 L: B3:8. dn b6
+U: F4,B4,D5:16 dn b5 L: B3:16 dn b6
+bar
+U: B4,G5:4.. dn L: B3:4 dn
+L: C4:8. dn b7
+U: A4,B4,F5:16 dn L: D4:16 dn b7
+U: G4,B4,E5:4 dn L: E4:4 dn
+U: F4,A4,D5:8. up b8 L: F3:8. dn b9
+U: E4,A4,C5:16 up b8 L: F3:16 dn b9
+bar
+U: D4,G4,nB4:4 up L: G3:4.. dn
+U: C4,G4,nA4:8. up b10
+U: D4,G4,B4:16 up b10 L: F3,G3:16 dn
+U: E4,G4,C5:4 up L: E3,G3:4 dn
+U: G4,E5:8. up b11 L: G2,G3:8. up b12
+U: F4,G4,D5:16 up b11 L: G2,G3:16 up b12
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: E4,G4,C5:2. up L: C3,G3:2. dn
+U: nB4:8. dn b1
+U: C5:16 dn b1
+bar
+U: D5:4 up
+U: #G4,nB4:4 dn D5:4 up L: F4:4 dn
+U: nA4,C5:4 dn D5:4 up L: #F4:4 dn
+U: A4:4 dn C5:8. up b2 L: D4,F4:4 dn
+U: D5:16 up b2
+bar
+U: C5:32 up b3 gr
+U: D5:32 up b3 gr
+U: nA4:2. dn E5:4. up L: C4:4. dn #F4:2. up
+U: D5:8 up L: D4:8 dn
+U: C5:4 up L: E4:4 dn
+U: A4:4 dn D5:8. up b4 L: #F3,D4:4 dn
+U: C5:16 up b4
+bar
+U: G4,nB4:4 up L: G3,D4:4 dn
+U: G4,nA4:8. up b5 L: nF3,G3,D4:8. dn b6
+U: G4,B4:16 up b5 L: F3,G3,D4:16 dn b6
+U: G4,C5:4 up L: E3,G3,C4:4 dn
+U: G4,D5:8. dn b7 L: D3,G3,nB3:8. dn b8
+U: G4,E5:16 dn b7 L: C3,G3,C4:16 dn b8
+bar
+U: G4,D5:2. dn L: G3,nB3:2. dn
+U: D4,G4,nB4:8. up b9 L: G2,G3:8. up b10
+U: E4,G4,C5:16 up b9 L: G2,G3:16 up b10
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: F4,G4,D5:4 up L: G2,G3:4 up
+U: F4,G4,D5:4 up L: G2,G3:4 up
+U: F4,G4,D5:4 up L: G2,G3:4 up
+U: E4,G4,C5:8. up b1 L: G2,G3:8. up b2
+U: F4,G4,D5:16 up b1 L: G2,G3:16 up b2
+bar
+U: G4,E5:4.. dn L: G2,G3:4 up
+L: nA2,nA3:8. dn b3
+U: F4,G4,D5:16 up L: nB2,nB3:16 dn b3
+U: E4,G4,C5:4 up L: C3,C4:4 dn
+U: F4,A4,D5:8. up b4 L: F2,F3:8. up b5
+U: E4,A4,C5:16 up b4 L: F2,F3:16 up b5
+bar
+U: D4,G4,nB4:4 up L: G2,G3:4 up
+U: C4,G4,nA4:8. up b6 L: G3:8. dn b7
+U: D4,G4,B4:16 up b6 L: F3,G3:16 dn b7
+U: E4,G4,C5:4 up L: E3,G3:4 dn
+U: G4,E5:8. up b8 L: G1,G2:8. up b9
+U: F4,G4,D5:16 up b8 L: G1,G2:16 up b9
+bar
+U: E4,G4,C5:2. up L: C2,G2:2. up
+U: D5:8. dn b10
+U: E5:16 dn b10
+bar
+U: F5:4 dn
+U: A4,bC5,D5:4 dn F5:4 up L: F4:4 dn
+U: A4,B4:4 dn F5:4 up L: D4,F4:4 dn
+U: A4,B4:4 dn E5:8. up b11 zz L: B3,F4:4 dn
+U: D5:16 up b11
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: G4,B4:4 dn G5:4.. up L: E4:4 dn
+U: A4,D5:4 dn L: nB3,D4,F4:4 dn
+U: F5:16 up
+U: G4:4 dn E5:4 up L: C4,E4:4 dn
+U: F4:8. dn b1 A4:4 dn D5:8. up b2 L: F3:4 dn
+U: E4:16 dn b1 C5:16 up b2
+bar
+U: D4,G4:4 dn nB4:4 up L: G3:4 dn
+U: C4,G4,nA4:8. up b3 L: G3:8. dn b4
+U: D4,G4,B4:16 up b3 L: F3,G3:16 dn b4
+U: E4,G4,C5:4 up L: E3,G3:4 dn
+U: G4,F5:8. dn b5 L: D3,G3,nB3:8. dn b6
+U: G4,E5:16 dn b5 L: C3,G3,C4:16 dn b6
+bar
+U: G4,D5:2. dn L: G3,nB3:2. dn
+U: F4,bB4,D5:8. dn b7 L: bB1,bB2:8. up b8
+U: G4,B4,E5:16 dn b7 L: B1,B2:16 up b8
+bar
+U: A4,B4,F5:4 dn L: B1,B2:4 up
+U: A4,B4,F5:4 dn L: B1,B2:4 up
+U: A4,B4,F5:4 dn L: B1,B2:4 up
+U: G4,B4,E5:8. dn b9 L: B1,B2:8. up b10
+U: F4,B4,D5:16 dn b9 L: B1,B2:16 up b10
+bar
+U: B4,G5:4.. dn L: B1,B2:4 up
+L: C2,C3:8. up b11
+U: A4,B4,F5:16 dn L: D2,D3:16 up b11
+U: G4,B4,E5:4 dn L: E2,E3:4 up
+U: F4,A4,D5:8. up b12 L: F2,F3:8. up b13
+U: E4,A4,C5:16 up b12 L: F2,F3:16 up b13
+bar

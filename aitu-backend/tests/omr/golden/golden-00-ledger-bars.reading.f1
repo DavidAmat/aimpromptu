@@ -1,8 +1,0 @@
-F1 bars
-clefs: R=treble L=bass
-bar 1 meter=4/4 key=1b
-1        L: C3,G3:4  R: D4:4
-2        L: G2,D3:4  R: D4,Bb4:8 b1
-2+1/2    R: D3:8 b1
-3        L: Bb2,F3:2  R: G2:4
-4        R: G2:4

@@ -245,7 +245,7 @@ F1 frames sheet:  F1 frames frameMs=40 quarterMs=500
   the tag `orn` (an onset played inside the ornament of the note before it: kept for the matrix, not drawn). Phase 7
   adds the user's marks (section 14): `fg3` (finger), `fix` (a figure set by hand), `asgrace` / `nograce` (the grace
   note switch); they are never in an LLM prompt. Implementation 07, Phase 4 adds the tags of a printed sheet, written
-  by the PDF reader (`aitu_backend/omr`): `trs` (short trill), `tr#` / `trs#` and the other accidentals above the sign
+  by the PDF reader (`aitu_backend/ocr` since implementation 08): `trs` (short trill), `tr#` / `trs#` and the other accidentals above the sign
   (`Note.trill_acc`), `~>` the end of the wavy line (`Note.trill_end`; frames view: a column with at most two
   decimals) and `small` (small print played in time, `Note.print_small`); detail in
   `documentation/services/backend/sheet-f1.md`, section 2.

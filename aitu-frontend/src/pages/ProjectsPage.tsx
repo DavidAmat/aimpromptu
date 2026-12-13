@@ -66,7 +66,6 @@ import { ViewPills } from "../components/folders/ViewPills";
 import { AiMark } from "../components/piece/AiMark";
 import { STEP_LABELS } from "../components/piece/stepLabels";
 import { ROUTES } from "../layout/routes";
-import { pdfImportOpen } from "../state/pdfImport";
 import {
   ConfirmDialog,
   EmptyState,
@@ -564,7 +563,7 @@ function NewProjectButton({
           <ListItemIcon>
             <MusicNoteIcon fontSize="small" />
           </ListItemIcon>
-          <ListItemText primary="From source" secondary={pdfImportOpen() ? "An audio, a video, a PDF or a YouTube link" : "An audio, a video or a YouTube link"} />
+          <ListItemText primary="From source" secondary="An audio, a video, a PDF or a YouTube link" />
         </MenuItem>
         <MenuItem
           onClick={() => {

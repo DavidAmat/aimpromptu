@@ -8,7 +8,10 @@ Notes of the orchestrator (Opus 5.5). Only AI agents read this file. Plan: [`08-
 |---|---|---|
 | 5.1 study | done: [`phase-5/5.1-study.md`](phase-5/5.1-study.md) | Sonnet 5.5 |
 | 5.3 drawing in the app | done (W5a, 2026-11-30): steps 5.3-A, 5.3-B, 5.3-C below | Opus 5.5, Sonnet 5.5 |
-| 5.2, 5.4, 5.5, 5.6 | wait for W5b (Phase 4 done) | |
+| 5.2 new OCR in the backend | done (2026-12-13): made in the worktree `../aimpromptu-p5`, applied to `src/` after `make down` (the user's OK); section 6 | Opus 5.5 |
+| 5.4 PDF choice visible | done (2026-12-13) | Opus 5.5 |
+| 5.5 real test | the three pieces read by the job in the app (section 6.5), gallery `gallery/phase5/real/`; waits for the user's look | Opus 5.5 |
+| 5.6 documentation | written; merge waits for the user's word | Opus 5.5 |
 
 ## 2. Decisions for task 5.3 (the orchestrator, 2026-11-30)
 
@@ -96,7 +99,7 @@ From the study and the brief (`08-prompt.md` lines 51, 101, 105). None was asked
 
 ## 5. Open after W5a (for W5b)
 
-1. Nothing of 5.3 is committed (plan: commit at the end of the phase). Phase 5's files: `aitu-backend/src/aitu_backend/part_sheet/`
+1. 5.3 is committed in 9529e3c (the user asked, 2026-11-30 10:10; no push). Phase 5's files: `aitu-backend/src/aitu_backend/part_sheet/`
    (`printed.py`, `build.py`, `reading.py`, `edits.py`), `api/sheet.py`, `tests/test_sheet_printed_app.py`, `aitu-frontend/src/` (api/sheet.ts,
    api/index.ts, readingTools.ts, FramesNoteToolbox.tsx, FramesSheetPage.tsx, FramesSheetView.tsx, geometry.ts),
    `aitu-frontend/scripts/check-printed-sheet.mjs`, `aitu-frontend/package.json`, `aitu-backend/ocr/lab/app_piece.py`, `ocr/lab/trial_ann/`,
@@ -108,3 +111,70 @@ From the study and the brief (`08-prompt.md` lines 51, 101, 105). None was asked
 6. The `_extra_ref` lines of `sheet/engrave/frames.py` and the one-line change of `tests/test_sheet_printed_engine3.py` are already committed
    by Phase 2 (ba5f2a0, 2026-11-30 06:05, because the sessions share these files). After that commit, `test_sheet_printed_app.py` and
    `test_pdf_piece.py` still pass (rerun by the orchestrator).
+7. **The user (2026-11-30, 10:10), after the reset of the Claude quota:** wait for W5b (no early 5.2); and from now fewer Opus 5.5 agents in
+   parallel: prefer Sonnet 5.5, Haiku 5.5, or DeepSeek V4.1 Flash through `cursor-agent`, with Opus only for an audit or an expensive error.
+8. **The three drawing faults of the user's review (2026-11-30)** went to Phase 2 at its request (`08-handoffs.md` section 3, last row).
+   Phase 2 changed `engrave/frames.py` (`Options.print_room`: printed columns get their room from what is printed, not from time),
+   `engrave/layout.py` and `sheet/sheet/frames.py`, not committed by it yet. After that, `check:printed-sheet` still passes all its
+   checks. Grupo gaps are now sometimes slower than the inside of a compás (0.08 vs 0.26 staff spaces per 40 ms in one 520 ms gap),
+   because the cursor follows the printed room. Look at this in 5.5 with the user.
+
+## 6. W5b (2026-12-13): scene-9 into the app
+
+Started by the user's word "seguimos para adelante" from Phase 3B's scene-9 reader (not Phase 3.1's frozen reader). No review gates but 5.5.
+
+**The app was running** (`aimpromptu-backend-1`, uvicorn `--reload-dir src`, port 8765; frontend 5173). The user's rule: no edit of
+`aitu-backend/src` while it runs. So every `src/` and frontend change was made in a detached worktree `/home/david/Documents/projects/music/aimpromptu-p5`
+(HEAD d1369db5) and goes into the main tree only once the app is stopped.
+
+### 6.1 The chain on a whole línea (lab, commit f63f284e)
+- `lab/granular/scene9/linea.py`: `Chain(device)`: `Scene.read_cut` (scene-5) -> `fix.pentagramas.staffs.complete` (re-read when a staff is added or
+  extended) -> `scene6.chain.apply` -> `scene7.chain.apply` -> `scene8.chain.apply` -> `fix.small.chain.step`, JSON between stages as the stored roots;
+  reader switches `fix.signs.chain.FLAGS` + `COLUMNS_STEM`; `read_linea(scene)` = the reader from the first to the last bar with `ctx_of(scene, lo)`;
+  `cut_lineas(path, page, seg)` (= `det.lineas.cut_page` from a PDF path).
+- `check`: built from the PDF (stored segments) and compared with `round4/scene9/<set>/final`: crop readings equal **11 of 11 (gval, 10 líneas)
+  and 7 of 7 (pdev, 6 líneas)**; the scene JSON differs only in decimals of boxes and scores (CPU here, GPU in the lab).
+- **Speed fix:** `det/otros/predict.py` ran its nets in bfloat16 autocast on the CPU: 79 s a línea against 1.4 s in float32 (max prob diff 1.6e-5);
+  now `amp = device == "cuda"` (GPU results unchanged). The other detectors already had amp off on the CPU. CPU now ~20-30 s a línea (grupos nets 13 s).
+
+### 6.2 The copy into the app (`ocr/lab/export_app.py`)
+- `trace` reads Op. 2 p9 with `linea.py` and lists the loaded modules (162, `export_app.modules.txt`); `write` copies them to
+  `src/aitu_backend/ocr/core/` (aitu_ocr) and `granular/` (lab.granular), rewrites `lab.granular` / `aitu_ocr` (imports and module names in
+  strings) and the weight paths (`/mnt/ssd2/aimpromptu/ocr/models/det/<x>` -> `aitu_backend.ocr.weights.det("<x>")`); a header line names the lab commit.
+- Decision: a generated copy, not a move: the lab's hundreds of trial modules import `lab.granular`; the copy is checked by
+  `test_pdf_piece_networks.py::test_the_copy_of_the_reader_is_the_lab_s`.
+- `weights --to /mnt/ssd2/aimpromptu/home/omr/ocr08` (= `/home/app/omr/ocr08` in the container): 22 files, 143 MB (incl. `grupos/g234/ensemble.json`),
+  `src/aitu_backend/ocr/models.json` (sizes + SHA-256).
+- Same process, CPU: the app copy and the lab give the same 4 of 4 líneas on Op. 2 p9.
+
+### 6.3 The app (worktree)
+- `ocr/reader.py` (`Linea`, `Reader.page`, `piece` = second pass), `ocr/weights.py`; `pdf_piece/networks.py` (weights check, device, GPU room 5 GB),
+  `pdf_piece/reading.py` (always a child process `pdf_piece/worker.py`, GPU or CPU, cores `AITU_OMR_CPU_CORES`; the child's PYTHONPATH starts with the
+  parent's package root), `pdf_piece/piece.py` (`measure` = weights check; `write(part, lineas)` from the second pass; `PageNotRead` for all líneas
+  failed / no music; `Written.lineas`, `failed_lineas`, `changes` = problem kinds). Removed: `aitu_backend/omr/`, `tests/omr/`, `pdf_piece/cpu_worker.py`.
+- Why a child on the GPU too: `Scene` sets `torch.cuda.set_per_process_memory_fraction` (4 GB); in the backend process it would cap the transcription model.
+- Frontend: `state/pdfImport.ts` removed, the PDF choice always open (5.4); `PDF_SECONDS_PER_PAGE` cuda 30, cpu 150.
+- Tests (worktree): `test_pdf_piece.py` 36 pass (Sonnet worker; fixtures `tests/data/pdf_piece/` 02, 04, 05, 07 of `dataset/examples/ann`), networks + reading pass;
+  a page drawn by the engine from an `.ann` and read by the real reader gives the same notes (02 and 05). Whole suite in the worktree: all pass but
+  `test_sheet_levels_app::...estimate_follows_the_benchmark` (no `.env` in the worktree: OPENAI_API_KEY); to run again in the main tree.
+
+### 6.4 Speed and the real pages (5.5)
+- GPU (KB claimed): Op. 2 p9-11 87.5 s (12 líneas), Nocturne Op. 9/2 p1-2 44 s (10), Schubert Impromptus p6-7 34 s (12); 0 líneas failed. About 30 s a
+  page: the detectors' decoders run on the child's CPU cores. Plan 4.7's 2 s a page is not reached.
+- Gallery `gallery/phase5/real/index.html` (print | app drawing per page). Looked at zoomed: Op. 2 p9 compases 1-4 (grupos, signs, the extra staff's
+  chords) and Nocturne p1 compases 1-3 (figuras, puntillos, the turn's natural stays on the ornament): right; small doubt: a natural repeated on the
+  second chord of Nocturne m2 (courtesy).
+- Not done: the printed spacing of 3B.4.6 (`layout.json`) in the app: F1 has no x; the app draws with the engine's `print_room`.
+
+### 6.5 Into the app (2026-12-13, after the user's OK to stop it)
+- `make down`; the worktree diff (400 files) applied with `git apply --index`, no overlap with the main tree's own changes; `src/`, `tests/`, frontend
+  and docs equal to the worktree afterwards. Suite in the main tree (CPU, cores 16-31): **1751 passed, 1 skipped, 0 failed**; `tsc -b`, eslint pass;
+  `check-links.py`: the 20 broken links are all the renamed guidelines of another session (not ours).
+- **First reading in the container failed** on every page: `det/otros/known.py` built its weight folder as `T.GRAN.parent / "models" / "det" / "otros"`
+  (`/mnt/ssd2/...`), which `export_app.rewrite` did not catch; on the host the folder exists, so every host test passed. Fixed: a second rule
+  `_W_PARENT` in `export_app.py`, the copy written again (2 files change: `otros/known.py`, `figuras/readnet.py`). New test
+  `test_pdf_piece_reading.py::test_a_reading_opens_no_file_of_the_lab`: an audit hook on `open` during a real page reading; no path under
+  `/mnt/ssd2/aimpromptu/ocr` nor `aitu-backend/ocr/` (checked that it catches the old path: 3 weight files of `otros` found).
+- The job in the app (GPU, KB claimed then released), pieces "08 trial" of the user master: Op. 2 p9-11 92 s (1180 notes), Nocturne Op. 9/2 p1-2 46 s
+  (865), Schubert Impromptus p6-7 36 s (864), 0 problems. Screenshots of the Sheet tab: no page errors, no Enhance with AI; Schubert m1-6 compared
+  with the print (the left hand's rests in m2-4): right. The three trial pieces of 5.3 deleted.

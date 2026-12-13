@@ -142,9 +142,9 @@ figure per chord and none of the marks of a printed sheet, so for it only rules 
 | 10 | Small print played in time (`Note.print_small`): the head at the size of a grace note (`GRACE_SCALE`), against its stem; its stem, flags and beams keep their size in the bars engine (the frames engine makes them small too: section 5c) | `layout._draw_chord` |
 
 Rules 7 and 8 of the research (the times of grace notes and of tuplets of a printed sheet) are part of the reader's
-conversion to notes and frames (`aitu_backend.omr.app`): an audio piece has measured onsets and no tuplets.
-`tests/test_sheet_drawing_fixes.py` tests each rule on made-up sheets; the app's engine draws the reader's 30 made-up
-golden pages exactly as the research drew them with its patches (Phase 5 report).
+conversion to notes and frames (since implementation 08, the second pass `aitu_backend.ocr.core.second_pass`:
+[pdf-reader.md](pdf-reader.md)): an audio piece has measured onsets and no tuplets.
+`tests/test_sheet_drawing_fixes.py` tests each rule on made-up sheets.
 
 ## 5c. A sheet read as printed (implementation 08, Phase 2)
 

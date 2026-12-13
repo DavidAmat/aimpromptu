@@ -1,0 +1,220 @@
+ann 1
+ctx U=treble L=bass X=bass,small key=2b
+clef U treble
+clef X bass
+clef L bass
+key 2b
+clef X bass
+L: G2:32 dn b1 G3:32 up b2 X: G2:32 up b3
+L: F2:32 dn b1 F3:32 up b2 X: F2:32 up b3
+L: G2:32 dn b1 G3:32 up b2 X: G2:32 up b3
+L: F2:32 dn b1 F3:32 up b2 X: F2:32 up b3
+bar
+L: B2:32 dn b4 B3:32 up b5 X: B1:8 dn
+L: D2:32 dn b4 D3:32 up b5
+L: E2:32 dn b4 E3:32 up b5
+L: nE2:32 dn b4 nE3:32 up b5
+L: F2:32 dn b6 F3:32 up b7 X: D2,B2:8 up b8
+L: F2:32 dn b6 F3:32 up b7
+L: G2:32 dn b6 G3:32 up b7
+L: A2:32 dn b6 A3:32 up b7
+L: B2:32 dn b9 B3:32 up b10 X: F2,D3:8 up b8
+L: B2:32 dn b9 B3:32 up b10
+L: C3:32 dn b9 C4:32 up b10
+L: #C3:32 dn b9 #C4:32 up b10
+L: D3:32 dn b11 D4:32 up b12 X: D2:8 dn b13 B2:8 up b8
+L: F2:32 dn b11 F3:32 up b12
+L: B2:32 dn b11 B3:32 up b12
+L: A2:32 dn b11 A3:32 up b12
+bar
+L: G2:32 dn b14 G3:32 up b15 X: E2:8 dn b13
+L: G2:32 dn b14 G3:32 up b15
+L: A2:32 dn b14 A3:32 up b15
+L: nB2:32 dn b14 nB3:32 up b15
+U: C4:32 up b16 L: C3:32 dn b17 X: C3,E3:8 up b18
+U: C4:32 up b16 L: C3:32 dn b17
+U: #C4:32 up b16 L: #C3:32 dn b17
+U: D4:32 up b16 L: D3:32 dn b17
+U: E4:32 up b19 L: E3:32 dn b20 X: C3,G3:8 up b18
+U: E4:32 up b19 L: E3:32 dn b20
+U: F4:32 up b19 L: F3:32 dn b20
+U: #F4:32 up b19 L: #F3:32 dn b20
+U: G4:32 up b21 L: G3:32 dn b22 X: nE2,C3:8 up b18
+U: G3:32 up b21 L: G2:32 dn b22
+U: nC4:32 up b21 L: nC3:32 dn b22
+U: bB3:32 up b21 L: bB2:32 dn b22
+bar
+
+ann 1
+ctx U=treble L=bass X=bass,small key=2b
+clef X bass
+clef U treble
+clef L bass
+key 2b
+L: A2:32 dn b1 A3:32 up b2 X: F2:8 dn b3=1/0
+L: A2:32 dn b1 A3:32 up b2
+L: B2:32 dn b1 B3:32 up b2
+L: nB2:32 dn b1 nB3:32 up b2
+U: C4:32 up b4 L: C3:32 dn b5 X: D3,F3,A3:8 up
+U: C4:32 up b4 L: C3:32 dn b5
+U: G4:32 up b4 L: G3:32 dn b5
+U: F4:32 up b4 L: F3:32 dn b5
+U: nE4:32 up b6 L: nE3:32 dn b7 X: C2,C3:8 dn
+U: E4:32 up b6 L: E3:32 dn b7
+U: F4:32 up b6 L: F3:32 dn b7
+U: #F4:32 up b6 L: #F3:32 dn b7
+U: G4:32 up b8 L: G3:32 dn b9 X: C3,nE3,B3,C4:8 up
+U: G4:32 up b8 L: G3:32 dn b9
+U: D5:32 up b8 L: D4:32 dn b9
+U: C5:32 up b8 L: C4:32 dn b9
+bar
+U: A4:32 up b10 L: A3:32 dn b11 X: F2:8 up
+U: F4:32 up b10 L: F3:32 dn b11
+U: G4:32 up b10 L: G3:32 dn b11
+U: #G4:32 up b10 L: #G3:32 dn b11
+U: A4:32 up b12 L: A3:32 dn b13 X: F3,bE4,F4:8 dn b14
+U: A4:32 up b12 L: A3:32 dn b13
+U: D5:32 up b12 L: D4:32 dn b13
+U: C5:32 up b12 L: C4:32 dn b13
+U: B4:32 dn b15 L: B3:32 dn b16 X: F3,D4,F4:8 dn b14
+U: B4:32 dn b15 L: B3:32 dn b16
+U: E5:32 dn b15 L: E4:32 dn b16
+U: D5:32 dn b15 L: D4:32 dn b16
+U: C5:32 dn b17 L: C4:32 dn b18 X: F3,A3,E4,F4:8 dn b14
+U: C5:32 dn b17 L: C4:32 dn b18
+U: nG5:32 dn b17 L: nG4:32 dn b18
+U: F5:32 dn b17 L: F4:32 dn b18
+bar
+U: B4:32 up b19 L: B3:32 dn b20 X: B2:8 up
+U: D4:32 up b19 L: D3:32 dn b20
+U: E4:32 up b19 L: E3:32 dn b20
+U: nE4:32 up b19 L: nE3:32 dn b20
+U: F4:32 up b21 L: F3:32 dn b22 X: D3,F3,B3:8 dn b23
+U: F4:32 up b21 L: F3:32 dn b22
+U: G4:32 up b21 L: G3:32 dn b22
+U: A4:32 up b21 L: A3:32 dn b22
+U: B4:32 up b24 L: B3:32 dn b25 X: F3,B3,D4:8 dn b23
+U: B4:32 up b24 L: B3:32 dn b25
+U: C5:32 up b24 L: C4:32 dn b25
+U: #C5:32 up b24 L: #C4:32 dn b25
+U: D5:32 up b26 L: D4:32 dn b27 X: D3,F3,B3:8 dn b23
+U: F4:32 up b26 L: F3:32 dn b27
+U: B4:32 up b26 L: B3:32 dn b27
+U: A4:32 up b26 L: A3:32 dn b27
+bar
+
+ann 1
+ctx U=treble L=bass X=bass,small key=2b
+clef X bass
+clef U treble
+clef L bass
+key 2b
+U: G4:32 up b1 L: G3:32 dn b2 X: E2,E3:8 up
+U: G4:32 up b1 L: G3:32 dn b2
+U: A4:32 up b1 L: A3:32 dn b2
+U: nB4:32 up b1 L: nB3:32 dn b2
+U: C5:32 dn b3 L: C4:32 dn b4 X: E3,G3,C4:8 dn b5
+U: C5:32 dn b3 L: C4:32 dn b4
+U: #C5:32 dn b3 L: #C4:32 dn b4
+U: D5:32 dn b3 L: D4:32 dn b4
+U: E5:32 dn b6 L: E4:32 dn b7 X: G3,C4,E4:8 dn b5
+U: E5:32 dn b6 L: E4:32 dn b7
+U: F5:32 dn b6 L: F4:32 dn b7
+U: #F5:32 dn b6 L: #F4:32 dn b7
+U: G5:32 dn b8 L: G4:32 dn b9 X: E3,G3,C4:8 dn b5
+U: G4:32 dn b8 L: G3:32 dn b9
+U: nC5:32 dn b8 L: nC4:32 dn b9
+U: bB4:32 dn b8 L: bB3:32 dn b9
+bar
+U: A4:32 dn b10 L: A3:32 dn b11 X: F2:8 up
+U: A4:32 dn b10 L: A3:32 dn b11
+U: B4:32 dn b10 L: B3:32 dn b11
+U: nB4:32 dn b10 L: nB3:32 dn b11
+U: C5:32 dn b12 L: C4:32 dn b13 X: F3,A3,E4:8 dn b14
+U: C5:32 dn b12 L: C4:32 dn b13
+U: bG5:32 dn b12 L: bG4:32 dn b13
+U: F5:32 dn b12 L: F4:32 dn b13
+U: nE5:32 dn b15 L: nE4:32 dn b16 X: F3,A3,E4:8 dn b14
+U: bE5:32 dn b15 L: bE4:32 dn b16
+U: E5:32 dn b15 L: E4:32 dn b16
+U: D5:32 dn b15 L: D4:32 dn b16
+U: bD5:32 dn b17 L: bD4:32 dn b18
+U: C5:32 dn b17 L: C4:32 dn b18
+U: C5:32 dn b17 L: C4:32 dn b18
+U: nB4:32 dn b17 L: nB3:32 dn b18
+bar
+U: bB4:32 up b19 L: bB3:32 dn b20 X: B2:8 dn b21
+U: A4:32 up b19 L: A3:32 dn b20
+U: A4:32 up b19 L: A3:32 dn b20
+U: bA4:32 up b19 L: bA3:32 dn b20
+U: G4:32 up b22 L: G3:32 dn b23 X: F3,B3,D4:8 dn b21
+U: bG4:32 up b22 L: bG3:32 dn b23
+U: G4:32 up b22 L: G3:32 dn b23
+U: F4:32 up b22 L: F3:32 dn b23
+U: nE4:32 up b24 L: nE3:32 up b25 X: F2:8 dn b21
+U: bE4:32 up b24 L: bE3:32 up b25
+U: E4:32 up b24 L: E3:32 up b25
+U: D4:32 up b24 L: D3:32 up b25
+U: bD4:32 up b26 L: bD3:32 up b27 X: E3,F3,A3:8 dn b21
+U: C4:32 up b26 L: C3:32 up b27
+U: C4:32 up b26 L: C3:32 up b27
+U: nB3:32 up b26 L: nB2:32 up b27
+bar
+
+ann 1
+ctx U=treble L=bass X=bass,small key=2b
+clef X bass
+clef U treble
+clef L bass
+key 2b
+L: bB2:32 dn b1 bB3:32 up b2 X: B1:8 dn
+L: D2:32 dn b1 D3:32 up b2
+L: E2:32 dn b1 E3:32 up b2
+L: nE2:32 dn b1 nE3:32 up b2
+L: F2:32 dn b3 F3:32 up b4 X: D2,B2:8 up b5
+L: F2:32 dn b3 F3:32 up b4
+L: G2:32 dn b3 G3:32 up b4
+L: A2:32 dn b3 A3:32 up b4
+L: B2:32 dn b6 B3:32 up b7 X: F2,D3:8 up b5
+L: B2:32 dn b6 B3:32 up b7
+L: C3:32 dn b6 C4:32 up b7
+L: #C3:32 dn b6 #C4:32 up b7
+L: D3:32 dn b8 D4:32 up b9 X: D2:8 dn b10 B2:8 up b5
+L: F2:32 dn b8 F3:32 up b9
+L: B2:32 dn b8 B3:32 up b9
+L: A2:32 dn b8 A3:32 up b9
+bar
+L: G2:32 dn b11 G3:32 up b12 X: E2:8 dn b10
+L: G2:32 dn b11 G3:32 up b12
+L: A2:32 dn b11 A3:32 up b12
+L: nB2:32 dn b11 nB3:32 up b12
+L: C3:32 dn b13 C4:32 up b14 X: C3,E3:8 up b15
+L: C3:32 dn b13 C4:32 up b14
+L: #C3:32 dn b13 #C4:32 up b14
+L: D3:32 dn b13 D4:32 up b14
+U: E4:32 up b16 L: E3:32 dn b17 X: C3,G3:8 up b15
+U: E4:32 up b16 L: E3:32 dn b17
+U: F4:32 up b16 L: F3:32 dn b17
+U: #F4:32 up b16 L: #F3:32 dn b17
+U: G4:32 up b18 L: G3:32 dn b19 X: nE2:8 dn b20 C3:8 up b15
+U: G3:32 up b18 L: G2:32 dn b19
+U: nC4:32 up b18 L: nC3:32 dn b19
+U: bB3:32 up b18 L: bB2:32 dn b19
+bar
+U: A3:32 up b21 L: A2:32 dn b22 X: F2:8 dn b20
+U: A3:32 up b21 L: A2:32 dn b22
+U: B3:32 up b21 L: B2:32 dn b22
+U: nB3:32 up b21 L: nB2:32 dn b22
+U: C4:32 up b23 L: C3:32 dn b24 X: C3,F3,A3:8 up
+U: C4:32 up b23 L: C3:32 dn b24
+U: G4:32 up b23 L: G3:32 dn b24
+U: F4:32 up b23 L: F3:32 dn b24
+U: nE4:32 up b25 L: nE3:32 dn b26 X: C2,C3:8 dn
+U: E4:32 up b25 L: E3:32 dn b26
+U: F4:32 up b25 L: F3:32 dn b26
+U: #F4:32 up b25 L: #F3:32 dn b26
+U: G4:32 up b27 L: G3:32 dn b28 X: C3,nE3,B3,C4:8 up
+U: G4:32 up b27 L: G3:32 dn b28
+U: D5:32 up b27 L: D4:32 dn b28
+U: C5:32 up b27 L: C4:32 dn b28
+bar

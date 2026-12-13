@@ -63,7 +63,7 @@ f13      L: C2:2 8va
   (finger); `fix` (the figure was set by the user); `asgrace` and `nograce` (the grace note switch the user set);
   `sp` (the spelling was set by the user); `orn` (played inside the ornament of the note before it: kept for the
   matrix, not drawn).
-- **Tags of a printed sheet** (implementation 07, Phase 4; written by the PDF reader, `aitu_backend/omr`): `trs` (the
+- **Tags of a printed sheet** (implementation 07, Phase 4; written by the PDF reader, since implementation 08 `aitu_backend/ocr`: [pdf-reader.md](pdf-reader.md)): `trs` (the
   short trill, the sign with no vertical stroke); `tr#`, `trb`, `trn`, `tr##`, `trbb` and the same after `trs` (the
   accidental printed above the trill sign, `Note.trill_acc`); `~>f<column>` (where the trill's wavy line ends,
   `Note.trill_end`: a column with at most two decimals, `~>f63` or `~>f61.53`, so that the line ends between the same

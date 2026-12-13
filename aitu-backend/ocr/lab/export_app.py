@@ -78,6 +78,9 @@ def _source(mod: str) -> Path:
 
 _W = re.compile(r'(?:__import__\("pathlib"\)\.Path|Path)\("' + re.escape(WEIGHTS) + r'(?:/([^"]*))?"\)|"' + re.escape(WEIGHTS) + r'(?:/([^"]*))?"')
 
+#: a weight folder built from a lab folder: ``T.GRAN.parent / "models" / "det" / "otros"`` (``/mnt/ssd2/aimpromptu/ocr`` + models/det)
+_W_PARENT = re.compile(r'[\w.]+\.parent / "models" / "det" / "([\w/]+)"')
+
 
 def rewrite(text: str) -> str:
     """the imports and module names (``lab.granular.``, ``aitu_ocr``) and the weight paths"""
@@ -92,6 +95,11 @@ def rewrite(text: str) -> str:
         call = f'_weights("{sub}")' if sub else "_weights()"
         return call if m.group(0).endswith('")') else f"str({call})"
 
+    def w_parent(m):
+        nonlocal used
+        used = True
+        return f'_weights("{m.group(1)}")'
+
     lines = text.split("\n")
     out = []
     for line in lines:
@@ -99,7 +107,9 @@ def rewrite(text: str) -> str:
         if s.startswith(("#",)) or "``" in line:  # comments and docstring lines keep the lab's paths
             out.append(line)
             continue
-        out.append(_W.sub(w, line))
+        line = _W.sub(w, line)
+        line = _W_PARENT.sub(w_parent, line)
+        out.append(line)
     text = "\n".join(out)
     if used:
         text = _add_import(text, "from aitu_backend.ocr.weights import det as _weights  # noqa: E402")

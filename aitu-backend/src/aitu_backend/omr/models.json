@@ -1,8 +1,0 @@
-{
-  "about": "The three networks of the reader (plan 02c, section 4.1). They are not in git: the caller gives their folder, and aitu_omr.models.load checks each file against its size and SHA-256 before it loads it.",
-  "files": {
-    "symbols": {"file": "symnet-a4.pt", "bytes": 14065759, "sha256": "1dafcaeb885175633ba0a9486d773ed224f52befdca3ef0f70348250eb7f8fbc", "what": "the symbol network: every map (plan 02, phase 7)"},
-    "signs": {"file": "symnet-a6.pt", "bytes": 14065759, "sha256": "ffbc9bfb18cf2e9e3e09ba3bf843f5a04b39717e11ef3e8dcb4cb547322d8b5a", "what": "the second network of the pair: the alteration signs that the first one misses (plan 02, phase 9)"},
-    "text": {"file": "ppocr-v6-det-small.onnx", "bytes": 9929594, "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f", "what": "the PP-OCRv6 small text detector of PaddleOCR, from RapidOCR 3.10.0, Apache-2.0 (plan 02b, phase 5c)"}
-  }
-}

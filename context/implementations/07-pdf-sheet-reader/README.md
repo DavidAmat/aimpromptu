@@ -1,6 +1,6 @@
 # 07-pdf-sheet-reader
 
-**State: paused in Phase 9 (the user, 2026-11-23): the reader makes many errors on a new print (Op. 2), so a new plan improves it first
+**State: closed (2026-12-13), replaced by implementation 08 ([`../08-ocr-best/README.md`](../08-ocr-best/README.md)): the PDF job reads with the reader of 08, and `aitu_backend/omr/` is removed. Before: paused in Phase 9 (the user, 2026-11-23): the reader makes many errors on a new print (Op. 2), so a new plan improves it first
 ([`07-next-plan-starting-point.md`](07-next-plan-starting-point.md)); merged into `master` with the PDF choice hidden. Phase 5 done (2026-11-16; the user accepted its gallery, 2026-11-17); the research's task 6.0
 done (2026-11-17, research `f6f1c12`); Phase 6 done (2026-11-18: the reader in the backend; on the CPU only on cores 16-31, the user's decision 6); Phase 7 done
 (2026-11-18: the PDF piece in the backend, its sheet kept as printed, a synthesized piano, decision 7); Phase 8 done

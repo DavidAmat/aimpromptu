@@ -1,0 +1,224 @@
+ann 1
+ctx U=treble L=bass key=3b
+clef U treble
+clef L bass
+key 3b
+U: G5:16 dn b1 L: C3:8 dn b2
+U: nB4:16 dn b1
+U: C5:16 dn b1 L: G3,nE4:8 dn b2
+U: bD5:16 dn b1
+U: C5:16 dn b1 L: B3,E4,G4:8 dn b2
+U: F5:16 dn b1
+U: nE5:16 dn b3 L: C3:8 dn b4
+U: A5:16 dn b3
+U: G5:16 dn b3 L: G3,E4:8 dn b4
+U: bD6:16 dn b3
+U: C6:16 dn b3 L: C4,E4,B4:8 dn b4
+U: G5:16 dn b3
+U: bB5:4. dn L: F2:8 dn b5
+L: F3,bD4:8 dn b5
+L: B3,D4,E4:8 dn b5
+U: A5:4 dn L: F2:8 dn b6
+L: F3,C4:8 dn b6
+U: G5:8 dn L: A3,C4,F4:8 dn b6
+bar
+U: F5:4. dn trzz L: B2:8 dn b7
+L: F3,nD4:8 dn b7
+zzend U
+L: B3,D4,A4:8 dn b7
+U: nE5:32 up b8 gr
+U: F5:32 up b8 gr
+U: G5:8 dn b9 L: nB2:8 dn b10
+U: G5:8 dn b9 L: G3,F4:8 dn b10
+U: D5:8 dn b9 L: D4,F4,G4:8 dn b10
+U: bE5:4. dn L: C3:8 dn b11
+L: G3,E4:8 dn b11
+L: C4,E4,G4:8 dn b11
+U: C5:4. dn L: nA2:8 dn b12
+L: bG3,E4:8 dn b12
+L: C4,E4,bG4:8 dn b12
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: B4:8 dn b1 L: B2:8 dn b2
+U: D6:8 dn b1 L: F3,E4:8 dn b2
+U: #C6:8 dn b1 L: B3,E4,A4:8 dn b2
+U: nC6:32 dn b3 L: B1:8 dn b4
+U: nB5:32 dn b3
+U: bB5:32 dn b3
+U: nA5:32 dn b3
+U: bA5:32 dn b3 L: F3,D4:8 dn b4
+U: F5:32 dn b3
+U: D5:32 dn b3
+U: bC5:32 dn b3
+U: B4:32 dn b3 L: B3,D4,A4:8 dn b4
+U: D5:32 dn b3
+U: G5:32 dn b3
+U: F5:32 dn b3
+U: E5:32 dn b3 L: E2:8 dn b5
+L: G3,E4:8 dn b5
+L: B3,E4,G4:8 dn b5
+U: E5:8 dn b6 L: E3:8 dn b7
+U: D5:8 dn b6 L: G3,E4:8 dn b7
+U: E5:8 dn b6 L: B3,E4,G4:8 dn b7
+bar
+U: F5:4. dn L: B2:8 dn b8
+L: F3,D4:8 dn b8
+L: B3,D4,F4:8 dn b8
+U: G5:4 dn L: B2:8 dn b9
+L: F3,D4:8 dn b9
+U: F5:8 dn L: B3,D4,F4:8 dn b9
+U: F5:4. dn L: nA2:8 dn b10
+L: F3,C4:8 dn b10
+L: C4,F4:8 dn b10
+U: C5:4. dn L: A2:8 dn b11
+L: F3,C4:8 dn b11
+L: C4,F4:8 dn b11
+bar
+U: E5:8 dn b12 t1=4 L: bA2:8 dn b13
+U: E5:8 dn b12 t1=4 L: E3,C4:8 dn b13
+U: E5:8 dn b12 L: A3,C4,E4:8 dn b13
+U: E5:8 dn b12
+U: E5:8 dn b14 L: A1:8 dn b15
+U: D5:16 dn b14 L: E3,bC4:8 dn b15
+U: E5:16 dn b14
+U: F5:16. dn b14 L: A3,C4,E4:8 dn b15
+U: E5:32 dn b14
+U: E5:4. dn L: E2:8 dn b16
+L: G3,E4:8 dn b16
+L: B3,E4,G4:8 dn b16
+U: B4:4. dn L: E3:8 dn b17
+L: G3,E4:8 dn b17
+L: B3,E4,G4:8 dn b17
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef U treble
+clef L bass
+key 3b
+U: B5:4. dn L: nE2:8 dn b1
+L: nE3,bD4:8 dn b1
+L: B3,D4,G4:8 dn b1
+U: nA5:4 dn L: E2:8 dn b2
+L: E3,C4:8 dn b2
+U: G5:8 dn L: B3,C4,G4:8 dn b2
+U: nA4,F5:4. dn L: F2:8 dn b3
+L: F3,bE4:8 dn b3
+L: C4,E4,nA4:8 dn b3
+U: B4,nD5:4. dn L: G2:8 dn b4
+L: G3,nD4:8 dn b4
+L: B3,D4,B4:8 dn b4
+bar
+U: G4,E5:4. dn L: C2:8 dn b5
+L: G3,E4:8 dn b5
+L: C4,E4,G4:8 dn b5
+U: nA4,D5:8 up b6 L: F2:8 dn b7
+U: A4,C5:8 up b6 L: F3,E4:8 dn b7
+U: A4,D5:8 up b6 L: C4,E4,F4:8 dn b7
+U: F4,B4:8 up b8 L: B3,D4:8 dn b9
+U: #F4,nB4:8 up b8 L: nA3,#D4:8 dn b9
+U: nE4,B4:8 up b8 L: #G3:8 dn b9
+U: E4,bB4,C5:8 up b10 L: nG3:8 dn b11
+U: nF4,A4,C5:8 up b10 L: nF3,C4,bE4:8 dn b11
+U: bA4,D5:8 up b10 L: B3,F4:8 dn b11
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: G4:16 up b1 gr
+U: B4:16 up b1 gr
+U: E5:16 up b1 gr
+U: G5:4 dn L: E2:8 dn b2
+L: G3,E4:8 dn b2
+U: nA4:16 dn b3 L: B3,E4,G4:8 dn b2
+U: B4:16 dn b3
+U: bC5:16 dn b4 L: E3:8 dn b5
+U: B4:16 dn b4
+U: #C5:16 dn b4 L: A3,D4:8 dn b5
+U: D5:16 dn b4
+U: G5:16. dn b4 L: B3,D4,A4:8 dn b5
+U: F5:32 dn b4
+U: F5:4 dn L: E3:8 dn b6
+L: G3,E4:8 dn b6
+U: E5:8 dn L: B3,E4,G4:8 dn b6
+U: E5:16 dn b7 L: D3:8 dn b8
+U: F5:16 dn b7
+U: E5:16 dn b7 tr L: G3,E4:8 dn b8
+U: D5:16 dn b7
+U: E5:16 dn b7 L: B3,E4,G4:8 dn b8
+U: F5:16 dn b7
+bar
+U: G5:16 dn b9 L: C3:8 dn b10
+U: nB4:16 dn b9
+U: C5:16 dn b9 L: G3,nE4:8 dn b10
+U: bD5:16 dn b9
+U: C5:16 dn b9 L: B3,E4,G4:8 dn b10
+U: F5:16 dn b9
+U: nE5:16 dn b11 L: C3:8 dn b12
+U: A5:16 dn b11
+U: G5:16 dn b11 L: G3,E4:8 dn b12
+U: bD6:16 dn b11
+U: C6:16 dn b11 L: C4,E4,B4:8 dn b12
+U: G5:16 dn b11
+U: G5:8 up gr/
+U: bB5:4. dn L: F2:8 dn b13
+L: F3,B3,bD4:8 dn b13
+L: B3,D4,E4:8 dn b13
+U: A5:4 dn L: F2:8 dn b14
+L: F3,C4:8 dn b14
+U: G5:8 dn L: A3,C4,F4:8 dn b14
+bar
+
+ann 1
+ctx U=treble L=bass key=3b
+clef L bass
+clef U treble
+key 3b
+U: F5:4. dn trzz L: B2:8 dn b1
+L: F3,nD4:8 dn b1
+zzend U
+U: nE5:32 up b2 gr L: B3,D4,A4:8 dn b1
+U: F5:32 up b2 gr
+U: G5:8 dn b3 L: nB2:8 dn b4
+U: G5:8 dn b3 L: G3,F4:8 dn b4
+U: D5:8 dn b3 L: D4,F4,G4:8 dn b4
+U: bE5:4. dn L: C3:8 dn b5
+L: G3,E4:8 dn b5
+L: C4,E4,G4:8 dn b5
+U: C5:4. dn L: nA2:8 dn b6
+L: bG3,E4:8 dn b6
+L: C4,E4,bG4:8 dn b6
+bar
+U: B4:16 dn b7 L: B2:8 dn b8
+U: D6:8 dn b7
+L: F3,E4:8 dn b8
+U: #C6:16 dn b7
+U: nC6:16. dn b7 L: B3,E4,A4:8 dn b8
+U: nB5:32 dn b7
+U: bB5:16 dn b9 L: B1:8 dn b10
+U: nA5:16 dn b9
+U: bA5:32 dn b11 L: F3,D4:8 dn b10
+U: nA4:32 dn b11
+U: B4:32 dn b11
+U: nB4:32 dn b11
+U: C5:32 dn b11
+U: #C5:32 dn b11 L: B3,D4,A4:8 dn b10
+U: D5:32 dn b11
+U: G5:32 dn b11
+U: F5:32 dn b11
+U: E5:32 dn b11
+U: E5:2. dn L: E2:8 dn b12
+L: G3,E4:8 dn b12
+L: B3,E4,G4:8 dn b12
+L: E3:8 dn b13
+L: G3,E4:8 dn b13
+L: B3,E4,G4:8 dn b13
+bar

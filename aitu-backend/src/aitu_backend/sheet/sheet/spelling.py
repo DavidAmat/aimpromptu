@@ -28,9 +28,9 @@ function of its key (the pitch) and the armadura in force:
 * a note the user spelled (``Note.spelled``) keeps its name; the other notes of its chord name around it.
 
 ``check_rules`` proves on all 15 armaduras and 12 keys that the single-note rules give one name, never a double sign,
-a becuadro only on a note of the armadura and a black key with the nearer sign. The reader of PDF sheets
-(``aitu_backend.omr``) names its notes by the same rules (the research's ``spell_note``, ``open_chords``,
-``apart_heights``); this module is the app's own copy of them.
+a becuadro only on a note of the armadura and a black key with the nearer sign. The reader of PDF sheets of
+implementation 07 named its notes by the same rules (the research's ``spell_note``, ``open_chords``,
+``apart_heights``); the reader of implementation 08 (``aitu_backend.ocr``) writes the printed names instead.
 """
 
 from __future__ import annotations

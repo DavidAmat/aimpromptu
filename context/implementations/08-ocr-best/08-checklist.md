@@ -263,9 +263,13 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 ## Phase 5: The new OCR in the app (Opus 5.5)
 - [x] 5.1 Study of the PDF job, printed sheet, note toolbox, cursor
   - `phase-5/5.1-study.md`; the cursor already crosses the extra space faster; `part_sheet/` loses `stem2`, staff 3 and the printed names at the first edit (fixed in 5.3)
-- [ ] 5.2 The new OCR in the backend; the old reader and its tie logic removed
+- [x] 5.2 The new OCR in the backend; the old reader and its tie logic removed
+  - Scene-9 as a copy of the lab in `aitu_backend/ocr/` (test: the copy equals the lab); app copy against the lab 4 of 4 líneas equal; a child process on the GPU or the CPU (cores 16-31); `omr/` and `tests/omr/` removed
 - [x] 5.3 Bar line and grupo space with the cursor; name suggestions on click; choice of the main pentagrama
   - Tried on printed sheets made by the second pass from ground-truth annotations (`npm run check:printed-sheet`, 36 checks); on real OCR output in 5.5. `part_sheet/` now keeps `stem2`, staff 3 and the printed names through every edit
-- [ ] 5.4 The PDF choice visible
+- [x] 5.4 The PDF choice visible
+  - For every user (`state/pdfImport.ts` removed); the AI stays refused on a printed sheet
 - [ ] 5.5 Op. 2 and two other PDFs in the app; gallery (HUMAN INTERVENTION)
+  - 7 pages read (Op. 2 p9-11, Nocturne Op. 9/2 p1-2, Schubert p6-7): 0 failed líneas, about 30 s a page on the GPU; gallery `gallery/phase5/real/`; waits for the user's look in the app
 - [ ] 5.6 Documentation; links check; merge at the user's word
+  - `documentation/services/backend/pdf-reader.md`, `context/backend/pdf-reader.md`, the 07 README closed; links check clean for these files; merge waits for the user's word

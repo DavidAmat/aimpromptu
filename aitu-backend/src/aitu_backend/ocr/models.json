@@ -1,0 +1,114 @@
+{
+ "files": [
+  {
+   "path": "det/adornos/a1/weights.pt",
+   "bytes": 1440419,
+   "sha256": "15b99deaf967c90413a6db7b1d35f96fca8b29ffe4184ff4fb25a3729121f91f"
+  },
+  {
+   "path": "det/alteraciones/r2/weights.pt",
+   "bytes": 11544323,
+   "sha256": "53afb85066386fa22fec8ca285f8f0062f755a16cad31d5fcbe5922d5fbbd318"
+  },
+  {
+   "path": "det/claves/r3/weights.pt",
+   "bytes": 11543555,
+   "sha256": "7847b7f4b0525f7c7d93f221fedf0e5e702387d6b0a445459eea2ccd11c37a7b"
+  },
+  {
+   "path": "det/claves/r4/weights.pt",
+   "bytes": 11543555,
+   "sha256": "72cd024d2f3069b32df6f921773f65cf0302b3921ee9629376dc0372ecad54e8"
+  },
+  {
+   "path": "det/figuras/f4a/weights.pt",
+   "bytes": 2005807,
+   "sha256": "a0f2ea25c0ca81b52e16dd76adcd3fe8efa0ec3590b3a690ef39aa755c27e25d"
+  },
+  {
+   "path": "det/figuras/f4b/weights.pt",
+   "bytes": 2005807,
+   "sha256": "701992b06c6f43d0cce577b848da3721f02dc0809a7bb0a518b7e3b545f6e73d"
+  },
+  {
+   "path": "det/figuras/f4c/weights.pt",
+   "bytes": 2005807,
+   "sha256": "c748dfd10a7d0253243f245e3306031ec7f0460c2bb39b404d8194c014e2fc27"
+  },
+  {
+   "path": "det/grupos/g2/last.pt",
+   "bytes": 12579657,
+   "sha256": "0a60b94c283ea1251713755851c7d3f45d50f28af514b75c1f3e9dfce9f6a4d6"
+  },
+  {
+   "path": "det/grupos/g234/ensemble.json",
+   "bytes": 17,
+   "sha256": "b49598db33e8c4d3e924bafe7869113826222bfbad6fd99d70c61d8a08d6487f"
+  },
+  {
+   "path": "det/grupos/g3/last.pt",
+   "bytes": 12579657,
+   "sha256": "467d940d0134c941cdcab898d22adc4380d6df9c5091acc54ab20687db2f9738"
+  },
+  {
+   "path": "det/grupos/g4/last.pt",
+   "bytes": 12579657,
+   "sha256": "d450c409258b1d1f8002d42e8d70651c3d4dff22b4f06f28ce2110f79060fddf"
+  },
+  {
+   "path": "det/octavas/final/weights.pt",
+   "bytes": 5690163,
+   "sha256": "9c91186e1124bb594622866808406d0a6344a14804e3686f564bc7807e1acd9d"
+  },
+  {
+   "path": "det/otros/alt/weights.pt",
+   "bytes": 86951,
+   "sha256": "607d14f02074136472610b16fa8d4a7ef4101dcdecc500bc8a8fc49bfd0fd010"
+  },
+  {
+   "path": "det/otros/r3/weights.pt",
+   "bytes": 5690099,
+   "sha256": "e822283ff13ef737bac5532dee5ee6e93e9a0e713e5bb601c39bba9ed209a5ba"
+  },
+  {
+   "path": "det/otros/r3s5/weights.pt",
+   "bytes": 5690099,
+   "sha256": "90b36fbcf823b005d1cf5348e32e69d0b98f43ff2934dcfd863bd41080e49033"
+  },
+  {
+   "path": "det/otros/r3s6/weights.pt",
+   "bytes": 5690099,
+   "sha256": "de459e6a23e98b54cf5aef87af1212a81cb02e962c24a6bf43021b95f50bf5d8"
+  },
+  {
+   "path": "det/puntillos/digits/d2/weights.pt",
+   "bytes": 1110763,
+   "sha256": "7a218fc4a084b67b6953eee69be6b32c0aefcaf559dc43c509ba5e38d4f6d05f"
+  },
+  {
+   "path": "det/puntillos/numclf/c2/weights.pt",
+   "bytes": 709965,
+   "sha256": "f9200a24790131b4770836ecf8520aa6431ac1fb64c3d1b0355aba0f6341a1ee"
+  },
+  {
+   "path": "det/puntillos/p2/weights.pt",
+   "bytes": 11689575,
+   "sha256": "0e4a77b317ccd24099bc8c92b8295cd8038281f562df7b3aa11d1f7ffd77c265"
+  },
+  {
+   "path": "det/silencios/r3/weights.pt",
+   "bytes": 8879067,
+   "sha256": "06d2de03f4c4990734002d7ad93aeb42d0781709e792500bfd82f825ec4df412"
+  },
+  {
+   "path": "det/silencios/r5/weights.pt",
+   "bytes": 8879067,
+   "sha256": "056d7813149f84f3029f15b4d8f5e00ace5403c42945973ff4061f1662069b54"
+  },
+  {
+   "path": "det/silencios/r6/weights.pt",
+   "bytes": 8879067,
+   "sha256": "980e281ae9668acd2a63e77d7763154a1d827c7df1ab81112978094d61d86115"
+  }
+ ]
+}

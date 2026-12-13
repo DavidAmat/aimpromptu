@@ -26,9 +26,10 @@ ENGINE``                                                   for example ``muscrip
 ``AITU_LLM_MODEL``     :data:`DEFAULT_LLM_MODEL`           The model of the LLM of every AI run when
                                                            the user chooses none (implementation
                                                            04-6; ``llm_models`` has the choices)
-``AITU_OMR_MODELS``    empty (no PDF reader)               The folder of the three networks of the
-                                                           PDF sheet reader (implementation 07;
-                                                           ``/home/app/omr`` in the container)
+``AITU_OMR_MODELS``    empty (no PDF reader)               The folder of the PDF sheet reader's
+                                                           weights: their ``ocr08`` subfolder
+                                                           (implementation 08; ``/home/app/omr`` in
+                                                           the container)
 ``AITU_OMR_CPU_        :data:`DEFAULT_OMR_CPU_THREADS`     The torch threads of a PDF reading on the
 THREADS``                                                  CPU (implementation 07, decision 6)
 ``AITU_OMR_CPU_        :data:`DEFAULT_OMR_CPU_CORES`       The cores of a PDF reading on the CPU,

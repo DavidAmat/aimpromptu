@@ -103,13 +103,13 @@ muscriptor = [
     "librosa>=0.10",
 ]
 
-# The PDF sheet reader (implementation 07, `aitu_backend.omr`, copied from the research repository
-# poc-aitu-research). Its networks are not in git: they live in the model folder (07-plan section 4).
+# The PDF sheet reader (implementation 08, `aitu_backend.ocr`, copied from the lab in `ocr/`). Its
+# weights are not in git: they live in the model folder (`AITU_OMR_MODELS`, its `ocr08` folder).
 #   uv sync --extra omr
 #
-# Pinned exactly on purpose (implementation 07, Phase 2): the golden pages of `tests/omr` were read
-# with these two versions, so the tests stay a test of the same code. Change them only with the
-# research, which measures the reader again first. numpy, scipy and pillow come from the base.
+# Pinned exactly on purpose (implementation 07, Phase 2; kept by 08): the lab measured the reader with
+# these two versions. Change them only with the lab, which measures the reader again first. numpy,
+# scipy and pillow come from the base; numba (the grupos decoder) comes with librosa.
 omr = [
     "opencv-python-headless==5.0.0.93",
     "pymupdf==1.28.2",

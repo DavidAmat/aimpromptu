@@ -47,8 +47,8 @@ export interface PdfReadHandle {
 /** The most pages one piece reads (`pdf_piece.piece.MAX_PAGES_READ`). */
 export const MAX_PDF_PAGES_READ = 60;
 
-/** About how long one page takes, in seconds, where the reading runs (the measures of Phase 6, rounded up). */
-export const PDF_SECONDS_PER_PAGE: Record<string, number> = { cuda: 2, cpu: 45 };
+/** About how long one page takes, in seconds, where the reading runs (the measures of implementation 08, Phase 5, rounded up). */
+export const PDF_SECONDS_PER_PAGE: Record<string, number> = { cuda: 30, cpu: 150 };
 
 export const pdfApi = {
   upload: (file: File) => upload<PdfUploaded>("/pdf/upload", file),
