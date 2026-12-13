@@ -10,8 +10,8 @@ Notes of the orchestrator (Opus 5.5). Only AI agents read this file. Plan: [`08-
 | 5.3 drawing in the app | done (W5a, 2026-11-30): steps 5.3-A, 5.3-B, 5.3-C below | Opus 5.5, Sonnet 5.5 |
 | 5.2 new OCR in the backend | done (2026-12-13): made in the worktree `../aimpromptu-p5`, applied to `src/` after `make down` (the user's OK); section 6 | Opus 5.5 |
 | 5.4 PDF choice visible | done (2026-12-13) | Opus 5.5 |
-| 5.5 real test | the three pieces read by the job in the app (section 6.5), gallery `gallery/phase5/real/`; waits for the user's look | Opus 5.5 |
-| 5.6 documentation | written; merge waits for the user's word | Opus 5.5 |
+| 5.5 real test | done: the three pieces read by the job in the app (section 6.5), gallery `gallery/phase5/real/`; the user: "all good" | Opus 5.5 |
+| 5.6 documentation | done; merged into `master` at the user's word (2026-12-13) | Opus 5.5 |
 
 ## 2. Decisions for task 5.3 (the orchestrator, 2026-11-30)
 

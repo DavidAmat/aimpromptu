@@ -269,7 +269,7 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - Tried on printed sheets made by the second pass from ground-truth annotations (`npm run check:printed-sheet`, 36 checks); on real OCR output in 5.5. `part_sheet/` now keeps `stem2`, staff 3 and the printed names through every edit
 - [x] 5.4 The PDF choice visible
   - For every user (`state/pdfImport.ts` removed); the AI stays refused on a printed sheet
-- [ ] 5.5 Op. 2 and two other PDFs in the app; gallery (HUMAN INTERVENTION)
-  - 7 pages read (Op. 2 p9-11, Nocturne Op. 9/2 p1-2, Schubert p6-7): 0 failed líneas, about 30 s a page on the GPU; gallery `gallery/phase5/real/`; waits for the user's look in the app
-- [ ] 5.6 Documentation; links check; merge at the user's word
-  - `documentation/services/backend/pdf-reader.md`, `context/backend/pdf-reader.md`, the 07 README closed; links check clean for these files; merge waits for the user's word
+- [x] 5.5 Op. 2 and two other PDFs in the app; gallery (HUMAN INTERVENTION)
+  - 7 pages read (Op. 2 p9-11, Nocturne Op. 9/2 p1-2, Schubert p6-7): 0 failed líneas, about 30 s a page on the GPU; gallery `gallery/phase5/real/`; the user looked at the three pieces in the app: "all good" (2026-12-13)
+- [x] 5.6 Documentation; links check; merge at the user's word
+  - `documentation/services/backend/pdf-reader.md`, `context/backend/pdf-reader.md`, the 07 README closed; links check clean for these files; merged into `master` at the user's word (2026-12-13)

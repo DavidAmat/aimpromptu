@@ -1,6 +1,6 @@
 # 08-ocr-best
 
-**State: Phase 5 in progress (2026-12-13): the reader scene-9 of Phase 3B is in the app ([`08-implementation-phase-5.md`](08-implementation-phase-5.md) section 6); the user's pieces in the app wait for the user's look. Phases 1 to 3B done.** The OCR of printed piano sheets made reliable on every print of the user's PDFs: a dataset
+**State: done (2026-12-13), merged into `master`: the reader scene-9 of Phase 3B reads PDF pieces in the app ([`08-implementation-phase-5.md`](08-implementation-phase-5.md) section 6); the user accepted the three pieces read in the app.** The OCR of printed piano sheets made reliable on every print of the user's PDFs: a dataset
 of real passages by casuística with a checked ground truth, a benchmark with three metrics, a feedback loop that improves the OCR, then the new
 OCR in the app. It replaces the reader of implementation 07, closed. Branch `feat/ocr-best`.
 
