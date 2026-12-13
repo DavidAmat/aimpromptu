@@ -136,7 +136,7 @@ class Detector:
         return self.gr.predict(img, staffs=FP.to_grupos_staffs(staffs))
 
     def detect(self, img: np.ndarray, staffs, G: dict | None = None, thr: float = 0.5) -> dict:
-        P = maps(self.nets, img, self.device); G = G if G is not None else self.grupos(img, staffs)
+        P = maps(self.nets, img, self.device, amp=self.device == "cuda"); G = G if G is not None else self.grupos(img, staffs)   # bf16 on the CPU is ~50x slower (Phase 5)
         heads = [c["box"] for c in G["cabezas"] if c.get("score", 1.0) >= 0.4]; self.last_heads = heads
         return decode(P, img, staffs, heads, [p["box"] for p in G.get("palos", [])], thr, self.alt)
 
