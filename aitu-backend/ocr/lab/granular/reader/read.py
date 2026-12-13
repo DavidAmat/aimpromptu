@@ -61,6 +61,8 @@ DEFAULT_SPACE = 24.0  # px per staff space when the scene does not say
 TOUCH_SS = 0.25  # two heads a place apart "touch" when the gap between their boxes in x is at most this (printed seconds touch; the boxes of the ink stand a few px apart)
 ADORNO_JOINS_OTHER = True  # a nota de adorno joins the column of a head of another pentagrama that it overlaps by more than half (format 4.4)
 SECOND_DX_HEADS = 1.3  # ... and their centres are at most this many head widths apart (a diagonal, never two columns far apart)
+ADORNO_OWN_COLUMN = False  # 3B.4.10 (off): a nota de adorno does not join the column of a slow normal note (figure below ADORNO_OWN_FIGURE) of another pentagrama: it keeps a column of its own
+ADORNO_OWN_FIGURE = 16  # the figure from which a normal note of another pentagrama still shares the column of a nota de adorno that it overlaps (a quarter or an eighth does not)
 OVERLAP_HALF = 0.5  # share of the narrower head that two heads must overlap (more than) to stand on one vertical line (format 4.2)
 COLGANDO_HEADS = 1.0  # a nota colgando goes to the nearer stem of the grupo when their centres are at most one head width apart (format 4.3)
 SIGN_GAP_SS = (-0.3, 4.0)  # gap from a sign's right edge to the head's left edge (dense chords stagger their signs far to the left)
@@ -953,6 +955,7 @@ class _Reader:
 
         # candidate links
         seconds, overlaps = [], []
+        own_pairs: list[tuple[int, int]] = []  # (nota de adorno, slow normal note of another pentagrama) kept apart by ADORNO_OWN_COLUMN
         for i in range(n):
             for j in range(i + 1, n):
                 ui, uj = us[i], us[j]
@@ -977,6 +980,9 @@ class _Reader:
                 if second:
                     seconds.append((i, j))
                     link(i, j)
+                if ADORNO_OWN_COLUMN and best_ov > OVERLAP_HALF and (ui.kind == "adorno") != (uj.kind == "adorno") and (uj if ui.kind == "adorno" else ui).figure < ADORNO_OWN_FIGURE:
+                    own_pairs.append((i, j) if ui.kind == "adorno" else (j, i))
+                    best_ov = 0.0
                 if best_ov > OVERLAP_HALF and (ADORNO_JOINS_OTHER or not (ui.kind == "adorno" or uj.kind == "adorno")):
                     overlaps.append((-best_ov, i, j))
                     link(i, j)
@@ -1011,6 +1017,21 @@ class _Reader:
         cols = [[us[i] for i in sorted(m)] for m in members.values()]
         cols.sort(key=_col_x)
         cols = _grace_order(cols)
+        if own_pairs:
+            cols = self._own_after(cols, us, own_pairs)
+        return cols
+
+    @staticmethod
+    def _own_after(cols: list, us: list, pairs: list) -> list:
+        """ADORNO_OWN_COLUMN: the column of a nota de adorno that was kept apart from the slow note of the other pentagrama stands after that note's column
+        (the truths write the note first, then the adorno in a column of its own)."""
+        cols = list(cols)
+        for g, nn in pairs:
+            ig = next((k for k, c in enumerate(cols) if any(u is us[g] for u in c)), None)
+            inn = next((k for k, c in enumerate(cols) if any(u is us[nn] for u in c)), None)
+            if ig is None or inn is None or ig >= inn or any(u.kind != "adorno" for u in cols[ig]):
+                continue
+            cols.insert(inn, cols.pop(ig))  # the adorno column moves to just after the note's column (the pop shifts it one left)
         return cols
 
     # -------------------------------------------------------------------------- 7. marks

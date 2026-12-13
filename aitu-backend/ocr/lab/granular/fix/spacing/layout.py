@@ -9,6 +9,7 @@ with a crop scene (optional) the boxes of its grupos, adornos and silencios are 
      "columns": [{"line": 0-based text line, "x": centre (median) of its heads that are not notas de adorno | null,
                   "x0", "x1": their span | null, "graces": {pentagrama: centre of its notas de adorno}}],
      "bars": [{"line", "x0", "x1"}],
+     "clefs": [{"line": 0-based text line of the clef mark, "staff", "x0", "x1"}],
      "grupos": [{"id", "x0", "x1"}], "adornos": [{"id", "x0", "x1", "xc"}], "silencios": [{"id", "x0", "x1", "kind"}]}
 
 ``aitu_ocr.drawing.draw(ann, layout=...)`` reads it (``places_of``).
@@ -21,7 +22,7 @@ import json
 import statistics
 from pathlib import Path
 
-from aitu_ocr.annotation import Column, parse
+from aitu_ocr.annotation import Column, Mark, parse
 
 SPACE = 24.0
 GRACE_SIZES = ("gr", "gr/")
@@ -66,7 +67,13 @@ def build(reading: str, boxes: dict, scene: dict | None = None, crop: str | None
         for m in boxes.get("marks", [])
         if m.get("kind") == "bar" and m.get("box") and not m.get("est")
     ]
-    out = {"crop": crop or boxes.get("crop"), "space": SPACE, "columns": columns, "bars": bars}
+    staff_of = {(m.line or 0) - 1: m.staff for m in ann.lines if isinstance(m, Mark) and m.kind == "clef"}
+    clefs = [
+        {"line": m["line"], "staff": staff_of[m["line"]], "x0": round(m["box"][0], 2), "x1": round(m["box"][2], 2)}
+        for m in boxes.get("marks", [])
+        if m.get("kind") == "clef" and m.get("box") and not m.get("est") and m.get("line") in staff_of
+    ]
+    out = {"crop": crop or boxes.get("crop"), "space": SPACE, "columns": columns, "bars": bars, "clefs": clefs}
     if scene is not None:
         out["grupos"] = [{"id": g["id"], "x0": g["box"][0], "x1": g["box"][2]} for g in scene.get("grupos", [])]
         out["adornos"] = [

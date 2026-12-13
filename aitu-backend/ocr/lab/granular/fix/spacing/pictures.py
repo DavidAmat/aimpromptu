@@ -28,21 +28,32 @@ SPACE = 24.0
 MARGIN = 3.0
 
 
-def _row(ann: str, boxes: dict, layout: dict | None) -> tuple[Image.Image, float, dict]:
-    out, _, _ = M.draw_heads(ann, layout)
-    rows = M.positions(ann, boxes, layout)
+def _row(ann: str, boxes: dict, layout: dict | None, clef: bool = False) -> tuple[Image.Image, float, dict]:
+    D.CLEF_PLACE = clef
+    try:
+        out, _, _ = M.draw_heads(ann, layout)
+        rows = M.positions(ann, boxes, layout)
+    finally:
+        D.CLEF_PLACE = False
     ok = [r for r in rows if r["drawn"] is not None]
     off = statistics.median(r["drawn"] - r["orig"] for r in ok) if ok else 0.0
     img = Image.open(io.BytesIO(D.to_png(out.svg, scale=SPACE / D.PX_PER_SPACE))).convert("RGB")
     return img, off, M.crop_stats(rows)
 
 
-def picture(crop: str, readings: Path, images: Path = IMAGES) -> Image.Image:
+def picture(crop: str, readings: Path, images: Path = IMAGES, clef: bool = False) -> Image.Image:
+    """Original / hoy / nuevo; ``clef`` (3B.4.10): original / nuevo / nuevo con los cambios de clave en su sitio (the layout drawing without /
+    with ``drawing.CLEF_PLACE``) instead of hoy / nuevo."""
     ann = (readings / f"{crop}.ann").read_text(encoding="utf-8")
     boxes = json.loads((readings / f"{crop}.boxes.json").read_text())
     orig = Image.open(images / f"{crop}.png").convert("RGB")
-    today, off_t, st_t = _row(ann, boxes, None)
-    new, off_n, st_n = _row(ann, boxes, build(ann, boxes))
+    lay = build(ann, boxes)
+    if clef:
+        today, off_t, st_t = _row(ann, boxes, lay, False)
+        new, off_n, st_n = _row(ann, boxes, lay, True)
+    else:
+        today, off_t, st_t = _row(ann, boxes, None)
+        new, off_n, st_n = _row(ann, boxes, lay)
     label = 150
     dx_t = round((off_t + MARGIN) * SPACE)
     dx_n = round((off_n + MARGIN) * SPACE)
@@ -59,7 +70,7 @@ def picture(crop: str, readings: Path, images: Path = IMAGES) -> Image.Image:
     out = Image.new("RGB", (w, h), "white")
     d = ImageDraw.Draw(out)
     y = pad
-    for name, im, x, st in (("original", orig, x_orig, None), ("hoy", today, x_today, st_t), ("nuevo", new, x_new, st_n)):
+    for name, im, x, st in (("original", orig, x_orig, None), ("sin" if clef else "hoy", today, x_today, st_t), ("con claves" if clef else "nuevo", new, x_new, st_n)):
         out.paste(im, (x, y))
         d.text((6, y + 6), name, fill=(0, 0, 0))
         if st is not None and st.get("mean_all") is not None:
@@ -77,10 +88,14 @@ def main(argv=None) -> int:
     ap.add_argument("--readings", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--images", type=Path, default=IMAGES)
+    ap.add_argument("--clef", action="store_true", help="rows: original / without / with the clef changes at their printed place (3B.4.10)")
+    ap.add_argument("--clef-share", type=float, default=None, help="drawing.CLEF_SHARE")
     args = ap.parse_args(argv)
+    if args.clef_share is not None:
+        D.CLEF_SHARE = args.clef_share
     args.out.mkdir(parents=True, exist_ok=True)
     for c in args.crops:
-        picture(c, args.readings, args.images).save(args.out / f"{c}.png")
+        picture(c, args.readings, args.images, args.clef).save(args.out / f"{c}.png")
         print(args.out / f"{c}.png")
     return 0
 

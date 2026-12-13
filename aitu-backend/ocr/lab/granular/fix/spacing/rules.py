@@ -32,8 +32,9 @@ def engraving_with_layout(reading: str, layout: dict):
     """The engraving (``frames.draw``) of a reading drawn with its layout, as ``aitu_ocr.drawing.draw(ann, layout=...)`` does."""
     from aitu_backend.sheet.engrave import frames as E
 
-    res = second_pass([reading])
-    places = D.places_of([reading], res.note_of, res.sheet, layout)
+    anns = D.clefs_placed([reading], layout) if D.CLEF_PLACE else [reading]
+    res = second_pass(anns)
+    places = D.places_of(anns, res.note_of, res.sheet, layout)
     out = D.render(res.sheet, places=places)  # the width and the places of the drawing
     if out.error:
         raise RuntimeError(out.error)

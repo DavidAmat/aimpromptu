@@ -45,8 +45,9 @@ class DrawError(RuntimeError):
 
 def draw_heads(ann_text: str, layout: dict | None = None):
     """(drawing, note_of, parsed annotation): the drawing of one reading with its heads' drawn x; ``layout`` None = today's gaps."""
-    res = second_pass([ann_text])
-    places = ({}, {}, {}) if layout is None else D.places_of([ann_text], res.note_of, res.sheet, layout)
+    anns = [ann_text] if layout is None or not D.CLEF_PLACE else D.clefs_placed([ann_text], layout)
+    res = second_pass(anns)
+    places = ({}, {}, {}) if layout is None else D.places_of(anns, res.note_of, res.sheet, layout)
     out = D.render(res.sheet, places=places)
     if out.error or out.heads is None:
         raise DrawError(out.error or "no heads")
@@ -278,7 +279,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--subsets", type=Path, default=None, help="a csv with a crop column and a seen column (yes/no): a table per subset")
+    ap.add_argument("--clef-place", action="store_true", help="draw the clef changes at their printed place (drawing.CLEF_PLACE, 3B.4.10)")
+    ap.add_argument("--clef-share", type=float, default=None, help="drawing.CLEF_SHARE")
     a = ap.parse_args(argv)
+    D.CLEF_PLACE = a.clef_place
+    if a.clef_share is not None:
+        D.CLEF_SHARE = a.clef_share
     run(a.readings, a.out, a.name, a.crops_from, load_subsets(a.subsets) if a.subsets else None)
     print((a.out / a.name / "summary.md").read_text())
     return 0

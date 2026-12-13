@@ -8,6 +8,8 @@
 - `layout=` (`draw`, `render`; implementation 08, 3B.4.6; off by default): the printed x of the crop (its
   `<crop>.layout.json`, `places`) -> the columns, grace notes and bar lines drawn at the original's relative x
   (`frames.Options.place`); `Drawing.heads` then holds the drawn x of each head (`head_xs`).
+- `CLEF_PLACE` / `clef_place=` (`draw`; 3B.4.10; off by default): with a layout, a clef change is drawn at its printed place
+  among the neighbouring columns that hold no head of its pentagrama (`clefs_placed`).
 
 Command: ``python -m aitu_ocr.drawing a.ann [b.ann ...] [--svg F] [--png F] [--pair CROP.png OUT.png] [--width N]
 [--overlaps]``.
@@ -65,14 +67,18 @@ def draw(
     width: float | None = None,
     colors: dict | None = None,
     layout: dict | list[dict | None] | None = None,
+    clef_place: bool | None = None,
 ) -> Drawing:
     """The drawing of one annotation, or of consecutive crops. `width` in staff spaces; None: the natural width of
     the content on one line (at most `MAX_WIDTH`). `colors` (a style per class) goes to the engine. `layout`: the
     `<crop>.layout.json` of each annotation (one dict, or a list with None for a crop with none): the drawing keeps
-    the original's horizontal proportions (`places`); None: the drawing of before.
+    the original's horizontal proportions (`places`); None: the drawing of before. `clef_place` (with a layout; None:
+    `CLEF_PLACE`): the clef changes at their printed place (`clefs_placed`).
     """
     try:
         anns = annotations if isinstance(annotations, list) else [annotations]
+        if layout is not None and (CLEF_PLACE if clef_place is None else clef_place):
+            anns = clefs_placed(anns, layout)
         result = second_pass(anns)
     except Exception as exc:  # a drawing error is reported, never raised
         return Drawing(error=f"{type(exc).__name__}: {exc}")
@@ -175,6 +181,74 @@ def _one_line_width(sheet, places: tuple, width: float) -> float:
         mid = (lo + hi) / 2
         lo, hi = (lo, mid) if lines(mid) <= 1 else (mid, hi)
     return hi
+
+# ------------------------------------------------------------------ the clef changes at their printed place (3B.4.10)
+
+#: Draw a clef change at its printed place (off: the clef stays where the reading writes it, before the next column of
+#: its hand; `draw(..., clef_place=)` overrides it).
+CLEF_PLACE = False
+#: A column with no head of the clef's pentagrama goes before the clef when the share `CLEF_SHARE` of its width (from its
+#: left edge) stands left of the clef's right edge, and after the clef otherwise. 0: the clef goes after every column its
+#: box overlaps in x (the column keeps its printed x); 1: only after a column the clef reaches past. 0 (3B.4.10, scene-6
+#: readings: no crop worse, the same crops better as 0.5 and debussy p0412 more).
+CLEF_SHARE = 0.0
+
+
+def clefs_placed(annotations: list, layout) -> list:
+    """The annotations of `draw` with each clef change moved among the neighbouring columns that hold no head (no unit)
+    of its pentagrama: a clef mark of pentagrama P changes nothing for such a column, so its place among them can
+    follow the print. The engine draws a clef before the next chord of its hand, and one with no later chord of its
+    hand (the clef at the end of a crop) after the column its frame reaches: a clef written before a column that the
+    print has over it (a clef of the lower hand under the notes of the upper one, at the end of the line) was drawn as
+    a frame of its own before that column and pushed it and the rest of the line right. Only such clefs change the
+    drawing. The clef goes after a column when the clef's printed box reaches `CLEF_SHARE` of
+    the column's width (0: any overlap), before it otherwise; it never crosses a column with a unit of P, a mark, a
+    column with no printed x. Needs `layout["clefs"]` ({line, staff, x0, x1}, `fix/spacing/layout.py`); an annotation
+    without one is returned as it is. The text of the reading is never changed; -> a new list (an annotation with
+    nothing moved: the same object)."""
+    from dataclasses import replace
+
+    from aitu_ocr.annotation import Column, Mark, parse
+
+    lays = layout if isinstance(layout, list) else [layout]
+    out = []
+    for k, a in enumerate(annotations):
+        lay = lays[k] if k < len(lays) else None
+        clefs = {c["line"]: c for c in (lay or {}).get("clefs", [])}
+        if not clefs:
+            out.append(a)
+            continue
+        ann = parse(a) if isinstance(a, str) else a
+        cols = {c["line"]: c for c in lay.get("columns", [])}
+        items = list(ann.lines)
+        moved = False
+
+        def after(col: Column, box: dict) -> bool | None:
+            rec = cols.get((col.line or 0) - 1)
+            if rec is None or rec.get("x0") is None:
+                return None
+            return rec["x0"] + CLEF_SHARE * (rec["x1"] - rec["x0"]) < box["x1"]
+
+        for mark in [m for m in ann.lines if isinstance(m, Mark) and m.kind == "clef"]:
+            box = clefs.get((mark.line or 0) - 1)
+            if box is None or mark.staff is None:
+                continue
+            i = next(n for n, m in enumerate(items) if m is mark)
+            free = lambda x: isinstance(x, Column) and not x.parts.get(mark.staff)  # noqa: E731
+            j = i  # the last item the clef passes on its right
+            while j + 1 < len(items) and free(items[j + 1]) and after(items[j + 1], box):
+                j += 1
+            h = i  # the first item the clef passes on its left
+            while j == i and h > 0 and free(items[h - 1]) and after(items[h - 1], box) is False:
+                h -= 1
+            if j > i:
+                items.insert(j, items.pop(i))
+            elif h < i:
+                items.insert(h, items.pop(i))
+            moved = moved or j > i or h < i
+        out.append(replace(ann, lines=items) if moved else a)
+    return out
+
 
 #: Between the x of two consecutive crops drawn with layouts, in staff spaces (their x are not comparable).
 CROP_GAP = 3.0
