@@ -137,3 +137,8 @@ Plan: [`08-plan-phase-3B.md`](08-plan-phase-3B.md) section 7. Prompt: [`08-phase
 - Steps (post hoc, switches): `fix/heads/step.py` (`SAME_PLACE`, `SECOND_OFF`), `fix/ornament/step.py` (`ON`), chain `fix/heads/chain.py:apply`; `aitu_ocr/drawing.py` `CLEF_PLACE=False` (to promote in G6 via `clef_place=True`). `reader/read.py` `ADORNO_OWN_COLUMN=False`: left off (no clean rule; not critical in the metric).
 - Against scene-6 (critical, better / worse): gval 43 -> 40 (2/0), pdev 75 -> 72 (3/0, bench 485 -> 469), gtrain 322 -> 318 (4/0). Spacing error gval .0824 -> .0797, pdev .2290 -> .2261, gtrain .1329 -> .1310, 0 worse.
 - Orchestrator's test run: 214 passed (small heads / ornament / reader / spacing + drawing, spacing, reader, scene6 tests).
+
+### 3B.4.11 (all together), started 2026-12-13 ~03:10
+- GPU claim `aimpromptu` renewed to 06:04 UTC (another project's GPU job holds ~11 GB).
+- Two Sonnet 5.5 workers in parallel, no LLM calls: scene-7 chain and measure (`08-phase3B.4-briefs/3B.4.11-scene7.md`, cores 18-23); final stage offline with the subgrupos guard and the code that chooses at most 50 crops for the checker, simulated on gval / pdev with stored answers (`3B.4.11-final.md`, cores 24-29).
+- Decision (orchestrator): pval runs only after the user's OK at gate G6 (the user: "solamente cuando tengamos bien arreglados los puntos del punto 1"). Crops whose reading changed against scene-6 get no new checker call on gval / pdev (listed as stale), so the round costs 0 calls before pval.
