@@ -221,7 +221,8 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - scene-6 + checker (no sign corrections, place guard) + same-head: gval critical 58 -> 40, pdev 176 -> 56 (bench 1 050 -> 374); G5 reviewed 2026-12-13: "muy bien", round 2 below; the 3 bad crops confirmed
 - [x] 3B.4.8 Grupos and subgrupos (members of different figures in one grupo; staff lines are no líneas gruesas)
   - The user's 4 crops were read right by the reader and broken by the LLM checker: a guard refuses figure corrections the member's own ink contradicts (gval final 40 -> 33 critical, offline); ink step for member beam counts: gval 43 -> 40, gtrain 322 -> 315, 0 crops worse
-- [ ] 3B.4.9 Notas de adorno with zoom (ganchos, thin líneas gruesas of small grupos)
+- [x] 3B.4.9 Notas de adorno with zoom (ganchos, thin líneas gruesas of small grupos)
+  - The adornos detector on enlarged tiles around every small head: the user's 3 crops equal the truth; gval 43 -> 41, gtrain 322 -> 319, pdev 75 -> 73, 0 crops worse
 - [ ] 3B.4.10 Smaller cases (fused seconds in chords, alteraciones of ornaments, spacing of the last notes)
 - [ ] 3B.4.11 All together again (scene-7), gate G6, pasajes val once with at most about 50 checker calls
 

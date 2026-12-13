@@ -118,8 +118,9 @@ def merge_heads(G0, G1, ic, thr=0.3):
     return out
 
 
-def build(img, staffs, G0, G1, reader, E, stE, s, ic=None, icE=None, cfg=None, alts=None, tip=None):
-    """``G0`` / ``G1``: the Grupos output on the image / on the enlarged image ``E`` (original pixels; ``s`` = the enlargement); the figuras of the small heads are read on ``E`` by ``figuras.predict.build``"""
+def build(img, staffs, G0, G1, reader, E, stE, s, ic=None, icE=None, cfg=None, alts=None, tip=None, force_small=None):
+    """``G0`` / ``G1``: the Grupos output on the image / on the enlarged image ``E`` (original pixels; ``s`` = the enlargement); the figuras of the small heads are read on ``E`` by ``figuras.predict.build``.
+    ``force_small`` (3B.4.9, default None = unchanged): head boxes (original pixels) already known small (the scene's ``small`` heads, read again on a zoomed tile): a head of this read within 7 px of one is small"""
     cfg = {**CFG, **(cfg or {})}; ic = ic or I.Ink(img, staffs); dropped = []
     heads = merge_heads(G0, G1, ic); ref = SZ.reference(heads, ic)
     ps = reader.read(ic, [{"heads": [h["box"]], "palo": None, "up": None} for h in heads]) if heads else []   # the head network's own answer on the plain image: small print or not
@@ -127,6 +128,7 @@ def build(img, staffs, G0, G1, reader, E, stE, s, ic=None, icE=None, cfg=None, a
         h["ratio"] = max(h["w24"] / ref["all"], h["h24"] / ref["h"]); h["psmall"] = float(o["small"][0]) if o.get("small") else 0.0
         h["small_staff"] = h["sp"] < 0.88 * SP   # a small pentagrama: the head network (made for 24 px) says nothing there
         h["small"] = ((h["psmall"] > cfg["psmall"] and not h["small_staff"] and h["ratio"] <= cfg["small"]) or h["ratio"] <= cfg["tiny"])
+        if force_small and not h["small"] and any(abs(ctr(h["box"])[0] - ctr(b)[0]) <= 7 and abs(ctr(h["box"])[1] - ctr(b)[1]) <= 7 for b in force_small): h["small"] = True
     for h in heads:   # a head that stands in the column of a normal head of the same pentagrama, a step or two from it, is a head of that note's chord (its box is narrowed by the overlap), not a nota de adorno
         if not h["small"]: continue
         for n in heads:
@@ -235,7 +237,7 @@ class Detector:
     def grupos(self, img, staffs, gstaffs=None):
         return self.fd.grupos(img, staffs, gstaffs)
 
-    def detect(self, img: np.ndarray, staffs=None, G0: dict | None = None, G1: dict | None = None, gstaffs=None, alts=None, F0: dict | None = None) -> dict:
+    def detect(self, img: np.ndarray, staffs=None, G0: dict | None = None, G1: dict | None = None, gstaffs=None, alts=None, F0: dict | None = None, force_small=None) -> dict:
         """``img`` grey uint8 at 24 px per space; ``staffs`` list of ``claves.rules.Staff`` (the OCR's, the segmenter's or None: found on the image); ``G0`` / ``G1``: cached outputs of the Grupos detector on
         the image / on the enlarged image (moved back to the original pixels)"""
         if staffs is None: staffs = CR.find_staffs(img)
@@ -244,7 +246,7 @@ class Detector:
         if G1 is None: G1 = C.scale_G(self.fd.grupos(E, stE), 1.0 / s)
         ic = I.Ink(img, staffs); icE = I.Ink(E, stE)
         if alts is None and self.alt is not None: alts = self.alt.detect(img, staffs)["alteraciones"]
-        d = build(img, staffs, G0, G1, self.fd.reader, E, stE, s, ic, icE, self.cfg, alts, self.tip)
+        d = build(img, staffs, G0, G1, self.fd.reader, E, stE, s, ic, icE, self.cfg, alts, self.tip, force_small)
         d["alts_raw"] = alts
         # which figuras of the Figuras detector's output (the same call the reader makes) are adornos: the reader takes them out
         if F0 is None: F0 = self.fd.detect(img, staffs, grupos=G0)   # ``F0``: the Figuras output already computed on this image and ``G0`` (speed only)

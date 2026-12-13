@@ -23,6 +23,7 @@ RULES = {
     "puntillo-size": "a puntillo's head has the size of the nearest head at the dot's left (small with small)",
     "puntillo-over-head": "a puntillo's box does not lie on a head",
     "puntillo-split-unit": "in the reading, a small chord is not cut in two units of one column, one with the dot and one without",
+    "adorno-gancho": "an adorno figura (gr, gr/) with a palo and no grupo is a corchea or shorter (hard rule 9: a visible gancho makes it a corchea)",
 }
 
 
@@ -107,4 +108,15 @@ def check(scene: dict, reading: str, boxes: dict | None) -> list[dict]:
                             if (da > 0) == (db > 0): continue
                             if any(abs(_c(a["box"])[0] - _c(b["box"])[0]) <= 0.6 * max(a["box"][2] - a["box"][0], b["box"][2] - b["box"][0]) and abs(_c(a["box"])[1] - _c(b["box"])[1]) <= 1.3 * SP for a in ha for b in hb_):
                                 out.append({"rule": "puntillo-split-unit", "detail": f"line {col.line} {part}: two small units stacked, dots {da} / {db}", "line": col.line})
+    # --- rule 9 in the reading: an adorno figura (not in a grupo) with a palo is a corchea or shorter (of 527 truth adorno units only 1 is a negra)
+    if reading:
+        try: ann = parse(reading)
+        except Exception: ann = None
+        if ann is not None:
+            for col in ann.columns:
+                for part, us in col.parts.items():
+                    for u in us:
+                        if u.size in ("gr", "gr/") and u.grupo is None and u.stem is not None and u.figure <= 4:
+                            txt = ",".join(h.name for h in u.heads) + f":{u.figure}"
+                            out.append({"rule": "adorno-gancho", "detail": f"{txt} {u.stem} {u.size} of line {col.line}: an adorno figura with a palo and no gancho", "line": col.line})
     return out
