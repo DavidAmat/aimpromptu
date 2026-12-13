@@ -224,7 +224,7 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
 - [x] 3B.4.9 Notas de adorno with zoom (ganchos, thin líneas gruesas of small grupos)
   - The adornos detector on enlarged tiles around every small head: the user's 3 crops equal the truth; gval 43 -> 41, gtrain 322 -> 319, pdev 75 -> 73, 0 crops worse
 - [x] 3B.4.10 Smaller cases (fused seconds in chords, alteraciones of ornaments, spacing of the last notes)
-- [ ] 3B.4.11 All together again (scene-7), gate G6, pasajes val once with at most about 50 checker calls
+- [x] 3B.4.11 All together again (scene-7), gate G6, pasajes val once with at most about 50 checker calls
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val
