@@ -64,6 +64,16 @@ class Cfg:
     c_span: float = 5.0  # the run is at least this tall (spaces)
     c_ext: float = 2.0  # and reaches at least this far (spaces) beyond the alteración's box
     c_pieces: int = 2  # and has at least this many fragments outside the alteración's box
+    # (C2) 3B.4.13 (off): an arpegio whose print is a solid wavy line (one tall thin ink component through the sign's box) or whose curls are a little wider than a sign's limit
+    c_tall: bool = False
+    c_tall_w: float = 0.8  # (C2) the alteración's box and its own ink are at most this wide (spaces) (the arpegio's curls are 0.6-0.75 wide; 0.65 is the limit of the thin fragments)
+    c_tall_span: float = 4.0  # (C2) the solid wavy column is at least this tall (spaces) ...
+    c_tall_ext: float = 2.0  # ... reaches at least this far (spaces) beyond the alteración's box ...
+    c_tall_row: float = 0.26  # ... and its rows outside the box are at least this wide on average (spaces): a stem is 0.2 here (the ink is a little dilated), the curls 0.3-0.5
+    c_tall_score: float = 0.65  # (C2) only a sign the detector was not sure of (score at most this): the arpegio's pieces score 0.41-0.53, a printed sign 0.75 and more
+    c_tall_run: float = 9.0  # (C2) a run of pieces (not the solid line) is at least this tall (spaces): a chord's stacked naturals and sharps with pieces of stems around them make 6-7, an arpegio's wave over a chord 9 and more
+    c_tall_frag_h: float = 8.0  # (C2) a piece of the run is at most this tall (spaces) (a long continuous stretch of the wave) ...
+    c_sign_h: tuple = (1.9, 3.2)  # (C2) ... and one piece outside the box has a height no printed sign has (spaces): a run of stacked signs (a chord's naturals) is not an arpegio
 
 
 CFG = Cfg()
@@ -268,15 +278,16 @@ def ink_sign(scene: dict, ink: Ink, a: dict, cfg: Cfg = CFG, others=None) -> dic
 # ------------------------------------------------------------------------------------------------------------------------------ (C) an arpegio piece
 
 
-def arpegio(scene: dict, ink: Ink, a: dict, cfg: Cfg = CFG, others=None) -> dict | None:
-    """-> {"run": the box of the run, "pieces", "above", "below", "span"} when the alteración is one piece of a long vertical wavy / dashed run (an arpegio sign), else None.
+def _arpegio(scene: dict, ink: Ink, a: dict, cfg: Cfg, others, tall: bool) -> dict | None:
+    """(``tall``: the C2 setting, see ``Cfg.c_tall``) -> {"run": the box of the run, "pieces", "above", "below", "span"} when the alteración is one piece of a long vertical wavy / dashed run (an arpegio sign), else None.
 
     The print of an arpegio breaks into thin fragments stacked in one column. The alteración's own ink is a fragment no taller than its box plus ``c_own_ext`` spaces and no wider than ``c_w`` spaces;
     fragments of the same column (centre within ``c_dx`` spaces of its own, at most ``c_w`` wide, each at most ``c_frag_h`` tall) chained to it with vertical gaps under ``c_gap`` spaces must make a run
     of at least ``c_span`` spaces with at least ``c_pieces`` fragments outside its box, none of them on a head, palo, beam, another sign or a staff-line-only piece."""
     b = a["box"]
     w = (b[2] - b[0]) / SP
-    if w > cfg.c_w:
+    cw = cfg.c_tall_w if tall else cfg.c_w
+    if w > cw or (tall and float(a.get("score") or 0.0) > cfg.c_tall_score):
         return None
     best, bi = 0.0, None
     for i in ink.near(b, 0):
@@ -286,14 +297,16 @@ def arpegio(scene: dict, ink: Ink, a: dict, cfg: Cfg = CFG, others=None) -> dict
     if bi is None:
         return None
     ob = ink.box(bi)
-    if (ob[3] - ob[1]) / SP > (b[3] - b[1]) / SP + cfg.c_own_ext or (ob[2] - ob[0]) / SP > cfg.c_w:
+    others = others if others is not None else _others(scene, a.get("id"))
+    if tall and (ob[2] - ob[0]) / SP <= cw and (ob[3] - ob[1]) / SP > (b[3] - b[1]) / SP + cfg.c_own_ext:
+        return _solid_column(ink, bi, b, ob, others, cfg)
+    if (ob[3] - ob[1]) / SP > (b[3] - b[1]) / SP + cfg.c_own_ext or (ob[2] - ob[0]) / SP > cw:
         return None
     acx = 0.5 * (ob[0] + ob[2])
-    others = others if others is not None else _others(scene, a.get("id"))
     pool = []
     for i in ink.near([acx - cfg.c_dx * SP, b[1] - 8 * SP, acx + cfg.c_dx * SP, b[3] + 8 * SP], 0):
         cb = ink.box(i)
-        if i == bi or abs(0.5 * (cb[0] + cb[2]) - acx) > cfg.c_dx * SP or (cb[2] - cb[0]) / SP > cfg.c_fw or (cb[3] - cb[1]) / SP > cfg.c_frag_h:
+        if i == bi or abs(0.5 * (cb[0] + cb[2]) - acx) > cfg.c_dx * SP or (cb[2] - cb[0]) / SP > (cfg.c_tall_w if tall else cfg.c_fw) or (cb[3] - cb[1]) / SP > (cfg.c_tall_frag_h if tall else cfg.c_frag_h):
             continue
         if any(_inter(cb, o) > 0.05 * _area(cb) for _, o in others):
             continue
@@ -313,10 +326,39 @@ def arpegio(scene: dict, ink: Ink, a: dict, cfg: Cfg = CFG, others=None) -> dict
     outside = [c for c in chain if c[1][3] <= b[1] + 0.3 * SP or c[1][1] >= b[3] - 0.3 * SP]
     span = (hi - lo) / SP
     above, below = max(0.0, (b[1] - lo) / SP), max(0.0, (hi - b[3]) / SP)
-    if len(outside) < cfg.c_pieces or span < cfg.c_span or above + below < cfg.c_ext:
+    if len(outside) < cfg.c_pieces or span < (cfg.c_tall_run if tall else cfg.c_span) or above + below < cfg.c_ext:
+        return None
+    if tall and not any(not (cfg.c_sign_h[0] <= (c[1][3] - c[1][1]) / SP <= cfg.c_sign_h[1]) for c in outside):
         return None
     return {"run": [round(v, 1) for v in (min(ob[0], *[c[1][0] for c in chain]), lo, max(ob[2], *[c[1][2] for c in chain]), hi)], "pieces": len(chain), "above": round(max(0.0, (b[1] - lo) / SP), 2),
             "below": round(max(0.0, (hi - b[3]) / SP), 2), "span": round(span, 2)}
+
+
+def arpegio(scene: dict, ink: Ink, a: dict, cfg: Cfg = CFG, others=None) -> dict | None:
+    """-> the dict of ``_arpegio`` when the alteración is a piece of an arpegio by the thin-fragment test, or, with ``cfg.c_tall`` (C2, off by default), by the C2 test (a solid wavy line, or a longer run of
+    slightly wider pieces of a sign the detector was unsure of); else None. C2 only adds to the default test: with it off nothing changes."""
+    others = others if others is not None else _others(scene, a.get("id"))
+    r = _arpegio(scene, ink, a, cfg, others, False)
+    if r is None and cfg.c_tall:
+        r = _arpegio(scene, ink, a, cfg, others, True)
+    return r
+
+
+def _solid_column(ink: Ink, bi: int, b, ob, others, cfg: Cfg) -> dict | None:
+    """(C2) the alteración's ink is one tall thin component (a solid wavy arpegio line): at least ``c_tall_span`` tall, reaching ``c_tall_ext`` beyond the box, rows outside the box on average at least
+    ``c_tall_row`` wide (a stem is thinner), and on no head, palo, beam, other sign or the like (the component's box is checked as the fragments' are)."""
+    span = (ob[3] - ob[1]) / SP
+    above, below = max(0.0, (b[1] - ob[1]) / SP), max(0.0, (ob[3] - b[3]) / SP)
+    if span < cfg.c_tall_span or above + below < cfg.c_tall_ext:
+        return None
+    if any(_inter(ob, o) > 0.05 * _area(ob) for _, o in others):
+        return None
+    m = ink.mask(bi)
+    y0 = int(round(ob[1]))
+    rows = [m[r].sum() for r in range(m.shape[0]) if not (b[1] <= y0 + r <= b[3]) and m[r].any()]
+    if not rows or float(np.mean(rows)) / SP < cfg.c_tall_row:
+        return None
+    return {"run": [round(v, 1) for v in ob], "pieces": 1, "above": round(above, 2), "below": round(below, 2), "span": round(span, 2), "solid": True, "row": round(float(np.mean(rows)) / SP, 2)}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the step

@@ -71,6 +71,26 @@ SIGN_EST_BONUS_SS = 3.0  # a sign whose box the scene only estimated (`est`) kee
 SIGN_UNMATCHED_SS = 0.5  # a sign stays alone rather than take a head farther than SIGN_DY_SS plus this
 FLAT_RISE_SS = 0.55  # the box of a flat stands this far above its head (median 13 px at 24 px per space, 3B.2)
 SIGN_GIVEN_BONUS_SS = 0.35  # the head the scene gives for a sign wins ties against a head this much nearer in height
+# 3B.4.13: switches of the sign assignment (every one is OFF by default: with all of them off `signs()` is scene-7's, byte for byte)
+SIGN_OTHER_PENT = False  # a sign that found no head in its own pentagrama may take a head of the neighbouring one (heads on ledger lines between two staffs) ...
+SIGN_OTHER_GAP_SS = 1.0  # ... when its gap to that head is at most this ...
+SIGN_OTHER_DY_SS = 0.5  # ... and its height within this of it (tight: the sign touches the head)
+SIGN_NO_BAR = False  # a sign never belongs to a head across a bar line of the scene
+SIGN_BAR_TOL_SS = 0.1  # a bar counts as between the sign and the head when it stands this far inside both edges
+SIGN_NOHEAD_FAR = False  # a sign with no `head` from the scene that stands farther than SIGN_NOHEAD_GAP_SS from the head needs a chain of signs (staggered chord) to the head's column: ...
+SIGN_NOHEAD_GAP_SS = 2.0  # ... else it is a key signature left in the alteraciones, a fingering or an extra: it takes no head
+SIGN_CHAIN_LINK_SS = 1.0  # the chain: each sign starts at most this far right of the last one's right edge (and the vertical distance is at most SIGN_CHAIN_DY_SS)
+SIGN_CHAIN_DY_SS = 6.0
+SIGN_CHAIN_END_SS = 1.2  # ... and the last one stands at most this far from the head
+SIGN_TOUCH = False  # the head the sign touches (gap up to SIGN_TOUCH_GAP_SS, height within SIGN_TOUCH_DY_SS) wins over a farther head that the scene gave
+SIGN_TOUCH_GAP_SS = 0.6
+SIGN_TOUCH_DY_SS = 0.75
+SIGN_OVERLAP = False  # a sign whose box overlaps a head's box (gap below SIGN_OVERLAP_MIN_SS) is not that head's: not even the head the scene gives
+SIGN_OVERLAP_MIN_SS = -0.1
+FLAT_BOWL = False  # the height of a flat is taken from the bottom of its box (the bowl), not from its centre plus FLAT_RISE_SS
+FLAT_BOWL_SS = 0.7  # the bowl's centre stands this far above the bottom of the flat's box
+SIGN_GAP_COST = False  # the horizontal gap weighs SIGN_GAP_W in the cost (the head the sign touches wins a second), the given head's too
+SIGN_GAP_W = 0.1  # px of cost per px of gap (the original weighs 0.01, on the non-given heads only)
 DOT_DX_SS = (-0.3, 3.0)  # a puntillo with no head: its centre this far right of the head's right edge ...
 DOT_DY_SS = 0.75  # ... and this close to the height of the head's centre
 SAME_NOTE_DX_HEADS = (0.5, 1.35)  # the same note printed twice: centres this many head widths apart (figuras/predict.py)
@@ -79,6 +99,7 @@ OCT_SLACK_SS = 0.25  # head centres this close left of an octava's x0 (or right 
 OCT_LO_SLACK_SS = 2.0  # an octava whose number starts this far left of `lo` still starts in the crop (the bar line of the segmenter is not exact)
 FIRST_BAR_TOL_SS = 2.0  # `lo` is the first bar of the scene when no bar stands more than this far left of it
 BAR_LO_TOL_SS = 0.1  # a bar this close right of `lo` is the left edge bar (not written)
+BAR_REPEAT_START = False  # 3B.4.13 (asked by 3B.4.14): the left edge bar of a crop that starts the línea is written when it is a repeat start (repeat-start / repeat-both) printed after a clef or the armadura of the línea (format section 7)
 BAR_HI_TOL_SS = 0.1  # a bar this close right of `hi` closes the last compás
 REST_HEAD_OVERLAP = 0.5  # a silencio on the vertical line of a head: they overlap by more than this share of the narrower box
 REST_SAME_LINE = 0.5  # two silencios on one vertical line: they overlap by more than this share of the narrower box
@@ -704,17 +725,66 @@ class _Reader:
                 continue
             recs.append((i, a, b, text, given))
         cands = []
+        bars = [_f(x.get("x"), math.nan) for x in self.scene.get("bars") or []] if SIGN_NO_BAR else []
+        bars = [x for x in bars if math.isfinite(x)]
+
+        def across_bar(b, h) -> bool:
+            return bool(bars) and any(b[2] - SIGN_BAR_TOL_SS * sp <= x <= h.box[0] + SIGN_BAR_TOL_SS * sp for x in bars)
+
+        def chained(ri, b, h) -> bool:
+            """a chain of signs of its pentagrama (each starting at most SIGN_CHAIN_LINK_SS right of the last one's right edge) reaches the head's column"""
+            pent = recs[ri][1].get("pentagrama")
+            front, seen = [ri], {ri}
+            while front:
+                cur = front.pop()
+                cb = recs[cur][2]
+                if h.box[0] - cb[2] <= SIGN_CHAIN_END_SS * sp and cur != ri:
+                    return True
+                for rj, (_, a2, b2, _, _) in enumerate(recs):
+                    if rj in seen or a2.get("pentagrama") != pent or b2[2] > h.box[0] + 0.3 * sp:
+                        continue
+                    if cb[0] - 0.3 * sp <= b2[0] and b2[0] - cb[2] <= SIGN_CHAIN_LINK_SS * sp and abs((b2[1] + b2[3] - cb[1] - cb[3]) / 2) <= SIGN_CHAIN_DY_SS * sp:
+                        seen.add(rj)
+                        front.append(rj)
+            return False
+
         for ri, (i, a, b, text, given) in enumerate(recs):
-            scy = (b[1] + b[3]) / 2 + (FLAT_RISE_SS * sp if text in ("b", "bb") else 0.0)
+            if FLAT_BOWL and text in ("b", "bb"):
+                scy = b[3] - FLAT_BOWL_SS * sp
+            else:
+                scy = (b[1] + b[3]) / 2 + (FLAT_RISE_SS * sp if text in ("b", "bb") else 0.0)
+            nown = len(cands)
+            pairs = []
             for h in alive.values():
                 if h.pent != a.get("pentagrama"):
                     continue
                 dy = abs(h.cy - scy)
                 gap = h.box[0] - b[2]
+                if SIGN_NO_BAR and across_bar(b, h):
+                    continue
+                if SIGN_OVERLAP and gap < SIGN_OVERLAP_MIN_SS * sp:
+                    continue
+                if SIGN_NOHEAD_FAR and a.get("head") is None and gap > SIGN_NOHEAD_GAP_SS * sp and not chained(ri, b, h):
+                    continue
+                pairs.append((h, dy, gap))
+            touch = SIGN_TOUCH and any(SIGN_GAP_SS[0] * sp <= gap <= SIGN_TOUCH_GAP_SS * sp and dy <= SIGN_TOUCH_DY_SS * sp for _, dy, gap in pairs)
+            for h, dy, gap in pairs:
                 if h.id == given:
-                    cands.append((dy - (SIGN_EST_BONUS_SS if a.get("est") else SIGN_GIVEN_BONUS_SS) * sp, ri, h.id))
+                    if touch and gap > SIGN_TOUCH_GAP_SS * sp:
+                        continue
+                    cands.append((dy - (SIGN_EST_BONUS_SS if a.get("est") else SIGN_GIVEN_BONUS_SS) * sp + (SIGN_GAP_W * abs(gap) if SIGN_GAP_COST else 0.0), ri, h.id))
                 elif SIGN_GAP_SS[0] * sp <= gap <= SIGN_GAP_SS[1] * sp and dy <= SIGN_DY_SS * sp:
-                    cands.append((dy + 0.01 * abs(gap), ri, h.id))
+                    cands.append((dy + (SIGN_GAP_W if SIGN_GAP_COST else 0.01) * abs(gap), ri, h.id))
+            if SIGN_OTHER_PENT and len(cands) == nown:
+                for h in alive.values():
+                    if abs(h.pent - a.get("pentagrama")) != 1:
+                        continue
+                    dy = abs(h.cy - scy)
+                    gap = h.box[0] - b[2]
+                    if SIGN_NO_BAR and across_bar(b, h):
+                        continue
+                    if SIGN_GAP_SS[0] * sp <= gap <= SIGN_OTHER_GAP_SS * sp and dy <= SIGN_OTHER_DY_SS * sp:
+                        cands.append((dy + 0.01 * abs(gap), ri, h.id))
         # the cheapest one-to-one matching (a sign may stay alone at the cost of `unmatched`)
         used: set[int] = set()
         if cands:
@@ -1044,7 +1114,9 @@ class _Reader:
         top, bottom = (min(y[0] for y in ys), max(y[4] for y in ys)) if ys else (0.0, 0.0)
         for i, b in enumerate(self.scene.get("bars") or []):
             x = _f(b.get("x"), math.nan)
-            if not math.isfinite(x) or x <= self.lo + BAR_LO_TOL_SS * sp or x > self.hi + BAR_HI_TOL_SS * sp:
+            if not math.isfinite(x) or x > self.hi + BAR_HI_TOL_SS * sp:
+                continue
+            if x <= self.lo + BAR_LO_TOL_SS * sp and not (BAR_REPEAT_START and self.repeat_start(b, x)):
                 continue
             kind = b.get("kind")
             if kind in (None, "normal"):
@@ -1055,6 +1127,15 @@ class _Reader:
                 continue  # "start" and "none" are no bar line of the print
             out.append((x, RANK["bar"], Mark("bar", None, value), {"kind": "bar", "id": i, "box": [x - 2, top, x + 2, bottom], "est": bool(b.get("est"))}))
         return out
+
+    def repeat_start(self, b, x: float) -> bool:
+        """the bar at `lo` of a crop that starts the línea (`lo` is the scene's first bar) is a repeat start printed after a clef or an armadura of the línea"""
+        if b.get("kind") not in ("repeat-start", "repeat-both") or abs(x - self.lo) > BAR_LO_TOL_SS * self.sp + 1e-6:
+            return False
+        if self.lo > self.first_bar + FIRST_BAR_TOL_SS * self.sp:
+            return False
+        left = [_box(c) for c in self.scene.get("claves") or []] + [_box(a) for a in self.scene.get("armaduras") or []]
+        return any(bb is not None and bb[2] <= x + 1e-6 for bb in left)
 
     def clef_key_marks(self):
         out = []

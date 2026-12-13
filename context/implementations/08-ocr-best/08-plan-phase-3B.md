@@ -15,7 +15,7 @@ are paused in the background; Phase 3B reuses their code where this plan says so
 | 3B.1 | The granular dataset | Opus 5.5 (orchestrator) | done (2026-12-10) |
 | 3B.2 | One detector per casuística | Opus 5.5 (orchestrator) | done (2026-12-11; the viewer layers moved to 3B.3.1) |
 | 3B.3 | The reader from the detectors, and the LLM as a checker | Opus 5.5 (4 sessions at once, then 1) | done (3B.3.1 done 2026-12-12; 3B.3.2 done 2026-12-12; 3B.3.3 done 2026-12-12; 3B.3.4 done 2026-12-12; 3B.3.5 done 2026-12-12: G4 not accepted) |
-| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | round 1 done (G5 reviewed 2026-12-13: "muy bien"); round 2 done (G6 approved 2026-12-13; pval once: 276 -> 163 critical, 50 checker calls) |
+| 3B.4 | The faults of G4 and a rendering that keeps the original's spacing | Opus 5.5 orchestrator, Opus 5.5 supervisors, Sonnet 5.5 workers | round 1 done (G5 reviewed 2026-12-13: "muy bien"); round 2 done (G6 approved 2026-12-13; pval once: 276 -> 163 critical, 50 checker calls); round 3: scene-8 done (gval 35 -> 26, gtrain 308 -> 190, pdev 70 -> 44), gate G7 waiting (2026-12-13) |
 
 Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.1 + 3B.3.2 + 3B.3.3 + 3B.3.4 at the same time, then 3B.3.5.
 
@@ -155,6 +155,7 @@ At a gate the session stops with a short message (the link, the counts, what to 
 | 2026-12-11 | A number of a tresillo or grupo is given only when it is certain that it belongs to the grupo; unsure = no number | "this numbering task is the most challenging task so I don't want it to become a real blocker" |
 | 2026-12-11 | Notas de adorno, Otros and the numbers: OK at G3, the small faults fixed with no new review | The user |
 | 2026-12-11 | The next subphases run in parallel, more than before | The user: the Claude subscription has room; speed up |
+| 2026-12-13 | Round 3 of Phase 3B.4 on the tuning sets (figuras, puntillos and alteraciones, heads and the frame), no LLM call, then gate G7 | The user, after pasajes val once (163 critical) |
 | 2026-12-09 | Palos and grupos are redone by two Opus 5.5 subagents (web research first, Sonnet 5.5 workers for trials, checks with their own eyes), in a new session | The user, after G2 |
 
 ## 4. Phase 3B.1: The granular dataset
@@ -417,6 +418,22 @@ The user at G5 (marks in `/mnt/ssd2/aimpromptu/ocr/granular/full/g4-reviews.json
 - The hard rules of round 2, as code checks: (8) a member's figure comes from its own líneas gruesas, never from the rest of its grupo; a staff line is never a línea gruesa; (9) an adorno corchea with a visible gancho is a corchea; (10) two heads of a second in a chord are two heads; (11) an alteración under or over an ornament sign does not change the next note.
 - **3B.4.11, pasajes val with about 50 calls**: scene-7 and the reader on all pval crops (the write-once guard with `--again` and the user's word of 2026-12-13); the checker only on at most 50 crops chosen by code (the crops with sure doubts of 3B.3.3 or with critical rule violations), no verify calls beyond that budget.
 
+### 7.11 Round 3: the critical rows left after round 2 (2026-12-13)
+After pasajes val once (276 -> 163 critical; notas 0.9726, below GPT-6.2 Sol v3's 0.983), **the user chose round 3 on the tuning sets** (2026-12-13): the critical rows that scene-7 still has, on granular val, granular train and pasajes dev only, with **no LLM call**; then gate G7 with the user's review. Pasajes val is not measured again in this round.
+
+| Subphase | Family (critical rows of scene-7: gval / gtrain / pdev) | Owner | Folders it owns | Cores |
+|---|---|---|---|---|
+| 3B.4.12 | **Figuras**: a wrong figure (9 / 100 / 20), in grupos and loose notes (ganchos, hollow or filled heads, chords that share a palo, second voices); the subgrupo case left (chopin variations p0010 l3 c2) | Opus 5.5 supervisor | `det/figuras/`, `det/grupos/`, `fix/grupos/`, `fix/subgrupos/`, `fix/zoom/`, `fix/figuras/` (new) | 18-21 |
+| 3B.4.13 | **Puntillos and alteraciones**: puntillos (5 / 52 / 7) and signs (7 / 50 / 15): a dot or a sign missed, added or given to the wrong head, and the reader's rules of signs (armadura, a sign that lasts to the bar, naturals) | Opus 5.5 supervisor | `det/puntillos/`, `det/alteraciones/`, `signnet/`, `reader/`, `fix/ornament/`, `fix/signs/` (new), `fix/puntillos/` (new) | 22-25 |
+| 3B.4.14 | **Heads missing or extra, and the frame**: heads (7 / 68 / 20), octavas (3 / 19 / 4), bar lines (2 / 8 / 2), claves (1 / 5 / 1), armaduras (1 / 6 / 1) | Opus 5.5 supervisor | `det/otros/`, `det/octavas/`, `det/claves/`, `det/silencios/`, `det/adornos/`, `fix/heads/`, `fix/adornos/`, `fix/pentagramas/`, `fix/place/`, `fix/crops/`, `scene/` (but `crop.py`; behind a switch), `fix/frame/` (new) | 26-29 |
+| 3B.4.15 | All together (scene-8), every rule check, gate G7 | orchestrator + Sonnet 5.5 | all | 16-31 |
+
+- **The base of round 3** is scene-7, reader only: `/mnt/ssd2/aimpromptu/ocr/granular/scene7/<set>/` (gval 35, gtrain 308, pdev 70 critical). A step is measured with `lab.granular.scene7.run7` (scene-7 scenes -> step -> reader -> measure against scene-7's readings, crops better / worse, rule checks; with no step it gives scene-7 again, checked on gval). The rules of 7.1 and 7.10 still apply (owned folders, rule checks for every hard rule, no pval, no gtest, no LLM, 2 Sonnet workers at most per supervisor, only critical rows matter).
+- First task of each supervisor: trace every critical row of its family on the three sets to its cause (`reader/causes.py`: detector, reader, or the truth), count the causes, and fix the main ones as a general method.
+- A rule of music notation that the reader breaks becomes a code check like the user's hard rules (for example: a sign lasts to the end of its compás, on its own place and pentagrama only).
+- A fault of another family's folder: `SendMessage` to the orchestrator. Changes of `reader/` asked by 3B.4.12 or 3B.4.14 go through 3B.4.13.
+- **3B.4.15**: scene-8 = scene-7 + the steps that made the measure better, every rule check on all outputs, then the G7 page (port 8104) with the critical rows first; the readings with the LLM checker on at most about 50 crops chosen by code use only stored answers (no new call). The rule modules learn a list of image roots (owed from 3B.4.11).
+
 ## 8. Change log
 
 | Date | Phase | Change |
@@ -433,3 +450,4 @@ The user at G5 (marks in `/mnt/ssd2/aimpromptu/ocr/granular/full/g4-reviews.json
 | 2026-12-12 | 3B.4 | Section 7 written: 3B.4.0 (shared base) + six families with an Opus 5.5 supervisor each (owned folders, post hoc scene steps, rule checks) + 3B.4.7 (scene-6, gate G5); `src/aitu_backend/sheet/engrave/` open to 3B.4.6 as an option off by default |
 | 2026-12-13 | 3B.4 | Integration order grupos before adornos (3B.4.2 gives heads back only to grupos still in the scene); scene-6 = the pentagramas scenes -> grupos -> zoom -> adornos -> parity; the checker keeps every correction kind but `sign`, with the place guard |
 | 2026-12-13 | 3B.4 | Round 2 (7.10) from the user's G5 review: grupos and subgrupos, adornos with zoom, smaller cases; only critical rows matter; pval once after round 2 with at most about 50 checker calls |
+| 2026-12-13 | 3B.4 | Round 3 (7.11), the user's choice after pval once: three families of the critical rows left (figuras; puntillos and alteraciones; heads and the frame) on the tuning sets, base scene-7, no LLM call; scene-8 and gate G7 |

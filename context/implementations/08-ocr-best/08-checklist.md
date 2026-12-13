@@ -217,7 +217,7 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - The user's chopin crop was broken by the LLM checker, not the reader (a guard for 3B.4.7); main reader cause: a head beyond the last ledger line put one step too far (parity step: gval critical 58 -> 52, gtrain 573 -> 531, pdev bench 1 050 -> 989)
 - [x] 3B.4.6 The spacing of the rendering: the original's x carried into the drawing, checked by our OCR on our rendering
   - Engine options off by default (the app unchanged): head x error gval 1.08 -> 0.08 staff spaces, pdev 1.68 -> 0.23; our heads network on our rendering agrees (gval 0.10)
-- [ ] 3B.4.7 All together (scene-6, checker), every rule check, gate G5
+- [x] 3B.4.7 All together (scene-6, checker), every rule check, gate G5 (reviewed 2026-12-13: "muy bien"; round 2 from its marks)
   - scene-6 + checker (no sign corrections, place guard) + same-head: gval critical 58 -> 40, pdev 176 -> 56 (bench 1 050 -> 374); G5 reviewed 2026-12-13: "muy bien", round 2 below; the 3 bad crops confirmed
 - [x] 3B.4.8 Grupos and subgrupos (members of different figures in one grupo; staff lines are no líneas gruesas)
   - The user's 4 crops were read right by the reader and broken by the LLM checker: a guard refuses figure corrections the member's own ink contradicts (gval final 40 -> 33 critical, offline); ink step for member beam counts: gval 43 -> 40, gtrain 322 -> 315, 0 crops worse
@@ -225,6 +225,14 @@ Plan: [`08-plan.md`](08-plan.md). One box per task; a box is ticked only when th
   - The adornos detector on enlarged tiles around every small head: the user's 3 crops equal the truth; gval 43 -> 41, gtrain 322 -> 319, pdev 75 -> 73, 0 crops worse
 - [x] 3B.4.10 Smaller cases (fused seconds in chords, alteraciones of ornaments, spacing of the last notes)
 - [x] 3B.4.11 All together again (scene-7), gate G6, pasajes val once with at most about 50 checker calls
+- [x] 3B.4.12 Figuras: the wrong figures left (grupos and loose notes; one figure per palo)
+  - voices, palos, ganchos, sub2, counts: gval 35 -> 33, gtrain 308 -> 253, pdev 70 -> 63, 0 crops worse
+- [x] 3B.4.13 Puntillos and alteraciones (detectors, owners, the reader's rules of signs)
+  - dot of an ignored stem, repeat dots, small signs, arpegio pieces, 4 reader switches: gval 35 -> 34, gtrain 308 -> 277, pdev 70 -> 59; 4 worse crops are truths against format 4.1
+- [x] 3B.4.14 Heads missing or extra, and the frame (octavas, bar lines, claves, armaduras)
+  - sameside, gap, keys, claves, octavas: gval 35 -> 29, gtrain 308 -> 275, pdev 70 -> 62, 0 crops worse
+- [ ] 3B.4.15 All together (scene-8), every rule check, gate G7
+  - scene-8: gval 35 -> 26, gtrain 308 -> 190, pdev 70 -> 44 (bench 451 -> 287); G7 page ready, waiting for the user
 
 ## Phase 4: The OCR and the feedback loop (Fable 5.2; stopped 2026-12-07, replaced by Phase 3.1)
 - [x] 4.1 Error map of the baseline on val

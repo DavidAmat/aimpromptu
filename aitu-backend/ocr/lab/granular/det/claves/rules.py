@@ -172,13 +172,17 @@ def nat_run_ok(nats: list, st: Staff, clef: str) -> bool:
     return any(all(abs(y - st.y_of(POS[(clef, k)][a + j], x)) <= 0.8 * st.sp(x) for j, (x, y) in enumerate(cs)) for k in ("sostenido", "bemol") for a in range(0, 8 - n))
 
 
+BEFORE_RIGHT = None   # off: a clave whose centre is less than one space right of the staff's x0 is dropped 'before-the-pentagrama'. A number (spaces): only when its RIGHT edge is also left of x0 + that much
+# (a brace stands left of the staff; a clave at the start of a línea whose staff the segmenter began right of the clave's left edge reaches over the lines: ``fix/frame/claves.py`` sets 1.5)
+
+
 def check_clave_place(box, kind, st: Staff) -> list[str]:
     """A clave has one place and one size (measured on the 713 known claves of train + val, 2026-12-10; the few outside are wrong truths: braces, cut clefs). It takes out the brace read as a
     clave de sol and the silencio de corchea read as a clave de fa."""
     cx = (box[0] + box[2]) / 2; sp = max(1.0, st.sp(cx)); w, h = (box[2] - box[0]) / sp, (box[3] - box[1]) / sp
     top, bot = (box[1] - st.top(cx)) / sp, (box[3] - st.bot(cx)) / sp   # > 0 = below the line
     v = []
-    if cx - st.x0 < 1.0 * sp and st.x0 > 0: v.append("before-the-pentagrama")
+    if cx - st.x0 < 1.0 * sp and st.x0 > 0 and (BEFORE_RIGHT is None or box[2] < st.x0 + BEFORE_RIGHT * sp): v.append("before-the-pentagrama")
     if kind == "clave-de-fa":
         if h < 1.4 or w < 1.1: v.append("too-small")
         if not -0.9 <= top <= 0.9: v.append("wrong-height")
