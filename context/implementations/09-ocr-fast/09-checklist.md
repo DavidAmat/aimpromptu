@@ -3,11 +3,15 @@
 The status lookup of [`09-plan.md`](09-plan.md). One box per task; a line under a box when the result changed the plan.
 
 ## Phase 1: Measure: the speed bench and the accuracy gate (Opus 5.5)
-- [ ] 1.1 The speed bench and the 150-page test PDF
-- [ ] 1.2 The profiler (per stage, GPU and CPU, warm and cold)
-- [ ] 1.3 The accuracy gate, proved on today's chain
-- [ ] 1.4 The baseline (speed bench on GPU and CPU, the 150-page test)
-- [ ] 1.5 Astra's review of the profile; Phases 2 and 4 ranked
+- [x] 1.1 The speed bench and the 150-page test PDF
+  - 40 pages (218 líneas, 30 PDFs, 9 composers); the 150-page test is Schubert `Klavierstucke_i.pdf` (153 pages); "Op. 2" is Chopin's Op. 2 variations
+- [x] 1.2 The profiler (per stage, GPU and CPU, warm and cold)
+- [x] 1.3 The accuracy gate, proved on today's chain
+  - gval 20, gtrain 140, pdev 22 and every crop byte-equal; found: the 4 GB GPU cap of the reader crashes two big Debussy líneas (the gate retries at 3x)
+- [x] 1.4 The baseline (speed bench on GPU and CPU, the 150-page test)
+  - GPU 20.25 s a page warm, 21.2 cold, the 150-page test 49.3 min; CPU 167 s a page; GPU idle 95 %, `grupos.decode` 37 % of a GPU page; noise floor of the reading measured (182 -> 195 critical from a 0.1 % scale change)
+- [x] 1.5 Astra's review of the profile; Phases 2 and 4 ranked
+  - Phase 2 reordered (workers + compiled grupos decoder first, the 4 GB GPU cap fixed); Phase 4 starts with selective zoom; `09-astra-consultation-2.md`
 
 ## Phase 2: Free speed: the same readings, faster (Opus 5.5)
 - [ ] 2.1 A long-lived reader worker, pages in flight, CPU decoding helpers

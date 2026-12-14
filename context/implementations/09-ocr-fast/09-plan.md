@@ -10,7 +10,7 @@ Branch: `feat/ocr-fast`
 
 | Phase | Title | Model | Status |
 |---|---|---|---|
-| 1 | Measure: the speed bench and the accuracy gate | Opus 5.5 (orchestrator) | not started |
+| 1 | Measure: the speed bench and the accuracy gate | Opus 5.5 (orchestrator) | done |
 | 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | not started |
 | 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | not started |
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | not started |
@@ -160,22 +160,32 @@ change of the reading.
 **Read first:** `09-implementation-phase-1.md` (the profile and Astra's ranking); the files named there; `aitu-backend/ocr/lab/export_app.py`;
 `aitu-backend/src/aitu_backend/pdf_piece/{reading,worker,piece}.py`.
 
-**Tasks (in the order of the profile; each one measured on the speed bench and checked "same reading" before the next):**
-- **2.1** A long-lived reader worker that keeps the models loaded, with several pages in flight and CPU helpers for the decoding on cores
-  16-31 (the lab runner's asynchronous decoders, adapted to scene-9); the reading order restored before the second pass.
-- **2.2** The ensembles averaged on the GPU and copied once; the same detector batched across líneas, bucketed by size.
-- **2.3** No repeated work: the staff re-read reuses the image maps when only the staffs change; the JSON round trips between stages
-  replaced by objects in memory (the same values).
-- **2.4** The hottest CPU decoders made faster (vectorized, or compiled with numba), with the same output.
-- **2.5** On the GPU: `channels_last`, `torch.compile` or CUDA graphs on the hot detectors, kept only when the reading stays the same.
-- **2.6** Several workers: the best mix of GPU processes and CPU workers for a whole book, within the heat limit (section 2.2).
+**Tasks (in the order of the profile of Phase 1; each one measured on the speed bench and checked "same reading" before the next):**
+- **2.1** A long-lived reader worker that keeps the models loaded, with several líneas and pages in flight and CPU helpers for the decoding
+  on cores 16-31 (the lab runner's asynchronous decoders, adapted to scene-9); the reading order restored before the second pass. First two
+  full chains x 4 threads (cheap), then one GPU owner + 4-6 single-thread CPU helpers; queues bounded by bytes. **No línea lost by out of
+  memory:** the 4 GB GPU cap of `Scene` (and of the zoom loader) made 3 of ~970 measured líneas fail; the worker gets a measured larger cap or a
+  retry at a larger cap (this changes only the líneas that fail today).
+- **2.4** `grupos.decode` compiled (Numba or Cython on array loops, no fast math): 37 % of the page time today. First replay saved maps and
+  compare the intermediate candidates; keep the traversal order, ties, rounding and thresholds. Then the next CPU decoders by the profile
+  (puntillos, `pentagramas.find_all`, adornos, octavas), sampled inside before compiling.
+- **2.2** The grupos ensemble averaged on the GPU in the same member order and FP32 sum, copied once (151 GB of copies on the bench today);
+  the same detector batched across líneas only when the reading stays byte-equal.
+- **2.3** No repeated work: the scene7 zoom keeps the native-scale grupos read of a tile across its scales; the staff re-read reuses the
+  image maps when only the staffs change; the JSON round trips replaced by objects in memory (the same values).
+- **2.5** On the GPU: CUDA graphs on fixed shapes first (no new kernels), then `channels_last` / `torch.compile`, kept only when the reading
+  stays byte-equal. (AltNet of the signs on the GPU changes floats: it goes to Phase 4 unless it is byte-equal.)
+- **2.6** Several workers: the best mix of GPU processes and CPU workers for a whole book, within the heat limit (section 2.2; at most ~12
+  busy cores: 2 processes x 4 threads plus a GPU run already reached 96 C).
 - **2.7** The changes made in the lab and copied to the app with `export_app.py`; the copy tests and the backend suite pass.
 
 Parallel: 2.1 and 2.4 at the same time (different files); 2.2 and 2.3 after 2.1. Each code task: one subagent; its first result is
-checked by the orchestrator with the gate.
+checked by the orchestrator with the gate (`python -m lab.fast.gate`, stored segments; `gate same` on the speed bench annotations of
+`python -m lab.fast.profile`).
 
 **Done when:** same reading on the gate and on the speed bench; the warm page time, the cold one and the 150-page time are measured and
-written, with the gain per task.
+written, with the gain per task. Expected (Astra, from the profile): 2-3 s a page sustained on a book, 5 to 7.5 minutes for the 150-page test
+(today 19.3 s a page, 49.3 minutes).
 
 ## 6. Phase 3: The work skeleton: where each work starts and ends, and its title
 
@@ -217,23 +227,27 @@ skeleton of a 400-page book takes under a minute; the numbers are in `09-impleme
 **Why.** If, after Phase 2, the networks themselves still take more than the 2 s a page, they must cost less: fewer nets, fewer passes,
 lower precision. Each trial is accepted only inside section 2.1's "small loss".
 
-**Read first:** `09-implementation-phase-1.md` and `09-implementation-phase-2.md`; `09-astra-consultation-1.md` section A rows 4-6; the
+**Read first:** `09-implementation-phase-1.md` and `09-implementation-phase-2.md`; `09-astra-consultation-1.md` section A rows 4-6 and `09-astra-consultation-2.md` (Phase 4 ranked); the
 detector folders the profile names (`aitu-backend/ocr/lab/granular/det/<name>/`); the training data of 08 under
 `/mnt/ssd2/aimpromptu/ocr/granular/`.
 
 **Tasks (one row of the notes per trial: gain in page time, gate numbers, kept or not):**
-- **4.1** The fixes measured one by one (time and the errors each one removes); expensive re-reads run only where their own signals
-  ask (candidate regions, small heads, uncertain staffs).
+- **4.1** Selective zoom first (the biggest lossy gain by the profile): a trigger for the full-línea enlarged grupos read (25 % of the page
+  time today) and fewer scene7 adorno-zoom scales; then the other fixes measured one by one (time and the errors each one removes), the
+  expensive re-reads only where their own signals ask (candidate regions, small heads, uncertain staffs); AltNet of the signs on the GPU.
 - **4.2** The ensembles: the best single member at both scales; if it loses, a student distilled from the three-member teacher (grupos,
   then silencios, otros, figuras). The second grupos scale only on the tiles that need it.
-- **4.3** Lower precision: FP16 against BF16 on the GPU; INT8 (static, calibrated) on the CPU for the CPU path, then on the GPU.
+- **4.3** Lower precision: INT8 (static, calibrated) and ONNX Runtime **for the CPU path** first (the networks are 86 % of a CPU línea); FP16
+  against BF16 on the GPU only if the GPU becomes the bottleneck (all GPU forwards are ~1 s a page today).
 - **4.4** Serving: one hot detector exported to ONNX Runtime CUDA with I/O binding; TensorRT only if its build matches CUDA 13 here.
 - **4.5** Resolution: fewer pixels per staff space only as the last trial (it threatens dots, accidentals and small notes).
 - **4.6** The kept trials together, checked once more on the gate; new weights in a new folder (`<AITU_OMR_MODELS>/ocr09/`) with their
   fingerprints; the lab copied to the app.
 
 **Done when:** the warm page time on the GPU is 2 s or less on the speed bench (or the notes show why not, with the best number reached
-and its cost in errors), and the gate is inside "small loss".
+and its cost in errors), and the gate is inside "small loss". **Noise floor** (Phase 1): a 0.1 % change of the línea's scale alone moves gval
+from 20 to 24 critical rows (2 crops better, 4 worse); a trial's loss is judged against this noise, measured on all three sets in
+`09-implementation-phase-1.md`.
 
 ## 8. Phase 5: The ingestion pipeline: many PDFs, the whole machine
 
@@ -304,3 +318,4 @@ skeleton fields). **Can run at the same time as:** 5.
 | Date | Phase | Change |
 |---|---|---|
 | 2026-12-14 | plan | Written from `09-prompt.md` and the first Astra consultation (`09-astra-consultation-1.md`) |
+| 2026-12-14 | 2, 4 | Phase 1's profile (GPU idle 95 %, `grupos.decode` 37 %) and Astra's second consultation (`09-astra-consultation-2.md`): Phase 2 reordered (workers and the compiled grupos decoder first, the 4 GB GPU cap fixed, AltNet on the GPU moved to Phase 4), its expected result written; Phase 4 starts with selective zoom, puts INT8/ONNX on the CPU path, and judges losses against the measured noise floor |
