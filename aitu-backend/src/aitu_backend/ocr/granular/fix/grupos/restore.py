@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/grupos/restore.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/grupos/restore.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Fix grupos (3B.4.4), post hoc on a scene: a grupo the scene dropped as "adorno" is put back when most of its heads are not adorno heads (scene JSON + línea image in -> scene JSON out).
 
 ``scene/assemble.build_scene`` lets the adornos take heads first and drops WHOLE every Grupos grupo that shares a head with a real adorno (``dropped``: item "grupo", why "adorno"; only its box and score are kept).

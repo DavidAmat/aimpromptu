@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/grupos/posthoc.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/grupos/posthoc.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Fix grupos (3B.4.4), post hoc on the scenes (scene JSON in -> scene JSON out): the heads that a grupo's palos serve but the detectors left out (a faint or missing palo) go into the grupo.
 
 - ``chord`` (Rule 6): an orphan head stacked on / served by the palo of a member of a grupo is a head of that member (``geom.chord_target``).

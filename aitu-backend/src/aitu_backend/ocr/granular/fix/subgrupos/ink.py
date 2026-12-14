@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/subgrupos/ink.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/subgrupos/ink.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The líneas gruesas that a member's own palo reaches, counted in the ink (3B.4.8, hard rule 8 of round 2).
 
 A member's figure comes from the líneas gruesas that touch its own palo on each side (full beams, partial beams, stubs), never from the rest of its grupo; a staff line is never a línea gruesa.

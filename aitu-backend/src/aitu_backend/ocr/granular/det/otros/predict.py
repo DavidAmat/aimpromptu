@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Runs the Trinos detector: the network's two maps (tr letters / wavy line) of an image, then CODE: the letters and the lines are found as pieces of the maps, joined (a "tr" and the wavy line that follows it = one
 ``tr-zigzag``), measured tight on the ink, given the note they stand over (the heads of the Grupos detector: ``det/grupos``, finished, imported) and passed through the rules.
 

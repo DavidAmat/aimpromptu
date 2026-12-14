@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/common.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/common.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Shared pieces of the Notas de adorno detector: the enlarged image (a small head gets the size of a normal one), its staffs, the Grupos output moved back to the original pixels, the inputs of a crop."""
 from __future__ import annotations
 from aitu_backend.ocr.weights import det as _weights  # noqa: E402

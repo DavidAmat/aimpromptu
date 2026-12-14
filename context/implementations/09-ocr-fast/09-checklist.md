@@ -14,13 +14,20 @@ The status lookup of [`09-plan.md`](09-plan.md). One box per task; a line under 
   - Phase 2 reordered (workers + compiled grupos decoder first, the 4 GB GPU cap fixed); Phase 4 starts with selective zoom; `09-astra-consultation-2.md`
 
 ## Phase 2: Free speed: the same readings, faster (Opus 5.5)
-- [ ] 2.1 A long-lived reader worker, pages in flight, CPU decoding helpers
-- [ ] 2.2 Ensembles averaged on the GPU; batches across líneas
-- [ ] 2.3 No repeated work (staff re-read, JSON round trips)
-- [ ] 2.4 Faster CPU decoders
-- [ ] 2.5 channels_last, torch.compile, CUDA graphs (only with the same reading)
-- [ ] 2.6 Several workers for a whole book, within the heat limit
-- [ ] 2.7 Copied to the app; copy tests and backend suite pass
+- [x] 2.1 A long-lived reader worker, pages in flight, CPU decoding helpers
+  - a pool of full chains, not CPU helpers (CPU-bound): 8 workers x 1 thread 3.90 s a page, byte-equal; the Grupos lock and empty cache needed for 8 workers
+- [x] 2.2 Ensembles averaged on the GPU; batches across líneas
+  - the mean on the GPU is byte-equal (D2H 3x less); batches across líneas not done (GPU ~90 % idle)
+- [x] 2.3 No repeated work (staff re-read, JSON round trips)
+  - small: ~3 % (one staff re-read in 218 líneas; scene7 native read once per tile); JSON round trips left (0.2 %)
+- [x] 2.4 Faster CPU decoders
+  - `grupos.decode` 2.76x (numba, byte-equal; 70 % of it was `grupos.find_grupo`, now a compiled copy in `det/grupos/fast.py`); ledgers, peaks, `_sets_in`, `line_thickness` compiled; Op. 2 p9-11 82.6 -> 40.6 s
+- [x] 2.5 channels_last, torch.compile, CUDA graphs (only with the same reading)
+  - measured, not done: the CPU is the limit (2 GPU slots changed nothing); one width per línea; at most ~0.2 s a page
+- [x] 2.6 Several workers for a whole book, within the heat limit
+  - 8 workers x 1 thread on cores 16-31: the 150-page test in 4.98 min (1.95 s a page), 865/865 equal; N > 8 blocked by the 95 C guard
+- [x] 2.7 Copied to the app; copy tests and backend suite pass
+  - the pool moved to `src/aitu_backend/pdf_piece/pool.py`; the app reads Op. 2 p9-11 in 20 s (was 92 s), 12/12 equal; suite 1762 passed
 
 ## Phase 3: The work skeleton (Opus 5.5)
 - [ ] 3.1 The truth: 15-20 books and the one-work Chopin files

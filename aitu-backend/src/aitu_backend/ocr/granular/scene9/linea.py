@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene9/linea.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene9/linea.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """scene-9 on a whole línea of any PDF page (Phase 5, task 5.2): the reader Phase 3B gave the app, as one call.
 
 The chain, in the order the scene roots of 3B.4 were built (``08-implementation-phase-3B.4.md`` section 9.3):
@@ -76,16 +76,20 @@ class Chain:
 
         img = ln.img
         info: dict = {}
-        t0 = time.perf_counter()
-        s = _j(self.sc.read_cut(ln, seg))
-        self._t("scene", t0)
-        t0 = time.perf_counter()
-        staffs, meta = PS.staffs_from_scene(s)
-        ns, nm, rep = PS.complete(img, staffs, meta, found=PD.find_all(img))
-        if rep["added"] or rep["extended"]:
-            s = _j(self.sc.read(img, ns, s["bars"], s["compases"], s["image"], nm))
-            info["pentagramas"] = {"added": len(rep["added"]), "extended": len(rep["extended"])}
-        self._t("pentagramas", t0)
+        self.sc.hold_maps(True)  # the Grupos maps of the first read stay for the staff re-read (``scene.reuse``); dropped below, whatever happens
+        try:
+            t0 = time.perf_counter()
+            s = _j(self.sc.read_cut(ln, seg))
+            self._t("scene", t0)
+            t0 = time.perf_counter()
+            staffs, meta = PS.staffs_from_scene(s)
+            ns, nm, rep = PS.complete(img, staffs, meta, found=PD.find_all(img))
+            if rep["added"] or rep["extended"]:
+                s = _j(self.sc.read(img, ns, s["bars"], s["compases"], s["image"], nm))
+                info["pentagramas"] = {"added": len(rep["added"]), "extended": len(rep["extended"])}
+            self._t("pentagramas", t0)
+        finally:
+            self.sc.hold_maps(False)
         for name, fn in (("scene6", c6.apply), ("scene7", c7.apply), ("scene8", c8.apply), ("scene9", c9.step)):
             t0 = time.perf_counter()
             s, i = fn(copy.deepcopy(s), img)

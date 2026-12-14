@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/grupos/staffs.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/grupos/staffs.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The pentagramas of an image as an optional input of the Grupos detector (the rule of ``lab/granular/det/README.md`` section 2.1).
 
 ``Staffs(lines)``: ``lines`` = one list per pentagrama of five lines ``(x0, y0, x1, y1)`` in the pixels of the image, top pentagrama first (the ``staffs`` of

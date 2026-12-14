@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/check_grupos.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/check_grupos.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The check of the rule of ``lab/granular/det/README.md`` section 2.1 on EVERY predicted grupo of a folder of predictions (the user, 2026-12-10: the red box of a
 grupo took líneas gruesas of another pentagrama: "inaceptable").
 

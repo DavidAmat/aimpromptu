@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/size.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/size.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The size step of 3B.4.16: a post hoc scene step that measures every note head against the staff space and the normal heads of its línea and marks the small ones ``small: true`` (the reader writes ``sm``).
 
 The scene's own ``small`` flag (``det/adornos/sizes.py``) takes the p75 of all the línea's head widths as the normal size, so a línea where most heads are small (a run of small notes, a left-hand figure) is missed.

@@ -6,7 +6,8 @@ The reader itself is :mod:`aitu_backend.ocr`: the scene-9 reader of implementati
 * :mod:`~aitu_backend.pdf_piece.networks`: the reader's weights, checked against their fingerprints; the device of
   a reading.
 * :mod:`~aitu_backend.pdf_piece.reading`: a PDF read in a child process (:mod:`~aitu_backend.pdf_piece.worker`), on
-  the GPU or on the CPU, on a few cores (07, Phase 6, decision 6).
+  the GPU or on the CPU, on a few cores (07, Phase 6, decision 6). The child runs a pool of reader processes
+  (:mod:`~aitu_backend.pdf_piece.pool`, implementation 09, Phase 2).
 * :mod:`~aitu_backend.pdf_piece.piece`: the upload, the job and what a reading writes.
 
 Nothing is imported here, so the child process can set its cores before numpy and torch load.

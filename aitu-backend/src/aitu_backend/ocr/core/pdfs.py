@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/pdfs.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/pdfs.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Where the PDFs and the data of implementation 08 are, and the id of each PDF (08-plan section 2.1).
 
 The id of a PDF is its path below ``PARTITURAS``, lowercased, without ``.pdf``, with ``/`` turned into ``__`` and

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/assemble.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/assemble.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """From the heads, palos and grupos of the Grupos detector to the units of figuras sueltas (the rule part of the detector; the readers of hollow / filled and of the ganchos are in ``read.py``).
 
 ``units(img, staffs, G)`` -> (candidates, dropped): a candidate = {"heads": [box...], "palo": box or None, "up": bool or None, "score": float} where ``G`` is the output of the Grupos

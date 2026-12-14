@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.16 small notes and dense passages: the post hoc chain after scene-8 (``scene JSON in -> scene JSON out``, ``base4.posthoc`` / ``scene8.run8``'s contract).
 
     size     ``fix.small.size``    the size of each head against the staff space and the normal heads of the línea -> ``small`` (the reader writes ``sm``)

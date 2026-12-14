@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/gap.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/gap.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.14 round 3: a head between two staffs in the wrong pentagrama: a post hoc step ``scene JSON in -> scene JSON out``.
 
 ``scene/ledger.py`` puts a head in the gap between two pentagramas in the pentagrama whose ledger lines reach it; when both or neither reach (a doubt: ``decide(...)["pick"] is None``) it takes the

@@ -11,7 +11,7 @@ Branch: `feat/ocr-fast`
 | Phase | Title | Model | Status |
 |---|---|---|---|
 | 1 | Measure: the speed bench and the accuracy gate | Opus 5.5 (orchestrator) | done |
-| 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | not started |
+| 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | done |
 | 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | not started |
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | not started |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
@@ -227,6 +227,11 @@ skeleton of a 400-page book takes under a minute; the numbers are in `09-impleme
 **Why.** If, after Phase 2, the networks themselves still take more than the 2 s a page, they must cost less: fewer nets, fewer passes,
 lower precision. Each trial is accepted only inside section 2.1's "small loss".
 
+**After Phase 2 (2026-12-14):** the GPU goal is met with the same reading on a free card (speed bench 2.18 s a page, the 150-page test 4.98
+min, 8 workers). What is left for this phase: the CPU path (~150 s a page, the networks are ~89 % of it) and a GPU shared with the backend's
+transcription model (~5 workers fit, ~3 s a page estimated). The user decides whether this phase still runs, and on what (Phase 2's final
+message).
+
 **Read first:** `09-implementation-phase-1.md` and `09-implementation-phase-2.md`; `09-astra-consultation-1.md` section A rows 4-6 and `09-astra-consultation-2.md` (Phase 4 ranked); the
 detector folders the profile names (`aitu-backend/ocr/lab/granular/det/<name>/`); the training data of 08 under
 `/mnt/ssd2/aimpromptu/ocr/granular/`.
@@ -319,3 +324,4 @@ skeleton fields). **Can run at the same time as:** 5.
 |---|---|---|
 | 2026-12-14 | plan | Written from `09-prompt.md` and the first Astra consultation (`09-astra-consultation-1.md`) |
 | 2026-12-14 | 2, 4 | Phase 1's profile (GPU idle 95 %, `grupos.decode` 37 %) and Astra's second consultation (`09-astra-consultation-2.md`): Phase 2 reordered (workers and the compiled grupos decoder first, the 4 GB GPU cap fixed, AltNet on the GPU moved to Phase 4), its expected result written; Phase 4 starts with selective zoom, puts INT8/ONNX on the CPU path, and judges losses against the measured noise floor |
+| 2026-12-14 | 2, 4 | Phase 2 done: the reader pool (8 workers), compiled decoders, the ensemble mean on the GPU and the reuse gave 2.18 s a page and the 150-page test in 4.98 min with the same reading; 2.5 measured and not done (CPU-bound); the pool moved to `src/aitu_backend/pdf_piece/pool.py`. Phase 4's GPU goal is met: a note added to its Why; its scope waits for the user |

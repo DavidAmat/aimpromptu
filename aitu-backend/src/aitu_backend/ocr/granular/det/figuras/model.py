@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The two small networks that read a unit of a figura suelta (own code, own weights, no pretrained weights).
 
 ``TipNet``: the window around the free end of a palo (136 x 80 px at 24 px per space, the tip at row 14, the stem at column 29, the heads below: a down palo is mirrored) -> 6 logits:

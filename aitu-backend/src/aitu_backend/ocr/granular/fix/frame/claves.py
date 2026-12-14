@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/claves.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/claves.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The claves and the armadura printed at the START of a línea that the claves detector dropped -> restored (3B.4.14, post hoc ``scene JSON in -> scene JSON out``).
 
 ``det/claves/rules.check_clave_place`` drops a clave 'before-the-pentagrama' when its centre is less than one space right of the staff's ``x0``. When the segmenter began the staff right of the clef's

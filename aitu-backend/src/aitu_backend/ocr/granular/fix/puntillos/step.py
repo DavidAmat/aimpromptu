@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/puntillos/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/puntillos/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.13 puntillos that the format does not write: a post hoc step ``scene JSON in -> scene JSON out``.
 
 The reader gives every puntillo of the scene to the unit of its head (``reader/read.py dots()``). Two families of dots are not written by the format (``08-annotation-format.md`` section 4.1) or are no

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/annotation/write.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/annotation/write.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The writer of an annotation: `Annotation` -> text, one line per column or mark, tags in the order of the document."""
 
 from __future__ import annotations

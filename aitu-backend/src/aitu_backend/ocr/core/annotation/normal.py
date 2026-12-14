@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/annotation/normal.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/annotation/normal.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The counts of the short form (section 5.2), `resolve` and the canonical form of an annotation."""
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/numeros.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/numeros.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The numeros of tuplets, found where they must be: on the beam side of a grupo (the finished detector of grupos gives its líneas gruesas and its palos), centred on it, a digit-shaped blob of ink or two
 (``digits.py`` reads them one by one: any n from 2 to 48), with or without its bracket. A digit that stands by one head, off the middle of a grupo, in a row of digits, or by a text is told apart by its place.
 (Round 3: the first method, the network's own number heat alone, took fingering rows and tempo marks for numbers and missed clean 3s of unseen PDFs.)

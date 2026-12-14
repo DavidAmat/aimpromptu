@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/figuras/counts.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/figuras/counts.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.12 (kind D) the beam counts of grupo members, once more: a post hoc step ``scene JSON in -> scene JSON out`` (family "figuras").
 
 ``fix.subgrupos.step`` (3B.4.8) changes an inner side by one against the ink count (``subgrupos.ink.side_count``) only when the grupo's other inner sides agree with the net, so a grupo of two members (8. 16: the facing

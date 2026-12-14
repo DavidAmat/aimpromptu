@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/signs/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/signs/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.13: the post hoc steps of the family in one chain, after scene-7's: puntillos (``fix.puntillos.step``: the dot of an ignored stem, repeat-bar dots) -> small signs (``fix.signs.small``:
 signs of small notes dropped by the size rule) -> arpegio pieces (``fix.ornament.arpegio2``: part C2). A switch each in ``STEPS``; with none the scene is returned unchanged.
 The reader switches of the family (``reader.read``: ``SIGN_OTHER_PENT``, ``SIGN_NOHEAD_FAR``, ``SIGN_OVERLAP`` with ``SIGN_OVERLAP_MIN_SS=-0.2``, ``BAR_REPEAT_START``) are set apart (``--set-flag``).

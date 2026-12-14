@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/assemble.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/assemble.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """From the outputs of the detectors on one línea to the JSON of a scene (``README.md`` sections 3 and 4). Pure code: no network, no image reading beyond ``Ink`` (the place of a head); the tests feed it made-up outputs.
 
 ``build_scene(raw, staffs, ic, image, ...)`` -> the scene dict. ``raw`` = {"grupos": G0 (Grupos output), "grupos_more": the same with the heads of the enlarged read (or None), "silencios": [...], "claves": ..., "octavas": ...,

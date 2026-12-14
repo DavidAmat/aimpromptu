@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/silencios/known.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/silencios/known.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """What is known of a crop for the Silencios detector (used by ``measure.py`` and, for the weights of the loss, by ``data.py``).
 
 ``known(cid)`` -> {"sil": [{box, kind, main}]  silencios with a final box (samples of ``dataset/granular``; kind None when the sample box is not main),

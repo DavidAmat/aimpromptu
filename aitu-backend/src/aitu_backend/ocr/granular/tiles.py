@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/tiles.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/tiles.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Phase 3B.1.6: the tile cutter of the granular dataset.
 
 Takes the element records of the matchers (``match/units`` and ``match/marks``, approximate boxes), measures every box on the ink, sets the
@@ -138,10 +138,20 @@ def _ibox(b, W=None, H=None):
 # ------------------------------------------------------------------------------------------------ lines out of the ink (a variant of marks.remove_lines)
 
 
+FAST = True  # ``line_thickness`` with the compiled walk of ``det/grupos/fast.py``; False: the python loops
+
+
 def line_thickness(ink: np.ndarray, staves: list) -> int:
     """The median vertical thickness of the staff lines on the ink (px)."""
     H, W = ink.shape
     runs = []
+    if FAST and ink.dtype == np.bool_:  # the walks along the lines compiled (``det/grupos/fast.py``): the same runs, the same median
+        from aitu_backend.ocr.granular.det.grupos import fast as FX
+
+        parts = [FX.thickness_runs(ink, cols[k]) for cols in staves for k in range(5)]
+        runs = np.concatenate(parts) if parts else np.zeros(0, np.int64)
+        runs = runs[runs <= 16]
+        return int(np.median(runs)) if len(runs) >= 10 else 3
     for cols in staves:
         for k in range(5):
             y = cols[k]

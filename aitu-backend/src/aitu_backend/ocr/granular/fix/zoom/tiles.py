@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/zoom/tiles.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/zoom/tiles.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Tiles of a dense part: windows of the línea over the part's x range (full height), enlarged by the part's z, read by the Grupos detector, boxes mapped back to línea pixels."""
 
 from __future__ import annotations

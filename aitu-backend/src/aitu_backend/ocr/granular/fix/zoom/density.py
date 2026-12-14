@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/zoom/density.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/zoom/density.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The dense parts of a línea: x ranges where the notes of grupos, adornos or orphans are small (in absolute size) and crowded, and the zoom of each.
 
 All lengths are línea pixels at 24 px per staff space (the scene's own scale). ``Cfg`` holds every constant; the module constants are its defaults.

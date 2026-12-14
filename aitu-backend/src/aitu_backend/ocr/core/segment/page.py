@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/page.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/page.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """One page: image -> pentagramas -> líneas -> context zones -> compases -> ``PageSegments`` in PDF points.
 
 The steps are the modules of this package (each says its method): ``render`` (the image), ``staffs`` (pentagramas,

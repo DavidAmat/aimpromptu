@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/adornos/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/adornos/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Post hoc step of 3B.4.2 (invented notas de adorno, small notes): ``apply(scene, img) -> (scene, info)`` for ``aitu_backend.ocr.granular.base4.posthoc --step``.
 
 Three rules, each behind a switch of ``ON`` (SP = 24 px a staff space):

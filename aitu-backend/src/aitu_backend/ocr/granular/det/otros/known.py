@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/known.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/known.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """What is known of a crop for the Trinos detector (used by ``measure.py``, ``baseline.py``, the tests, the training data and the review; the detector itself never calls this).
 
 ``scene(cid)`` -> {"trinos": [trino], "units": [unit], "staffs", "W", "H", "ocr"}; a trino is one unit of the ``.ann`` truth with a ``tr`` / ``zz`` / ``trzz`` tag:

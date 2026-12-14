@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/conflicts.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/conflicts.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Who owns a printed mark (3B.3.1.2): the rules between detectors that ``assemble.build_scene`` applies, and the audit that counts what is left in conflict.
 
 Pure code (no network, no image beyond the ``Ink`` it is given). The rules, each with the reason that goes to ``dropped`` (``"detector": "scene"``):

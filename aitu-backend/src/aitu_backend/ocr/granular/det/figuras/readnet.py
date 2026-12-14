@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/readnet.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/readnet.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The network reader: hollow / filled for every head and the ganchos of every palo of an image, in two batches (``model.py``). ``NetReader(run, device).read(ic, cands)``."""
 from __future__ import annotations
 from aitu_backend.ocr.weights import det as _weights  # noqa: E402

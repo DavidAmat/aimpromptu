@@ -4,8 +4,10 @@ import math
 import cv2, numpy as np
 from scipy.ndimage import map_coordinates
 from ..claves import rules as R
+from . import fast as FK
 from ... import tiles as T
 
+FAST = True  # ``ledger_response`` with the compiled interpolation of ``figuras/fast.py`` (the same float32 bytes; scipy runs for points outside the image) and ``ledgers`` remembered per image; False: the old code
 SP = 24.0
 LSTEP = 0.05
 LOCAL = True
@@ -32,12 +34,30 @@ class Ink:
         for sgn in (-1, 1):
             g = LEDGER_GAP * sp if hw is None else hw + 0.6; xs = x + sgn * np.arange(g, g + LEDGER_W * sp, 2.0); xs = xs[(xs >= 0) & (xs < self.W)]
             if len(xs) < 3: sides.append(np.full(len(ys), -1e3)); continue
+            if FAST:
+                f = FK.side(self.inkf, xs, ys, ext)
+                if f is not None:
+                    if FK.SHADOW:
+                        q = self._side_scipy(xs, ys, ext); np.savez("/tmp/claude-1000/s/154818577961/scratchpad/bad.npz", inkf=self.inkf, xs=xs, ys=ys, ext=ext) if not np.array_equal(f.view(np.int32), q.view(np.int32)) else None; assert np.array_equal(f.view(np.int32), q.view(np.int32)), f"shadow: ledger_response differs {xs} {ys[:3]} {ys[-3:]} ext={ext} H={self.H} W={self.W} bad={np.nonzero(f.view(np.int32) != q.view(np.int32))[0][:5]} {f[:3]} {q[:3]} {q.dtype}"
+                    sides.append(f); continue
             S = lambda yy: map_coordinates(self.inkf, [np.repeat(yy[:, None], len(xs), 1), np.broadcast_to(xs.astype(np.float32)[None, :], (len(yy), len(xs)))], order=1, mode="nearest").mean(1)
             sides.append(S(ys) - 0.5 * (S(ys - ext) + S(ys + ext)))
         return ys, np.minimum(sides[0], sides[1])
 
+    def _side_scipy(self, xs, ys, ext):
+        S = lambda yy: map_coordinates(self.inkf, [np.repeat(yy[:, None], len(xs), 1), np.broadcast_to(xs.astype(np.float32)[None, :], (len(yy), len(xs)))], order=1, mode="nearest").mean(1)
+        return S(ys) - 0.5 * (S(ys - ext) + S(ys + ext))
+
     def ledgers(self, i, x, direction, n_max, hw=None):
-        """chain of ledger lines of staff i at x on one side (+1 below, -1 above): (ys, found, step)"""
+        """chain of ledger lines of staff i at x on one side (+1 below, -1 above): (ys, found, step); remembered per image (the same point is placed again by every reader)"""
+        if not FAST: return self._ledgers(i, x, direction, n_max, hw)
+        memo = self.__dict__.setdefault("_ledgers_memo", {}); key = (type(self), tuple(self.lines_at(i, x)), x, direction, n_max, hw); r = memo.get(key)  # (what ``_ledgers`` reads of the staff: its five lines at x; a view with another ``ledger_response`` shares this dict: the class is in the key)
+        if r is None:
+            r = memo[key] = self._ledgers(i, x, direction, n_max, hw)
+        if FK.SHADOW: assert repr(r) == repr(self._ledgers(i, x, direction, n_max, hw)), "shadow: ledgers differs"
+        return list(r[0]), list(r[1]), r[2]
+
+    def _ledgers(self, i, x, direction, n_max, hw=None):
         ln = self.lines_at(i, x); sp = (ln[4] - ln[0]) / 4.0; edge = ln[4] if direction > 0 else ln[0]
         ys, found, step = [edge], [True], sp; yp, miss = edge, 0
         for n in range(1, n_max + 1):

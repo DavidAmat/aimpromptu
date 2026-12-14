@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/annotation/__init__.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/annotation/__init__.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The annotation format (`.ann`) of implementation 08: parse, write, validate, normalise.
 
 The format: context/implementations/08-ocr-best/08-annotation-format.md. See README.md in this folder.

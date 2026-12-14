@@ -42,6 +42,7 @@ lab.granular.det.claves.predict
 lab.granular.det.claves.rules
 lab.granular.det.figuras
 lab.granular.det.figuras.assemble
+lab.granular.det.figuras.fast
 lab.granular.det.figuras.ink
 lab.granular.det.figuras.known
 lab.granular.det.figuras.model
@@ -51,6 +52,7 @@ lab.granular.det.figuras.read
 lab.granular.det.figuras.readnet
 lab.granular.det.figuras.rules
 lab.granular.det.grupos
+lab.granular.det.grupos.fast
 lab.granular.det.grupos.model
 lab.granular.det.grupos.predict
 lab.granular.det.grupos.staffs
@@ -150,6 +152,7 @@ lab.granular.scene.conflicts
 lab.granular.scene.crop
 lab.granular.scene.ledger
 lab.granular.scene.ledger_posthoc
+lab.granular.scene.reuse
 lab.granular.scene.scene
 lab.granular.scene6
 lab.granular.scene6.chain

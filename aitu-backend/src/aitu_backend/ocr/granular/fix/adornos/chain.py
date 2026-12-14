@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/adornos/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/adornos/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The whole post hoc of 3B.4.2 on a línea scene: ``step.apply`` (rules palo, nopalo, chord, same_note) then ``place.apply`` (the place of small heads whose box is too thin).
 
     cd aitu-backend && OMP_NUM_THREADS=3 PYTHONPATH=ocr taskset -c 20-21 .venv/bin/python -m aitu_backend.ocr.granular.base4.posthoc --set gval --step aitu_backend.ocr.granular.fix.adornos.chain:apply --name adornos-all --out <dir> --rules

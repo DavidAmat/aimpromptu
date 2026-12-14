@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/figuras/voices.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/figuras/voices.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.12 a second voice taken into a chord: a post hoc step ``scene JSON in -> scene JSON out`` (family "figuras").
 
 A palo (stem) up runs along the RIGHT side of its heads, from the highest one down to the middle of the lowest; a palo down along the LEFT side, from the lowest up to the middle of the highest. A head on the wrong side of

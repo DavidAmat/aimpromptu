@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/keys.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/keys.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """A change of armadura that the scene holds as one ``cambio-con-becuadros`` item -> the armaduras the reader reads (3B.4.14, post hoc ``scene JSON in -> scene JSON out``).
 
 The claves detector (``det/claves/predict.make_armaduras``) gives a change of armadura printed after a bar line (the naturals that cancel the old one, then the new signs) as ONE item of kind ``cambio-con-becuadros``

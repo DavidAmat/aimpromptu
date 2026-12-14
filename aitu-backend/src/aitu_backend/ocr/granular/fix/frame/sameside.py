@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/sameside.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/sameside.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.14 round 3: a second on the same side of one stem: a post hoc step ``scene JSON in -> scene JSON out``.
 
 The annotation format (section 4): "Heads on the same side of a stem are always a third or more apart: a segunda always puts one head on the other side of the stem." Two heads of ONE unit (a grupo

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/data.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/data.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The training examples of the Puntillos y numeros detector.
 
 A random window of a TRAIN crop (granular page groups of ``train`` only; the cache of ``prep.py``). The real puntillos (also those of silencios) and numbers in it are positives; the dots that are no puntillo

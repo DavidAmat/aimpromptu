@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/signs/small.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/signs/small.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.13 the alteraciones of small notes that the alteraciones detector found but dropped by its size rule: a post hoc step ``scene JSON in -> scene JSON out``.
 
 ``det/alteraciones/rules.check_one`` drops a sign whose box is outside ``SIZE[kind]`` (the sizes of a NORMAL sign, ``why: "size"``); a sign of a cadenza or of a run of small heads (0.6 to 0.75 of the normal

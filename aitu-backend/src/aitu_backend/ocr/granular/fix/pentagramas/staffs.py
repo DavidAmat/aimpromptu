@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/pentagramas/staffs.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/pentagramas/staffs.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The step ``staffs in -> staffs out`` before the scene (3B.4.1): the pentagramas that ``detect.find_all`` sees in the línea image and the segmenter's staffs do not have are added.
 
 ``complete(img, staffs, staff_meta)`` keeps the given staffs exactly as they are (the same objects, the same order in the relative order of the list) and adds the found ones that no given

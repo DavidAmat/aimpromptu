@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/adornos/zoom.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/adornos/zoom.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Post hoc step of 3B.4.9 (notas de adorno with zoom): the small notes of a línea are read again on enlarged tiles with the notas de adorno detector and the scene's adornos are fixed from that read.
 
     cd aitu-backend && PYTHONPATH=ocr .venv/bin/python -m aitu_backend.ocr.granular.fix.adornos.zoom --scene <línea json> [--out <json>]
@@ -31,6 +31,8 @@ import time
 from collections import Counter
 
 import numpy as np
+
+from ...scene import reuse as RE
 
 SP = 24.0
 ON = True
@@ -138,10 +140,12 @@ def read_part(img, staffs, part: dict, det, scales, heads: list[dict], cfg: dict
     fs = [[h["box"][0] - a, h["box"][1], h["box"][2] - a, h["box"][3]] for h in part["seeds"]]
     old = getattr(det, "scale", None)
     reads: dict = {}
+    G0 = RE.tile_G0(det, tile, st) if len(scales) > 1 else None  # the native-scale Grupos read of the tile is the same at every scale: once (``scene.reuse``)
     try:
-        for s in scales:
+        for k, s in enumerate(scales):
             det.scale = s
-            r = det.detect(tile, st, F0={"figuras": []}, force_small=fs)
+            kw = {} if G0 is None else {"G0": G0 if k == len(scales) - 1 else RE.copy_of(G0)}
+            r = det.detect(tile, st, F0={"figuras": []}, force_small=fs, **kw)
             out = []
             for ad in r["adornos"]:
                 if ad.get("in_time"):

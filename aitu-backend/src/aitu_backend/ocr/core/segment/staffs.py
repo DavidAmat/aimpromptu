@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/staffs.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/staffs.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Pentagramas of a page: find them and model their five lines (copied from the 07 reader, ``aitu_backend/omr/staffs.py``
 of 2026-11-17, research commit f6f1c12; the 07 file is not changed).
 

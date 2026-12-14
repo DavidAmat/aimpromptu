@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/tail.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/tail.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The wavy line after the letters "tr" that the network missed: a row of small pieces of ink (or one long wavy piece), right of the letters, low in their height, with short gaps. ``band``: the (y0, y1) to look in, when the line has started. Not a ligadura (a long piece whose height changes)."""
 import cv2, numpy as np
 

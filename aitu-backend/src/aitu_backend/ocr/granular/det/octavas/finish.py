@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/octavas/finish.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/octavas/finish.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Finishes each octava on the ink (the orchestrator, 2026-12-10): the line runs to its LAST dash (the network may stop early on big dots or a worn print), the hook has a box of its own (``hook_box``), the number is whole.
 
 ``finish(pred, img)`` changes the ``octavas`` of a prediction in place; ``predict.Detector.detect`` calls it. The ends say which notes sound an octava away, so they matter most."""

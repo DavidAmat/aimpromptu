@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/octavas/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/octavas/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Runs the Octavas detector: the network's three maps (dash / number 8 / number 15) of an image, then CODE that joins the dashes along a line into one octava, bridges the gaps (a note, a stem, a slur
 that crosses the line does not cut it), finds the two ends and the hook, takes the number that stands before the line, and assigns kind + pentagrama + side.
 

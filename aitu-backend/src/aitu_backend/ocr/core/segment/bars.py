@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/bars.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/bars.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Bar lines of a línea, their kind, and the compases between them.
 
 1. **Clean strokes** (``is_bar``): a stroke of ``strokes.py`` not wider than a thick bar, with no head or beam at its

@@ -15,7 +15,9 @@ import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from .fonts import font_glyph, FONTS, _font, ITALIC, UPRIGHT, _path
 from . import known as K
 from ... import tiles as T
+from ..grupos import fast as FX
 
+FAST = True  # ``merge_pieces`` finds the pair to merge with the compiled loop of ``det/grupos/fast.py`` (the same pieces, byte for byte); False: the python loops
 SP = 24.0
 CACHE = Path("/mnt/ssd2/aimpromptu/ocr/models/det/puntillos/digits")
 S = 28
@@ -67,6 +69,12 @@ def blob_field(img: np.ndarray, lab: np.ndarray, i, box) -> np.ndarray:
 def merge_pieces(cs: list, sp: float = SP) -> list:
     """pieces of one glyph that a staff line cut (they overlap in x by half of the narrower and stand at most 0.45 spaces apart) -> one entry (x0, y0, x1, y1, labels tuple)"""
     cs = [(q[0], q[1], q[2], q[3], q[4] if isinstance(q[4], tuple) else (q[4],)) for q in cs]; changed = True
+    if FAST and len(cs) > 1:  # the search for the first pair is compiled (``det/grupos/fast.py``), the merge is this code
+        while True:
+            i, j = FX.first_merge_pair(np.array([q[:4] for q in cs], np.float64), float(sp))
+            if i < 0: return cs
+            a, b = cs[i], cs[j]
+            cs[i] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), a[4] + b[4]); del cs[j]
     while changed:
         changed = False
         for i in range(len(cs)):

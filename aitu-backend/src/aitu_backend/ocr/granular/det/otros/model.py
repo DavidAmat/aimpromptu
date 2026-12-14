@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The network of the Trinos detector: a small fully convolutional U-Net (own code, own weights, no pretrained weight; the architecture of the Octavas detector, re-written here).
 
 Input: the grey image (B,1,H,W) as ink = 1 - grey/255 (H, W multiples of 32). Output at 1/2 of the resolution, logits (B,2,H/2,W/2): 0 ``tr`` (the ink of the two letters "tr"), 1 ``wave`` (the ink of a wavy line or of a

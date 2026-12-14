@@ -34,6 +34,13 @@ ENGINE``                                                   for example ``muscrip
 THREADS``                                                  CPU (implementation 07, decision 6)
 ``AITU_OMR_CPU_        :data:`DEFAULT_OMR_CPU_CORES`       The cores of a PDF reading on the CPU,
 CORES``                                                    as ``16-31`` or ``0,2,4-7``
+``AITU_OMR_GPU_        :data:`DEFAULT_OMR_GPU_WORKERS`     The most reader processes of a PDF reading
+WORKERS``                                                  on the GPU (implementation 09, Phase 2): each
+                                                           has one thread and about 2 GB of the card
+``AITU_OMR_CPU_        ``1``                               The reader processes of a PDF reading on the
+WORKERS``                                                  CPU, each with ``AITU_OMR_CPU_THREADS`` threads
+``AITU_NUMBA_CACHE_    ``numba-cache`` beside the OMR      Where the compiled decoders of the PDF reader
+DIR``                  models folder                       keep their cache (a writable, lasting folder)
 =====================  ==================================  =========================================
 
 Read on every call, not once at import: a test sets a variable with ``monkeypatch.setenv`` and the
@@ -187,6 +194,60 @@ def omr_cpu_cores() -> set[int]:
             f"AITU_OMR_CPU_CORES must be cores and ranges such as 16-31 or 0,2,4-7; got {value!r}"
         ) from None
     return cores
+
+
+#: The reader processes of a PDF reading on the GPU (the most; ``networks.gpu_workers`` lowers it to what the free memory
+#: of the card and the cores allow). Each one has one torch thread and takes about 2 GB of the card (8 workers peak at
+#: 14.5-16.8 GB, implementation 09, Phase 2): 8 read the 150-page test at 1.95 s a page.
+DEFAULT_OMR_GPU_WORKERS = 8
+DEFAULT_OMR_CPU_WORKERS = 1
+
+
+def _workers(name: str, default: int) -> int:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        return default
+    try:
+        workers = int(value)
+    except ValueError:
+        workers = 0
+    if not 1 <= workers <= 64:
+        raise ValueError(f"{name} must be a whole number from 1 to 64; got {value!r}")
+    return workers
+
+
+def omr_gpu_workers() -> int:
+    """The most reader processes of a PDF reading on the GPU (``AITU_OMR_GPU_WORKERS``, 1 to 64)."""
+    return _workers("AITU_OMR_GPU_WORKERS", DEFAULT_OMR_GPU_WORKERS)
+
+
+def omr_cpu_workers() -> int:
+    """The reader processes of a PDF reading on the CPU (``AITU_OMR_CPU_WORKERS``, 1 to 64): 1 is one process of
+    :func:`omr_cpu_threads` threads, as before implementation 09."""
+    return _workers("AITU_OMR_CPU_WORKERS", DEFAULT_OMR_CPU_WORKERS)
+
+
+def numba_cache_dir() -> Path | None:
+    """The folder where the compiled decoders of the PDF reader keep their cache, or ``None`` for numba's own.
+
+    Numba writes it beside the source file by default, keyed on the file's path and time: in a container the source
+    folder may be read-only and a new image changes the time, so every start would compile again (about 8 s a worker).
+    ``AITU_NUMBA_CACHE_DIR`` names a folder; unset, it is ``numba-cache`` beside the OMR models folder
+    (``/home/app/numba-cache`` in the container: the data volume, outside the image). ``None`` when neither is set, or
+    when the folder cannot be made or written (the reading then compiles in numba's own place, as it always did).
+    """
+    value = os.environ.get("AITU_NUMBA_CACHE_DIR", "").strip()
+    where = Path(value).expanduser() if value else None
+    if where is None:
+        models = omr_models_dir()
+        if models is None:
+            return None
+        where = models.expanduser().resolve().parent / "numba-cache"
+    try:
+        where.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return None
+    return where if os.access(where, os.W_OK | os.X_OK) else None
 
 
 def preload_engine() -> str | None:

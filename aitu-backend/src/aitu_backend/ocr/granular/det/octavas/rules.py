@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/octavas/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/octavas/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Staff helpers of the Octavas detector (imports the staffs of ``det.claves.rules``; the pentagrama of a line and its side)."""
 from __future__ import annotations
 import numpy as np

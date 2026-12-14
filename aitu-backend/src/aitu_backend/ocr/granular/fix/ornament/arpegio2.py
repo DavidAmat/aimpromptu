@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/ornament/arpegio2.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/ornament/arpegio2.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.13 a post hoc step on scene-7's scenes: part (C) of ``step`` alone with the C2 setting (``Cfg.c_tall``): pieces of a printed arpegio that part (C)'s thin-fragment test misses (a solid wavy
 line, or curls a little wider than a sign) go to ``dropped`` (``why: "arpegio"``). ``--step aitu_backend.ocr.granular.fix.ornament.arpegio2:apply`` of ``scene7.run7``; ``scene7``'s chain already ran (A), (B), (C) default.
 """

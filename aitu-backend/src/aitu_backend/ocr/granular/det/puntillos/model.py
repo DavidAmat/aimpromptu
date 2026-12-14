@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The network of the Puntillos y numeros detector: a small fully convolutional U-Net (own code, own weights, ~2.6 M parameters, no pretrained weight), CenterNet style, output at 1/2 of the resolution
 (a puntillo is 8 to 12 px wide: a stride of 4 would give it a cell or two).
 

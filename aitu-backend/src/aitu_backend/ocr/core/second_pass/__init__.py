@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/second_pass/__init__.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/second_pass/__init__.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The second pass of implementation 08: annotations of consecutive crops -> the notes that sound, the app's sheet
 "as printed" (F1 frames, ``printed=1``) and the body of ``notes.pmn``. See README.md in this folder.
 """

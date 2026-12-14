@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene8/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene8/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """scene-8 (Phase 3B.4.15, round 3): scene-7 scene -> frame (3B.4.14, ``fix.frame.chain``) -> figuras (3B.4.12, ``fix.figuras.chain``) -> signs (3B.4.13, ``fix.signs.chain``),
 and the reader switches of 3B.4.13 (``fix.signs.chain.FLAGS``). A post hoc step ``scene JSON in -> scene JSON out`` (``base4.posthoc``'s contract).
 

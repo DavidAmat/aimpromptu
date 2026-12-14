@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/figuras/sub2.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/figuras/sub2.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.12: the own beams of the members of a two-member grupo whose beam thickness the subgrupos step could not measure (a post hoc step, family "figuras").
 
 ``fix.subgrupos.step`` (3B.4.8, hard rule 8: a member's figure comes from its own líneas gruesas; a staff line is never a línea gruesa) refuses a grupo when no column between two members shows as many separate runs as

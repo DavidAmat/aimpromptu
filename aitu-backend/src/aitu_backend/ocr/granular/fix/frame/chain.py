@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.14 round 3: every step of the family in one post hoc step ``scene JSON in -> scene JSON out``, in this order:
 ``sameside`` (a second on one side of a stem) -> ``gap`` (a head between two staffs: its grupo's pentagrama) -> ``keys`` (a change of armadura split) -> ``claves`` (the línea-start clefs and key dropped,
 the claves network again on those líneas only, CPU) -> ``octavas`` (a dropped octava line with its number).

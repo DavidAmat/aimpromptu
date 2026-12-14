@@ -10,23 +10,47 @@ CPU. Otherwise it runs on the GPU when the GPU has :data:`GPU_ROOM_GB` of free m
 on the CPU when it has not (the transcription model, another project). It gives the same readings on both, only slower
 on the CPU. Either way the reading runs in a child process (:mod:`aitu_backend.pdf_piece.reading`): the reader caps
 the GPU memory of its process, and the backend's other models must keep theirs.
+
+**How many readers** (:func:`workers_for`, implementation 09, Phase 2). A reading runs a pool of reader processes
+(:mod:`aitu_backend.pdf_piece.pool`): on the GPU ``AITU_OMR_GPU_WORKERS`` (8) of one thread each, fewer when the free
+memory of the card (about 2 GB each) or the cores are fewer; on the CPU ``AITU_OMR_CPU_WORKERS`` (1) of
+``AITU_OMR_CPU_THREADS`` threads. Every worker reads exactly as the one process did.
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import threading
 from pathlib import Path
 
 from aitu_backend import config
 
-__all__ = ["GPU_ROOM_GB", "NetworksError", "check", "choose_device", "device", "folder"]
+__all__ = [
+    "GPU_HEADROOM_GB",
+    "GPU_ROOM_GB",
+    "GPU_WORKER_GB",
+    "NetworksError",
+    "check",
+    "choose_device",
+    "device",
+    "folder",
+    "gpu_free_gb",
+    "threads_for",
+    "workers_for",
+]
 
 log = logging.getLogger(__name__)
 
 #: The GPU is "free" for a reading when it has this much memory free: the reader holds at most 4 GB (the cap of its
 #: detectors, ``Scene.GPU_BYTES``), plus the CUDA context.
 GPU_ROOM_GB = 5.0
+
+#: What one reader process takes of the card, measured in implementation 09 (Phase 2): 8 processes peaked at 14.5-16.8 GB
+#: (about 2 GB each, with the big passes one at a time and the cache emptied after each línea), and the GB left free
+#: for the card's other users (the CUDA contexts of the processes are in the 2 GB).
+GPU_WORKER_GB = 2.0
+GPU_HEADROOM_GB = 1.5
 
 _lock = threading.Lock()
 _checked: set[tuple] = set()
@@ -55,7 +79,9 @@ def check() -> Path:
 
     where = folder()
     try:
-        files = weights.check(where, hashes=False)  # sizes first: fast, and a missing file is said here
+        files = weights.check(
+            where, hashes=False
+        )  # sizes first: fast, and a missing file is said here
         key = (str(where), *((str(p), p.stat().st_size, p.stat().st_mtime_ns) for p in files))
         with _lock:
             if key not in _checked:
@@ -86,3 +112,43 @@ def device() -> str:
     if config.device() == "cpu":
         return "cpu"
     return choose_device()
+
+
+def gpu_free_gb() -> float | None:
+    """The free memory of the GPU in GB, or ``None`` when there is no GPU to ask."""
+    try:
+        import torch  # noqa: PLC0415
+
+        if not torch.cuda.is_available():
+            return None
+        return torch.cuda.mem_get_info()[0] / 2**30
+    except (ImportError, RuntimeError):
+        return None
+
+
+def threads_for(on: str) -> int:
+    """The torch threads of each reader process: 1 on the GPU (more workers is the way to speed), else ``AITU_OMR_CPU_THREADS``."""
+    return 1 if on == "cuda" else config.omr_cpu_threads()
+
+
+def workers_for(on: str, *, free_gb: float | None = None, cores: int | None = None) -> int:
+    """How many reader processes a reading on ``on`` starts (at least 1).
+
+    On the GPU: ``AITU_OMR_GPU_WORKERS`` (default 8), lowered to what the free memory of the card allows
+    (:data:`GPU_WORKER_GB` each, :data:`GPU_HEADROOM_GB` left over; ``free_gb`` is asked from the card when ``None``) and
+    to the number of cores the reading may use (one thread each). On the CPU: ``AITU_OMR_CPU_WORKERS`` (default 1),
+    each with its :func:`threads_for` threads on its own cores.
+    """
+    if cores is None:
+        from aitu_backend.pdf_piece.worker import (
+            cores_for,
+        )  # noqa: PLC0415 - only the standard library
+
+        cores = len(cores_for(sorted(config.omr_cpu_cores()), os.sched_getaffinity(0)))
+    if on == "cpu":
+        return max(1, min(config.omr_cpu_workers(), cores // threads_for(on)))
+    asked = config.omr_gpu_workers()
+    if free_gb is None:
+        free_gb = gpu_free_gb()
+    by_memory = asked if free_gb is None else int((free_gb - GPU_HEADROOM_GB) // GPU_WORKER_GB)
+    return max(1, min(asked, by_memory, cores))

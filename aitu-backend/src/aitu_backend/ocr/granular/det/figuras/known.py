@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/known.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/known.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """What is known of a crop for the Figuras sueltas detector (used by ``measure.py``, ``baseline.py`` and the training data; the detector itself never calls this).
 
 ``scene(cid)`` -> {"units": [unit], "staffs": [...], "W", "H"}; a unit is one stem (or one stemless head group) of the ``.ann`` truth:

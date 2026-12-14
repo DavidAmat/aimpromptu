@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The rules of the Trinos detector (``det/README.md`` section 12): staff helpers, the note of a sign, and the hard rules as a check over EVERY prediction (``check_pred``)."""
 from __future__ import annotations
 import numpy as np

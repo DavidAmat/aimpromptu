@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/second_pass/build.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/second_pass/build.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The walk with its times -> the app's sheet "as printed", the sounding notes and the body of `notes.pmn`."""
 
 from __future__ import annotations

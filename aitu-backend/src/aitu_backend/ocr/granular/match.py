@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/match.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/match.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Phase 3B.1.3 (part 1): pair every truth element attached to notes with the OCR detections that hold it.
 
 The label of an element (figure, sign, number, trill) comes from the truth ``.ann``; the OCR of today (``lab/ocrview/build.py::one``, JSON per

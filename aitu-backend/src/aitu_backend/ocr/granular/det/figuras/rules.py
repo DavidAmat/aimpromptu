@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The user's hard rules on every predicted figura (``det/README.md`` section 10; the user, 2026-12-10), run by ``predict.build`` on EVERY figura before it is written (fallbacks included) and by the
 tests / the measure: ``check(f, ic)`` -> [rule names] (empty = the figura obeys them).
 

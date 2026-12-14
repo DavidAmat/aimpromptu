@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/after.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/after.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Rules on the units (``predict.build``) before they become adornos, from what was seen on the 169 full líneas of val (2026-12-11):
 
 1. ``join_chords``: the pieces of one grace chord (its heads stand in one column) are one figura; a head of that column that another rule put aside comes back.

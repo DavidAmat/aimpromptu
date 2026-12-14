@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/palos.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/palos.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The palo (stem) of a head, measured on the RAW ink (Phase 3B.1, gate G2, 2026-12-09). The box given here IS the box of the dataset: nobody
 moves it afterwards.
 

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/reader/columns.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/reader/columns.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The columns of the reader from the stem side of each unit (3B.4.17, switch ``read.COLUMNS_STEM``, off by default).
 
 The music rule (the user, gate G7): a chord's column is the place of its stem, the heads on the normal side of the stem; never a head that a

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/zoom/merge.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/zoom/merge.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """SAHI-style merge of the members read on overlapping tiles into one flat list of zoom members (palo box, left, right, figure, score, z, tile)."""
 
 from __future__ import annotations

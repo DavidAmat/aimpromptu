@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/signs.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/signs.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.16 the alteraciones of SMALL note heads that the scene has no sign for: a post hoc scene step ``scene JSON in -> scene JSON out``.
 
 The alteraciones network was trained on normal-size signs; the sign of a small note (a run of small notes, a nota de adorno, a worn print) is 0.6 to 0.75 of the normal size and the detector drops it by its size

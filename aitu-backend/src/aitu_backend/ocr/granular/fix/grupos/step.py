@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/grupos/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/grupos/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The whole 3B.4.4 post hoc step on a línea scene: ``restore`` (a grupo dropped as adorno whose heads are mostly not adorno heads is put back) then ``posthoc.apply``
 (chord, join, extend: heads left out of a grupo because their palo is faint).
 
