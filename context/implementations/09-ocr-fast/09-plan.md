@@ -13,12 +13,12 @@ Branch: `feat/ocr-fast`
 | 1 | Measure: the speed bench and the accuracy gate | Opus 5.5 (orchestrator) | done |
 | 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | done |
 | 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | not started |
-| 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | not started |
+| 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | not started |
 | 7 | The first ingestion, documentation and merge | Opus 5.5 (orchestrator) | not started |
 
-Order: 1, then 2 + 3, then 4, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phases 2 and 4.
+Order: 1, then 2 + 3, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
 
 ## 1. How this plan works
 
@@ -115,6 +115,7 @@ Order: 1, then 2 + 3, then 4, then 5 + 6, then 7. Phase 3 needs only Phase 1's p
 | 2026-12-14 | Big PDFs are split into works by text signals and the file name; each work becomes a piece with its printed title | The user: to give the works to several workers, and to catalog them |
 | 2026-12-14 | A classical music section: composer, then genre folders (Mazurkas, Polonaises, Nocturnes, Waltzes, Concertos, Variations...), then the works | The user |
 | 2026-12-14 | Every phase is one orchestrator session with parallel subagents, or DeepSeek coding agents through OpenCode | The user: cheaper |
+| 2026-12-14 | Phase 4 is skipped: no cheaper networks, no accuracy loss | The app always runs on this machine with its GPU, where Phase 2 already meets the goal with the same reading; the CPU path does not matter. Phase 4 can be taken up again if a machine without a GPU is ever needed |
 
 ## 4. Phase 1: Measure: the speed bench and the accuracy gate
 
@@ -229,8 +230,10 @@ lower precision. Each trial is accepted only inside section 2.1's "small loss".
 
 **After Phase 2 (2026-12-14):** the GPU goal is met with the same reading on a free card (speed bench 2.18 s a page, the 150-page test 4.98
 min, 8 workers). What is left for this phase: the CPU path (~150 s a page, the networks are ~89 % of it) and a GPU shared with the backend's
-transcription model (~5 workers fit, ~3 s a page estimated). The user decides whether this phase still runs, and on what (Phase 2's final
-message).
+transcription model (~5 workers fit, ~3 s a page estimated).
+
+**Skipped (user, 2026-12-14):** everything runs on this machine with its GPU, so the phase is not run (section 3). Its tasks stay here
+in case a machine without a GPU is ever needed.
 
 **Read first:** `09-implementation-phase-1.md` and `09-implementation-phase-2.md`; `09-astra-consultation-1.md` section A rows 4-6 and `09-astra-consultation-2.md` (Phase 4 ranked); the
 detector folders the profile names (`aitu-backend/ocr/lab/granular/det/<name>/`); the training data of 08 under
@@ -257,19 +260,21 @@ from 20 to 24 critical rows (2 crops better, 4 worse); a trial's loss is judged 
 ## 8. Phase 5: The ingestion pipeline: many PDFs, the whole machine
 
 **Model:** Opus 5.5 orchestrator; subagents Sonnet 5.5 or GPT-6.2 Sol (code), DeepSeek V4.1 Flash (tests, docs), Haiku 5.5 (runs).
-**Depends on:** 3, 4. **Can run at the same time as:** 6.
+**Depends on:** 2, 3. **Can run at the same time as:** 6.
 
-**Why.** A library of thousands of pages needs a queue: a PDF becomes its works (Phase 3), the works go to the readers (Phases 2 and 4),
+**Why.** A library of thousands of pages needs a queue: a PDF becomes its works (Phase 3), the works go to the readers (Phase 2),
 and each work becomes a piece, while the machine stays cool and the GPU is shared.
 
-**Read first:** `09-implementation-phase-2.md`, `-3.md`, `-4.md`; `aitu-backend/src/aitu_backend/pdf_piece/`;
+**Read first:** `09-implementation-phase-2.md`, `-3.md`; `aitu-backend/src/aitu_backend/pdf_piece/`;
 `aitu-backend/src/aitu_backend/transcription/jobs.py` (the GPU queue); `context/backend/pdf-reader.md`.
 
 **Tasks:**
 - **5.1** The ingest job: a PDF -> skeleton -> one reading per work on the shared reader workers -> one piece per work (notes, printed
   sheet, sound), with its printed title; for the master user; a stop, a resume after a crash, and a report of failed líneas per work.
 - **5.2** The load test: the best number of GPU workers and CPU workers, pages in flight and threads; temperature and GPU memory logged;
-  the settings written as defaults (with the KB paused and with another GPU user present).
+  the settings written as defaults (with the KB paused and with another GPU user present). Phase 4 is skipped, so the shared GPU is
+  handled here without loss: with the backend's transcription model loaded (11 GB) about 5 workers fit (~3 s a page); measure it, and
+  read big jobs when that model is not loaded where possible.
 - **5.3** The 150-page test end to end (skeleton + reading + writing) in 5 minutes or less; then one 400-page book.
 - **5.4** Tests: a small drawn PDF with two works and a known split goes through the ingest job; the existing PDF piece tests pass.
 
@@ -325,3 +330,4 @@ skeleton fields). **Can run at the same time as:** 5.
 | 2026-12-14 | plan | Written from `09-prompt.md` and the first Astra consultation (`09-astra-consultation-1.md`) |
 | 2026-12-14 | 2, 4 | Phase 1's profile (GPU idle 95 %, `grupos.decode` 37 %) and Astra's second consultation (`09-astra-consultation-2.md`): Phase 2 reordered (workers and the compiled grupos decoder first, the 4 GB GPU cap fixed, AltNet on the GPU moved to Phase 4), its expected result written; Phase 4 starts with selective zoom, puts INT8/ONNX on the CPU path, and judges losses against the measured noise floor |
 | 2026-12-14 | 2, 4 | Phase 2 done: the reader pool (8 workers), compiled decoders, the ensemble mean on the GPU and the reuse gave 2.18 s a page and the 150-page test in 4.98 min with the same reading; 2.5 measured and not done (CPU-bound); the pool moved to `src/aitu_backend/pdf_piece/pool.py`. Phase 4's GPU goal is met: a note added to its Why; its scope waits for the user |
+| 2026-12-14 | 4, 5 | The user skipped Phase 4 (everything runs on this machine with its GPU): status skipped, decision in section 3; Phase 5 depends on 2 and 3, and handles the shared GPU in 5.2 |

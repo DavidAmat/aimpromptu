@@ -38,6 +38,7 @@ The status lookup of [`09-plan.md`](09-plan.md). One box per task; a line under 
 - [ ] 3.6 Measured on held-out books; Astra's review
 
 ## Phase 4: Cheaper networks (Opus 5.5)
+Skipped by the user (2026-12-14): everything runs on this machine with its GPU, where Phase 2 meets the goal with no loss.
 - [ ] 4.1 The fixes measured one by one; expensive re-reads only where needed
 - [ ] 4.2 Ensembles: single member or a distilled student; the second grupos scale only where needed
 - [ ] 4.3 FP16 and INT8
