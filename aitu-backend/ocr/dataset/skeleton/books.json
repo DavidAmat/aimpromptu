@@ -1,0 +1,192 @@
+{
+ "version": "books-1",
+ "books": [
+  {
+   "pdf": "Beethoven/variations.pdf",
+   "pdf_id": "beethoven__variations",
+   "pages": 202,
+   "kind": "variations",
+   "split": "dev",
+   "why": "Peters volume of 7 independent sets of variations (Op. 34, 35, 76, 120, ...), a contents page, a title per set, Thema / Var. N markers that start mid-page",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Brahms/works_1.pdf",
+   "pdf_id": "brahms__works_1",
+   "pages": 185,
+   "kind": "mixed-volume",
+   "split": "dev",
+   "why": "Band I: 4 sonatas (4 movements, tempo headings only), Ballades Op. 10 (numbered pieces of a cycle), 3 sets of variations"
+  },
+  {
+   "pdf": "Chopin/archive/preludes.pdf",
+   "pdf_id": "chopin__archive__preludes",
+   "pages": 62,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Préludes Op. 28 (24 short pieces, several to a page, numbered) plus the other preludes: works that start mid-page"
+  },
+  {
+   "pdf": "Chopin/archive/minor_works.pdf",
+   "pdf_id": "chopin__archive__minor_works",
+   "pages": 55,
+   "kind": "mixed-volume",
+   "split": "dev",
+   "why": "Short unrelated pieces of different genres and sizes (bolero, tarantella, march, fugue, dance), pieces that start mid-page"
+  },
+  {
+   "pdf": "Chopin/archive/variations.pdf",
+   "pdf_id": "chopin__archive__variations",
+   "pages": 55,
+   "kind": "variations",
+   "split": "dev",
+   "why": "The Chopin sets of variations and the Allegro de concert; each variation is a part"
+  },
+  {
+   "pdf": "Chopin/archive/impromptus.pdf",
+   "pdf_id": "chopin__archive__impromptus",
+   "pages": 42,
+   "kind": "collection",
+   "split": "dev",
+   "why": "The four impromptus (Op. 29, 36, 51, 66) and the Fantasie-Impromptu, with a possible extra title page",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Chopin/archive/fantasia-berceuse-barcarolle.pdf",
+   "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+   "pages": 36,
+   "kind": "mixed-volume",
+   "split": "dev",
+   "why": "Three big single pieces (Fantasy Op. 49, Berceuse Op. 57, Barcarolle Op. 60): few works, many pages each",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Liszt/consolations_liebestraum.pdf",
+   "pdf_id": "liszt__consolations_liebestraum",
+   "pages": 41,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Six Consolations (numbered I-VI, several per page) and three Liebesträume: short works that start mid-page; pilot book"
+  },
+  {
+   "pdf": "Liszt/dances_for_piano_i.pdf",
+   "pdf_id": "liszt__dances_for_piano_i",
+   "pages": 62,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Dances (Mephisto Waltz, Csardas, ...): works of different sizes, first music pages and dedications"
+  },
+  {
+   "pdf": "Mozart/klavierstucke.pdf",
+   "pdf_id": "mozart__klavierstucke",
+   "pages": 170,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Henle Klavierstücke: about 80 small pieces (Menuett, Allegro, Andante), a contents page, a Köchel number on each, two or three pieces to a page; the densest case"
+  },
+  {
+   "pdf": "Mozart/piano_concerto_no7.pdf",
+   "pdf_id": "mozart__piano_concerto_no7",
+   "pages": 36,
+   "kind": "multi-movement",
+   "split": "dev",
+   "why": "Piano concerto (solo transcription), 3 movements I. Allegro / II. Adagio / III. Rondo with a contents page; one work, parts",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Rachmaninoff/preludes.pdf",
+   "pdf_id": "rachmaninoff__preludes",
+   "pages": 120,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Preludes (Op. 3 No. 2, Op. 23, Op. 32): numbered pieces of opus cycles, several works per opus group",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Rachmaninoff/piano_concerto_no2.pdf",
+   "pdf_id": "rachmaninoff__piano_concerto_no2",
+   "pages": 47,
+   "kind": "multi-movement",
+   "split": "dev",
+   "why": "Piano concerto No. 2 (with a text layer, unlike the rest): 3 movements, one work, parts"
+  },
+  {
+   "pdf": "Schubert/Klavierstucke_i.pdf",
+   "pdf_id": "schubert__klavierstucke_i",
+   "pages": 153,
+   "kind": "collection",
+   "split": "dev",
+   "why": "The 150-page test PDF of this plan: several works (was held-out, dev since the 2026-12-15 blind-set change)",
+   "was_heldout": true
+  },
+  {
+   "pdf": "Schubert/impromptus_moments_musicals.pdf",
+   "pdf_id": "schubert__impromptus_moments_musicals",
+   "pages": 95,
+   "kind": "collection",
+   "split": "dev",
+   "why": "Impromptus Op. 90 and Op. 142 (4 each), Moments musicaux Op. 94 (6): numbered pieces of cycles, mid-page starts"
+  },
+  {
+   "pdf": "Schumman/piano_works_1.pdf",
+   "pdf_id": "schumman__piano_works_1",
+   "pages": 192,
+   "kind": "mixed-volume",
+   "split": "dev",
+   "why": "Band I: Album für die Jugend (43 numbered pieces), Kinderszenen, Albumblätter, Bunte Blätter, Arabeske, ...: cycles and groups"
+  },
+  {
+   "pdf": "Beethoven/piano-compositions-ii.pdf",
+   "pdf_id": "beethoven__piano-compositions-ii",
+   "pages": 196,
+   "kind": "mixed-volume",
+   "split": "blind",
+   "why": "Musicians Library volume II (Ditson, ed. d'Albert; a Google scan, new edition for the set): 32 Variations in C minor, Rondo Op. 51/2, 4 sonatas (Op. 53, 57, 90, 111) and the 11 Bagatelles Op. 119: different genres, movements and a variation set in one volume"
+  },
+  {
+   "pdf": "Mozart/sonatas.pdf",
+   "pdf_id": "mozart__sonatas",
+   "pages": 313,
+   "kind": "multi-movement",
+   "split": "blind",
+   "why": "Schirmer's Library vol. 1304, Nineteen Sonatas (ed. Epstein; a new publisher for sonatas): 19 sonatas of 2-3 movements each, tempo-only movement headings. 313 pages, 13 over the 300 cap (no other non-sister sonata volume exists)"
+  },
+  {
+   "pdf": "Schumman/piano_works_4.pdf",
+   "pdf_id": "schumman__piano_works_4",
+   "pages": 246,
+   "kind": "variations",
+   "split": "blind",
+   "why": "Peters Band III: Etudes symphoniques (theme + variations + finale), Abegg-Variationen, Impromptus Op. 5 (variations on a theme), Papillons (12 short pieces), Humoreske, Faschingsschwank, Fantasie, Toccata, Allegro, Intermezzi. Sister of works_1 (same Peters series): accepted because no other variation volume is free"
+  },
+  {
+   "pdf": "Schubert/dances_for_piano.pdf",
+   "pdf_id": "schubert__dances_for_piano",
+   "pages": 137,
+   "kind": "collection",
+   "split": "blind",
+   "why": "Bärenreiter NSA Band 7 Teil a, Tänze II: very many short dances (Walzer, Ländler, Ecossaisen, Menuette), several to a page, many mid-page starts. Sister of Klavierstucke_i (same NSA series): accepted because it is the best simple-short-pieces volume"
+  },
+  {
+   "pdf": "Rachmaninoff/piano_concerto_no3.pdf",
+   "pdf_id": "rachmaninoff__piano_concerto_no3",
+   "pages": 36,
+   "kind": "multi-movement",
+   "split": "blind",
+   "why": "Piano concerto No. 3 (a different edition from the Stoks arrangement of concerto No. 2): 3 movements, one work with parts, no title page (music starts on page 1, headed PIANO CONCERTO No. 3)"
+  }
+ ],
+ "timing_only": {
+  "pdf": "Debussy/full_works.pdf",
+  "pdf_id": "debussy__full_works",
+  "pages": 463,
+  "why": "463 pages; speed of the splitter on a 400-page volume (no truth). The only Debussy file is over the 350-page cap of a truth book, so Debussy has no truth book"
+ },
+ "totals": {
+  "books": 21,
+  "pages": 2481,
+  "dev": 1553,
+  "blind": 928,
+  "was_heldout": 589
+ }
+}

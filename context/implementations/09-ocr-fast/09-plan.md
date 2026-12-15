@@ -12,7 +12,7 @@ Branch: `feat/ocr-fast`
 |---|---|---|---|
 | 1 | Measure: the speed bench and the accuracy gate | Opus 5.5 (orchestrator) | done |
 | 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | done |
-| 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | not started |
+| 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | done |
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | not started |
@@ -116,6 +116,7 @@ Order: 1, then 2 + 3, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set,
 | 2026-12-14 | A classical music section: composer, then genre folders (Mazurkas, Polonaises, Nocturnes, Waltzes, Concertos, Variations...), then the works | The user |
 | 2026-12-14 | Every phase is one orchestrator session with parallel subagents, or DeepSeek coding agents through OpenCode | The user: cheaper |
 | 2026-12-14 | Phase 4 is skipped: no cheaper networks, no accuracy loss | The app always runs on this machine with its GPU, where Phase 2 already meets the goal with the same reading; the CPU path does not matter. Phase 4 can be taken up again if a machine without a GPU is ever needed |
+| 2026-12-15 | A set of short pieces numbered only with Roman numerals (Schubert's "36 Walzer D 365" I-XXXVI) is one work, its pieces are parts (markers); a piece with its own Arabic number (Op. 28 No. 4) stays a work | The user, after the blind test of 3.8 (66 of 72 misses were such dances) |
 
 ## 4. Phase 1: Measure: the speed bench and the accuracy gate
 
@@ -216,6 +217,26 @@ staffs, líneas, the final and double bars); `aitu-backend/src/aitu_backend/pdf_
   confidence, and the derived fields kept apart (composer from the folder, genre from the title or the folder, marked derived).
 - **3.6** Measured on the held-out books: boundary precision and recall, false splits per book, missed works, title exact match, share
   sent to review. GPT-6.2 Astra high reviews the errors once.
+- **3.7** (added 2026-12-15 after 3.6: held-out P 0.79 / R 0.74, dev overfit by hand rules; `09-astra-consultation-3.md`) Second
+  round, general fixes only, the 16 labeled books are all dev now: the label beside the staff ("Var. N", a piece number) read and used in the
+  split decision; a whole-book decoder (the open work or collection, numbering at each level, later headings resolve earlier ones) in place
+  of the two independent regressions and the hand guard; the printed table of contents as optional evidence; field fixes (leading number,
+  title and date apart; "0p.", "Ne" in context); the reader-reuse difference checked.
+- **3.8** A fresh blind test: 5 new books chosen by code before any prediction is seen (mixed anthologies, a variation set, sonatas, a simple
+  collection; no sister volume of a labeled book), labeled by two readers and a judge under the same rules; code, weights and scoring
+  frozen before the run; reported per book and pooled, with shortlist recall and end-to-end works (start and title both right).
+- **3.9** (added 2026-12-15, the user's decision on sets) Rule 16 in the truth (sets of Roman-numeral pieces -> one work with parts) on
+  all 21 books; the decoder retrained; general fixes seen in 3.8 (the title rule that picks the tempo line, the numeral kept in a
+  title, a credit URL as title, a decorated cover read as music, a sonata movement after a final bar taken as a work, the group text);
+  measured by LOBO on the 16 dev books and on the 5 books of 3.8, which are now SEEN (reported as such, not as blind).
+- **3.10** (added 2026-12-15: the decoder plateaued at ~0.9 on unseen books; the errors need reading the context) Trial: one LLM call per
+  book that reads the heading candidates in order (OCR text, side label, layout cues) and returns the works, parts and fields as
+  references to OCR lines (evidence kept, nothing invented); a fixed prompt, no tuning on the labeled books; DeepSeek V4.1 Flash and Haiku 5.5
+  compared, at most ~60 calls (raised to 72: 9 DeepSeek runs had used tools and are repeated without them); scored on the 21 books against the decoder; kept as the splitter only if it clearly wins (cost per book
+  and an offline fallback to the decoder written down).
+- **3.11** (added 2026-12-15: the trial won) The LLM structure reader in `src/aitu_backend/skeleton/`: one DeepSeek request per book through
+  OpenCode with every tool off, opus and key from the parsers, the decoder's skeleton first and as the fallback, a review flag where
+  both disagree.
 
 **Done when:** on the held-out books, boundary recall and precision are 0.95 or more and every printed field saved has its evidence; the
 skeleton of a 400-page book takes under a minute; the numbers are in `09-implementation-phase-3.md`.
@@ -277,6 +298,15 @@ and each work becomes a piece, while the machine stays cool and the GPU is share
   read big jobs when that model is not loaded where possible.
 - **5.3** The 150-page test end to end (skeleton + reading + writing) in 5 minutes or less; then one 400-page book.
 - **5.4** Tests: a small drawn PDF with two works and a known split goes through the ingest job; the existing PDF piece tests pass.
+- **5.5** (from Phase 3) The text OCR in the app: the skeleton reads one Tesseract strip a línea (`skeleton/text.py`). Add to the
+  backend Dockerfile's apt line `tesseract-ocr tesseract-ocr-eng tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-pol`
+  and to `pyproject.toml` `"tesserocr>=2.13"` (+ `uv lock`); rebuild the image; `tests/test_skeleton_text.py` must run, not skip.
+  The skeleton shares the reading's segmentation (Phase 3 measured 43.5 s for 463 pages with 8 workers without a cache, 22 s with it;
+  a denser book of 435 pages took 91 s; more than 8 processes overheat the CPU).
+- **5.6** (from Phase 3) The LLM structure reader in the app: `opencode` in the backend image and its login (the user's OpenCode
+  subscription, never an API key; ask the user for the login). The app shows the decoder's skeleton first and refines it in the background
+  (`refine_skeleton`, 3-7 min a big book, one request); a failure keeps the decoder's. Create the pieces after the refinement. The first
+  new book is the blind check of the reader: look at its starts.
 
 **Done when:** the 150-page test runs in 5 minutes or less end to end on the GPU, the pieces open in the app, and the load settings and
 the temperature log are in the notes.
@@ -331,3 +361,8 @@ skeleton fields). **Can run at the same time as:** 5.
 | 2026-12-14 | 2, 4 | Phase 1's profile (GPU idle 95 %, `grupos.decode` 37 %) and Astra's second consultation (`09-astra-consultation-2.md`): Phase 2 reordered (workers and the compiled grupos decoder first, the 4 GB GPU cap fixed, AltNet on the GPU moved to Phase 4), its expected result written; Phase 4 starts with selective zoom, puts INT8/ONNX on the CPU path, and judges losses against the measured noise floor |
 | 2026-12-14 | 2, 4 | Phase 2 done: the reader pool (8 workers), compiled decoders, the ensemble mean on the GPU and the reuse gave 2.18 s a page and the 150-page test in 4.98 min with the same reading; 2.5 measured and not done (CPU-bound); the pool moved to `src/aitu_backend/pdf_piece/pool.py`. Phase 4's GPU goal is met: a note added to its Why; its scope waits for the user |
 | 2026-12-14 | 4, 5 | The user skipped Phase 4 (everything runs on this machine with its GPU): status skipped, decision in section 3; Phase 5 depends on 2 and 3, and handles the shared GPU in 5.2 |
+| 2026-12-14 | 5 | Phase 3: task 5.5 added (Tesseract and `tesserocr` in the app image for the skeleton's text reader) |
+| 2026-12-15 | 3 | Held-out 3.6 missed the target (P 0.79, R 0.74; dev 1.00 was overfit): tasks 3.7 (general fixes from Astra's review) and 3.8 (a fresh blind test of 5 books) added |
+| 2026-12-15 | 3 | Blind 3.8: P 0.953 / R 0.757 (66 of 72 misses = Roman-numeral dances); the user decided a set is one work: task 3.9 added |
+| 2026-12-15 | 3 | 3.9 (sets as one work): seen books 0.892/0.914, the decoder plateaus; task 3.10 added (one LLM call per book as the structure reader) |
+| 2026-12-15 | 3, 5 | 3.10: the LLM reader wins (works 0.995/0.998 on 21 books, no tools); 3.11 added and done; Phase 3 done, its speed goal met only in part (46 s and 91 s for two books of more than 400 pages); task 5.6 added |

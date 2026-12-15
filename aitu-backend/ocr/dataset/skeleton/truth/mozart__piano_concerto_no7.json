@@ -1,0 +1,103 @@
+{
+ "pdf": "Mozart/piano_concerto_no7.pdf",
+ "pdf_id": "mozart__piano_concerto_no7",
+ "pages": 36,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "blank",
+  "3": "contents",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "blank",
+  "36": "blank"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 4,
+    "linea": 1
+   },
+   "end": {
+    "page": 34,
+    "linea": 6
+   },
+   "heading": "Piano Concerto No.7 in F major / KV 242 / Mozart / Ahlborn",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Piano Concerto",
+    "subtitle": null,
+    "opus": "KV 242",
+    "number": "No.7",
+    "key": "F major",
+    "composer": "Mozart",
+    "other": [
+     "Ahlborn"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 4,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "I. Allegro"
+    },
+    {
+     "start": {
+      "page": 18,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "II. Adagio"
+    },
+    {
+     "start": {
+      "page": 27,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "III.Rondo / Tempo di Menuetto"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

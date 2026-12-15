@@ -1,0 +1,2942 @@
+{
+ "pdf": "Schumman/piano_works_1.pdf",
+ "pdf_id": "schumman__piano_works_1",
+ "pages": 192,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "blank",
+  "3": "contents",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music",
+  "171": "music",
+  "172": "music",
+  "173": "music",
+  "174": "music",
+  "175": "music",
+  "176": "music",
+  "177": "music",
+  "178": "music",
+  "179": "music",
+  "180": "music",
+  "181": "music",
+  "182": "music",
+  "183": "music",
+  "184": "music",
+  "185": "music",
+  "186": "music",
+  "187": "music",
+  "188": "music",
+  "189": "music",
+  "190": "music",
+  "191": "music",
+  "192": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 4,
+    "linea": 1
+   },
+   "end": {
+    "page": 4,
+    "linea": 4
+   },
+   "heading": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848. / Erste Abtheilung. / Für Kleinere. / Melodie. / 1.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Melodie.",
+    "subtitle": null,
+    "opus": "Opus 68.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Album für die Jugend.",
+     "40 [43] Clavierstücke.",
+     "Componirt 1848.",
+     "Erste Abtheilung.",
+     "Für Kleinere."
+    ]
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "group = the collection lines (Album title, 40 [43] Clavierstücke, Opus 68, Componirt); the Abtheilung line is in the heading only, not in group"
+  },
+  {
+   "start": {
+    "page": 5,
+    "linea": 1
+   },
+   "end": {
+    "page": 5,
+    "linea": 5
+   },
+   "heading": "Soldatenmarsch. / 2.",
+   "tempo": "Munter und straff",
+   "printed": {
+    "title": "Soldatenmarsch.",
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 6,
+    "linea": 1
+   },
+   "end": {
+    "page": 6,
+    "linea": 4
+   },
+   "heading": "Trällerliedchen. / 3.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Trällerliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 6,
+    "linea": 5
+   },
+   "end": {
+    "page": 7,
+    "linea": 2
+   },
+   "heading": "Ein Choral. / 4.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Ein Choral.",
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 7,
+    "linea": 3
+   },
+   "end": {
+    "page": 7,
+    "linea": 6
+   },
+   "heading": "Stückchen. / 5.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Stückchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 8,
+    "linea": 1
+   },
+   "end": {
+    "page": 8,
+    "linea": 5
+   },
+   "heading": "Armes Waisenkind. / 6.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Armes Waisenkind.",
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 9,
+    "linea": 1
+   },
+   "end": {
+    "page": 9,
+    "linea": 5
+   },
+   "heading": "Jägerliedchen. / 7.",
+   "tempo": "Frisch und fröhlich",
+   "printed": {
+    "title": "Jägerliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 10,
+    "linea": 5
+   },
+   "heading": "Wilder Reiter. / 8.",
+   "tempo": "Lebhaft",
+   "printed": {
+    "title": "Wilder Reiter.",
+    "subtitle": null,
+    "opus": null,
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 11,
+    "linea": 1
+   },
+   "end": {
+    "page": 11,
+    "linea": 5
+   },
+   "heading": "Volksliedchen. / 9.",
+   "tempo": "Im klagenden Ton",
+   "printed": {
+    "title": "Volksliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 12,
+    "linea": 1
+   },
+   "end": {
+    "page": 12,
+    "linea": 5
+   },
+   "heading": "Fröhlicher Landmann, / von der Arbeit zurückkehrend. / 10.",
+   "tempo": "Frisch und munter",
+   "printed": {
+    "title": "Fröhlicher Landmann,",
+    "subtitle": "von der Arbeit zurückkehrend.",
+    "opus": null,
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 13,
+    "linea": 1
+   },
+   "end": {
+    "page": 13,
+    "linea": 5
+   },
+   "heading": "Sicilianisch. / 11.",
+   "tempo": "Schalkhaft",
+   "printed": {
+    "title": "Sicilianisch.",
+    "subtitle": null,
+    "opus": null,
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 14,
+    "linea": 1
+   },
+   "end": {
+    "page": 15,
+    "linea": 6
+   },
+   "heading": "Knecht Ruprecht. / 12.",
+   "tempo": null,
+   "printed": {
+    "title": "Knecht Ruprecht.",
+    "subtitle": null,
+    "opus": null,
+    "number": "12.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 16,
+    "linea": 1
+   },
+   "end": {
+    "page": 17,
+    "linea": 6
+   },
+   "heading": "Mai, lieber Mai,– / Bald bist du wieder da! / 13.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Mai, lieber Mai,–",
+    "subtitle": "Bald bist du wieder da!",
+    "opus": null,
+    "number": "13.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 18,
+    "linea": 1
+   },
+   "end": {
+    "page": 19,
+    "linea": 6
+   },
+   "heading": "Kleine Studie. / 14.",
+   "tempo": "Leise und sehr egal zu spielen",
+   "printed": {
+    "title": "Kleine Studie.",
+    "subtitle": null,
+    "opus": null,
+    "number": "14.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 20,
+    "linea": 1
+   },
+   "end": {
+    "page": 21,
+    "linea": 2
+   },
+   "heading": "Frühlingsgesang. / 15.",
+   "tempo": "Innig zu spielen",
+   "printed": {
+    "title": "Frühlingsgesang.",
+    "subtitle": null,
+    "opus": null,
+    "number": "15.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 21,
+    "linea": 3
+   },
+   "end": {
+    "page": 21,
+    "linea": 6
+   },
+   "heading": "Erster Verlust. / 16.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Erster Verlust.",
+    "subtitle": null,
+    "opus": null,
+    "number": "16.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 22,
+    "linea": 1
+   },
+   "end": {
+    "page": 22,
+    "linea": 6
+   },
+   "heading": "Kleiner Morgenwanderer. / 17.",
+   "tempo": "Frisch und kräftig",
+   "printed": {
+    "title": "Kleiner Morgenwanderer.",
+    "subtitle": null,
+    "opus": null,
+    "number": "17.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 23,
+    "linea": 1
+   },
+   "end": {
+    "page": 23,
+    "linea": 6
+   },
+   "heading": "Schnitterliedchen. / 18.",
+   "tempo": "Nicht sehr schnell",
+   "printed": {
+    "title": "Schnitterliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "18.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 24,
+    "linea": 1
+   },
+   "end": {
+    "page": 24,
+    "linea": 5
+   },
+   "heading": "Zweite Abtheilung. / Für Erwachsenere. / Kleine Romanze. / 19.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Kleine Romanze.",
+    "subtitle": null,
+    "opus": null,
+    "number": "19.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Zweite Abtheilung.",
+     "Für Erwachsenere."
+    ]
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 25,
+    "linea": 1
+   },
+   "end": {
+    "page": 25,
+    "linea": 5
+   },
+   "heading": "Ländliches Lied. / 20.",
+   "tempo": "Im mässigen Tempo",
+   "printed": {
+    "title": "Ländliches Lied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "20.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 26,
+    "linea": 1
+   },
+   "end": {
+    "page": 26,
+    "linea": 4
+   },
+   "heading": "* * * / 21.",
+   "tempo": "Langsam und mit Ausdruck zu spielen",
+   "printed": {
+    "title": "* * *",
+    "subtitle": null,
+    "opus": null,
+    "number": "21.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "title is three asterisks"
+  },
+  {
+   "start": {
+    "page": 26,
+    "linea": 5
+   },
+   "end": {
+    "page": 27,
+    "linea": 6
+   },
+   "heading": "Rundgesang. / 22.",
+   "tempo": "Mässig. Sehr gebunden zu spielen",
+   "printed": {
+    "title": "Rundgesang.",
+    "subtitle": null,
+    "opus": null,
+    "number": "22.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 28,
+    "linea": 1
+   },
+   "end": {
+    "page": 29,
+    "linea": 6
+   },
+   "heading": "Reiterstück. / 23.",
+   "tempo": "Kurz und bestimmt",
+   "printed": {
+    "title": "Reiterstück.",
+    "subtitle": null,
+    "opus": null,
+    "number": "23.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 30,
+    "linea": 1
+   },
+   "end": {
+    "page": 30,
+    "linea": 6
+   },
+   "heading": "Erndteliedchen. / 24.",
+   "tempo": "Mit fröhlichem Ausdruck",
+   "printed": {
+    "title": "Erndteliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "24.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 31,
+    "linea": 1
+   },
+   "end": {
+    "page": 31,
+    "linea": 6
+   },
+   "heading": "Nachklänge aus dem Theater. / 25.",
+   "tempo": "Etwas agitirt",
+   "printed": {
+    "title": "Nachklänge aus dem Theater.",
+    "subtitle": null,
+    "opus": null,
+    "number": "25.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 32,
+    "linea": 1
+   },
+   "end": {
+    "page": 32,
+    "linea": 5
+   },
+   "heading": "* * * / 26.",
+   "tempo": "Nicht schnell, hübsch vorzutragen",
+   "printed": {
+    "title": "* * *",
+    "subtitle": null,
+    "opus": null,
+    "number": "26.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "title is three asterisks"
+  },
+  {
+   "start": {
+    "page": 33,
+    "linea": 1
+   },
+   "end": {
+    "page": 33,
+    "linea": 6
+   },
+   "heading": "Canonisches Liedchen. / 27.",
+   "tempo": "Nicht schnell und mit innigem Ausdruck",
+   "printed": {
+    "title": "Canonisches Liedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "27.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 34,
+    "linea": 1
+   },
+   "end": {
+    "page": 34,
+    "linea": 5
+   },
+   "heading": "Erinnerung. / (4. November 1847.) (Felix Mendelssohn's Todestag.) / 28.",
+   "tempo": "Nicht schnell und sehr gesangvoll zu spielen",
+   "printed": {
+    "title": "Erinnerung.",
+    "subtitle": "(4. November 1847.) (Felix Mendelssohn's Todestag.)",
+    "opus": null,
+    "number": "28.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 35,
+    "linea": 1
+   },
+   "end": {
+    "page": 37,
+    "linea": 5
+   },
+   "heading": "Fremder Mann. / 29.",
+   "tempo": "Stark und kräftig zu spielen",
+   "printed": {
+    "title": "Fremder Mann.",
+    "subtitle": null,
+    "opus": null,
+    "number": "29.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 38,
+    "linea": 1
+   },
+   "end": {
+    "page": 39,
+    "linea": 6
+   },
+   "heading": "* * * / 30.",
+   "tempo": "Sehr langsam",
+   "printed": {
+    "title": "* * *",
+    "subtitle": null,
+    "opus": null,
+    "number": "30.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "title is three asterisks"
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 1
+   },
+   "end": {
+    "page": 41,
+    "linea": 6
+   },
+   "heading": "Kriegslied. / 31.",
+   "tempo": "Sehr kräftig",
+   "printed": {
+    "title": "Kriegslied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "31.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 42,
+    "linea": 1
+   },
+   "end": {
+    "page": 43,
+    "linea": 6
+   },
+   "heading": "Sheherazade. / 32.",
+   "tempo": "Ziemlich langsam, leise",
+   "printed": {
+    "title": "Sheherazade.",
+    "subtitle": null,
+    "opus": null,
+    "number": "32.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 44,
+    "linea": 1
+   },
+   "end": {
+    "page": 45,
+    "linea": 2
+   },
+   "heading": "„Weinlesezeit– / Fröhliche Zeit!“ / 33.",
+   "tempo": "Munter",
+   "printed": {
+    "title": "„Weinlesezeit– / Fröhliche Zeit!“",
+    "subtitle": null,
+    "opus": null,
+    "number": "33.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "title on two lines"
+  },
+  {
+   "start": {
+    "page": 45,
+    "linea": 3
+   },
+   "end": {
+    "page": 45,
+    "linea": 6
+   },
+   "heading": "Thema. / 34.",
+   "tempo": "Langsam. Mit inniger Empfindung",
+   "printed": {
+    "title": "Thema.",
+    "subtitle": null,
+    "opus": null,
+    "number": "34.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "the piece is titled Thema; no variations follow, so it is a work, not a part"
+  },
+  {
+   "start": {
+    "page": 46,
+    "linea": 1
+   },
+   "end": {
+    "page": 46,
+    "linea": 6
+   },
+   "heading": "Mignon. / 35.",
+   "tempo": "Langsam, zart",
+   "printed": {
+    "title": "Mignon.",
+    "subtitle": null,
+    "opus": null,
+    "number": "35.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 47,
+    "linea": 1
+   },
+   "end": {
+    "page": 48,
+    "linea": 3
+   },
+   "heading": "Lied italienischer Marinari. / 36.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Lied italienischer Marinari.",
+    "subtitle": null,
+    "opus": null,
+    "number": "36.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 48,
+    "linea": 4
+   },
+   "end": {
+    "page": 49,
+    "linea": 6
+   },
+   "heading": "Matrosenlied. / 37.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Matrosenlied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "37.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 1
+   },
+   "end": {
+    "page": 50,
+    "linea": 4
+   },
+   "heading": "Winterszeit. / I. / 38.",
+   "tempo": "Ziemlich langsam",
+   "printed": {
+    "title": "Winterszeit.",
+    "subtitle": null,
+    "opus": null,
+    "number": "I.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "38."
+    ]
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "Roman numeral I is the heading's own number; running number 38 in other (rule 7)"
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 5
+   },
+   "end": {
+    "page": 52,
+    "linea": 6
+   },
+   "heading": "Winterszeit. / II. / 39.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Winterszeit.",
+    "subtitle": null,
+    "opus": null,
+    "number": "II.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "39."
+    ]
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": "Roman numeral II is the heading's own number; running number 39 in other (rule 7)"
+  },
+  {
+   "start": {
+    "page": 53,
+    "linea": 1
+   },
+   "end": {
+    "page": 55,
+    "linea": 6
+   },
+   "heading": "Kleine Fuge. / Vorspiel. / 40.",
+   "tempo": null,
+   "printed": {
+    "title": "Kleine Fuge.",
+    "subtitle": null,
+    "opus": null,
+    "number": "40.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Vorspiel."
+    ]
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [
+    {
+     "start": {
+      "page": 53,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Vorspiel."
+    },
+    {
+     "start": {
+      "page": 54,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Fuge. / Lebhaft, doch nicht zu schnell."
+    }
+   ],
+   "uncertain": true,
+   "note": "Vorspiel (not a tempo word) printed above the first staff and Fuge at (54,1): labeled as two parts by rule 12 (printed Fuge is a part); the Vorspiel part could also be left unlabeled"
+  },
+  {
+   "start": {
+    "page": 56,
+    "linea": 1
+   },
+   "end": {
+    "page": 56,
+    "linea": 5
+   },
+   "heading": "Nordisches Lied. / (Gruss an G.) [Niels W. Gade.] / 41.",
+   "tempo": "Im Volkston",
+   "printed": {
+    "title": "Nordisches Lied.",
+    "subtitle": "(Gruss an G.) [Niels W. Gade.]",
+    "opus": null,
+    "number": "41.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 57,
+    "linea": 1
+   },
+   "end": {
+    "page": 58,
+    "linea": 2
+   },
+   "heading": "Figurirter Choral. / 42.",
+   "tempo": null,
+   "printed": {
+    "title": "Figurirter Choral.",
+    "subtitle": null,
+    "opus": null,
+    "number": "42.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 58,
+    "linea": 3
+   },
+   "end": {
+    "page": 59,
+    "linea": 5
+   },
+   "heading": "Sylvesterlied. / 43.",
+   "tempo": "Im mässigen Tempo",
+   "printed": {
+    "title": "Sylvesterlied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "43.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Album für die Jugend. / 40 [43] Clavierstücke. / Opus 68. / Componirt 1848.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 60,
+    "linea": 1
+   },
+   "end": {
+    "page": 60,
+    "linea": 4
+   },
+   "heading": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838. / Von fremden Ländern und Menschen. / 1.",
+   "tempo": null,
+   "printed": {
+    "title": "Von fremden Ländern und Menschen.",
+    "subtitle": null,
+    "opus": "Opus 15.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Kinderscenen.",
+     "Leichte Stücke.",
+     "Componirt 1838."
+    ]
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 60,
+    "linea": 5
+   },
+   "end": {
+    "page": 61,
+    "linea": 6
+   },
+   "heading": "Curiose Geschichte. / 2.",
+   "tempo": null,
+   "printed": {
+    "title": "Curiose Geschichte.",
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 62,
+    "linea": 1
+   },
+   "end": {
+    "page": 62,
+    "linea": 5
+   },
+   "heading": "Hasche-Mann. / 3.",
+   "tempo": null,
+   "printed": {
+    "title": "Hasche-Mann.",
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 63,
+    "linea": 1
+   },
+   "end": {
+    "page": 63,
+    "linea": 5
+   },
+   "heading": "Bittendes Kind. / 4.",
+   "tempo": null,
+   "printed": {
+    "title": "Bittendes Kind.",
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 64,
+    "linea": 1
+   },
+   "end": {
+    "page": 64,
+    "linea": 5
+   },
+   "heading": "Glückes genug. / 5.",
+   "tempo": null,
+   "printed": {
+    "title": "Glückes genug.",
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 65,
+    "linea": 1
+   },
+   "end": {
+    "page": 65,
+    "linea": 5
+   },
+   "heading": "Wichtige Begebenheit. / 6.",
+   "tempo": null,
+   "printed": {
+    "title": "Wichtige Begebenheit.",
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 66,
+    "linea": 1
+   },
+   "end": {
+    "page": 66,
+    "linea": 5
+   },
+   "heading": "Träumerei. / 7.",
+   "tempo": null,
+   "printed": {
+    "title": "Träumerei.",
+    "subtitle": null,
+    "opus": null,
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 66,
+    "linea": 6
+   },
+   "end": {
+    "page": 67,
+    "linea": 3
+   },
+   "heading": "Am Camin. / 8.",
+   "tempo": null,
+   "printed": {
+    "title": "Am Camin.",
+    "subtitle": null,
+    "opus": null,
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 67,
+    "linea": 4
+   },
+   "end": {
+    "page": 67,
+    "linea": 6
+   },
+   "heading": "Ritter vom Steckenpferd. / 9.",
+   "tempo": null,
+   "printed": {
+    "title": "Ritter vom Steckenpferd.",
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 68,
+    "linea": 1
+   },
+   "end": {
+    "page": 69,
+    "linea": 2
+   },
+   "heading": "Fast zu ernst. / 10.",
+   "tempo": null,
+   "printed": {
+    "title": "Fast zu ernst.",
+    "subtitle": null,
+    "opus": null,
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 69,
+    "linea": 3
+   },
+   "end": {
+    "page": 70,
+    "linea": 4
+   },
+   "heading": "Fürchtenmachen. / 11.",
+   "tempo": null,
+   "printed": {
+    "title": "Fürchtenmachen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 70,
+    "linea": 5
+   },
+   "end": {
+    "page": 71,
+    "linea": 5
+   },
+   "heading": "Kind im Einschlummern. / 12.",
+   "tempo": null,
+   "printed": {
+    "title": "Kind im Einschlummern.",
+    "subtitle": null,
+    "opus": null,
+    "number": "12.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 72,
+    "linea": 1
+   },
+   "end": {
+    "page": 72,
+    "linea": 5
+   },
+   "heading": "Der Dichter spricht. / 13.",
+   "tempo": null,
+   "printed": {
+    "title": "Der Dichter spricht.",
+    "subtitle": null,
+    "opus": null,
+    "number": "13.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Kinderscenen. / Leichte Stücke. / Opus 15. / Componirt 1838.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 73,
+    "linea": 1
+   },
+   "end": {
+    "page": 73,
+    "linea": 6
+   },
+   "heading": "Albumblätter. / 20 Clavierstücke. / Frau Alma von Wasielewski zugeeignet. / Opus 124. / Componirt 1832 – 1845. / Impromptu. / (1832) / 1.",
+   "tempo": "Sehr schnell",
+   "printed": {
+    "title": "Impromptu.",
+    "subtitle": null,
+    "opus": "Opus 124.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Albumblätter.",
+     "20 Clavierstücke.",
+     "Frau Alma von Wasielewski zugeeignet.",
+     "Componirt 1832 – 1845.",
+     "(1832)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 74,
+    "linea": 1
+   },
+   "end": {
+    "page": 74,
+    "linea": 5
+   },
+   "heading": "Leides Ahnung. / (1835) / 2.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Leides Ahnung.",
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1835)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 75,
+    "linea": 1
+   },
+   "end": {
+    "page": 75,
+    "linea": 5
+   },
+   "heading": "Scherzino. / (1832) / 3.",
+   "tempo": "Rasch",
+   "printed": {
+    "title": "Scherzino.",
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1832)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 76,
+    "linea": 1
+   },
+   "end": {
+    "page": 76,
+    "linea": 5
+   },
+   "heading": "Walzer. / (1835) / 4.",
+   "tempo": "Lebhaft",
+   "printed": {
+    "title": "Walzer.",
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1835)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 77,
+    "linea": 1
+   },
+   "end": {
+    "page": 77,
+    "linea": 5
+   },
+   "heading": "Phantasietanz. / (1836) / 5.",
+   "tempo": "Sehr rasch",
+   "printed": {
+    "title": "Phantasietanz.",
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1836)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 78,
+    "linea": 1
+   },
+   "end": {
+    "page": 78,
+    "linea": 5
+   },
+   "heading": "Wiegenliedchen. / (1843) / 6.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Wiegenliedchen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1843)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 79,
+    "linea": 1
+   },
+   "end": {
+    "page": 79,
+    "linea": 4
+   },
+   "heading": "Ländler. / (1836) / 7.",
+   "tempo": "Sehr mässig",
+   "printed": {
+    "title": "Ländler.",
+    "subtitle": null,
+    "opus": null,
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1836)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 80,
+    "linea": 1
+   },
+   "end": {
+    "page": 81,
+    "linea": 5
+   },
+   "heading": "Leid ohne Ende. / (1837) / 8.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Leid ohne Ende.",
+    "subtitle": null,
+    "opus": null,
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1837)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 82,
+    "linea": 1
+   },
+   "end": {
+    "page": 82,
+    "linea": 5
+   },
+   "heading": "Impromptu. / (1838) / 9.",
+   "tempo": "Mit zartem Vortrag",
+   "printed": {
+    "title": "Impromptu.",
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 83,
+    "linea": 1
+   },
+   "end": {
+    "page": 83,
+    "linea": 5
+   },
+   "heading": "Walzer. / (1838) / 10.",
+   "tempo": "Mit Lebhaftigkeit",
+   "printed": {
+    "title": "Walzer.",
+    "subtitle": null,
+    "opus": null,
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 84,
+    "linea": 1
+   },
+   "end": {
+    "page": 85,
+    "linea": 5
+   },
+   "heading": "Romanze. / (1835) / 11.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Romanze.",
+    "subtitle": null,
+    "opus": null,
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1835)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 86,
+    "linea": 1
+   },
+   "end": {
+    "page": 87,
+    "linea": 6
+   },
+   "heading": "Burla. / (1832) / 12.",
+   "tempo": "Presto",
+   "printed": {
+    "title": "Burla.",
+    "subtitle": null,
+    "opus": null,
+    "number": "12.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1832)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 88,
+    "linea": 1
+   },
+   "end": {
+    "page": 88,
+    "linea": 3
+   },
+   "heading": "Larghetto. / (1832) / 13.",
+   "tempo": null,
+   "printed": {
+    "title": "Larghetto.",
+    "subtitle": null,
+    "opus": null,
+    "number": "13.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1832)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 88,
+    "linea": 4
+   },
+   "end": {
+    "page": 89,
+    "linea": 5
+   },
+   "heading": "Vision. / (1838) / 14.",
+   "tempo": "Sehr rasch",
+   "printed": {
+    "title": "Vision.",
+    "subtitle": null,
+    "opus": null,
+    "number": "14.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 90,
+    "linea": 1
+   },
+   "end": {
+    "page": 90,
+    "linea": 6
+   },
+   "heading": "Walzer. / (1832) / 15.",
+   "tempo": null,
+   "printed": {
+    "title": "Walzer.",
+    "subtitle": null,
+    "opus": null,
+    "number": "15.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1832)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 91,
+    "linea": 1
+   },
+   "end": {
+    "page": 94,
+    "linea": 5
+   },
+   "heading": "Schlummerlied. / (1841) / 16.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Schlummerlied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "16.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1841)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 95,
+    "linea": 1
+   },
+   "end": {
+    "page": 95,
+    "linea": 5
+   },
+   "heading": "Elfe. / (1835) / 17.",
+   "tempo": "So schnell als möglich",
+   "printed": {
+    "title": "Elfe.",
+    "subtitle": null,
+    "opus": null,
+    "number": "17.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1835)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 96,
+    "linea": 1
+   },
+   "end": {
+    "page": 96,
+    "linea": 5
+   },
+   "heading": "Botschaft. / (1838) / 18.",
+   "tempo": "Mit zartem Vortrag",
+   "printed": {
+    "title": "Botschaft.",
+    "subtitle": null,
+    "opus": null,
+    "number": "18.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 97,
+    "linea": 1
+   },
+   "end": {
+    "page": 99,
+    "linea": 3
+   },
+   "heading": "Phantasiestück. / (1839) / 19.",
+   "tempo": "Leicht, etwas graziös",
+   "printed": {
+    "title": "Phantasiestück.",
+    "subtitle": null,
+    "opus": null,
+    "number": "19.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1839)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 99,
+    "linea": 4
+   },
+   "end": {
+    "page": 99,
+    "linea": 5
+   },
+   "heading": "Canon. / (1845) / 20.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": "Canon.",
+    "subtitle": null,
+    "opus": null,
+    "number": "20.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1845)"
+    ]
+   },
+   "group": "Albumblätter. / 20 Clavierstücke. / Opus 124. / Componirt 1832 – 1845.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 100,
+    "linea": 1
+   },
+   "end": {
+    "page": 101,
+    "linea": 1
+   },
+   "heading": "Bunte Blätter. / 14 Stücke. / Miss Mary Potts zugeeignet. / Opus 99. / Componirt 1836 — 1849. / Drei Stücklein. / (1839) / I. / 1.",
+   "tempo": "Nicht schnell, mit Innigkeit",
+   "printed": {
+    "title": "Drei Stücklein.",
+    "subtitle": null,
+    "opus": "Opus 99.",
+    "number": "I.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Bunte Blätter.",
+     "14 Stücke.",
+     "Miss Mary Potts zugeeignet.",
+     "Componirt 1836 — 1849.",
+     "(1839)",
+     "1."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": true,
+   "note": "group = the Bunte Blätter collection lines; the set title Drei Stücklein (pieces 1-3, Roman numerals I-III) is only in the heading of piece 1; running number 1 in other because Roman I is the heading's own number (rule 7)"
+  },
+  {
+   "start": {
+    "page": 101,
+    "linea": 2
+   },
+   "end": {
+    "page": 103,
+    "linea": 5
+   },
+   "heading": "II. / 2.",
+   "tempo": "Sehr rasch",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "II.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "2."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 104,
+    "linea": 1
+   },
+   "end": {
+    "page": 104,
+    "linea": 5
+   },
+   "heading": "III. / 3.",
+   "tempo": "Frisch",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "III.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "3."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 105,
+    "linea": 1
+   },
+   "end": {
+    "page": 105,
+    "linea": 4
+   },
+   "heading": "Albumblätter. / (1841) / I. / 4.",
+   "tempo": "Ziemlich langsam",
+   "printed": {
+    "title": "Albumblätter.",
+    "subtitle": null,
+    "opus": null,
+    "number": "I.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1841)",
+     "4."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": true,
+   "note": "set title Albumblätter (pieces 4-8, Roman I-V) is only in the heading of piece 4; group stays the Bunte Blätter collection; running number 4 in other (rule 7)"
+  },
+  {
+   "start": {
+    "page": 106,
+    "linea": 1
+   },
+   "end": {
+    "page": 107,
+    "linea": 6
+   },
+   "heading": "II. / (1838) / 5.",
+   "tempo": "Schnell",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "II.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)",
+     "5."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 108,
+    "linea": 1
+   },
+   "end": {
+    "page": 108,
+    "linea": 6
+   },
+   "heading": "III. / (1836) / 6.",
+   "tempo": "Ziemlich langsam, sehr gesangvoll",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "III.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1836)",
+     "6."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 109,
+    "linea": 1
+   },
+   "end": {
+    "page": 109,
+    "linea": 5
+   },
+   "heading": "IV. / (1838) / 7.",
+   "tempo": "Sehr langsam",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "IV.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)",
+     "7."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 110,
+    "linea": 1
+   },
+   "end": {
+    "page": 110,
+    "linea": 5
+   },
+   "heading": "V. / (1838) / 8.",
+   "tempo": "Langsam",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "V.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)",
+     "8."
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 111,
+    "linea": 1
+   },
+   "end": {
+    "page": 115,
+    "linea": 5
+   },
+   "heading": "Novellette. / (1838) / 9.",
+   "tempo": "Lebhaft",
+   "printed": {
+    "title": "Novellette.",
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1838)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 116,
+    "linea": 1
+   },
+   "end": {
+    "page": 117,
+    "linea": 6
+   },
+   "heading": "Präludium. / (1839) / 10.",
+   "tempo": "Energisch",
+   "printed": {
+    "title": "Präludium.",
+    "subtitle": null,
+    "opus": null,
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1839)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 118,
+    "linea": 1
+   },
+   "end": {
+    "page": 121,
+    "linea": 5
+   },
+   "heading": "Marsch. / (1843) / 11.",
+   "tempo": "Sehr getragen",
+   "printed": {
+    "title": "Marsch.",
+    "subtitle": null,
+    "opus": null,
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1843)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 122,
+    "linea": 1
+   },
+   "end": {
+    "page": 125,
+    "linea": 5
+   },
+   "heading": "Abendmusik. / (1841) / 12.",
+   "tempo": "Im Menuettempo",
+   "printed": {
+    "title": "Abendmusik.",
+    "subtitle": null,
+    "opus": null,
+    "number": "12.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1841)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 126,
+    "linea": 1
+   },
+   "end": {
+    "page": 129,
+    "linea": 5
+   },
+   "heading": "Scherzo. / (1841) / 13.",
+   "tempo": "Lebhaft",
+   "printed": {
+    "title": "Scherzo.",
+    "subtitle": null,
+    "opus": null,
+    "number": "13.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1841)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 130,
+    "linea": 1
+   },
+   "end": {
+    "page": 134,
+    "linea": 6
+   },
+   "heading": "Geschwindmarsch. / (1849) / 14.",
+   "tempo": "Sehr markirt",
+   "printed": {
+    "title": "Geschwindmarsch.",
+    "subtitle": null,
+    "opus": null,
+    "number": "14.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "(1849)"
+    ]
+   },
+   "group": "Bunte Blätter. / 14 Stücke. / Opus 99. / Componirt 1836 — 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 135,
+    "linea": 1
+   },
+   "end": {
+    "page": 141,
+    "linea": 6
+   },
+   "heading": "Arabeske. / Frau Majorin F. Serre auf Maxen zugeeignet. / Opus 18. / Componirt 1839.",
+   "tempo": "Leicht und zart",
+   "printed": {
+    "title": "Arabeske.",
+    "subtitle": null,
+    "opus": "Opus 18.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Frau Majorin F. Serre auf Maxen zugeeignet.",
+     "Componirt 1839."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Minore I (136,4), Minore II (139,3) and Zum Schluss (141,3) are sections inside the piece, not parts (rule 8)"
+  },
+  {
+   "start": {
+    "page": 142,
+    "linea": 1
+   },
+   "end": {
+    "page": 149,
+    "linea": 4
+   },
+   "heading": "Blumenstück. / Frau Majorin F. Serre auf Maxen zugeeignet. / Opus 19. / Componirt 1839. / I.",
+   "tempo": "Leise bewegt",
+   "printed": {
+    "title": "Blumenstück.",
+    "subtitle": null,
+    "opus": "Opus 19.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Frau Majorin F. Serre auf Maxen zugeeignet.",
+     "Componirt 1839.",
+     "I."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": true,
+   "note": "Roman-numeral marks I, II, III, II, IV, V, II Minore, IV, II... recur through the piece (rondo-like sections), so not labeled as parts"
+  },
+  {
+   "start": {
+    "page": 150,
+    "linea": 1
+   },
+   "end": {
+    "page": 151,
+    "linea": 6
+   },
+   "heading": "Waldscenen. / Neun Clavierstücke. / Fräulein Annette Preusser zugeeignet. / Opus 82. / Componirt 1848 und 1849. / Eintritt. / 1.",
+   "tempo": "Nicht zu schnell",
+   "printed": {
+    "title": "Eintritt.",
+    "subtitle": null,
+    "opus": "Opus 82.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Waldscenen.",
+     "Neun Clavierstücke.",
+     "Fräulein Annette Preusser zugeeignet.",
+     "Componirt 1848 und 1849."
+    ]
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 152,
+    "linea": 1
+   },
+   "end": {
+    "page": 153,
+    "linea": 6
+   },
+   "heading": "Jäger auf der Lauer. / 2.",
+   "tempo": "Höchst lebhaft",
+   "printed": {
+    "title": "Jäger auf der Lauer.",
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 154,
+    "linea": 1
+   },
+   "end": {
+    "page": 155,
+    "linea": 6
+   },
+   "heading": "Einsame Blumen. / 3.",
+   "tempo": "Einfach",
+   "printed": {
+    "title": "Einsame Blumen.",
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 156,
+    "linea": 1
+   },
+   "end": {
+    "page": 157,
+    "linea": 6
+   },
+   "heading": "Verrufene Stelle. / F. Hebbel. / 4.",
+   "tempo": "Ziemlich langsam",
+   "printed": {
+    "title": "Verrufene Stelle.",
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "F. Hebbel."
+    ]
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": "eight verse lines of the poem printed above the staff are not heading (rule 3); no separate poem title, author F. Hebbel in other"
+  },
+  {
+   "start": {
+    "page": 158,
+    "linea": 1
+   },
+   "end": {
+    "page": 159,
+    "linea": 6
+   },
+   "heading": "Freundliche Landschaft. / 5.",
+   "tempo": "Schnell",
+   "printed": {
+    "title": "Freundliche Landschaft.",
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 160,
+    "linea": 1
+   },
+   "end": {
+    "page": 162,
+    "linea": 5
+   },
+   "heading": "Herberge. / 6.",
+   "tempo": "Mässig",
+   "printed": {
+    "title": "Herberge.",
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 163,
+    "linea": 1
+   },
+   "end": {
+    "page": 165,
+    "linea": 5
+   },
+   "heading": "Vogel als Prophet. / 7.",
+   "tempo": "Langsam, sehr zart",
+   "printed": {
+    "title": "Vogel als Prophet.",
+    "subtitle": null,
+    "opus": null,
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 166,
+    "linea": 1
+   },
+   "end": {
+    "page": 169,
+    "linea": 5
+   },
+   "heading": "Jagdlied. / 8.",
+   "tempo": "Rasch, kräftig",
+   "printed": {
+    "title": "Jagdlied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 170,
+    "linea": 1
+   },
+   "end": {
+    "page": 173,
+    "linea": 4
+   },
+   "heading": "Abschied. / 9.",
+   "tempo": "Nicht schnell",
+   "printed": {
+    "title": "Abschied.",
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Waldscenen. / Neun Clavierstücke. / Opus 82. / Componirt 1848 und 1849.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 174,
+    "linea": 1
+   },
+   "end": {
+    "page": 179,
+    "linea": 6
+   },
+   "heading": "Drei Romanzen. / Sr. Erlaucht Herrn Graf Heinrich II. Reuss-Köstritz zugeeignet. / Opus 28. / Componirt 1839. / 1.",
+   "tempo": "Sehr markirt",
+   "printed": {
+    "title": "Drei Romanzen.",
+    "subtitle": null,
+    "opus": "Opus 28.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Sr. Erlaucht Herrn Graf Heinrich II. Reuss-Köstritz zugeeignet.",
+     "Componirt 1839."
+    ]
+   },
+   "group": "Drei Romanzen. / Opus 28. / Componirt 1839.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 180,
+    "linea": 1
+   },
+   "end": {
+    "page": 181,
+    "linea": 5
+   },
+   "heading": "2.",
+   "tempo": "Einfach",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Drei Romanzen. / Opus 28. / Componirt 1839.",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number at the left of the staff (Rechte Hand. is a staff label)"
+  },
+  {
+   "start": {
+    "page": 182,
+    "linea": 1
+   },
+   "end": {
+    "page": 192,
+    "linea": 6
+   },
+   "heading": "3.",
+   "tempo": "Sehr markirt",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Drei Romanzen. / Opus 28. / Componirt 1839.",
+   "parts": [],
+   "uncertain": false,
+   "note": "Intermezzo I (185,2) and Intermezzo II (189,5) are named sections inside the piece, not parts (rule 8)"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

@@ -1,0 +1,1386 @@
+{
+ "pdf": "Schumman/piano_works_4.pdf",
+ "pdf_id": "schumman__piano_works_4",
+ "pages": 246,
+ "split": "blind",
+ "page_kinds": {
+  "1": "title",
+  "2": "contents",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music",
+  "171": "music",
+  "172": "music",
+  "173": "music",
+  "174": "music",
+  "175": "music",
+  "176": "music",
+  "177": "music",
+  "178": "music",
+  "179": "music",
+  "180": "music",
+  "181": "music",
+  "182": "music",
+  "183": "music",
+  "184": "music",
+  "185": "music",
+  "186": "music",
+  "187": "music",
+  "188": "music",
+  "189": "music",
+  "190": "music",
+  "191": "music",
+  "192": "music",
+  "193": "music",
+  "194": "music",
+  "195": "music",
+  "196": "music",
+  "197": "music",
+  "198": "music",
+  "199": "music",
+  "200": "music",
+  "201": "music",
+  "202": "music",
+  "203": "music",
+  "204": "music",
+  "205": "music",
+  "206": "music",
+  "207": "music",
+  "208": "music",
+  "209": "music",
+  "210": "music",
+  "211": "music",
+  "212": "music",
+  "213": "music",
+  "214": "music",
+  "215": "music",
+  "216": "music",
+  "217": "music",
+  "218": "music",
+  "219": "music",
+  "220": "music",
+  "221": "music",
+  "222": "music",
+  "223": "music",
+  "224": "music",
+  "225": "music",
+  "226": "music",
+  "227": "music",
+  "228": "music",
+  "229": "music",
+  "230": "music",
+  "231": "music",
+  "232": "music",
+  "233": "music",
+  "234": "music",
+  "235": "music",
+  "236": "music",
+  "237": "music",
+  "238": "music",
+  "239": "music",
+  "240": "music",
+  "241": "music",
+  "242": "music",
+  "243": "music",
+  "244": "music",
+  "245": "music",
+  "246": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 3,
+    "linea": 1
+   },
+   "end": {
+    "page": 33,
+    "linea": 6
+   },
+   "heading": "Humoreske. / Frau Julie von Webenau, geb. Baroni-Cavalcabò zugeeignet. / Opus 20. / Componirt 1839.",
+   "tempo": "Einfach.",
+   "printed": {
+    "title": "Humoreske.",
+    "subtitle": null,
+    "opus": "Opus 20.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Frau Julie von Webenau, geb. Baroni-Cavalcabò zugeeignet.",
+     "Componirt 1839."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Tempo-only sections (Hastig, Einfach, Zum Beschluss, Intermezzo, Stretta ...) not parts (rules 8, 12)."
+  },
+  {
+   "start": {
+    "page": 34,
+    "linea": 1
+   },
+   "end": {
+    "page": 62,
+    "linea": 5
+   },
+   "heading": "Faschingsschwank aus Wien. / Fantasiebilder. / Herrn Simonin de Sire in Dinant zugeeignet. / Opus 26. / Componirt 1839.",
+   "tempo": "Sehr lebhaft.",
+   "printed": {
+    "title": "Faschingsschwank aus Wien.",
+    "subtitle": "Fantasiebilder.",
+    "opus": "Opus 26.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Herrn Simonin de Sire in Dinant zugeeignet.",
+     "Componirt 1839."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 34,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro. / Sehr lebhaft. / 1."
+    },
+    {
+     "start": {
+      "page": 46,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Romanze. / Ziemlich langsam. / 2."
+    },
+    {
+     "start": {
+      "page": 47,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Scherzino. / 3."
+    },
+    {
+     "start": {
+      "page": 50,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Intermezzo. / Mit grösster Energie. / 4."
+    },
+    {
+     "start": {
+      "page": 54,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Finale. / Höchst lebhaft. / 5."
+    }
+   ],
+   "uncertain": false,
+   "note": "Movement title (Allegro.) and number (1.) at the first staff are in the part heading, not in the work heading (they belong to movement 1)."
+  },
+  {
+   "start": {
+    "page": 63,
+    "linea": 1
+   },
+   "end": {
+    "page": 93,
+    "linea": 5
+   },
+   "heading": "Etudes / en forme de Variations. / (XII Etudes symphoniques.) / Dédiées à son ami William Sterndale Bennett à Londres. / Opus 13. / Componirt 1834. / (Die Bezeichnungen in Parenthese beziehen sich auf die erste Ausgabe.)",
+   "tempo": "Andante.",
+   "printed": {
+    "title": "Etudes",
+    "subtitle": "en forme de Variations. / (XII Etudes symphoniques.)",
+    "opus": "Opus 13.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dédiées à son ami William Sterndale Bennett à Londres.",
+     "Componirt 1834.",
+     "(Die Bezeichnungen in Parenthese beziehen sich auf die erste Ausgabe.)"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 63,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "THEMA. / Andante. / (Thème.)"
+    },
+    {
+     "start": {
+      "page": 64,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION I. / Un poco più vivo. / (Etude I.)"
+    },
+    {
+     "start": {
+      "page": 65,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION II. / (Etude II.)"
+    },
+    {
+     "start": {
+      "page": 67,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Vivace. / (*Etude III.)"
+    },
+    {
+     "start": {
+      "page": 69,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION III. / (Etude IV.)"
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION IV. / (Etude V.)"
+    },
+    {
+     "start": {
+      "page": 72,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION V. / Agitato. / (Etude VI.)"
+    },
+    {
+     "start": {
+      "page": 74,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION VI. / Allegro molto. / (Etude VII.)"
+    },
+    {
+     "start": {
+      "page": 76,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION VII. / (Etude VIII.)"
+    },
+    {
+     "start": {
+      "page": 78,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Presto possibile. / *(Etude IX.)"
+    },
+    {
+     "start": {
+      "page": 80,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION VIII. / (Etude X.)"
+    },
+    {
+     "start": {
+      "page": 82,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VARIATION IX. / Con espressione. / (Etude XI.)"
+    },
+    {
+     "start": {
+      "page": 84,
+      "linea": 1
+     },
+     "kind": "finale",
+     "heading": "FINALE. / Allegro brillante. / (Etude XII.)"
+    }
+   ],
+   "uncertain": true,
+   "note": "Etude III (p67) and Etude IX (p78) have no VARIATION heading (the second edition drops them); labeled as variation parts from their (Etude N) label. The work heading excludes the part heading THEMA."
+  },
+  {
+   "start": {
+    "page": 94,
+    "linea": 1
+   },
+   "end": {
+    "page": 104,
+    "linea": 5
+   },
+   "heading": "Etudes symphoniques. / (Anhang zu Op. 13, aus dem Nachlasse.)",
+   "tempo": null,
+   "printed": {
+    "title": "Etudes symphoniques.",
+    "subtitle": "(Anhang zu Op. 13, aus dem Nachlasse.)",
+    "opus": "Op. 13",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 94,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Variation I."
+    },
+    {
+     "start": {
+      "page": 96,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Variation II."
+    },
+    {
+     "start": {
+      "page": 100,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Variation III."
+    },
+    {
+     "start": {
+      "page": 102,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Variation IV. / con espressione"
+    },
+    {
+     "start": {
+      "page": 104,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Variation V."
+    }
+   ],
+   "uncertain": true,
+   "note": "Posthumous variations printed after Op. 13 under their own title (Anhang zu Op. 13); labeled a separate work with 5 variation parts. Could be read as part of the Op. 13 work."
+  },
+  {
+   "start": {
+    "page": 105,
+    "linea": 1
+   },
+   "end": {
+    "page": 138,
+    "linea": 6
+   },
+   "heading": "Fantasie. / Herrn Franz Liszt zugeeignet. / Opus 17. / Componirt 1836. / Motto: / Fr. Schlegel.",
+   "tempo": "Durchaus phantastisch und leidenschaftlich vorzutragen.",
+   "printed": {
+    "title": "Fantasie.",
+    "subtitle": null,
+    "opus": "Opus 17.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Herrn Franz Liszt zugeeignet.",
+     "Componirt 1836.",
+     "Motto:",
+     "Fr. Schlegel."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Motto verses not heading (rule 3). Three movements have only tempo words (Durchaus energisch p119, Langsam getragen p130): no parts (rule 12)."
+  },
+  {
+   "start": {
+    "page": 139,
+    "linea": 1
+   },
+   "end": {
+    "page": 151,
+    "linea": 5
+   },
+   "heading": "Thème / sur le nom „Abegg“ / varié pour le Pianoforte. / Dédié à Mademoiselle Pauline Comtesse d' Abegg. / Opus 1. / Componirt 1830.",
+   "tempo": "Animato.",
+   "printed": {
+    "title": "Thème",
+    "subtitle": "sur le nom „Abegg“ / varié pour le Pianoforte.",
+    "opus": "Opus 1.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dédié à Mademoiselle Pauline Comtesse d' Abegg.",
+     "Componirt 1830."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 139,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA. / Animato."
+    },
+    {
+     "start": {
+      "page": 140,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "VAR. 1."
+    },
+    {
+     "start": {
+      "page": 142,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. 2."
+    },
+    {
+     "start": {
+      "page": 143,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. 3."
+    },
+    {
+     "start": {
+      "page": 146,
+      "linea": 1
+     },
+     "kind": "finale",
+     "heading": "FINALE alla FANTASIA. / Vivace."
+    }
+   ],
+   "uncertain": true,
+   "note": "Cantabile (144,5) is a tempo-only section between Var. 3 and the Finale: not labeled (rule 12), though it is musically a fourth variation."
+  },
+  {
+   "start": {
+    "page": 152,
+    "linea": 1
+   },
+   "end": {
+    "page": 152,
+    "linea": 1
+   },
+   "heading": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831. / INTRODUZIONE.",
+   "tempo": "Moderato.",
+   "printed": {
+    "title": "INTRODUZIONE.",
+    "subtitle": null,
+    "opus": "Opus 2.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Papillons.",
+     "Dédiés à Therese, Rosalie et Emilie.",
+     "Componirt 1829 und 1831."
+    ]
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": true,
+   "note": "Unnumbered INTRODUZIONE with its own heading before piece 1: labeled its own work (could be seen as an introduction inside the cycle)."
+  },
+  {
+   "start": {
+    "page": 152,
+    "linea": 2
+   },
+   "end": {
+    "page": 152,
+    "linea": 3
+   },
+   "heading": "1.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 152,
+    "linea": 4
+   },
+   "end": {
+    "page": 153,
+    "linea": 2
+   },
+   "heading": "2.",
+   "tempo": "Prestissimo.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 153,
+    "linea": 3
+   },
+   "end": {
+    "page": 153,
+    "linea": 5
+   },
+   "heading": "3.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 154,
+    "linea": 1
+   },
+   "end": {
+    "page": 154,
+    "linea": 6
+   },
+   "heading": "4.",
+   "tempo": "Presto.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 155,
+    "linea": 1
+   },
+   "end": {
+    "page": 155,
+    "linea": 6
+   },
+   "heading": "5.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 156,
+    "linea": 1
+   },
+   "end": {
+    "page": 157,
+    "linea": 1
+   },
+   "heading": "6.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 157,
+    "linea": 2
+   },
+   "end": {
+    "page": 157,
+    "linea": 5
+   },
+   "heading": "7.",
+   "tempo": "Semplice.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 158,
+    "linea": 1
+   },
+   "end": {
+    "page": 158,
+    "linea": 4
+   },
+   "heading": "8.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 158,
+    "linea": 5
+   },
+   "end": {
+    "page": 159,
+    "linea": 3
+   },
+   "heading": "9.",
+   "tempo": "Prestissimo.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 159,
+    "linea": 4
+   },
+   "end": {
+    "page": 161,
+    "linea": 3
+   },
+   "heading": "10.",
+   "tempo": "Vivo.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 161,
+    "linea": 4
+   },
+   "end": {
+    "page": 163,
+    "linea": 6
+   },
+   "heading": "11.",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 164,
+    "linea": 1
+   },
+   "end": {
+    "page": 165,
+    "linea": 6
+   },
+   "heading": "Finale. / 12.",
+   "tempo": null,
+   "printed": {
+    "title": "Finale.",
+    "subtitle": null,
+    "opus": null,
+    "number": "12.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Papillons. / Dédiés à Therese, Rosalie et Emilie. / Opus 2. / Componirt 1829 und 1831.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 166,
+    "linea": 1
+   },
+   "end": {
+    "page": 177,
+    "linea": 5
+   },
+   "heading": "Toccata. / Dédiée à son ami Louis Schunke. / Opus 7. / Componirt 1830, umgearbeitet 1833.",
+   "tempo": "Allegro.",
+   "printed": {
+    "title": "Toccata.",
+    "subtitle": null,
+    "opus": "Opus 7.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dédiée à son ami Louis Schunke.",
+     "Componirt 1830, umgearbeitet 1833."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 178,
+    "linea": 1
+   },
+   "end": {
+    "page": 192,
+    "linea": 5
+   },
+   "heading": "Allegro. / Dédié à Mlle la Baronne Ernestine de Fricken. / Opus 8. / Componirt 1831.",
+   "tempo": "Prestissimo.",
+   "printed": {
+    "title": "Allegro.",
+    "subtitle": null,
+    "opus": "Opus 8.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dédié à Mlle la Baronne Ernestine de Fricken.",
+     "Componirt 1831."
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Dedication printed Mlle with a superscript lle."
+  },
+  {
+   "start": {
+    "page": 193,
+    "linea": 1
+   },
+   "end": {
+    "page": 197,
+    "linea": 5
+   },
+   "heading": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832. / 1.",
+   "tempo": "Allegro quasi maestoso.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Opus 4.",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Intermezzi.",
+     "Dedicati al Signore Kalliwoda. Maestro di cappella ecc.",
+     "Componirt 1832."
+    ]
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": "ALTERNATIVO sections (195,1; 206,1; 214,1; 220,1) are trios inside the piece, not labeled."
+  },
+  {
+   "start": {
+    "page": 198,
+    "linea": 1
+   },
+   "end": {
+    "page": 203,
+    "linea": 6
+   },
+   "heading": "2.",
+   "tempo": "Presto a capriccio.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 204,
+    "linea": 1
+   },
+   "end": {
+    "page": 209,
+    "linea": 5
+   },
+   "heading": "3.",
+   "tempo": "Allegro marcato.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 210,
+    "linea": 1
+   },
+   "end": {
+    "page": 211,
+    "linea": 4
+   },
+   "heading": "4.",
+   "tempo": "Allegro semplice.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 212,
+    "linea": 1
+   },
+   "end": {
+    "page": 217,
+    "linea": 6
+   },
+   "heading": "5.",
+   "tempo": "Allegro moderato.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 218,
+    "linea": 1
+   },
+   "end": {
+    "page": 223,
+    "linea": 5
+   },
+   "heading": "6.",
+   "tempo": "Allegro.",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Intermezzi. / Dedicati al Signore Kalliwoda. Maestro di cappella ecc. / Opus 4. / Componirt 1832.",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 224,
+    "linea": 1
+   },
+   "end": {
+    "page": 238,
+    "linea": 5
+   },
+   "heading": "Impromptus / über ein Thema von Clara Wieck. / Opus 5. / Componirt 1833.",
+   "tempo": "Ziemlich langsam.",
+   "printed": {
+    "title": "Impromptus",
+    "subtitle": "über ein Thema von Clara Wieck.",
+    "opus": "Opus 5.",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Componirt 1833."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 224,
+      "linea": 3
+     },
+     "kind": "theme",
+     "heading": "THEMA.*)"
+    },
+    {
+     "start": {
+      "page": 224,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "1."
+    },
+    {
+     "start": {
+      "page": 225,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Lebhafter. / 2."
+    },
+    {
+     "start": {
+      "page": 226,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Sehr präcis. / 3.*)"
+    },
+    {
+     "start": {
+      "page": 226,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Ziemlich langsam. / 4.**)"
+    },
+    {
+     "start": {
+      "page": 227,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Lebhaft. / 5.*)"
+    },
+    {
+     "start": {
+      "page": 228,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Schnell. / 6.*)"
+    },
+    {
+     "start": {
+      "page": 230,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Tempo des Thema's. / 7.*)"
+    },
+    {
+     "start": {
+      "page": 230,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Mit grosser Kraft. / 8."
+    },
+    {
+     "start": {
+      "page": 232,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "9."
+    },
+    {
+     "start": {
+      "page": 233,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Lebhaft. / 10.*)"
+    }
+   ],
+   "uncertain": true,
+   "note": "The two first lines (224,1-2, Ziemlich langsam, the bass of the theme) are an introduction, not a part (rule 8). The finale at (234,1) (key change to Eb, after variation 10) has no printed heading and no tempo word (rule 12: last section after the last numbered variation); its exact start could also be mid-line (233,6) at the key change."
+  },
+  {
+   "start": {
+    "page": 239,
+    "linea": 1
+   },
+   "end": {
+    "page": 246,
+    "linea": 5
+   },
+   "heading": "Anhang.",
+   "tempo": "Un poco Adagio.",
+   "printed": {
+    "title": "Anhang.",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 239,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Un poco Adagio. / 1.*)"
+    },
+    {
+     "start": {
+      "page": 240,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "4.*)"
+    },
+    {
+     "start": {
+      "page": 241,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "5.*)"
+    },
+    {
+     "start": {
+      "page": 242,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Presto. / 7.*)"
+    },
+    {
+     "start": {
+      "page": 243,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "8.*)"
+    },
+    {
+     "start": {
+      "page": 244,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Allegro con brio. / 11.*)"
+    }
+   ],
+   "uncertain": true,
+   "note": "Appendix of the Impromptus: a German note (body text, not heading) and variations 1, 4, 5, 7, 8, 11 in the first-edition reading. Labeled one work with 6 variation parts; could be 6 separate works or not a work."
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

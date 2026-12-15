@@ -30,12 +30,28 @@ The status lookup of [`09-plan.md`](09-plan.md). One box per task; a line under 
   - the pool moved to `src/aitu_backend/pdf_piece/pool.py`; the app reads Op. 2 p9-11 in 20 s (was 92 s), 12/12 equal; suite 1762 passed
 
 ## Phase 3: The work skeleton (Opus 5.5)
-- [ ] 3.1 The truth: 15-20 books and the one-work Chopin files
-- [ ] 3.2 The signals from the segmenter
-- [ ] 3.3 The text OCR compared (PP-OCRv5, Tesseract, docTR; a small vision model for ambiguous crops)
-- [ ] 3.4 The splitter
-- [ ] 3.5 The skeleton file per PDF
-- [ ] 3.6 Measured on held-out books; Astra's review
+- [x] 3.1 The truth: 15-20 books and the one-work Chopin files
+  - 16 books (1 553 pages), 349 works, 432 parts, 48 mid-page starts; 10 dev, 6 heldout; readers agreed on every work start (349/349); 217 one-work Chopin files
+- [x] 3.2 The signals from the segmenter
+  - `src/aitu_backend/skeleton/signals.py`: ~0.02 s a page beyond the segmentation; the segmentation (~0.5 s a page) is the cost of a 400-page book (needs ~8 processes or the reading's shared segmentation)
+- [x] 3.3 The text OCR compared (PP-OCRv5, Tesseract, docTR; a small vision model for ambiguous crops)
+  - Tesseract on one strip a línea (0.05 s with 4 processes; title 97 %, opus 94 %); Paddle more accurate but 6x slower; docTR bad on strips; no vision model needed so far. App change (apt tesseract + `tesserocr`) left to Phase 5
+- [x] 3.4 The splitter
+  - the decoder (layout + OCR + numbering) gives the fast skeleton; the LLM reader of 3.11 refines it
+- [x] 3.5 The skeleton file per PDF
+  - `skel-1` JSON, `python -m aitu_backend.skeleton PDF --out F.json`; every printed field has its evidence; 435 pages in 91 s, 463 pages in 46 s (the goal of a minute is met only in part)
+- [x] 3.6 Measured on held-out books; Astra's review
+  - target missed: held-out works P 0.793 / R 0.742 (4 books perfect; Beethoven Op. 120 side labels, Schubert numbered titles taken as movements); dev 1.000 was overfit; Astra: side labels, a whole-book decoder, the contents page, a fresh blind test -> 3.7, 3.8
+- [x] 3.7 Second round: side labels, a whole-book decoder, the contents page, field fixes
+  - decoder: 16-book LOBO works P/R 0.988/0.977 (old logic 0.962/0.934); contents module built but off (small gain, page numbers cost ~25 s a 400-page book)
+- [x] 3.8 A fresh blind test of 5 books
+  - target not met: works P/R 0.953/0.757 pooled, 0.918/0.901 average; 66 of 72 misses are Schubert's Roman-numeral dances (rule 13); with sets as one work R 0.984; the user decided a set is one work -> 3.9
+- [x] 3.9 Sets as one work (rule 16), the decoder retrained, the fixes of 3.8; measured on dev and on the 5 seen books
+  - dev LOBO works 0.967/0.973; the 5 seen books 0.892/0.914 (schubert dances 24/24); the decoder plateaus -> 3.10
+- [x] 3.10 Trial: one LLM call per book as the structure reader
+  - DeepSeek works P/R 0.995/0.998 on 21 books and 0.988/0.988 on the 5 seen books (decoder 0.952/0.962 and 0.892/0.914); 9 books repeated because the first run had used tools; 69 calls
+- [x] 3.11 The LLM structure reader in `src/`, with the decoder as the fallback
+  - live on 192 pages: 39.5 s the fast skeleton, 427 s DeepSeek, 104/104 works; start and title right 361/416; 28 works flagged for review, only 1 of the 3 wrong starts caught
 
 ## Phase 4: Cheaper networks (Opus 5.5)
 Skipped by the user (2026-12-14): everything runs on this machine with its GPU, where Phase 2 meets the goal with no loss.
@@ -51,6 +67,8 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
 - [ ] 5.2 The load test and the default settings
 - [ ] 5.3 The 150-page test end to end in 5 minutes or less; one 400-page book
 - [ ] 5.4 Tests
+- [ ] 5.5 Tesseract and `tesserocr` in the app image (from Phase 3)
+- [ ] 5.6 The LLM structure reader in the app: `opencode` in the image, its login, the skeleton refined in the background (from Phase 3)
 
 ## Phase 6: The classical music section in the app (Opus 5.5)
 - [ ] 6.1 Study of the Public Library

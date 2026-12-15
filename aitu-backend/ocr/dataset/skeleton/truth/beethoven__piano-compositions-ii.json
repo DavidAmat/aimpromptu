@@ -1,0 +1,862 @@
+{
+ "pdf": "Beethoven/piano-compositions-ii.pdf",
+ "pdf_id": "beethoven__piano-compositions-ii",
+ "pages": 196,
+ "split": "blind",
+ "page_kinds": {
+  "1": "title",
+  "2": "text",
+  "3": "blank",
+  "4": "blank",
+  "5": "blank",
+  "6": "blank",
+  "7": "blank",
+  "8": "text",
+  "9": "title",
+  "10": "blank",
+  "11": "title",
+  "12": "text",
+  "13": "blank",
+  "14": "text",
+  "15": "text",
+  "16": "blank",
+  "17": "contents",
+  "18": "blank",
+  "19": "title",
+  "20": "blank",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music",
+  "171": "music",
+  "172": "music",
+  "173": "music",
+  "174": "music",
+  "175": "music",
+  "176": "music",
+  "177": "music",
+  "178": "music",
+  "179": "music",
+  "180": "music",
+  "181": "music",
+  "182": "music",
+  "183": "music",
+  "184": "music",
+  "185": "music",
+  "186": "music",
+  "187": "music",
+  "188": "music",
+  "189": "music",
+  "190": "music",
+  "191": "blank",
+  "192": "blank",
+  "193": "blank",
+  "194": "text",
+  "195": "text",
+  "196": "text"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 21,
+    "linea": 1
+   },
+   "end": {
+    "page": 39,
+    "linea": 6
+   },
+   "heading": "THIRTY-TWO VARIATIONS, in C minor / (Composed in 1806) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "THIRTY-TWO VARIATIONS",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": "in C minor",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "(Composed in 1806)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 21,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "1) THEME / Allegretto"
+    },
+    {
+     "start": {
+      "page": 21,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "VAR.I"
+    },
+    {
+     "start": {
+      "page": 22,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR.II"
+    },
+    {
+     "start": {
+      "page": 22,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "2) VAR. III"
+    },
+    {
+     "start": {
+      "page": 23,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR.IV"
+    },
+    {
+     "start": {
+      "page": 23,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR.V"
+    },
+    {
+     "start": {
+      "page": 23,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "VAR.VI"
+    },
+    {
+     "start": {
+      "page": 24,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR VII"
+    },
+    {
+     "start": {
+      "page": 24,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "VAR.VIII"
+    },
+    {
+     "start": {
+      "page": 25,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR.IX"
+    },
+    {
+     "start": {
+      "page": 25,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "VAR. X"
+    },
+    {
+     "start": {
+      "page": 26,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "VAR. XI"
+    },
+    {
+     "start": {
+      "page": 26,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "VAR. XII / Maggiore"
+    },
+    {
+     "start": {
+      "page": 27,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XIII"
+    },
+    {
+     "start": {
+      "page": 27,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XIV"
+    },
+    {
+     "start": {
+      "page": 28,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XV"
+    },
+    {
+     "start": {
+      "page": 28,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XVI"
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XVII / Minore"
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XVIII"
+    },
+    {
+     "start": {
+      "page": 30,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "VAR. XIX"
+    },
+    {
+     "start": {
+      "page": 31,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XX"
+    },
+    {
+     "start": {
+      "page": 31,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "VAR. XXI"
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XXII"
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "8) VAR. XXIII"
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XXIV"
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XXV / Leggiermente"
+    },
+    {
+     "start": {
+      "page": 34,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XXVI"
+    },
+    {
+     "start": {
+      "page": 34,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XXVII"
+    },
+    {
+     "start": {
+      "page": 35,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XXVIII"
+    },
+    {
+     "start": {
+      "page": 35,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "VAR. XXIX"
+    },
+    {
+     "start": {
+      "page": 36,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. XXX"
+    },
+    {
+     "start": {
+      "page": 36,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "VAR. XXXI"
+    },
+    {
+     "start": {
+      "page": 37,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "12) VAR. XXXII"
+    }
+   ],
+   "uncertain": false,
+   "note": "Var. I (p21 l1->l2) and Var. XIV (p27 l3) start mid-línea; Var. XII/XVII headings carry Maggiore/Minore; footnote marks kept only when on the label's baseline (1) THEME, 2) VAR. III, 8), 12))"
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 1
+   },
+   "end": {
+    "page": 52,
+    "linea": 6
+   },
+   "heading": "To Countess Henriette von Lichnowsky / RONDO, in G major / ( Published in 1802) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op. 51,Nº2",
+   "tempo": "Andante cantabile e grazioso",
+   "printed": {
+    "title": "RONDO",
+    "subtitle": null,
+    "opus": "Op. 51",
+    "number": "Nº2",
+    "key": "in G major",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "To Countess Henriette von Lichnowsky",
+     "( Published in 1802)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Allegretto section/Più Allegro are tempo changes, not parts"
+  },
+  {
+   "start": {
+    "page": 53,
+    "linea": 1
+   },
+   "end": {
+    "page": 91,
+    "linea": 5
+   },
+   "heading": "To Count von Waldstein / SONATA XXI, in C major / ( Published in 1805) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op. 53",
+   "tempo": "Allegro con brio",
+   "printed": {
+    "title": "SONATA XXI",
+    "subtitle": null,
+    "opus": "Op. 53",
+    "number": null,
+    "key": "in C major",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "To Count von Waldstein",
+     "( Published in 1805)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 53,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro con brio"
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "INTRODUZIONE / Adagio molto"
+    },
+    {
+     "start": {
+      "page": 72,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "RONDO / Allegretto moderato"
+    }
+   ],
+   "uncertain": false,
+   "note": "Prestissimo (p86 l3) is the coda of the Rondo, not a part"
+  },
+  {
+   "start": {
+    "page": 92,
+    "linea": 1
+   },
+   "end": {
+    "page": 128,
+    "linea": 5
+   },
+   "heading": "To Count Franz von Brunswick / SONATA XXIII, in F minor / (SONATA APPASSIONATA) / ( Published in 1807) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op.57",
+   "tempo": "Allegro assai",
+   "printed": {
+    "title": "SONATA XXIII",
+    "subtitle": "(SONATA APPASSIONATA)",
+    "opus": "Op.57",
+    "number": null,
+    "key": "in F minor",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "To Count Franz von Brunswick",
+     "( Published in 1807)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 92,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro assai"
+    },
+    {
+     "start": {
+      "page": 110,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante con moto"
+    },
+    {
+     "start": {
+      "page": 114,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro ma non troppo"
+    }
+   ],
+   "uncertain": false,
+   "note": "Adagio / Più Allegro in the first movement (p108) and Presto (p126 l5) are tempo changes, not parts"
+  },
+  {
+   "start": {
+    "page": 129,
+    "linea": 1
+   },
+   "end": {
+    "page": 149,
+    "linea": 5
+   },
+   "heading": "To Count Lichnowsky / 1) SONATA XXVII, in E minor / (Composed in 1814) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op.90",
+   "tempo": "With animation, and with feeling and expression throughout",
+   "printed": {
+    "title": "SONATA XXVII",
+    "subtitle": null,
+    "opus": "Op.90",
+    "number": null,
+    "key": "in E minor",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "To Count Lichnowsky",
+     "(Composed in 1814)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 129,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "With animation, and with feeling and expression throughout / (Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck)"
+    },
+    {
+     "start": {
+      "page": 137,
+      "linea": 4
+     },
+     "kind": "movement",
+     "heading": "Not too fast, and in a very singing manner / (Nicht zu geschwind und sehr singbar vorgetragen)"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 150,
+    "linea": 1
+   },
+   "end": {
+    "page": 176,
+    "linea": 4
+   },
+   "heading": "To the Archduke Rudolph / SONATA XXXII, in C minor / (Composed in January, 1822) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op. 111",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": "SONATA XXXII",
+    "subtitle": null,
+    "opus": "Op. 111",
+    "number": null,
+    "key": "in C minor",
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "To the Archduke Rudolph",
+     "(Composed in January, 1822)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 150,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Maestoso"
+    },
+    {
+     "start": {
+      "page": 161,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "ARIETTA / Adagio molto semplice e cantabile"
+    }
+   ],
+   "uncertain": false,
+   "note": "Allegro con brio ed appassionato (p151 l2) is inside movement 1 (contents: Maestoso-Allegro con brio ed appassionato); Arietta variations carry only tempo words (L'istesso tempo), so no parts"
+  },
+  {
+   "start": {
+    "page": 177,
+    "linea": 1
+   },
+   "end": {
+    "page": 190,
+    "linea": 5
+   },
+   "heading": "ELEVEN NEW BAGATELLES / (ELF NEUE BAGATELLEN) / (Composed in 1823) / Edited by Eugen d'Albert / LUDWIG van BEETHOVEN, Op.119",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "ELEVEN NEW BAGATELLES",
+    "subtitle": "(ELF NEUE BAGATELLEN)",
+    "opus": "Op.119",
+    "number": null,
+    "key": null,
+    "composer": "LUDWIG van BEETHOVEN",
+    "other": [
+     "(Composed in 1823)",
+     "Edited by Eugen d'Albert"
+    ]
+   },
+   "group": "ELEVEN NEW BAGATELLES / (ELF NEUE BAGATELLEN) / (Composed in 1823) / Op.119",
+   "parts": [
+    {
+     "start": {
+      "page": 177,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "I",
+     "tempo": "Allegretto"
+    },
+    {
+     "start": {
+      "page": 179,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "II",
+     "tempo": "Andante con moto"
+    },
+    {
+     "start": {
+      "page": 181,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "III",
+     "tempo": "à l'Allemande"
+    },
+    {
+     "start": {
+      "page": 182,
+      "linea": 3
+     },
+     "kind": "piece",
+     "heading": "IV",
+     "tempo": "Andante cantabile"
+    },
+    {
+     "start": {
+      "page": 183,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "V",
+     "tempo": "Risoluto"
+    },
+    {
+     "start": {
+      "page": 184,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "VI",
+     "tempo": "Andante"
+    },
+    {
+     "start": {
+      "page": 187,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "VII",
+     "tempo": "Molto moderato"
+    },
+    {
+     "start": {
+      "page": 188,
+      "linea": 3
+     },
+     "kind": "piece",
+     "heading": "VIII",
+     "tempo": "Moderato cantabile"
+    },
+    {
+     "start": {
+      "page": 189,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "IX",
+     "tempo": "Vivace moderato"
+    },
+    {
+     "start": {
+      "page": 189,
+      "linea": 4
+     },
+     "kind": "piece",
+     "heading": "X",
+     "tempo": "Allegramente"
+    },
+    {
+     "start": {
+      "page": 190,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "XI",
+     "tempo": "Andante, ma non troppo"
+    }
+   ],
+   "uncertain": false,
+   "note": "rule 16: one work of 11 pieces (was 11 works with this group); starts mid-page"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ],
+ "rule16": true
+}

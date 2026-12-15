@@ -1,0 +1,161 @@
+{
+ "pdf": "Chopin/archive/impromptus.pdf",
+ "pdf_id": "chopin__archive__impromptus",
+ "pages": 42,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "title",
+  "3": "title",
+  "4": "text",
+  "5": "text",
+  "6": "text",
+  "7": "text",
+  "8": "text",
+  "9": "contents",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "blank"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 16,
+    "linea": 5
+   },
+   "heading": "A Mademoiselle Caroline de Lobau / IMPROMPTU / Op. 29 / 1",
+   "tempo": "Allegro assai, quasi Presto",
+   "printed": {
+    "title": "IMPROMPTU",
+    "subtitle": null,
+    "opus": "Op. 29",
+    "number": "1",
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Mademoiselle Caroline de Lobau"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff, Op. at the right end of the first staff; no collection heading printed above the music (IMPROMPTUS is only on the volume title and the contents page), group null"
+  },
+  {
+   "start": {
+    "page": 17,
+    "linea": 1
+   },
+   "end": {
+    "page": 24,
+    "linea": 5
+   },
+   "heading": "IMPROMPTU / Op. 36 / 2",
+   "tempo": "Andantino",
+   "printed": {
+    "title": "IMPROMPTU",
+    "subtitle": null,
+    "opus": "Op. 36",
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff, Op. at the right end of the first staff; no collection heading printed above the music (IMPROMPTUS is only on the volume title and the contents page), group null"
+  },
+  {
+   "start": {
+    "page": 25,
+    "linea": 1
+   },
+   "end": {
+    "page": 32,
+    "linea": 5
+   },
+   "heading": "A Madame la Comtesse Esterházy, née Comtesse Batthyany / IMPROMPTU / Op. 51 / 3",
+   "tempo": "Vivace",
+   "printed": {
+    "title": "IMPROMPTU",
+    "subtitle": null,
+    "opus": "Op. 51",
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Madame la Comtesse Esterházy, née Comtesse Batthyany"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff, Op. at the right end of the first staff; no collection heading printed above the music (IMPROMPTUS is only on the volume title and the contents page), group null"
+  },
+  {
+   "start": {
+    "page": 33,
+    "linea": 1
+   },
+   "end": {
+    "page": 41,
+    "linea": 6
+   },
+   "heading": "FANTAISIE-IMPROMPTU / Op. 66 / 4",
+   "tempo": "Allegro agitato",
+   "printed": {
+    "title": "FANTAISIE-IMPROMPTU",
+    "subtitle": null,
+    "opus": "Op. 66",
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff, Op. at the right end of the first staff; no collection heading printed above the music (IMPROMPTUS is only on the volume title and the contents page), group null"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}
