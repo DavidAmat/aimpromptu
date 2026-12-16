@@ -3,7 +3,11 @@
 ``StructureReader.ask(prompt) -> str`` is the whole interface: a prompt in, the model's text out. ``OpenCodeReader`` is the one
 implementation: ``opencode run`` (DeepSeek through the user's OpenCode subscription) with every tool turned off, in a fresh temporary
 folder that is deleted afterwards, on a private server (``--standalone``, so the user's background service and global configuration
-stay as they are). The events the client wrote are checked after each call: any tool event rejects the answer. No API key route.
+stay as they are). The events the client wrote are checked after each call: any tool event rejects the answer. No API key route: the
+child's environment loses every variable named ``*_API_KEY``, ``*_TOKEN``, ``*_SECRET`` or ``*_PASSWORD`` (the backend's own holds
+``OPENAI_API_KEY`` and ``ANTHROPIC_API_KEY``), so no request can be billed to a key, and its input is closed so it never waits for a
+person. Not logged in, ``opencode`` exits in under a second with an error event ("Model unavailable"); the reader turns that into a
+``ReaderError`` that says to log in, and the caller keeps the decoder's skeleton.
 
 ``read_structure`` runs the whole book: the prompt (windows for a long book), one retry for an invalid answer, the merge of the windows.
 Any failure raises ``StructureFailed`` with the reason; the caller then keeps the decoder's skeleton.
@@ -25,10 +29,12 @@ from aitu_backend.skeleton.structure import (BookInput, Invalid, MAX_PROMPT_TOKE
                                              validate, window_prompt)
 
 __all__ = ["StructureReader", "OpenCodeReader", "ReaderError", "ToolUse", "StructureFailed", "StructureRun", "read_structure",
-           "tool_events", "CLEAN_CONFIG", "DEFAULT_MODEL"]
+           "tool_events", "CLEAN_CONFIG", "DEFAULT_MODEL", "child_env", "error_events"]
 
 DEFAULT_MODEL = "opencode-go/deepseek-v4.1-flash"
 DEFAULT_TIMEOUT = 1800
+SECRET_SUFFIXES = ("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD")
+LOGIN_HINT = "not logged in? run `opencode auth login --standalone opencode` in the backend container"
 TOOLS_OFF = ("bash", "edit", "write", "read", "glob", "grep", "list", "webfetch", "websearch", "task", "todowrite", "todoread", "patch", "skill")
 
 # the opencode.json of the temporary folder: every permission denied, every tool off, an agent that has none
@@ -88,6 +94,27 @@ def tool_events(events_text: str) -> list[str]:
     return out
 
 
+def child_env(env: dict[str, str] | None = None) -> dict[str, str]:
+    """A copy of ``env`` (default ``os.environ``) without any variable whose name ends in ``_API_KEY``, ``_TOKEN``, ``_SECRET`` or
+    ``_PASSWORD`` (any case): the model client must use the user's subscription login and never a key of the backend."""
+    return {k: v for k, v in (os.environ if env is None else env).items() if not k.upper().endswith(SECRET_SUFFIXES)}
+
+
+def error_events(events_text: str) -> list[str]:
+    """The ``type: message`` of the error events of an ``opencode run --format json`` log (``Model unavailable`` when not logged in)."""
+    out = []
+    for ln in events_text.splitlines():
+        try:
+            e = json.loads(ln)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(e, dict) and e.get("type") == "error":
+            err = e.get("error")
+            err = err if isinstance(err, dict) else {"message": str(err)}
+            out.append(f"{err.get('type', 'error')}: {str(err.get('message', ''))[:200]}".strip())
+    return out
+
+
 def parse_events(out: str) -> tuple[str, int, int, int]:
     """(text, input tokens, output + reasoning tokens, steps) of an ``opencode run --format json`` log."""
     text, tin, tout, steps = [], 0, 0, 0
@@ -134,7 +161,8 @@ class OpenCodeReader:
             (work / "opencode.json").write_text(json.dumps(cfg, indent=1))
             cmd = [exe, "run", "--model", self.model, "--format", "json", "--standalone", "--agent", "reader", prompt]
             try:
-                p = subprocess.run(cmd, capture_output=True, text=True, cwd=work, timeout=self.timeout, env=dict(os.environ))
+                p = subprocess.run(cmd, capture_output=True, text=True, cwd=work, timeout=self.timeout, env=child_env(),
+                                   stdin=subprocess.DEVNULL)
                 events = p.stdout
             except subprocess.TimeoutExpired as e:
                 events = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
@@ -155,8 +183,12 @@ class OpenCodeReader:
         if tools:
             self.tool_events += len(tools)
             raise ToolUse(tools)
-        if p.returncode != 0 and not text.strip():
-            raise ReaderError(f"{self.binary} failed (exit {p.returncode}, not logged in?): {(p.stderr or '')[-300:].strip()}")
+        if not text.strip():
+            errs = error_events(events)
+            if errs or p.returncode != 0:
+                no_route = any(x.startswith(("provider.no-route", "provider.auth")) for x in errs)
+                why = "; ".join(errs[:2]) or (p.stderr or "")[-300:].strip()
+                raise ReaderError(f"{self.binary} failed (exit {p.returncode}{', ' + LOGIN_HINT if no_route or not errs else ''}): {why}")
         if not text.strip():
             raise ReaderError("the model gave no text")
         return text

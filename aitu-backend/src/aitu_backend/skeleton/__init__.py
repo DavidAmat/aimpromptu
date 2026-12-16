@@ -57,9 +57,11 @@ class Stage:
 
 
 def decoder_stage(pdf_path: str | Path, seg_dir: str | Path | None = None, workers: int = 4, text_reader: TextReader | None = None,
-                  model: SplitModel | None = None, contents=None) -> Stage:
+                  model: SplitModel | None = None, contents=None, rel: str | Path | None = None) -> Stage:
     """The decoder's skeleton of a PDF (what ``build_skeleton`` returns without a structure reader) and its stage: signals (segmenting
-    the pages, or reading ``seg_dir``), the text read where a start is likely, the splitter, then the printed fields."""
+    the pages, or reading ``seg_dir``), the text read where a start is likely, the splitter, then the printed fields. ``rel``: the
+    path of the book in the library (``Chopin/nocturnes/nocturne_op9.pdf``) when ``pdf_path`` is a copy of it somewhere else (the
+    ingest job's own copy): the file name hint, the composer and the genre come from it, as from the real path. Default: from ``pdf_path``."""
     from aitu_backend.ocr.core.pdfs import PARTITURAS
     from aitu_backend.skeleton.signals import book_signals, resolve_pdf
 
@@ -67,19 +69,22 @@ def decoder_stage(pdf_path: str | Path, seg_dir: str | Path | None = None, worke
     path, pid = resolve_pdf(pdf_path)
     book = book_signals(path, workers=workers, seg_dir=seg_dir)
     t1 = time.perf_counter()
-    hint = parse_file_hint(path)
+    hint = parse_file_hint(path if rel is None else rel)
     if text_reader is not None and hasattr(text_reader, "set_path"):
         text_reader.set_path(pid, path)  # the reader reads this very file, whatever its id says
     timed = _Timed(text_reader) if text_reader is not None else None
     res = split_book(book, timed, model, hint, contents=contents)
     t2 = time.perf_counter()
     ocr_split = timed.seconds if timed else 0.0
-    try:
-        rel = Path(path).relative_to(PARTITURAS)
-    except ValueError:
-        rel = Path(Path(path).name)
-    derived = derive_from_path(rel)
-    folder = str(rel.parent) if str(rel.parent) != "." else ""
+    if rel is not None:
+        rel_path = Path(str(rel))
+    else:
+        try:
+            rel_path = Path(path).relative_to(PARTITURAS)
+        except ValueError:
+            rel_path = Path(Path(path).name)
+    derived = derive_from_path(rel_path)
+    folder = str(rel_path.parent) if str(rel_path.parent) != "." else ""
     works = build_works(res, book, timed, hint, folder, derived) if timed else build_works(res, None, None, hint, folder, derived)
     t3 = time.perf_counter()
     ocr_all = timed.seconds if timed else 0.0
@@ -88,9 +93,9 @@ def decoder_stage(pdf_path: str | Path, seg_dir: str | Path | None = None, worke
     timing = {"segment": round(seg_s * book.timing.get("pages", 0) / max(workers, 1), 3) if seg_dir is None else 0.0,
               "signals": round(t1 - t0, 3), "ocr": round(ocr_all, 3), "split": round(t2 - t1 - ocr_split, 3),
               "fields": round(t3 - t2 - (ocr_all - ocr_split), 3), "total": round(t3 - t0, 3)}
-    sk = Skeleton(str(rel) if str(rel) != Path(path).name else str(path), pid, file_sha1(path), book.n_pages, dict(res.page_kinds), works,
+    sk = Skeleton(str(rel_path) if str(rel_path) != Path(path).name else str(path), pid, file_sha1(path), book.n_pages, dict(res.page_kinds), works,
                   hint, timing)
-    return Stage(sk, book, res, hint, str(rel), folder, derived, timed, timing)
+    return Stage(sk, book, res, hint, str(rel_path), folder, derived, timed, timing)
 
 
 def refine_skeleton(stage: Stage, structure: StructureReader, field_source: dict | None = None) -> Skeleton:

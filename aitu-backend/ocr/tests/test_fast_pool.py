@@ -229,3 +229,21 @@ def test_close_is_idempotent_and_stops_the_processes():
     pool.close()
     pool.close()
     assert not any(p.is_alive() for p in procs)
+
+
+def test_the_heat_guard_stops_on_one_sample_above_95_and_logs_every_sample(monkeypatch, tmp_path):
+    """the safety limit of the machine: ONE sample above 95 C stops the run (no average, no second chance); 95.0 itself does not; every sample is logged"""
+    temps = iter([60.0, 95.0, 95.1, 50.0])
+    monkeypatch.setattr(P, "_sensors_temp", lambda: next(temps, 50.0))
+    monkeypatch.setattr(P, "_nvsmi", lambda args: [])
+    hits = []
+    mon = P.Monitor(lambda: [], lambda: hits.append(1), temp_s=0.05, log=tmp_path / "temps.csv")
+    assert mon.temp_s == 0.05 and P.Monitor(lambda: [], lambda: None).temp_s == 2.0 and P.HOT_C == 95.0  # sampled every 2 s by default
+    mon.start()
+    deadline = time.time() + 5
+    while not hits and time.time() < deadline:
+        time.sleep(0.02)
+    mon.stop.set()
+    assert hits == [1] and mon.hot and mon.hot_c == 95.1
+    rows = [line.split(",") for line in (tmp_path / "temps.csv").read_text().splitlines()]
+    assert [float(r[2]) for r in rows][:3] == [60.0, 95.0, 95.1]

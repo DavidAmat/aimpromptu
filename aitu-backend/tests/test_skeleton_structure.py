@@ -5,6 +5,8 @@ import hashlib
 import json
 import re
 import stat
+import subprocess
+import time
 from pathlib import Path
 
 import pytest
@@ -268,6 +270,50 @@ def test_the_client_fails_cleanly(tmp_path, monkeypatch):
     exe, _ = fake_opencode(tmp_path, monkeypatch, CLEAN, sleep=5)
     with pytest.raises(SR.ReaderError, match="timeout"):
         SR.OpenCodeReader(timeout=0.3, binary=exe).ask("x")
+
+
+NOT_LOGGED_IN = json.dumps({"type": "error", "timestamp": 1, "sessionID": "ses_x",
+                            "error": {"type": "provider.no-route", "message": "Model unavailable: opencode-go/deepseek-v4.1-flash"}})
+SECRETS = {"OPENAI_API_KEY": "sk-x", "ANTHROPIC_API_KEY": "sk-y", "HF_TOKEN": "hf-z", "SOME_SECRET": "s", "AITU_MASTER_PASSWORD": "p",
+           "opencode_api_key": "low"}
+KEPT = {"HOME": "/home/x", "PATH": "/usr/bin", "OPENCODE_DISABLE_AUTOUPDATE": "true", "API_KEY_FILE": "/f", "TOKENIZERS_PARALLELISM": "false"}
+
+
+def test_child_env_drops_every_key_token_secret_and_password():
+    assert SR.child_env({**SECRETS, **KEPT}) == KEPT
+
+
+def test_the_client_never_passes_a_key_to_opencode(tmp_path, monkeypatch):
+    exe, _ = fake_opencode(tmp_path, monkeypatch, CLEAN)
+    Path(exe).write_text('#!/bin/bash\nenv > "$FAKE_ENVOUT"\ncat "$FAKE_EVENTS"\n')  # the fake prints the environment it got
+    monkeypatch.setenv("FAKE_ENVOUT", str(tmp_path / "env.out"))
+    for k, v in {**SECRETS, **KEPT, "PATH": "/usr/bin:/bin"}.items():
+        monkeypatch.setenv(k, v)
+    assert SR.OpenCodeReader(binary=exe).ask("x") == '{"works": []}'
+    got = dict(ln.split("=", 1) for ln in (tmp_path / "env.out").read_text().splitlines() if "=" in ln)
+    assert not [k for k in got if k.upper().endswith(SR.SECRET_SUFFIXES)]  # no key, token, secret or password reaches the client
+    assert got["HOME"] == "/home/x" and got["OPENCODE_DISABLE_AUTOUPDATE"] == "true"  # the rest of the environment does
+
+
+def test_not_logged_in_fails_fast_with_the_reason_and_never_waits_for_input(tmp_path, monkeypatch, stage):
+    exe, _ = fake_opencode(tmp_path, monkeypatch, NOT_LOGGED_IN, exit_code=1)
+    seen = {}
+    real = subprocess.run
+
+    def spy(*a, **k):
+        seen.update(k)
+        return real(*a, **k)
+
+    monkeypatch.setattr(SR.subprocess, "run", spy)
+    t0 = time.perf_counter()
+    with pytest.raises(SR.ReaderError, match=r"provider\.no-route.*Model unavailable") as e:
+        SR.OpenCodeReader(binary=exe).ask("x")  # the default timeout is 30 minutes
+    assert time.perf_counter() - t0 < 5 and seen["stdin"] == subprocess.DEVNULL and seen["timeout"] == SR.DEFAULT_TIMEOUT
+    assert "not logged in" in str(e.value) and "opencode auth login" in str(e.value)
+    with pytest.raises(SR.StructureFailed, match="not logged in"):  # the reason that goes into the skeleton file
+        SR.read_structure(the_input(stage[0]), SR.OpenCodeReader(binary=exe))
+    assert SR.error_events(NOT_LOGGED_IN + "\njunk") == ["provider.no-route: Model unavailable: opencode-go/deepseek-v4.1-flash"]
+    assert SR.error_events(CLEAN) == []
 
 
 # ------------------------------------------------------------------------------------------------------ the whole book

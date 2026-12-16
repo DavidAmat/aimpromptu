@@ -63,12 +63,18 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
 - [ ] 4.6 The kept trials together; new weights `ocr09`; copied to the app
 
 ## Phase 5: The ingestion pipeline (Opus 5.5)
-- [ ] 5.1 The ingest job: PDF -> skeleton -> one piece per work
-- [ ] 5.2 The load test and the default settings
-- [ ] 5.3 The 150-page test end to end in 5 minutes or less; one 400-page book
-- [ ] 5.4 Tests
-- [ ] 5.5 Tesseract and `tesserocr` in the app image (from Phase 3)
-- [ ] 5.6 The LLM structure reader in the app: `opencode` in the image, its login, the skeleton refined in the background (from Phase 3)
+- [x] 5.1 The ingest job: PDF -> skeleton -> one piece per work
+  - `src/aitu_backend/pdf_ingest/`; the reading runs beside the skeleton; kill -9 and resume on a real run: same líneas, no duplicate piece
+- [x] 5.2 The load test and the default settings
+  - at most 8 readers, fewer by the free room: the WHOLE machine stays at 80 % or less (the user's rule of 2026-12-16); not measured with the transcription model loaded -> 7.0
+- [x] 5.3 The 150-page test end to end in 5 minutes or less; one 400-page book
+  - **target NOT met under the 80 % rule:** 7.1 and 8.1 min with the LLM, about 5.7 min without it (estimate); 435 pages in 27.1 min; the user closed the phase with it
+- [x] 5.4 Tests
+  - the two works of the drawn book are split with a fake LLM: the splitter by code misses the drawn mid-page start
+- [x] 5.5 Tesseract and `tesserocr` in the app image (from Phase 3)
+  - the same OCR as on the host (40/40 real strips); the skeleton text tests run in the image (none skipped)
+- [x] 5.6 The LLM structure reader in the app: `opencode` in the image, its login, the skeleton refined in the background (from Phase 3)
+  - one request per book is enough (18 runs: no invented start, some missed, all flagged for review); it works on the host; in the container it waits for the user's login -> 7.0
 
 ## Phase 6: The classical music section in the app (Opus 5.5)
 - [x] 6.1 Study of the Public Library
@@ -87,10 +93,12 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
 - [x] 6b.4 Trial works with real music in the trial app
   - Chopin's 27 études and 19 nocturnes read; the user reviewed the section and closed the phase (2026-12-16)
 
-## Phase 7: The first ingestion, documentation and merge (Opus 5.5)
-- [ ] 7.1 The first set of PDFs (the user chooses)
-- [ ] 7.2 The ingestion runs
-- [ ] 7.3 A gallery checked zoomed
+## Phase 7: The readings that exist go into the app, documentation and merge (Opus 5.5)
+- [ ] 7.1 The three books already read, resumed on a copy of the real database (no reading, no GPU)
+- [ ] 7.2 The ontology on the copy; `faults` empty; the Beethoven sonatas counted
+- [ ] 7.3 The same on the real library, after a backup
 - [ ] 7.4 HUMAN INTERVENTION: the user looks at the section
 - [ ] 7.5 Documentation; links check
 - [ ] 7.6 Merge at the user's word
+
+Pending for later (plan section 10b): all of Chopin (about 2 hours), then the other composers.

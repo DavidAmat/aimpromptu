@@ -37,6 +37,9 @@ CORES``                                                    as ``16-31`` or ``0,2
 ``AITU_OMR_GPU_        :data:`DEFAULT_OMR_GPU_WORKERS`     The most reader processes of a PDF reading
 WORKERS``                                                  on the GPU (implementation 09, Phase 2): each
                                                            has one thread and about 2 GB of the card
+``AITU_MACHINE_MAX_    ``80``                              The most of the whole machine (CPU, RAM, GPU
+PERCENT``                                                  memory, everybody included) that may be in use
+                                                           when a PDF is read (``pdf_piece.room``)
 ``AITU_OMR_CPU_        ``1``                               The reader processes of a PDF reading on the
 WORKERS``                                                  CPU, each with ``AITU_OMR_CPU_THREADS`` threads
 ``AITU_NUMBA_CACHE_    ``numba-cache`` beside the OMR      Where the compiled decoders of the PDF reader
@@ -197,8 +200,9 @@ def omr_cpu_cores() -> set[int]:
 
 
 #: The reader processes of a PDF reading on the GPU (the most; ``networks.gpu_workers`` lowers it to what the free memory
-#: of the card and the cores allow). Each one has one torch thread and takes about 2 GB of the card (8 workers peak at
-#: 14.5-16.8 GB, implementation 09, Phase 2): 8 read the 150-page test at 1.95 s a page.
+#: of the card and the cores allow). Each one has one torch thread. Speed bench, one reader per core of the efficiency cores 16-31
+#: spread over their clusters, started 2 s apart, on a quiet machine (implementation 09, Phase 5): 4 readers 3.56 s a page, 8: 2.28 (3 of 3 runs
+#: ended, 89-91 C at most), 10: 2.23 (2 of 3 runs passed 95 C). More than 8 gives nothing. ``pdf_piece.room`` lowers it to what the machine has free.
 DEFAULT_OMR_GPU_WORKERS = 8
 DEFAULT_OMR_CPU_WORKERS = 1
 
@@ -216,9 +220,68 @@ def _workers(name: str, default: int) -> int:
     return workers
 
 
+#: The user's rule (2026-12-16): 20 % of the machine is always free for the user.
+DEFAULT_MACHINE_MAX_PERCENT = 80
+
+
+def machine_max_percent() -> int:
+    """The most of the whole machine that may be in use when a PDF is read (``AITU_MACHINE_MAX_PERCENT``, 10 to 100)."""
+    value = os.environ.get("AITU_MACHINE_MAX_PERCENT", "").strip()
+    if not value:
+        return DEFAULT_MACHINE_MAX_PERCENT
+    try:
+        percent = int(value)
+    except ValueError:
+        percent = 0
+    if not 10 <= percent <= 100:
+        raise ValueError(
+            f"AITU_MACHINE_MAX_PERCENT must be a whole number from 10 to 100; got {value!r}"
+        )
+    return percent
+
+
 def omr_gpu_workers() -> int:
     """The most reader processes of a PDF reading on the GPU (``AITU_OMR_GPU_WORKERS``, 1 to 64)."""
     return _workers("AITU_OMR_GPU_WORKERS", DEFAULT_OMR_GPU_WORKERS)
+
+
+#: How the reader processes of a GPU reading start and take their cores (implementation 09, Phase 5 load test; the p5/load runs of the
+#: speed bench): the efficiency cores come in clusters of 4 that share one cache, and 8 readers on 16-23 (two full clusters) reached
+#: 94-100 °C where the same 8 spread over the four clusters did 92-95; with the readers started 2 s apart (not all at once: 10 loading
+#: together stop at 98 °C in the first seconds) and one more línea handed over every 0.5 s at the start, 10 and 12 readers ran at 2.04 and
+#: 1.92 s a page (8: 2.15-2.24) with a mean of 73-76 °C.
+DEFAULT_OMR_CORE_CLUSTER = 4
+DEFAULT_OMR_STAGGER_S = 2.0
+DEFAULT_OMR_RAMP_S = 0.5
+
+
+def _seconds(name: str, default: float) -> float:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        return default
+    try:
+        seconds = float(value)
+    except ValueError:
+        seconds = -1.0
+    if not 0.0 <= seconds <= 60.0:
+        raise ValueError(f"{name} must be a number of seconds from 0 to 60; got {value!r}")
+    return seconds
+
+
+def omr_core_cluster() -> int:
+    """The cores that share a cache (``AITU_OMR_CORE_CLUSTER``, 4 on the efficiency cores): the readers take the cores one cluster after the other
+    instead of the next core; 0 or 1 turns it off."""
+    return int(_seconds("AITU_OMR_CORE_CLUSTER", DEFAULT_OMR_CORE_CLUSTER))
+
+
+def omr_stagger_s() -> float:
+    """Seconds between the starts of two reader processes (``AITU_OMR_STAGGER_S``); 0 starts them all at once."""
+    return _seconds("AITU_OMR_STAGGER_S", DEFAULT_OMR_STAGGER_S)
+
+
+def omr_ramp_s() -> float:
+    """Seconds between one more línea in flight at the start of a reading (``AITU_OMR_RAMP_S``); 0 hands them all over at once."""
+    return _seconds("AITU_OMR_RAMP_S", DEFAULT_OMR_RAMP_S)
 
 
 def omr_cpu_workers() -> int:

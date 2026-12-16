@@ -51,6 +51,7 @@ __all__ = [
     "app_read",
     "is_oom",
     "parse_cores",
+    "spread_order",
 ]
 
 clk = time.perf_counter  # CLOCK_MONOTONIC on Linux: the same clock in every process
@@ -64,12 +65,35 @@ APP_READ = "aitu_backend.pdf_piece.pool:app_read"
 # ------------------------------------------------------------------------------------------------------------------------------ the app's page cutter and reader (what ``Reader.page`` does)
 
 
+#: The folder of the exact segments of a job (``pNNNN.pkl``, a pickled ``PageSegments``), named in the environment of the pool's
+#: processes by the child that runs them (:mod:`aitu_backend.pdf_piece.worker`). A page that has its file is cut with exactly
+#: that segmentation, so the reading is the one of a reader that segments the page itself; the JSON of a segmentation is rounded
+#: and a rounded segment changes the reading, so only the pickle is used here.
+SEG_DIR_ENV = "AITU_PDF_SEG_DIR"
+
+
+def exact_segments(page: int):
+    """The pickled segments of ``page`` from :data:`SEG_DIR_ENV`, or ``None`` (no folder, no file, or a file that does not load)."""
+    folder = os.environ.get(SEG_DIR_ENV)
+    if not folder:
+        return None
+    import pickle  # noqa: PLC0415 - only the standard library
+
+    try:
+        with open(os.path.join(folder, f"p{page:04d}.pkl"), "rb") as f:
+            return pickle.load(f)
+    except (OSError, pickle.UnpicklingError, EOFError):
+        return None
+
+
 def app_prep(path: str, page: int):
-    """segmentation and the cut of the líneas -> (seg, [(linea number, Linea of the cut, bytes of its image)])"""
+    """segmentation (or the exact segments of the job, when it has them) and the cut of the líneas -> (seg, [(linea number, Linea of the cut, bytes of its image)])"""
     from aitu_backend.ocr.core.segment import segment_page  # noqa: PLC0415
     from aitu_backend.ocr.granular.scene9 import linea as L  # noqa: PLC0415
 
-    seg = segment_page(str(path), page)
+    seg = exact_segments(page)
+    if seg is None:
+        seg = segment_page(str(path), page)
     return seg, [(ln.linea, ln, int(ln.img.nbytes)) for ln in L.cut_lineas(str(path), page, seg)]
 
 
@@ -105,6 +129,18 @@ def parse_cores(spec) -> list[int] | None:
     return sorted(out)
 
 
+def spread_order(cores: list[int], cluster: int) -> list[int]:
+    """the cores in the order the readers take them: as they are (``cluster`` 0) or one per cluster of ``cluster`` consecutive cores in turn
+    (16-31 in clusters of 4: 16, 20, 24, 28, 17, 21, ...)"""
+    if not cores or cluster <= 1:
+        return list(cores)
+    groups: dict[int, list[int]] = {}
+    for c in cores:
+        groups.setdefault(c // cluster, []).append(c)
+    cols = list(groups.values())
+    return [g[i] for i in range(max(map(len, cols))) for g in cols if i < len(g)]
+
+
 def is_oom(msg: str) -> bool:
     return "OutOfMemoryError" in msg or "CUDA out of memory" in msg
 
@@ -122,7 +158,10 @@ def _die_with_parent() -> None:
         import signal
 
         ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGKILL)  # PR_SET_PDEATHSIG
-        if os.getppid() == 1:
+        parent = (
+            mp.parent_process()
+        )  # not "is it process 1": in a container the server itself may be process 1
+        if parent is not None and os.getppid() != parent.pid:  # it died before the line above
             os._exit(1)
 
 
@@ -396,6 +435,10 @@ class Pool:
         pin: bool = True,
         big_lock: bool = True,
         gpu_slots: int = 1,
+        stagger_s: float = 0.0,
+        ramp_s: float = 0.0,
+        spread: int = 0,
+        wait_all: bool = True,
     ):
         self.workers, self.threads, self.device, self.cores = (
             workers,
@@ -403,6 +446,17 @@ class Pool:
             device,
             parse_cores(cores),
         )
+        #: ``stagger_s``: seconds between the starts of two readers (they load and compile one after the other, not all at once: the heat burst at the
+        #: start); ``ramp_s``: seconds between one more línea in flight at the start of a run (0: all at once); ``spread``: the size of a core cluster
+        #: (4 on the efficiency cores): the readers take the cores one per cluster in turn instead of the next core.
+        self.stagger_s, self.ramp_s, self.spread = stagger_s, ramp_s, spread
+        #: ``wait_all`` False: ``start`` returns when the FIRST reader is loaded, and the others start (``stagger_s`` apart) while it reads;
+        #: none is started any more once every línea has been handed over.
+        self.wait_all = wait_all
+        self._late: list[int] = []  # the readers still to start
+        self._late_at = 0.0
+        self._load_deaths: dict[int, int] = {}
+        self.t_run = 0.0
         self.cfg = {
             "threads": threads,
             "device": device,
@@ -452,6 +506,7 @@ class Pool:
         self._running: dict[int, int] = {}  # worker -> tid it is reading
         self._closing = False
         self._aborted = False
+        self._no_new = False  # finish_open(): no page starts
         self._threads: list[threading.Thread] = []
         self._reset_run([])
 
@@ -473,7 +528,8 @@ class Pool:
         if not self.cores or not self.pin:
             return self.cores if self.pin else None
         t = self.threads
-        return [self.cores[(wid * t + k) % len(self.cores)] for k in range(t)]
+        order = spread_order(self.cores, self.spread)
+        return [order[(wid * t + k) % len(order)] for k in range(t)]
 
     def _start_worker(self, wid: int) -> None:
         cfg = dict(self.cfg, cores=self.worker_cores(wid))
@@ -503,14 +559,25 @@ class Pool:
         t0 = clk()
         for k in range(self.prep_workers):
             self._start_prep(k)
-        for wid in range(self.workers):
+        first = self.workers if self.wait_all else 1
+        self._late = list(range(first, self.workers))
+        for wid in range(first):
+            if wid and self.stagger_s > 0:
+                end = clk() + self.stagger_s
+                while clk() < end and not self._aborted:
+                    time.sleep(0.05)
+            if self._aborted:
+                raise PoolAborted("the pool was aborted")
             self._start_worker(wid)
+        self._late_at = clk() + self.stagger_s
         for target in (self._res_loop, self._prep_loop):
             th = threading.Thread(target=target, daemon=True, name=target.__name__)
             th.start()
             self._threads.append(th)
         with self.cv:
-            while len(self.ready_info) < self.workers:
+            while len(self.ready_info) < first:
+                if self._aborted:
+                    raise PoolAborted("the pool was aborted")
                 if not self.cv.wait(timeout=1.0) and any(
                     not p.is_alive() for p in self.procs.values()
                 ):
@@ -530,10 +597,14 @@ class Pool:
     # -------------------------------------------------------------------------------------------------------------- the two collector threads
     def _res_loop(self) -> None:
         while not self._closing:
+            self._start_late()
             try:
                 msg = self.res_q.get(timeout=0.5)
             except queue.Empty:
                 self._check_workers()
+                if self.ramp_s > 0:
+                    with self.cv:
+                        self._pump()
                 continue
             with self.cv:
                 kind = msg[0]
@@ -547,6 +618,24 @@ class Pool:
                     self._running.pop(msg[1], None)
                     self._on_done(msg[1], msg[2], msg[3])
                 self.cv.notify_all()
+
+    def _start_late(self) -> None:
+        """start the next reader when its time has come and there is work left for it (``wait_all`` False). Called from the result thread,
+        which lives as long as the pool: a child dies with the THREAD that started it (``PR_SET_PDEATHSIG``)
+        """
+        if not self._late or clk() < self._late_at:
+            return
+        with self.cv:
+            if self._closing or self._aborted or not self._late:
+                return
+            if self.jobs and not (
+                self.heap
+                or self.next_prep < len(self.jobs)
+                or any(pg.n is None for pg in self.pages.values())
+            ):
+                return  # every línea is with a reader already
+            self._start_worker(self._late.pop(0))
+            self._late_at = clk() + self.stagger_s
 
     def _prep_loop(self) -> None:
         while not self._closing:
@@ -645,7 +734,11 @@ class Pool:
                         wid,
                         f"the worker {wid} died (exit code {p.exitcode}) while reading this línea",
                     )
-                self.ready_info.pop(wid, None)
+                if self.ready_info.pop(wid, None) is None:  # it died while it loaded
+                    self._load_deaths[wid] = self._load_deaths.get(wid, 0) + 1
+                    if self._load_deaths[wid] >= 3 and len(self.procs) > 1:
+                        del self.procs[wid]  # the others go on without it
+                        continue
                 self._start_worker(wid)
                 self._pump()
                 self.cv.notify_all()
@@ -663,11 +756,21 @@ class Pool:
                     self.cv.notify_all()
 
     # -------------------------------------------------------------------------------------------------------------- the flow (lock held)
+    def _allowed(self) -> int:
+        """how many líneas may be in flight now: ``max_inflight``, or fewer in the first seconds of a run (one more every ``ramp_s``)"""
+        if self.ramp_s <= 0:
+            return self.max_inflight
+        return min(self.max_inflight, 1 + int((clk() - self.t_run) / self.ramp_s))
+
     def _pump(self) -> None:
         """submit pages to the prep processes while fewer than ``max_open`` pages are open; hand líneas to the workers while the budget (count, bytes) allows"""
         if self._aborted:
             return
-        while self.next_prep < len(self.jobs) and self.next_prep - self.next_yield < self.max_open:
+        while (
+            not self._no_new
+            and self.next_prep < len(self.jobs)
+            and self.next_prep - self.next_yield < self.max_open
+        ):
             path, page = self.jobs[self.next_prep]
             self.pages[self.next_prep] = _Page((path, page))
             self.prep_in.put((self.next_prep, path, page))
@@ -678,7 +781,7 @@ class Pool:
         while self.heap:
             idx, ln_no, _, ln, seg, nbytes = self.heap[0]
             if self.inflight and (
-                self.inflight >= self.max_inflight or self.inflight_bytes + nbytes > self.max_bytes
+                self.inflight >= self._allowed() or self.inflight_bytes + nbytes > self.max_bytes
             ):
                 break
             heapq.heappop(self.heap)
@@ -701,10 +804,13 @@ class Pool:
                     "a run is still open: read its pages to the end (or close the pool) first"
                 )
             self._reset_run(jobs)
+            self.t_run = clk()
             self._pump()
         for idx in range(len(jobs)):
             t_wait = clk()
             with self.cv:
+                if self._no_new and idx >= self.next_prep:
+                    return  # finish_open(): the pages that were open have all been given back
                 while True:
                     if self._aborted:
                         raise PoolAborted("the pool was aborted")
@@ -731,6 +837,12 @@ class Pool:
                 self._pump()
             yield res
 
+    def finish_open(self) -> None:
+        """Start no page more: ``read_pages`` ends after the pages that are open (prepared or being read) have been given back."""
+        with self.cv:
+            self._no_new = True
+            self.cv.notify_all()
+
     def abort(self) -> None:
         self._aborted = True
         for p in list(self.procs.values()) + list(self.pprocs.values()):
@@ -756,11 +868,18 @@ class Pool:
     def close(self) -> None:
         if self._closing:
             return
-        for _ in self.procs:
+        with self.cv:
+            self._late = []
+        loaded = [w for w in self.procs if w in self.ready_info]
+        for w, p in list(self.procs.items()):
+            if w not in self.ready_info:  # still loading: it has no línea, nothing to wait for
+                with contextlib.suppress(Exception):
+                    p.terminate()
+        for _ in loaded:
             self.task_q.put(None)
         t0 = clk()
         while (
-            len(self.bye) < len(self.procs)
+            len(self.bye) < len(loaded)
             and clk() - t0 < 15
             and not self._aborted
             and any(p.is_alive() for p in self.procs.values())

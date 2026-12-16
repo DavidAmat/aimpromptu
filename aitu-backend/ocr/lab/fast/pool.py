@@ -70,7 +70,69 @@ class Pool(_app_pool.Pool):
 # ------------------------------------------------------------------------------------------------------------------------------ the CLI: a run with the profiler's outputs
 
 
+
+
+def _package_file() -> str | None:
+    for d in sorted(Path("/sys/class/hwmon").glob("hwmon*")):
+        try:
+            if (d / "name").read_text().strip() == "coretemp" and (d / "temp1_label").read_text().strip() == "Package id 0":
+                return str(d / "temp1_input")
+        except OSError:
+            continue
+    return None
+
+
+def _core_temps() -> tuple[float, float] | None:
+    """(hottest efficiency core 16-31, hottest performance core 0-15) in C, from the kernel's per-core files; None when they cannot be read"""
+    try:
+        d = Path(_package_file()).parent
+        e = p = 0.0
+        for lab in d.glob("temp*_label"):
+            name = lab.read_text().strip()
+            if not name.startswith("Core "):
+                continue
+            t = int((d / lab.name.replace("_label", "_input")).read_text()) / 1000.0
+            if int(name.split()[1]) >= 32:
+                e = max(e, t)
+            else:
+                p = max(p, t)
+        return e, p
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+_prev_stat: dict[int, tuple[int, int]] = {}
+
+
+def _cpu_busy() -> tuple[float, float]:
+    """(% busy of the logical cpus 0-15, of 16-31) since the last call, from /proc/stat: what else uses the performance cores while the pool runs on 16-31"""
+    out = {"p": [0, 0], "e": [0, 0]}
+    try:
+        for line in Path("/proc/stat").read_text().splitlines():
+            if not line.startswith("cpu") or line.startswith("cpu "):
+                continue
+            n = int(line.split()[0][3:])
+            v = [int(x) for x in line.split()[1:]]
+            tot, idle = sum(v[:8]), v[3] + v[4]
+            pt, pi = _prev_stat.get(n, (tot, idle))
+            _prev_stat[n] = (tot, idle)
+            k = "p" if n < 16 else "e" if n < 32 else None
+            if k:
+                out[k][0] += tot - pt
+                out[k][1] += (tot - pt) - (idle - pi)
+    except (OSError, ValueError):
+        return -1.0, -1.0
+    return tuple(round(100.0 * o[1] / o[0], 0) if o[0] else 0.0 for o in (out["p"], out["e"]))  # type: ignore[return-value]
+
+
 def _sensors_temp() -> float | None:
+    """the CPU package temperature in C: the kernel's file (microseconds to read), else the ``sensors`` command"""
+    try:
+        f = _package_file()
+        if f:
+            return int(Path(f).read_text()) / 1000.0
+    except (OSError, ValueError):
+        pass
     try:
         out = subprocess.run(["sensors"], capture_output=True, text=True, timeout=10).stdout
         m = re.search(r"Package id 0:\s*\+?([\d.]+)", out)
@@ -88,29 +150,49 @@ def _nvsmi(args: list[str]) -> list[list[str]]:
 
 
 class Monitor(threading.Thread):
-    """samples the CPU package temperature (every ``temp_s``) and the GPU memory (``gpu_s``: the total used, and the part of the pool's processes); calls ``on_hot`` above ``HOT_C``"""
+    """samples the CPU package temperature every ``temp_s`` (2 s; each sample is logged to ``log`` when given) and, in a second thread, the GPU memory every
+    ``gpu_s`` (the total used, and the part of the pool's processes). ONE sample above ``HOT_C`` calls ``on_hot`` (the hard safety limit: no average, no second chance)."""
 
-    def __init__(self, pids_fn, on_hot, temp_s: float = 10.0, gpu_s: float = 2.0):
+    def __init__(self, pids_fn, on_hot, temp_s: float = 2.0, gpu_s: float = 2.0, log: str | Path | None = None):
         super().__init__(daemon=True)
         self.pids_fn, self.on_hot, self.temp_s, self.gpu_s = pids_fn, on_hot, temp_s, gpu_s
         self.stop = threading.Event()
         self.temps: list[tuple[float, float]] = []
         self.gpu: list[tuple[float, float, float]] = []  # (t, total MB, pool MB)
         self.hot = False
+        self.hot_c: float | None = None
+        self.log = Path(log) if log else None
+        self._gpu_thread = threading.Thread(target=self._gpu_loop, daemon=True)
+
+    def start(self) -> None:
+        super().start()
+        self._gpu_thread.start()
 
     def run(self) -> None:
-        last_t = 0.0
-        while not self.stop.is_set():
-            now = clk()
-            if now - last_t >= self.temp_s:
+        f = self.log.open("a") if self.log else None
+        try:
+            while not self.stop.is_set():
+                t0 = clk()
                 t = _sensors_temp()
-                last_t = now
                 if t is not None:
-                    self.temps.append((now, t))
+                    self.temps.append((t0, t))
+                    ec = _core_temps()
+                    pb, eb = _cpu_busy()
+                    if f:
+                        f.write(f"{time.time():.1f},{t0:.1f},{t},{ec[0] if ec else ''},{ec[1] if ec else ''},{os.getloadavg()[0]:.1f},{pb:.0f},{eb:.0f}\n")
+                        f.flush()
                     if t > HOT_C and not self.hot:
-                        self.hot = True
+                        self.hot, self.hot_c = True, t
                         print(f"STOP: CPU package at {t} C", file=sys.stderr, flush=True)
                         self.on_hot()
+                self.stop.wait(max(0.0, self.temp_s - (clk() - t0)))
+        finally:
+            if f:
+                f.close()
+
+    def _gpu_loop(self) -> None:
+        while not self.stop.is_set():
+            now = clk()
             tot = _nvsmi(["--query-gpu=memory.used"])
             apps = _nvsmi(["--query-compute-apps=pid,used_memory"])
             mine = set(self.pids_fn())
@@ -159,6 +241,10 @@ def main(argv=None) -> int:
     ap.add_argument("--no-empty-cache", action="store_true", help="do not call torch.cuda.empty_cache() after every línea (the default does: a smaller footprint per worker)")
     ap.add_argument("--no-big-lock", action="store_true", help="do not serialise the Grupos network passes over the workers (the default does, with --gpu-slots at a time, their memory given back after each: a smaller footprint per worker; 8 workers without it fill a 24 GB card)")
     ap.add_argument("--gpu-slots", type=int, default=1, help="how many Grupos network passes may run on the card at once over all the workers (1: a lock)")
+    ap.add_argument("--stagger", type=float, default=0.0, help="seconds between the starts of two workers (they load and compile one after the other)")
+    ap.add_argument("--ramp", type=float, default=0.0, help="seconds between one more línea in flight at the start of the run (0: all at once)")
+    ap.add_argument("--spread", type=int, default=0, help="cores per cluster (4 on the E-cores 16-31): the workers take one core per cluster in turn instead of the next core")
+    ap.add_argument("--early", action="store_true", help="read as soon as the first worker is loaded, the others start meanwhile (the app does)")
     ap.add_argument("--no-pin", action="store_true")
     ap.add_argument("--no-warmup", action="store_true")
     ap.add_argument("--second-pass", action="store_true")
@@ -182,10 +268,20 @@ def main(argv=None) -> int:
         gpu_before = float(t[0][0]) if t else None
     temp_start = cpu_temp()
     pool = Pool(a.workers, a.threads, a.device, cores, warmup=warm, prep_workers=a.prep_workers, max_inflight=a.max_inflight or None, max_bytes=a.max_mb * 2**20,
-                max_open_pages=a.max_open_pages or None, oom_factor=a.oom_factor, empty_cache=not a.no_empty_cache, pin=not a.no_pin, big_lock=not a.no_big_lock, gpu_slots=a.gpu_slots)
-    mon = Monitor(pool.pids, pool.abort)
+                max_open_pages=a.max_open_pages or None, oom_factor=a.oom_factor, empty_cache=not a.no_empty_cache, pin=not a.no_pin, big_lock=not a.no_big_lock, gpu_slots=a.gpu_slots,
+                stagger_s=a.stagger, ramp_s=a.ramp, spread=a.spread, wait_all=not a.early)
+    mon = Monitor(pool.pids, pool.abort, log=out / "temps.csv")
     mon.start()
-    pool.start()
+    try:
+        pool.start()
+    except (PoolAborted, RuntimeError) as exc:
+        if not mon.hot:
+            raise
+        print(f"stopped while the workers loaded: {exc}", flush=True)
+        mon.stop.set()
+        pool.close()
+        (out / "summary.json").write_text(json.dumps({"stopped_hot": True, "hot_c": mon.hot_c, "phase": "startup", "argv": sys.argv[1:], "temps": mon.temps}))
+        return 3
     startup = pool.startup_s
     print(f"pool up: {a.workers} workers x {a.threads} threads in {startup:.1f} s", flush=True)
     lineas_rows, pages_rows, names, anns_by_pdf = [], [], {}, {}
@@ -233,7 +329,7 @@ def main(argv=None) -> int:
         "worker_deaths": st["worker_deaths"], "big_lock": pool.big_lock is not None, "gpu_slots": pool.gpu_slots, "empty_cache": not a.no_empty_cache, "lock_wait_s": sum(b.get("scene_stats", {}).get("lock_wait_s", 0.0) for b in st["bye"].values()),
         "grupos_gpu_s": sum(b.get("scene_stats", {}).get("gpu_s", 0.0) for b in st["bye"].values()), "gpu_before_mb": gpu_before, "gpu_total_peak_mb": max(gtot) if gtot else None, "gpu_pool_peak_mb": max(gpool) if gpool else None,
         "worker_peak_alloc_mb": max((v["alloc"] for v in st["peaks_mb"].values()), default=None), "worker_peak_reserved_mb": max((v["reserved"] for v in st["peaks_mb"].values()), default=None),
-        "temp_start_c": temp_start, "temp_max_c": max(temps) if temps else None, "stopped_hot": mon.hot or stopped, "second_pass": sp, "pool": {k: v for k, v in st.items() if k != "bye"},
+        "temp_start_c": temp_start, "temp_max_c": max(temps) if temps else None, "stopped_hot": mon.hot or stopped, "hot_c": mon.hot_c, "stagger": a.stagger, "ramp": a.ramp, "spread": a.spread, "second_pass": sp, "pool": {k: v for k, v in st.items() if k != "bye"},
         "pages_rows": pages_rows, "argv": sys.argv[1:], "date": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     (out / "lineas.jsonl").write_text("".join(json.dumps(r) + "\n" for r in lineas_rows))

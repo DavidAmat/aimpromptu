@@ -44,6 +44,7 @@ from aitu_backend.api.matrix import router as matrix_router
 from aitu_backend.api.metadata import router as metadata_router
 from aitu_backend.api.passages import router as passages_router
 from aitu_backend.api.pdf import router as pdf_router
+from aitu_backend.api.pdf_ingest import router as pdf_ingest_router
 from aitu_backend.api.pieces import router as pieces_router
 from aitu_backend.api.playlists import router as playlists_router
 from aitu_backend.api.projects import router as projects_router
@@ -77,7 +78,7 @@ USER_ROUTERS = [
     video_router,
 ]
 #: A session of the master user: Lab's examples and Admin.
-MASTER_ROUTERS = [frame_examples_router, admin_router]
+MASTER_ROUTERS = [frame_examples_router, admin_router, pdf_ingest_router]
 
 #: Included by the app factory in this order.
 ALL_ROUTERS = OPEN_ROUTERS + USER_ROUTERS + MASTER_ROUTERS
@@ -97,6 +98,7 @@ __all__ = [
     "matrix_router",
     "metadata_router",
     "passages_router",
+    "pdf_ingest_router",
     "pieces_router",
     "playlists_router",
     "projects_router",

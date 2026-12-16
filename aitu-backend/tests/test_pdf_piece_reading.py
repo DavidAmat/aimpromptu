@@ -27,7 +27,9 @@ def _weights() -> bool:
     return True
 
 
-needs_files = pytest.mark.skipif(not _weights(), reason="the reader's weights (AITU_OMR_MODELS/ocr08)")
+needs_files = pytest.mark.skipif(
+    not _weights(), reason="the reader's weights (AITU_OMR_MODELS/ocr08)"
+)
 
 
 def drawn_pdf(tmp_path: Path, names=TWO) -> Path:
@@ -41,7 +43,9 @@ def drawn_pdf(tmp_path: Path, names=TWO) -> Path:
     for name in names:
         sheet = second_pass([(DATA / name).read_text()]).sheet
         svg = render_frames(sheet, Options(width=900)).svg
-        page = pymupdf.open("pdf", pymupdf.open(stream=svg.encode(), filetype="svg").convert_to_pdf())
+        page = pymupdf.open(
+            "pdf", pymupdf.open(stream=svg.encode(), filetype="svg").convert_to_pdf()
+        )
         out.insert_pdf(page)
     path = tmp_path / "drawn.pdf"
     out.save(path)
@@ -62,7 +66,9 @@ def test_the_cores_of_the_child() -> None:
 def test_the_device_chooses_the_child(monkeypatch: pytest.MonkeyPatch) -> None:
     runs: list[str] = []
     monkeypatch.setattr(reading.networks, "check", lambda: Path("/weights"))
-    monkeypatch.setattr(reading, "_run", lambda path, pages, on, where, on_page: runs.append(on))
+    monkeypatch.setattr(
+        reading, "_run", lambda path, pages, on, where, on_page, **_options: runs.append(on)
+    )
     monkeypatch.setattr(reading.networks, "device", lambda: "cpu")
     reading.read_pdf("x.pdf", [1])
     monkeypatch.setattr(reading.networks, "device", lambda: "cuda")
@@ -99,7 +105,9 @@ def test_a_reading_runs_in_a_child_on_its_cores_and_reads_the_print(
         return [(s.midi, round(s.on_ms), s.hand) for s in second_pass([text]).sounding]
 
     for ln, name in zip(got.lineas, TWO):
-        assert notes(ln.ann) == notes((DATA / name).read_text())  # the print read back, note for note
+        assert notes(ln.ann) == notes(
+            (DATA / name).read_text()
+        )  # the print read back, note for note
     assert len(piece(got.lineas).sounding) > 40
 
 

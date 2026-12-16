@@ -128,7 +128,9 @@ def read_pdf(audio_uuid: str, body: ReadRequest) -> ReadOut:
     """Read the chosen pages into the piece, in the background (module docstring)."""
     payload = _pdf_part_or_404(audio_uuid)
     try:
-        pages = piece.pages_of(body.pages, int(payload["pages"]))
+        # the limit is for a user's choice: a work cut from a book by the ingest reads all its pages
+        limit = None if payload.get("book") else piece.MAX_PAGES_READ
+        pages = piece.pages_of(body.pages, int(payload["pages"]), limit)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     running = jobs.active(f"pdf-read:{audio_uuid}")

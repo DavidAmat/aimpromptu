@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -33,6 +34,9 @@ def fakes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     """The reading uses the fake reader, on a few cores, with the weights check and the CUDA device out of the way."""
     monkeypatch.setattr(reading, "READER", FAKES)
     monkeypatch.setattr(reading.networks, "check", lambda: Path("/weights"))
+    monkeypatch.setattr(
+        reading.networks, "readers_that_fit", lambda *a, **k: 64
+    )  # not this machine's load
     monkeypatch.setenv("PYTHONPATH", TESTS)
     monkeypatch.setenv("AITU_OMR_CPU_CORES", ",".join(map(str, _some_cores())))
     monkeypatch.setenv("FAKE_PIDS", str(tmp_path / "pids"))
@@ -91,7 +95,11 @@ def test_the_gpu_workers_follow_the_free_memory(monkeypatch: pytest.MonkeyPatch)
     assert networks.threads_for("cuda") == 1
     free = lambda gb: networks.workers_for("cuda", free_gb=gb, cores=16)  # noqa: E731
     assert free(24.0) == 8  # an empty card: the setting (8)
-    assert free(13.0) == 5  # (13 - 1.5) / 2 GB: the card holds the transcription model
+    assert (
+        free(13.0) == 5
+    )  # (13 - 5.8 - 1.5) / 1.1 GB: the card holds the transcription model (about 11 GB)
+    assert free(19.0) == 8  # the 14.1 GB peak of 8 readers on the bench, and the headroom, fit
+    assert free(14.5) == 6
     assert free(5.0) == 1  # the least that makes the card "free" (GPU_ROOM_GB): one worker
     assert free(0.5) == 1  # never less than one
     monkeypatch.setenv("AITU_OMR_GPU_WORKERS", "12")
@@ -100,6 +108,9 @@ def test_the_gpu_workers_follow_the_free_memory(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setenv("AITU_OMR_GPU_WORKERS", "2")
     assert networks.workers_for("cuda", free_gb=40.0, cores=16) == 2
     assert networks.GPU_ROOM_GB >= networks.GPU_WORKER_GB + networks.GPU_HEADROOM_GB - 0.5
+    # the measured line of the speed bench (14.1 GB at 8 readers, 18.3 at 12) stays under the model's own use of the card
+    for n, peak_gb in ((8, 14.1), (10, 16.0), (12, 18.3)):
+        assert networks.GPU_BASE_GB + n * networks.GPU_WORKER_GB >= peak_gb
 
 
 def test_the_cpu_default_is_one_process_of_the_threads_setting(
@@ -274,3 +285,131 @@ def test_the_pool_of_the_app_names_its_own_reader() -> None:
     assert worker.cores_for([1], {1, 2}) == {1}
     for spec in (p.cfg["prep"], p.cfg["read"]):
         assert callable(pool._load(spec))
+
+
+# ------------------------------------------------------------------------------------------------------------ the start of a big pool (implementation 09, Phase 5)
+
+
+def test_the_readers_take_one_core_per_cluster_in_turn() -> None:
+    cores = list(range(16, 32))
+    assert pool.spread_order(cores, 4) == [
+        16,
+        20,
+        24,
+        28,
+        17,
+        21,
+        25,
+        29,
+        18,
+        22,
+        26,
+        30,
+        19,
+        23,
+        27,
+        31,
+    ]
+    assert pool.spread_order(cores, 0) == cores and pool.spread_order(cores, 1) == cores
+    assert pool.spread_order([16, 17, 18, 20], 4) == [16, 20, 17, 18]  # a cluster with fewer cores
+    assert pool.spread_order([], 4) == []
+    spread = pool.Pool(workers=8, threads=1, device="cpu", cores="16-31", spread=4)
+    assert [spread.worker_cores(w) for w in range(8)] == [
+        [c] for c in (16, 20, 24, 28, 17, 21, 25, 29)
+    ]
+    plain = pool.Pool(workers=8, threads=1, device="cpu", cores="16-31")
+    assert [plain.worker_cores(w) for w in range(3)] == [
+        [16],
+        [17],
+        [18],
+    ]  # the default is the next core
+
+
+def test_the_start_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("AITU_OMR_CORE_CLUSTER", "AITU_OMR_STAGGER_S", "AITU_OMR_RAMP_S"):
+        monkeypatch.delenv(name, raising=False)
+    assert (config.omr_core_cluster(), config.omr_stagger_s(), config.omr_ramp_s()) == (4, 2.0, 0.5)
+    monkeypatch.setenv("AITU_OMR_STAGGER_S", " 0 ")
+    monkeypatch.setenv("AITU_OMR_CORE_CLUSTER", "0")
+    assert (config.omr_stagger_s(), config.omr_core_cluster()) == (0.0, 0)
+    for name, getter in (
+        ("AITU_OMR_STAGGER_S", config.omr_stagger_s),
+        ("AITU_OMR_RAMP_S", config.omr_ramp_s),
+    ):
+        for bad in ("-1", "61", "slow"):
+            monkeypatch.setenv(name, bad)
+            with pytest.raises(ValueError, match=name):
+                getter()
+
+
+def test_the_ramp_hands_the_lineas_over_one_more_every_so_often() -> None:
+    p = pool.Pool(workers=8, threads=1, device="cpu", ramp_s=0.5)
+    p.t_run = pool.clk()
+    assert p._allowed() == 1
+    p.t_run = pool.clk() - 1.2
+    assert p._allowed() == 3
+    p.t_run = pool.clk() - 100
+    assert p._allowed() == p.max_inflight == 16  # never more than the budget
+    assert (
+        pool.Pool(workers=8, threads=1, device="cpu")._allowed() == 16
+    )  # no ramp: the whole budget at once
+
+
+def test_staggered_readers_start_one_after_the_other_and_read_the_same(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("PYTHONPATH", TESTS)
+    kw = dict(chain=FAKES["chain"], prep=FAKES["prep"], read=FAKES["read"], prep_workers=1)
+    jobs = [("x.pdf", n) for n in (1, 3, 4, 5, 6)]
+
+    def run(**extra):
+        with pool.Pool(workers=4, threads=1, device="cpu", **kw, **extra) as p:
+            return p.startup_s, [
+                (r.page, [(ln.linea, ln.ann) for ln in r.lineas]) for r in p.read_pages(jobs)
+            ]
+
+    fast_s, fast = run()
+    slow_s, slow = run(stagger_s=0.4, ramp_s=0.1)
+    assert slow == fast  # the same lineas, in the same order
+    assert slow_s >= 1.2  # 3 gaps of 0.4 s
+
+
+def test_a_stop_while_the_readers_are_still_starting(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PYTHONPATH", TESTS)
+    p = pool.Pool(
+        workers=4,
+        threads=1,
+        device="cpu",
+        chain=FAKES["chain"],
+        prep=FAKES["prep"],
+        read=FAKES["read"],
+        stagger_s=30.0,
+    )
+    threading.Timer(1.0, p.abort).start()
+    t0 = time.perf_counter()
+    with pytest.raises(pool.PoolAborted):
+        p.start()
+    assert time.perf_counter() - t0 < 10
+    p.close()
+    assert not any(q.is_alive() for q in list(p.procs.values()) + list(p.pprocs.values()))
+
+
+def test_the_first_reader_reads_while_the_others_load(
+    fakes: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FAKE_SLEEP", "0.2")
+    with pool.Pool(4, 1, "cpu", None, **FAKES, stagger_s=0.6, spread=0, wait_all=False) as running:
+        assert len(running.procs) == 1 and len(running.ready_info) == 1
+        pages = list(running.read_pages([("x.pdf", p) for p in range(1, 31)]))
+        started = len(running.procs)
+    assert [p.page for p in pages] == list(range(1, 31))
+    assert started == 4
+    assert len({ln.worker for p in pages for ln in p.lineas}) > 1  # the late readers read too
+
+
+def test_a_short_reading_starts_no_reader_it_does_not_need(fakes: Path) -> None:
+    with pool.Pool(4, 1, "cpu", None, **FAKES, stagger_s=5.0, wait_all=False) as running:
+        pages = list(running.read_pages([("x.pdf", 1)]))
+        began = time.monotonic()
+        assert len(pages[0].lineas) == 2 and len(running.procs) == 1
+    assert time.monotonic() - began < 5  # the close does not wait for readers that never started

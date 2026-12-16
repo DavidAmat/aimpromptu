@@ -14,10 +14,10 @@ Branch: `feat/ocr-fast`
 | 2 | Free speed: the same readings, faster | Opus 5.5 (orchestrator) | done |
 | 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | done |
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
-| 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
+| 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | done (5-minute target not met under the 80 % rule) |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
 | 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | done |
-| 7 | The first ingestion, documentation and merge | Opus 5.5 (orchestrator) | not started |
+| 7 | The readings that exist go into the app, documentation and merge | Opus 5.5 (orchestrator) | not started |
 
 Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
 
@@ -118,8 +118,10 @@ Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's 
 | 2026-12-14 | Every phase is one orchestrator session with parallel subagents, or DeepSeek coding agents through OpenCode | The user: cheaper |
 | 2026-12-14 | Phase 4 is skipped: no cheaper networks, no accuracy loss | The app always runs on this machine with its GPU, where Phase 2 already meets the goal with the same reading; the CPU path does not matter. Phase 4 can be taken up again if a machine without a GPU is ever needed |
 | 2026-12-15 | A set of short pieces numbered only with Roman numerals (Schubert's "36 Walzer D 365" I-XXXVI) is one work, its pieces are parts (markers); a piece with its own Arabic number (Op. 28 No. 4) stays a work | The user, after the blind test of 3.8 (66 of 72 misses were such dances) |
+| 2026-12-16 | The whole computer (CPU, RAM, GPU memory, everybody's programs) stays at 80 % or less; if it is already there, nothing is launched | The user could not work for 2 hours: 20 % is always the user's |
 | 2026-12-16 | The titles of one folder follow one standard (never "Trois Nocturnes" beside "Nocturne", nor "Etudes" beside "Etude"); an agent reviews each folder. Each work shows its first right-hand notes beside its title and can play them | The user, after looking at the section: the name alone is not always enough to choose a work |
 | 2026-12-16 | The section lists works, not scans: a work found in several books is shown once, no two titles of a composer sound the same, titles never depend on the book, each folder goes by opus and then number | The user, after seeing "Fantaisie Op. 49" twice |
+| 2026-12-16 | Phase 7 is short: only the books already read (Beethoven's sonatas, Schubert's Klavierstücke I, 6 pieces of Chopin) go into the app, with no new reading. Reading all of Chopin is pending for later | The user: the phase must be quick |
 
 ## 4. Phase 1: Measure: the speed bench and the accuracy gate
 
@@ -353,26 +355,46 @@ name alone does not say which work it is.
 
 **Done when:** every title of a folder follows one standard, a work with music shows and plays its opening, and the checks pass.
 
-## 10. Phase 7: The first ingestion, documentation and merge
+## 10. Phase 7: The readings that exist go into the app, documentation and merge
 
-**Model:** Opus 5.5 orchestrator; subagents Haiku 5.5 (runs), Sonnet 5.5 (checks), DeepSeek V4.1 Flash (docs). **Depends on:** 5, 6.
+**Model:** Opus 5.5 orchestrator, alone or with one Sonnet 5.5 subagent for the docs. **Depends on:** 5, 6, 6b.
 
-**Why.** The goal of the plan: real works of real composers in the app, well catalogued.
+**Why.** The user wants a short phase (2026-12-16): no new reading. Only what is already read goes into the real library; the rest waits (section 10b).
 
-**Read first:** `09-implementation-phase-5.md`, `09-implementation-phase-6.md`; `documentation/services/backend/pdf-reader.md`.
+**Read first:** `09-implementation-phase-5.md` sections 2 and 4, `09-implementation-phase-6.md` sections 8.3 and 9.
+
+**What exists** (`/mnt/ssd2/aimpromptu/ocr/fast/p5/db`, in its jobs folder `pdf-ingest/`; never delete it): three finished jobs, about 590 pages.
+
+| Job | Book | Works |
+|---|---|---|
+| `8951e3d5c14b` | `Beethoven/sonatas_32.pdf` (435 pages) | 38 |
+| `912bbef0aa92` (or its twin `c7987c2e6736`) | `Schubert/Klavierstucke_i.pdf` (153 pages) | 33 |
+| `3c297c3624b0` (or a twin) | `Chopin/archive/minor_works.pdf`, pages 30-42 | 6 |
 
 **Tasks:**
-- **7.1** The orchestrator proposes the first set of PDFs (for example Chopin's genre folders and one large collected volume) with the
-  expected time; the user chooses (a decision of the user: it writes into the real library).
-- **7.2** The ingestion runs; failed works and líneas are listed.
-- **7.3** A gallery checked zoomed by the orchestrator: for a sample chosen by code (every composer, every genre, the works with most
-  warnings), the print beside the app's drawing.
+- **7.1** Proved on a copy first: a copy of the real database, and of one folder of each book without its `works/` and `report.json`, with an empty title prefix; then
+  `python -m aitu_backend.pdf_ingest resume <job>`. The pages are there, so nothing is read and the GPU is not used (a resume of the Chopin job took 19 s). Every
+  piece opens, plays and has its opening; no title starts with "09 trial".
+- **7.2** `python -m aitu_backend.library.ontology --apply` on the copy (a few DeepSeek requests, on the host, where `opencode` is logged in). `faults` is empty. Phase 5
+  saw 34 of the 38 Beethoven sonatas, because weak titles ("Sonata") were taken as copies: count them again after the ontology, and look at the first line of
+  music of each one that the print only numbers.
+- **7.3** The same on the real library: the app stopped, a backup of `aitu.sqlite` first, then the migration to 0011, the three jobs, the ontology. Only new rows:
+  the 82 projects of the user are the same before and after.
 - **7.4** HUMAN INTERVENTION: the user looks at the section in the app.
-- **7.5** Documentation: `documentation/services/backend/pdf-reader.md` (speed, workers, the skeleton, the ingest job), a page in
-  `context/backend/`, `context/implementations/README.md`, `context/00-index.md`; `scripts/docs/check-links.py` passes.
+- **7.5** Documentation, short: `documentation/services/backend/pdf-reader.md` (speed, workers, the ingest job), `endpoints.md`, `paths-and-data.md`,
+  `context/07-database.md`, one page on Classical in `context/frontend/`, `context/implementations/README.md`, `context/00-index.md`; `scripts/docs/check-links.py` passes.
 - **7.6** Merge into `master` only at the user's word.
 
-**Done when:** the chosen PDFs are in the classical section, the user has looked at it, and the docs are in.
+**Done when:** the works of the three books are in the classical section of the real app, the user has looked at it, and the docs are in.
+
+## 10b. Pending, not in this plan's phases (the user, 2026-12-16: "in the future, not now")
+
+- **Chopin, first of all:** the 235 files of `partituras/Chopin/` read into the real library, about 2 hours (30 s a file). The nocturnes and études were read for the
+  user's review of Phase 6b and deleted with the trial database by mistake: they must be read again. **Keep every reading** (its job folder) from now on.
+- Then the other composers: 272 PDFs and 8,167 pages in all, about 9 to 10 hours (estimate).
+- From Phase 5: the `opencode` login in the container and an ingest there (`docker compose run --rm --no-deps backend opencode auth login --standalone opencode`);
+  a reading beside the loaded transcription model (11 GB: start the backend with `AITU_PRELOAD_ENGINE=none` for a big ingestion).
+- Reading errors seen: notes far above the staff that are not in the print (Chopin Op. 10 No. 2, 4, 6, 8), a wrong key signature and signs (Beethoven Op. 2 No. 1).
 
 ## 11. Change log
 
@@ -390,3 +412,5 @@ name alone does not say which work it is.
 | 2026-12-16 | 6 | Phase 6 done: the catalog is its own table on top of normal projects (revision 0011), not folders nor public songs; added to the plan's scope: the rename of a whole composer or genre, and the "Check" mark on doubtful titles |
 | 2026-12-16 | 6b | Phase 6b added after the user looked at the section: one standard for the titles of a folder (code, then an agent per folder), the opening notes of each work drawn and played in its row, less indentation |
 | 2026-12-16 | 6b, 7 | 6b.1 became an ontology of works (`library/ontology.py`). Phase 7 runs it after the ingestion; its `faults` must be empty before the user looks |
+| 2026-12-16 | 5, 7 | Phase 5 done and closed by the user: the ingest job (`pdf_ingest/`), the image, the load test. The user's rule: the whole machine at 80 % or less (`AITU_MACHINE_MAX_PERCENT`), which leaves 7-8 readers; the 5-minute target is not met (7.1-8.1 min with the LLM). Task 7.0 added with what is left |
+| 2026-12-16 | 7 | Phase 7 cut to what is already read (the user); section 10b added with what stays pending, Chopin first |

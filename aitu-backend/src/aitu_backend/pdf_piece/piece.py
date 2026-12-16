@@ -54,6 +54,9 @@ __all__ = [
     "ingest",
     "picture",
     "arm",
+    "attach",
+    "in_span",
+    "span_of",
     "pages_of",
     "read_and_write",
     "stop",
@@ -275,8 +278,9 @@ def stop(part_id: str) -> bool:
     return True
 
 
-def pages_of(text: str | list[int], count: int) -> list[int]:
-    """The pages a user chose (``"1-3, 5"`` or a list), from 1, in order, each once. Raises ``ValueError``."""
+def pages_of(text: str | list[int], count: int, limit: int | None = MAX_PAGES_READ) -> list[int]:
+    """The pages a user chose (``"1-3, 5"`` or a list), from 1, in order, each once, at most ``limit`` of them (``None``:
+    no limit, for a work of a book that the ingest cut). Raises ``ValueError``."""
     chosen: list[int] = []
     if isinstance(text, str):
         for piece in text.replace(" ", "").split(","):
@@ -297,8 +301,8 @@ def pages_of(text: str | list[int], count: int) -> list[int]:
         raise ValueError("Choose at least one page.")
     if out[0] < 1 or out[-1] > count:
         raise ValueError(f"The PDF has pages 1 to {count}.")
-    if len(out) > MAX_PAGES_READ:
-        raise ValueError(f"One piece reads at most {MAX_PAGES_READ} pages.")
+    if limit is not None and len(out) > limit:
+        raise ValueError(f"One piece reads at most {limit} pages.")
     return out
 
 
@@ -340,6 +344,7 @@ def read_and_write(
                 raise PageNotRead(failed) from exc
         if flag.is_set():
             raise Stopped("The reading was stopped.")
+        read.lineas = in_span(read.lineas, part_id)
         if not any(ln.ann for ln in read.lineas):
             if any(ln.error for ln in read.lineas):
                 failed = next(ln.page for ln in read.lineas if ln.error)
@@ -357,6 +362,50 @@ def read_and_write(
                 _stops.pop(part_id, None)
 
 
+def span_of(part_id: str) -> tuple[tuple[int, int], tuple[int, int]] | None:
+    """The span ``((page, linea), (page, linea))`` of the work in this piece's own PDF, for a piece the ingest cut from a book
+    (``pdf.json``'s ``book``); ``None`` for any other piece."""
+    try:
+        book = info(part_id).get("book")
+    except FileNotFoundError:
+        return None
+    if not book or not book.get("span"):
+        return None
+    a, b = book["span"]["start"], book["span"]["end"]
+    return (int(a["page"]), int(a["linea"])), (int(b["page"]), int(b["linea"]))
+
+
+def in_span(lineas: list[Any], part_id: str) -> list[Any]:
+    """The líneas inside the work's span: on a page the work shares with a neighbour, the neighbour's líneas stay out."""
+    span = span_of(part_id)
+    if span is None:
+        return lineas
+    return [ln for ln in lineas if span[0] <= (ln.page, ln.linea) <= span[1]]
+
+
+def attach(
+    part_id: str, source: Path, *, file_name: str, pages: int, extra: dict[str, Any] | None = None
+) -> None:
+    """The PDF of a part that was made by something other than an upload (the ingest of a book): ``source`` is copied to the
+    part's PDF place and ``pdf.json`` is written, with ``extra`` (the ``book`` of a work) in it. Safe to repeat.
+    """
+    destination = paths.pdf_source_path(part_id)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    tmp = destination.with_suffix(".tmp")
+    shutil.copyfile(source, tmp)
+    tmp.replace(destination)
+    _save_info(
+        part_id,
+        {
+            "fileName": file_name,
+            "pages": pages,
+            "sizeBytes": destination.stat().st_size,
+            "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            **(extra or {}),
+        },
+    )
+
+
 def _reader_commit() -> str | None:
     """The lab commit the reader was copied from (in the first line of every copied file: ``(lab commit <c>)``)."""
     path = Path(__file__).resolve().parent.parent / "ocr" / "granular" / "__init__.py"
@@ -369,9 +418,17 @@ def _reader_commit() -> str | None:
 
 
 def write(
-    part_id: str, lineas: list[Any], *, pages: list[int], device: str = "cpu", seconds: float = 0.0
+    part_id: str,
+    lineas: list[Any],
+    *,
+    pages: list[int],
+    device: str = "cpu",
+    seconds: float = 0.0,
+    sound_too: bool = True,
 ) -> Written:
-    """What a piece needs from the líneas of a reading (module, step 4), under the part's lock."""
+    """What a piece needs from the líneas of a reading (module, step 4), under the part's lock. ``sound_too=False`` leaves the
+    piano sound out: ``GET /audio/{uuid}/file`` makes it on demand (:func:`sound.wav_for`), as the ingest of a book does.
+    """
     from aitu_backend.editing import history  # noqa: PLC0415 - history imports pipeline
     from aitu_backend.ocr import reader as ocr_reader  # noqa: PLC0415
     from aitu_backend.part_sheet import build, edits, printed, store  # noqa: PLC0415
@@ -445,11 +502,15 @@ def write(
             ),
         )
         build.forget(part_id)
-    started = time.monotonic()
-    sound.wav_for(part_id)
-    log.info(
-        "pdf piece %s: %d notes, sound in %.1f s", part_id, len(events), time.monotonic() - started
-    )
+    if sound_too:
+        started = time.monotonic()
+        sound.wav_for(part_id)
+        log.info(
+            "pdf piece %s: %d notes, sound in %.1f s",
+            part_id,
+            len(events),
+            time.monotonic() - started,
+        )
     out = Written(
         part_id=part_id,
         pages=list(pages),

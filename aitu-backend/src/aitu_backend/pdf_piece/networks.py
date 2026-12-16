@@ -13,7 +13,7 @@ the GPU memory of its process, and the backend's other models must keep theirs.
 
 **How many readers** (:func:`workers_for`, implementation 09, Phase 2). A reading runs a pool of reader processes
 (:mod:`aitu_backend.pdf_piece.pool`): on the GPU ``AITU_OMR_GPU_WORKERS`` (8) of one thread each, fewer when the free
-memory of the card (about 2 GB each) or the cores are fewer; on the CPU ``AITU_OMR_CPU_WORKERS`` (1) of
+memory of the card (5.8 GB for the pool and about 1.1 GB each) or the cores are fewer; on the CPU ``AITU_OMR_CPU_WORKERS`` (1) of
 ``AITU_OMR_CPU_THREADS`` threads. Every worker reads exactly as the one process did.
 """
 
@@ -27,6 +27,7 @@ from pathlib import Path
 from aitu_backend import config
 
 __all__ = [
+    "GPU_BASE_GB",
     "GPU_HEADROOM_GB",
     "GPU_ROOM_GB",
     "GPU_WORKER_GB",
@@ -36,6 +37,7 @@ __all__ = [
     "device",
     "folder",
     "gpu_free_gb",
+    "readers_that_fit",
     "threads_for",
     "workers_for",
 ]
@@ -46,10 +48,12 @@ log = logging.getLogger(__name__)
 #: detectors, ``Scene.GPU_BYTES``), plus the CUDA context.
 GPU_ROOM_GB = 5.0
 
-#: What one reader process takes of the card, measured in implementation 09 (Phase 2): 8 processes peaked at 14.5-16.8 GB
-#: (about 2 GB each, with the big passes one at a time and the cache emptied after each línea), and the GB left free
-#: for the card's other users (the CUDA contexts of the processes are in the 2 GB).
-GPU_WORKER_GB = 2.0
+#: What N reader processes take of the card, measured on the speed bench (implementation 09, Phase 5): the whole card peaked at
+#: 14.1 GB with 8 readers, 15.6-16.0 with 10 and 18.3 with 12 (a straight line: about 5.7 GB + 1.05 GB a reader). The 5.7 is the big
+#: passes, which take the lock one at a time (a reader's torch peak is 3.4-3.8 GB), and the base of the pool; each reader adds its CUDA
+#: context and its small networks. The card's other users keep ``GPU_HEADROOM_GB`` free besides.
+GPU_BASE_GB = 5.8
+GPU_WORKER_GB = 1.1
 GPU_HEADROOM_GB = 1.5
 
 _lock = threading.Lock()
@@ -135,7 +139,7 @@ def workers_for(on: str, *, free_gb: float | None = None, cores: int | None = No
     """How many reader processes a reading on ``on`` starts (at least 1).
 
     On the GPU: ``AITU_OMR_GPU_WORKERS`` (default 8), lowered to what the free memory of the card allows
-    (:data:`GPU_WORKER_GB` each, :data:`GPU_HEADROOM_GB` left over; ``free_gb`` is asked from the card when ``None``) and
+    (:data:`GPU_BASE_GB` for the pool, :data:`GPU_WORKER_GB` each, :data:`GPU_HEADROOM_GB` left over; ``free_gb`` is asked from the card when ``None``) and
     to the number of cores the reading may use (one thread each). On the CPU: ``AITU_OMR_CPU_WORKERS`` (default 1),
     each with its :func:`threads_for` threads on its own cores.
     """
@@ -150,5 +154,23 @@ def workers_for(on: str, *, free_gb: float | None = None, cores: int | None = No
     asked = config.omr_gpu_workers()
     if free_gb is None:
         free_gb = gpu_free_gb()
-    by_memory = asked if free_gb is None else int((free_gb - GPU_HEADROOM_GB) // GPU_WORKER_GB)
+    by_memory = (
+        asked
+        if free_gb is None
+        else int((free_gb - GPU_BASE_GB - GPU_HEADROOM_GB) // GPU_WORKER_GB)
+    )
     return max(1, min(asked, by_memory, cores))
+
+
+def readers_that_fit(on: str, reserve_ram_gb: float = 0.0) -> int:
+    """How many readers the whole machine has room for now under ``AITU_MACHINE_MAX_PERCENT`` (:mod:`.room`); 0: none.
+    ``reserve_ram_gb``: RAM that another step of the same job is about to take."""
+    from dataclasses import replace  # noqa: PLC0415
+
+    from aitu_backend.pdf_piece import room  # noqa: PLC0415
+
+    now = room.use()
+    now = replace(now, ram_gb=now.ram_gb + reserve_ram_gb)
+    return room.readers(
+        now, on_gpu=on == "cuda", gpu_base_gb=GPU_BASE_GB, gpu_reader_gb=GPU_WORKER_GB
+    )

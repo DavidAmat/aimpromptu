@@ -8,7 +8,7 @@ process reading them one after another):
 
 * **on the GPU** when :func:`aitu_backend.pdf_piece.networks.device` says ``cuda`` (the GPU has room). The job runs in
   the GPU queue of :mod:`aitu_backend.transcription.jobs`, so it never shares the card with a transcription. It starts
-  :func:`networks.workers_for` readers (``AITU_OMR_GPU_WORKERS``, 8 at most, fewer when the card's free memory or the
+  :func:`networks.workers_for` readers (``AITU_OMR_GPU_WORKERS``, 10 at most, fewer when the card's free memory or the
   cores are fewer: about 2 GB each), one thread each; each caps its GPU memory (4 GB, 12 GB for the retry of a línea that
   ran out of it) and they give it all back when the child ends;
 * **on the CPU** otherwise (``CUDA_VISIBLE_DEVICES=""``), one CPU reading at a time: ``AITU_OMR_CPU_WORKERS`` readers (1)
@@ -19,6 +19,11 @@ readers share them, one core each on the GPU). Torch's own choice (24 threads on
 fast cores, heat this machine's i9-14900KF to 100 °C in seconds (07, Phase 6 report, section 5.3). A child process keeps
 the setting out of the backend (torch's threads are one setting per process) and can be stopped at once: the readers
 die with it. The compiled decoders (numba) keep their cache in :func:`aitu_backend.config.numba_cache_dir`.
+
+For the ingest of a whole book (:mod:`aitu_backend.pdf_ingest`) :func:`read_pdf` also takes ``seg_dir`` (the exact segments the
+page cutter uses), ``page_dir`` (each page's líneas written to its own file as soon as the page is done), ``keep_going`` (a page
+that cannot be cut is written with its error and the others are read) and ``stop_file`` (when it appears, the reading ends after
+the open pages: ``PdfReading.stopped``). With none of them the reading is what it always was.
 
 ``on_page(page, done, total)`` is called after each page with the page number (from 1), in the order of ``pages``; when it
 raises, the reading stops (the child process is killed) and the exception goes on.
@@ -73,27 +78,82 @@ class PdfReading:
     cores: list[int] = field(default_factory=list)  # the cores of the child
     threads: int = 0  # the torch threads of each reader process
     workers: int = 0  # the reader processes (0: not told)
+    stopped: bool = False  # ended early on its ``stop_file``: the pages not read are still to read
+    page_errors: list[int] = field(
+        default_factory=list
+    )  # pages that could not be cut (``keep_going``)
 
 
 def read_pdf(
-    path: str | Path, pages: list[int], *, device: str | None = None, on_page: OnPage | None = None
+    path: str | Path,
+    pages: list[int],
+    *,
+    device: str | None = None,
+    on_page: OnPage | None = None,
+    seg_dir: str | Path | None = None,
+    page_dir: str | Path | None = None,
+    stop_file: str | Path | None = None,
+    keep_going: bool = False,
+    workers: int | None = None,
+    on_child: Callable[[subprocess.Popen[str]], None] | None = None,
 ) -> PdfReading:
-    """The pages of one piece read in one child process, on ``device`` (``None``: :func:`networks.device`)."""
+    """The pages of one piece read in one child process, on ``device`` (``None``: :func:`networks.device`), by ``workers`` readers
+    (``None``: what the settings, the card and the machine's room allow, at least 1).
+    ``on_child`` gets the child once it runs, for a caller that must be able to kill it at any moment.
+    """
+    extra = {
+        k: (str(v) if k != "keep_going" else v)
+        for k, v in (
+            ("seg_dir", seg_dir),
+            ("page_dir", page_dir),
+            ("stop_file", stop_file),
+            ("keep_going", keep_going),
+        )
+        if v
+    }
     where = (
         networks.check()
     )  # a missing or wrong file is said here, in plain words, not by the child
     on = device or networks.device()
     if on == "cpu":
         with _cpu_lock:
-            return _run(path, pages, on, where, on_page)
-    return _run(path, pages, on, where, on_page)
+            return _run(
+                path,
+                pages,
+                on,
+                where,
+                on_page,
+                workers=workers,
+                on_child=on_child,
+                **({"extra": extra} if extra else {}),
+            )
+    return _run(
+        path,
+        pages,
+        on,
+        where,
+        on_page,
+        workers=workers,
+        on_child=on_child,
+        **({"extra": extra} if extra else {}),
+    )
 
 
-def _run(path, pages, on: str, where: Path, on_page: OnPage | None) -> PdfReading:
+def _run(
+    path,
+    pages,
+    on: str,
+    where: Path,
+    on_page: OnPage | None,
+    extra: dict | None = None,
+    workers: int | None = None,
+    on_child: Callable[[subprocess.Popen[str]], None] | None = None,
+) -> PdfReading:
     from aitu_backend.ocr.reader import Linea  # noqa: PLC0415 - only the standard library at load
 
     threads = networks.threads_for(on)
-    workers = networks.workers_for(on)
+    if workers is None:  # the machine's room too: the user keeps a part of it (``pdf_piece.room``)
+        workers = min(networks.workers_for(on), max(1, networks.readers_that_fit(on)))
     asked = sorted(config.omr_cpu_cores())
     with tempfile.TemporaryDirectory(prefix="aitu-pdf-") as tmp:
         work = Path(tmp)
@@ -105,7 +165,9 @@ def _run(path, pages, on: str, where: Path, on_page: OnPage | None) -> PdfReadin
             "cores": asked,
             "threads": threads,
             "workers": workers,
+            "parent": os.getpid(),  # the child ends when this process dies
             **READER,
+            **(extra or {}),
             "out": str(work / "lineas.json"),
         }
         (work / "job.json").write_text(json.dumps(job), encoding="utf-8")
@@ -131,9 +193,13 @@ def _run(path, pages, on: str, where: Path, on_page: OnPage | None) -> PdfReadin
                 text=True,
                 env=env,
             )
+            if on_child is not None:
+                on_child(child)
             used: list[int] = []
             got_threads = 0
             got_workers = 0
+            stopped = False
+            page_errors: list[int] = []
             try:
                 assert child.stdout is not None
                 for line in child.stdout:
@@ -150,6 +216,10 @@ def _run(path, pages, on: str, where: Path, on_page: OnPage | None) -> PdfReadin
                             got_threads,
                             ",".join(map(str, used)),
                         )
+                    elif words[:1] == ["stopped"]:
+                        stopped = True
+                    elif words[:1] == ["pageerror"] and len(words) == 2:
+                        page_errors.append(int(words[1]))
                     elif words[:1] == ["page"] and len(words) == 4 and on_page is not None:
                         on_page(int(words[1]), int(words[2]), int(words[3]))
             except BaseException:
@@ -171,4 +241,13 @@ def _run(path, pages, on: str, where: Path, on_page: OnPage | None) -> PdfReadin
                     ln.linea,
                     ln.error.strip().splitlines()[-1],
                 )
-        return PdfReading(lineas, on, time.perf_counter() - start, used, got_threads, got_workers)
+        return PdfReading(
+            lineas,
+            on,
+            time.perf_counter() - start,
+            used,
+            got_threads,
+            got_workers,
+            stopped,
+            page_errors,
+        )
