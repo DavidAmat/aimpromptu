@@ -13,6 +13,8 @@ export interface TextDialogProps {
   label: string;
   initial?: string;
   confirmLabel: string;
+  /** The button's words for the text typed now, when they change with it (**Join** for a name that exists). */
+  confirmLabelFor?: (value: string) => string;
   busy: boolean;
   error: string | null;
   onCancel: () => void;
@@ -20,7 +22,7 @@ export interface TextDialogProps {
 }
 
 /** One field and one button. Mounted only while it is open, so it starts from `initial`. */
-export function TextDialog({ title, label, initial = "", confirmLabel, busy, error, onCancel, onConfirm }: TextDialogProps) {
+export function TextDialog({ title, label, initial = "", confirmLabel, confirmLabelFor, busy, error, onCancel, onConfirm }: TextDialogProps) {
   const [value, setValue] = useState(initial);
   const cleaned = value.trim();
   const valid = cleaned.length > 0 && cleaned !== initial.trim();
@@ -47,7 +49,7 @@ export function TextDialog({ title, label, initial = "", confirmLabel, busy, err
           Cancel
         </PillButton>
         <PillButton kind="primary" onClick={() => onConfirm(cleaned)} disabled={!valid} busy={busy}>
-          {confirmLabel}
+          {confirmLabelFor ? confirmLabelFor(cleaned) : confirmLabel}
         </PillButton>
       </DialogActions>
     </Dialog>

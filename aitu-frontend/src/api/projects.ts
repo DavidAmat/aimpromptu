@@ -59,6 +59,8 @@ export interface ProjectRow {
   folders: number[];
   /** Its metadata (implementation 04-3). */
   tags: TagRow[];
+  /** A classical work filed from a PDF (implementation 09, Phase 6): the list leaves it out unless asked for. */
+  classical: boolean;
 }
 
 /** **Save to library**: an existing song by id, or a title and an artist; or `replace` for a copy. */
@@ -109,9 +111,15 @@ export interface PartsAnswer {
 }
 
 export const projectsApi = {
-  /** The user's projects, newest change first: the Personal Vault, or the layers asked for. */
-  list: (layers: readonly ProjectLayer[] = ["vault"], signal?: AbortSignal) =>
-    request<ProjectRow[]>(`/projects?${layers.map((layer) => `layer=${layer}`).join("&")}`, { signal }),
+  /**
+   * The user's projects, newest change first: the Personal Vault, or the layers asked for. The classical works
+   * (hundreds of pieces) are left out unless `classical` is asked for.
+   */
+  list: (layers: readonly ProjectLayer[] = ["vault"], signal?: AbortSignal, options: { classical?: boolean } = {}) =>
+    request<ProjectRow[]>(
+      `/projects?${[...layers.map((layer) => `layer=${layer}`), ...(options.classical ? ["classical=true"] : [])].join("&")}`,
+      { signal },
+    ),
 
   get: (id: string, signal?: AbortSignal) => request<ProjectRow>(`/projects/${id}`, { signal }),
 

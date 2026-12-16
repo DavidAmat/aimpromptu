@@ -30,11 +30,12 @@ from starlette.background import BackgroundTask
 
 from aitu_backend.db import tools
 from aitu_backend.db.database import session
-from aitu_backend.db.models import Project
+from aitu_backend.db.models import ClassicalWork, Project
 from aitu_backend.auth.dependencies import require_part
 from aitu_backend.db.users import current_user_id
 from aitu_backend.editing import parts as project_parts, paste
 from aitu_backend.api.metadata import TagRow, tag_rows
+from aitu_backend.library import classical as catalog
 from aitu_backend.library import flow, folders, metadata, rows
 from aitu_backend.matrix.time_grid import DEFAULT_FRAME_MS
 from aitu_backend.part_sheet import job as sheet_job
@@ -103,6 +104,9 @@ class ProjectRow(_Camel):
     folders: list[int] = Field(default_factory=list)
     #: Its metadata: primary key and secondary key (implementation 04-3, Phase 1).
     tags: list[TagRow] = Field(default_factory=list)
+    #: A work of the classical music section (implementation 09, Phase 6): ``GET /projects`` leaves these out unless
+    #: ``?classical=true``.
+    classical: bool = False
 
 
 class ProjectOut(_Camel):
@@ -259,6 +263,7 @@ def _row(
     project: Project,
     links: dict[str, LibraryLink] | None = None,
     organized: _Organized | None = None,
+    filed: set[str] | None = None,
 ) -> ProjectRow:
     part_ids = bundle.part_ids_of(project.id)
     step = project.step
@@ -275,6 +280,9 @@ def _row(
         links = _links([project])
     if organized is None:
         organized = _organized([project.id])
+    if filed is None:
+        with session() as db:
+            filed = catalog.filed_ids(db, [project.id])
     return ProjectRow(
         id=project.id,
         title=project.title,
@@ -297,6 +305,7 @@ def _row(
         level_song=links.get(project.id) if project.level_of else None,
         folders=organized.folders.get(project.id, []),
         tags=tag_rows(organized.tags.get(project.id, [])),
+        classical=project.id in filed,
     )
 
 
@@ -312,26 +321,28 @@ def _project_or_404(project_id: str) -> Project:
 @router.get("", response_model=list[ProjectRow], response_model_by_alias=True)
 def list_projects(
     layer: Annotated[list[Layer] | None, Query()] = None,
+    classical: Annotated[bool, Query()] = False,
 ) -> list[ProjectRow]:
     """The current user's projects, the most recently changed first: the Personal Vault, or the
-    layers asked for (``?layer=vault&layer=private``)."""
+    layers asked for (``?layer=vault&layer=private``). The works of the classical music section (hundreds of
+    pieces would bury the user's own projects) are left out unless ``?classical=true``."""
     layers = layer or ["vault"]
     with session() as db:
-        found = list(
-            db.scalars(
-                select(Project).where(
-                    Project.owner_id == current_user_id(),
-                    Project.layer.in_(layers),
-                    # A passage being re-recorded and its takes are work of the Sheet step.
-                    Project.kind != "passage",
-                )
-            )
-        )
+        wanted = [
+            Project.owner_id == current_user_id(),
+            Project.layer.in_(layers),
+            # A passage being re-recorded and its takes are work of the Sheet step.
+            Project.kind != "passage",
+        ]
+        if not classical:
+            wanted.append(Project.id.not_in(select(ClassicalWork.project_id)))
+        found = list(db.scalars(select(Project).where(*wanted)))
         for row in found:
             db.expunge(row)
+        filed = catalog.filed_ids(db, [row.id for row in found]) if classical else set()
     links = _links(found)
     organized = _organized([row.id for row in found])
-    out = [_row(row, links, organized) for row in found]
+    out = [_row(row, links, organized, filed) for row in found]
     out.sort(key=lambda item: item.updated_at or item.created_at, reverse=True)
     return out
 

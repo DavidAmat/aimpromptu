@@ -14,3 +14,4 @@
 | [`09-speed-bench.json`](09-speed-bench.json) | The speed bench (40 pages) and the 150-page test PDF |
 | [`09-implementation-phase-1.md`](09-implementation-phase-1.md) | Phase 1 notes: the profiler, the gate, the baseline, the noise floor |
 | [`09-implementation-phase-2.md`](09-implementation-phase-2.md) | Phase 2 notes: the reader pool, the compiled decoders, the reuse, the app copy |
+| [`09-implementation-phase-6.md`](09-implementation-phase-6.md) | Phase 6 notes: the classical music section (the table, the rules of titles and genres, the page, the checks) |

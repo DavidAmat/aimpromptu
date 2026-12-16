@@ -16,6 +16,9 @@ are the folders and the metadata of My projects and My Library (implementation 0
 
 ``/pdf`` makes a piece from the PDF of a printed sheet (implementation 07, Phase 7).
 
+``/classical`` is the classical music section: composer, genre and the works filed from sheet-music PDFs (implementation 09,
+Phase 6).
+
 ``/video`` brings a Synthesia video in, samples its frames and reads the
 falling rectangles off them; ``/frame-examples`` is where a detection rule earns
 its place before it is trusted on one.
@@ -33,6 +36,7 @@ it.
 from aitu_backend.api.admin import router as admin_router
 from aitu_backend.api.audio import router as audio_router
 from aitu_backend.api.auth import router as auth_router
+from aitu_backend.api.classical import router as classical_router
 from aitu_backend.api.folders import router as folders_router
 from aitu_backend.api.frame_examples import router as frame_examples_router
 from aitu_backend.api.library import router as library_router
@@ -55,6 +59,7 @@ OPEN_ROUTERS = [auth_router]
 #: A session, then the rights of the project the route names (section 9.3).
 USER_ROUTERS = [
     audio_router,
+    classical_router,
     folders_router,
     library_router,
     matrix_router,
@@ -85,6 +90,7 @@ __all__ = [
     "admin_router",
     "audio_router",
     "auth_router",
+    "classical_router",
     "folders_router",
     "frame_examples_router",
     "library_router",

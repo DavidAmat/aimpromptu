@@ -71,10 +71,13 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
 - [ ] 5.6 The LLM structure reader in the app: `opencode` in the image, its login, the skeleton refined in the background (from Phase 3)
 
 ## Phase 6: The classical music section in the app (Opus 5.5)
-- [ ] 6.1 Study of the Public Library
-- [ ] 6.2 The catalog: composer -> genre -> works
-- [ ] 6.3 The page
-- [ ] 6.4 Tried on trial items; build, lint and browser check pass
+- [x] 6.1 Study of the Public Library
+  - it has no composer, opus, key, movements or source PDF, and no route creates public songs: works get their own table (`classical_works`, revision 0011), each on a normal project
+- [x] 6.2 The catalog: composer -> genre -> works
+  - tried on the 706 works of the Phase 3 skeletons: 9 composers; 70 works (10 %) marked "Check"; a rename of a whole composer or genre added
+- [x] 6.3 The page
+- [x] 6.4 Tried on trial items; build, lint and browser check pass
+  - on separate apps with temporary databases: `check:classical` 58 of 58; the whole backend suite 2011 passed, 19 skipped; the migration on a copy of the real database is clean
 
 ## Phase 7: The first ingestion, documentation and merge (Opus 5.5)
 - [ ] 7.1 The first set of PDFs (the user chooses)

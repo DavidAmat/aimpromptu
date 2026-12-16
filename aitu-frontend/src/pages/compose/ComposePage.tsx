@@ -83,7 +83,7 @@ export function ComposePage() {
   useEffect(() => {
     const controller = new AbortController();
     projectsApi
-      .list(["vault", "private"], controller.signal)
+      .list(["vault", "private"], controller.signal, { classical: true })
       .then((rows) => setProjects(rows.filter((row) => row.hasNotes)))
       .catch((caught: unknown) => {
         if (!controller.signal.aborted) setError(said(caught, "The projects could not be loaded."));
@@ -200,7 +200,7 @@ export function ComposePage() {
               <ListRow
                 data-testid={`compose-source-${row.id}`}
                 title={nameOf(row)}
-                status={row.layer === "private" ? "My library" : "Projects"}
+                status={row.classical ? "Classical" : row.layer === "private" ? "My library" : "Projects"}
                 meta={row.parts.length > 1 ? `${row.parts.length} parts` : undefined}
                 onOpen={() => void open(row)}
               />

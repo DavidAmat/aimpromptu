@@ -12,7 +12,7 @@
  *
  * The project is in the address (`/projects/<id>/<step>`), so a reload or a shared link opens the
  * same project at the same step. `/projects/<id>` opens it on the furthest step that is ready. The
- * header is the back arrow to Projects, the title, the step tabs, and the `⋯` menu of the project.
+ * header is the back arrow to Projects (to Classical for a filed classical work), the title, the step tabs, and the `⋯` menu of the project.
  *
  * **Unsaved edits.** A tab with unsaved edits tells the page through `useUnsavedChanges`. Leaving
  * it by any link then asks the reader to save or discard first, and closing the browser tab shows
@@ -317,7 +317,9 @@ export function PiecePage() {
           ? project?.mine
             ? { to: ROUTES.requests, label: "Back to Requests" }
             : { to: ROUTES.adminRequests, label: "Back to Review" }
-          : { to: ROUTES.projects, label: "Back to Projects" };
+          : project?.classical
+            ? { to: ROUTES.classical, label: "Back to Classical" }
+            : { to: ROUTES.projects, label: "Back to Projects" };
 
   const menu = uuid
     ? [

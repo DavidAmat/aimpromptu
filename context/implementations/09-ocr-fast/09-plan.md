@@ -15,7 +15,7 @@ Branch: `feat/ocr-fast`
 | 3 | The work skeleton: where each work starts and ends, and its title | Opus 5.5 (orchestrator) | done |
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
-| 6 | The classical music section in the app | Opus 5.5 (orchestrator) | not started |
+| 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
 | 7 | The first ingestion, documentation and merge | Opus 5.5 (orchestrator) | not started |
 
 Order: 1, then 2 + 3, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
@@ -366,3 +366,4 @@ skeleton fields). **Can run at the same time as:** 5.
 | 2026-12-15 | 3 | Blind 3.8: P 0.953 / R 0.757 (66 of 72 misses = Roman-numeral dances); the user decided a set is one work: task 3.9 added |
 | 2026-12-15 | 3 | 3.9 (sets as one work): seen books 0.892/0.914, the decoder plateaus; task 3.10 added (one LLM call per book as the structure reader) |
 | 2026-12-15 | 3, 5 | 3.10: the LLM reader wins (works 0.995/0.998 on 21 books, no tools); 3.11 added and done; Phase 3 done, its speed goal met only in part (46 s and 91 s for two books of more than 400 pages); task 5.6 added |
+| 2026-12-16 | 6 | Phase 6 done: the catalog is its own table on top of normal projects (revision 0011), not folders nor public songs; added to the plan's scope: the rename of a whole composer or genre, and the "Check" mark on doubtful titles |

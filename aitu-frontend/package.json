@@ -37,6 +37,7 @@
     "check:ai-history": "node scripts/check-ai-history.mjs",
     "check:copy-style": "node scripts/check-copy-style.mjs",
     "check:folders": "node scripts/check-folders.mjs",
+    "check:classical": "node scripts/check-classical.mjs",
     "measure:lyric-fonts": "node scripts/measure-lyric-fonts.mjs"
   },
   "dependencies": {

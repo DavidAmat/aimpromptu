@@ -47,6 +47,8 @@ export const ROUTES = {
   /** Admin → Users: the master user's (Phase 4). */
   adminUsers: "/admin/users",
   projects: "/projects",
+  /** **Classical** (implementation 09, Phase 6): composer, genre, works read from sheet-music PDFs. The master user's. */
+  classical: "/classical",
   projectNew: "/projects/new",
   /** **From other projects** (Phase 10): passages of other projects, then a new project. */
   projectCompose: "/projects/compose",
