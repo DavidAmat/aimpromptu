@@ -131,6 +131,7 @@ def test_filing_a_work_gives_it_a_row_and_the_page_lists_it(people: dict) -> Non
         "sourceFile": "nocturne_op9_no2.pdf",
         "firstPage": 1,
         "lastPage": 3,
+        "opening": None,  # no sheet yet
     }
 
 
@@ -276,15 +277,16 @@ def test_the_page_is_in_order(people: dict) -> None:
 
 def test_the_works_of_a_genre_go_by_number_then_catalogue_then_file_and_page(people: dict) -> None:
     master, client = people["master"]
-    for number, catalogue, pdf, page in [
+    # a name of its own each: two works with one title would be one work
+    for name, (number, catalogue, pdf, page) in zip("PQRSU", [
         ("No. 10", None, "a.pdf", 1),
         ("No. 2", None, "b.pdf", 1),
         (None, "K. 331", "a.pdf", 1),
         (None, "K. 54", "a.pdf", 1),
         (None, "K. 54", "a.pdf", 0 + 7),
-    ]:
+    ]):
         opus = f"Op. 5 {catalogue}" if catalogue else "Op. 5"
-        work = a_work("SONATA", opus, number, genre="Sonatas", page=page)
+        work = a_work(f"SONATA {name}.", opus, number, genre="Sonatas", page=page)
         file_one(master, work, f"Mozart/{pdf}")
     got = [(w["number"], w["catalogue"], w["firstPage"]) for w in works(client)]
     assert got == [("No. 2", None, 1), ("No. 10", None, 1), (None, "K. 54", 1), (None, "K. 54", 7), (None, "K. 331", 1)]

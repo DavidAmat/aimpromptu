@@ -337,6 +337,9 @@ def list_projects(
         if not classical:
             wanted.append(Project.id.not_in(select(ClassicalWork.project_id)))
         found = list(db.scalars(select(Project).where(*wanted)))
+        if classical:  # a work read from several books is there once
+            hidden = catalog.hidden_ids(current_user_id())
+            found = [row for row in found if row.id not in hidden]
         for row in found:
             db.expunge(row)
         filed = catalog.filed_ids(db, [row.id for row in found]) if classical else set()

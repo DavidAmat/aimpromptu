@@ -79,6 +79,13 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
 - [x] 6.4 Tried on trial items; build, lint and browser check pass
   - on separate apps with temporary databases: `check:classical` 58 of 58; the whole backend suite 2011 passed, 19 skipped; the migration on a copy of the real database is clean
 
+## Phase 6b: The section, second round (Opus 5.5)
+- [x] 6b.1 One standard for the titles of a folder (code, then the agent)
+  - widened by the user to an ontology: each work once, whatever its books (`library/ontology.py`); 744 pieces -> 638 works
+- [x] 6b.2 The opening of each work: drawn and played
+- [x] 6b.3 The tree further to the left, less indentation
+- [ ] 6b.4 Trial works with real music in the trial app
+
 ## Phase 7: The first ingestion, documentation and merge (Opus 5.5)
 - [ ] 7.1 The first set of PDFs (the user chooses)
 - [ ] 7.2 The ingestion runs

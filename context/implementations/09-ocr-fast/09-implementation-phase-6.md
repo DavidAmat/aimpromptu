@@ -96,3 +96,40 @@ Known and left (faults of the skeleton, corrected by hand with Edit details or R
 - The works are the owner's: only the master user sees the section.
 - Docs to write: a section on Classical in `context/frontend/`, the table in `context/07-database.md` and `paths-and-data.md`, the routes in `endpoints.md`, the components.
 - After an ingestion: look at the rows with "Check" first, then at misread genre folders (Rename).
+
+## 8. Phase 6b (started 2026-12-16): the contract
+
+### 8.1 The opening of a work (the backend makes it, the page only shows it)
+
+- `WorkRow.opening: string | null`: a short version text that changes when the sheet changes (for example from the size and the time of `sheet.f1`); `null` when the part has no sheet. It must cost at most one `stat` a row (700 rows and more).
+- `GET /classical/works/{project_id}/opening.svg?v=<opening>`: the first notes of the **right hand** alone, on one staff, with its clef and key signature, drawn by the app's own engine (`sheet/engrave/frames.py`) from the part's sheet. It starts at the bar (or the pickup) where the right hand begins, and ends at a bar line, after about 2 to 4 bars: the most bars that fit in about 90 staff spaces, at least one bar (a first bar that is longer is cut after its last note that fits). No page furniture: no times, no frame numbers, no brace, no title. Tight height: the staff and what the notes need, so a row stays low. Transparent background, black ink. `width` and `height` in px at 5 px a staff space, so every row has the same staff size.
+- `GET /classical/works/{project_id}/opening.wav?v=<opening>`: the same stretch of music, **both hands**, with the sound of `pdf_piece/sound.py`, at most about 8 seconds, with a short fade at the end.
+- Both: 404 for another user's work or one with no sheet; kept as files beside the part's temporary files, made again when the sheet changes; `Cache-Control: private, max-age=31536000, immutable` when `v` is the version now.
+
+### 8.2 The page
+
+- The page uses the width of the window (the title block no longer sits in the middle), the tree starts at the left, one step of indentation is about 16 px.
+- A work row: play button, title, the opening, then "Check", pages and `⋯`. The opening column starts at the same x in every row. The key goes beside the title in grey only when there is one (no "–" column).
+- The opening is an `<img loading="lazy">` with its real width and height, so nothing jumps; a row grows with it but stays low (about 56 px, 76 at most). No sheet: no image and no play button, only their room.
+- Play: one at a time; a second click stops; a small line moves under the opening while it plays; Space on the focused button does the same; leaving the page stops it. It never opens the work.
+- Narrow screens: the opening goes under the title.
+
+### 8.3 The ontology (replaces the first plan of a title review; the user, 2026-12-16)
+
+**The rules of the user:** the section lists works, not scans. A work read from several books is one row. No two titles of a composer sound the same. The count of pieces of a book ("Trois", "Deux", "Quatre") is never in a title. Each folder goes by opus, then number.
+
+- `library/ontology.py`. The model (DeepSeek, `OpenCodeReader`, no tools, up to 36 pieces of one book a request, 4 at once) says **which work** each piece is: folder, opus, number, catalogue number, proper name. It never writes a title: `compose` does ("Nocturne Op. 9 No. 1", "Waltz Op. 18, Grande valse brillante", "Träumerei Op. 15 No. 7").
+- What the code decides against the model: the ids of a file of one work (`nocturne_op9_no1.pdf`) win; each piece is asked twice, and a number that is not printed stays only when both agree; a piece printed only as "SONATA IX." gets no catalogue number from memory (below); a folder for one piece is no set.
+- `classical.groups_of`: the rows of one work (same title as it sounds, or same opus and number in different books). `GET /classical/works` gives one of each: with a sheet first, then a file of its own. The other copies stay as projects, hidden here and in Compose; an edit and **Delete** (`DELETE /classical/works/{id}`) act on all of them.
+- `ontology.faults(owner)` checks the rules on the page. It must be `[]` before the user looks.
+- A named row has `named` in `edited`: a second filing keeps it, and it is not asked again. A new file of a named work takes its names with no request.
+- Run after an ingestion: `python -m aitu_backend.library.ontology --apply` (`--composer`, `--again`).
+
+## 9. Phase 6b: the results (2026-12-16)
+
+- Trial database: the 706 works of the Phase 3 skeletons and 38 Chopin files read with music: 744 rows -> 638 works, 22 marked "Check", `faults` empty. About 100 DeepSeek requests (two rounds and two answers each; the second round replaced the first).
+- Read right by the model with no title in the print: Debussy's préludes from their tempo, the numbers of Kinderszenen and Waldszenen from the order, Mozart's London sketchbook (K. 15a to K. 15qq) from garbled numbers.
+- **Wrong as a whole:** the sonatas of `Mozart/sonatas.pdf` (Schirmer, its own order), in two equal answers. Found by looking at the first line of each. The rule "an ordinal alone names no work" came from it; the 18 were named by eye for the trial (I = K. 545, II 283, III 330, IV 547a, V 279, VI 280, VII 332, VIII 281, IX 331, X 333, XI 309, XII 498a, XIII 311, XIV 576, XV 284, XVI 310, XVII 533, XIX 282). With music read, the request also has the key signature and the first notes.
+- The opening: `library/opening.py`, one SVG 8 to 14 ms, one WAV 70 to 630 ms, then from files; the list with 712 works 25 ms. Some openings show a note far above the staff that is not in the print (Études Op. 10 No. 2, 4, 6, 8): errors of the reading, not of the drawing.
+- `check:classical` 73 of 73 on a separate app. Whole backend suite with Phase 5's uncommitted work in the tree: 2072 passed, 19 skipped, 1 failed: `test_pdf_piece_reading.py::test_the_device_chooses_the_child`, of Phase 5 (its `reading.py` now gives `workers` to `_run`, and the stub of the test does not take it). Left for Phase 5. The reading of the 46 files runs through Phase 5's `guard.py` (80 % of the machine): two were stopped at 96 and 100 C while other projects used the CPU.
+- For Phase 7: run the ontology after the ingestion, look at its "Check" rows, and look at the first line of music of any book that only numbers its pieces.

@@ -1,7 +1,7 @@
 """Make or remove four classical works for the browser checks of the classical music section (implementation 09, Phase 6).
 
 ``check:classical`` needs pieces in the section without reading a book: ``add`` makes four vault projects of the master user,
-with a few written notes so that the piece page opens on them, and files each with :func:`aitu_backend.library.classical.file_work`.
+with a few written notes and (but for the last one) their sheet, so that the piece page opens on them, and files each with :func:`aitu_backend.library.classical.file_work`.
 Their titles start with "09 trial", the composer is "09 trial composer"; two genres (Nocturnes: Op. 9 No. 2 and Op. 27 No. 1;
 Mazurkas: Op. 7 No. 1 and Op. 17 No. 4); the last one has the review mark. Nothing else of the library is touched::
 
@@ -79,11 +79,28 @@ def _pdf(title: str) -> bytes:
         return doc.tobytes()
 
 
+#: The keys of the right hand, and their names in the sheet.
+KEYS, NAMES = (72, 76, 79, 84), ("C5", "E5", "G5", "C6")
+
+
+def _sheet(index: int) -> str:
+    """The sheet of the written notes, as F1 text (40 ms a frame: a quarter is 12 frames)."""
+    rows = ["F1 frames frameMs=40 quarterMs=480 printed=1", "key=0 clefs: R=treble L=bass"]
+    for step in range(16):
+        frame = step * 12
+        if step % 4 == 0 and step:
+            rows.append(f"f{frame} bar")
+        left = "L: G2:1  " if step % 4 == 0 else ""
+        rows.append(f"f{frame}  {left}R: {NAMES[(index + step) % 4]}:4")
+    return "\n".join([*rows, "f192 bar"]) + "\n"
+
+
 def add() -> dict:
     from aitu_backend.db import users  # noqa: PLC0415 - after the arguments
     from aitu_backend.db.database import session  # noqa: PLC0415
     from aitu_backend.db.models import ClassicalWork  # noqa: PLC0415
     from aitu_backend.library import classical  # noqa: PLC0415
+    from aitu_backend.part_sheet import store  # noqa: PLC0415
     from aitu_backend.pdf_piece import piece  # noqa: PLC0415
     from aitu_backend.transcription import pipeline  # noqa: PLC0415
     from aitu_backend.transcription.engine import NoteEvent  # noqa: PLC0415
@@ -97,10 +114,15 @@ def add() -> dict:
         # A real upload (a one-page PDF with no music), so that the Source step opens as for a work read from a book.
         made_piece = piece.ingest(io.BytesIO(_pdf(name)), f"{PREFIX}-{index}.pdf", owner_id=owner, title=name)
         project_id, part_id = made_piece.project_id, made_piece.part_id
-        # a few written notes: a rising line in the right hand over a long note in the left, so the piece page has a sheet to draw
-        events = [NoteEvent(midi_note=60 + 2 * step, start=step * 0.5, end=step * 0.5 + 0.45, hand="right") for step in range(4)]
-        events.append(NoteEvent(midi_note=43, start=0.0, end=2.0, hand="left"))
-        pipeline.save_note_events(part_id, events, 2.5, name)
+        # Four bars: the right hand plays four notes a bar over one long note of the left. The last work has no sheet, so the
+        # page shows it without its opening.
+        events = [
+            NoteEvent(midi_note=KEYS[(index + step) % 4], start=step * 0.48, end=step * 0.48 + 0.4, hand="right") for step in range(16)
+        ]
+        events += [NoteEvent(midi_note=43, start=bar * 1.92, end=bar * 1.92 + 1.8, hand="left") for bar in range(4)]
+        pipeline.save_note_events(part_id, events, 8.0, name)
+        if index < len(WORKS):
+            store.save(part_id, _sheet(index), store.Record(source="algorithm", hands_revision=1, quarter_ms=480.0, printed=True))
         row_id = classical.file_work(project_id, work, f"{PREFIX}/{COMPOSER}/{genre.lower()}-{index}.pdf")
         with session() as db:  # the folder name is kept as written: a name is title-cased only when it is read from print
             row = db.get(ClassicalWork, row_id)

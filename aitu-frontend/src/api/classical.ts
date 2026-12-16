@@ -5,7 +5,7 @@
  * details. Mirrors `aitu-backend/src/aitu_backend/api/classical.py`.
  */
 
-import { request } from "./client";
+import { buildUrl, request } from "./client";
 
 /** Where a composer's name came from; `folder` and `none` were not printed in the score. */
 export type ComposerSource = "folder" | "printed" | "user" | "none";
@@ -33,6 +33,11 @@ export interface WorkRow {
   sourceFile: string;
   firstPage: number | null;
   lastPage: number | null;
+  /**
+   * The version of the work's opening (its first right-hand notes, drawn and played from its sheet); it changes when the
+   * sheet changes and goes in the two addresses (`openingSvgUrl`, `openingWavUrl`). `null`: the work has no sheet.
+   */
+  opening: string | null;
 }
 
 /** The fields **Edit details** changes. An empty optional field clears it; an empty title, composer or genre is refused. */
@@ -53,6 +58,14 @@ export interface RenameTarget {
   name: string;
 }
 
+/** The picture of a work's opening: the right hand alone on one staff, black on transparent. Only for a work with an `opening`. */
+export const openingSvgUrl = (work: Pick<WorkRow, "projectId" | "opening">) =>
+  buildUrl(`/classical/works/${work.projectId}/opening.svg`, { v: work.opening ?? undefined });
+
+/** The sound of a work's opening: both hands, about 8 seconds at most. */
+export const openingWavUrl = (work: Pick<WorkRow, "projectId" | "opening">) =>
+  buildUrl(`/classical/works/${work.projectId}/opening.wav`, { v: work.opening ?? undefined });
+
 export const classicalApi = {
   works: (signal?: AbortSignal) =>
     request<{ works: WorkRow[] }>("/classical/works", { signal }).then((answer) => answer.works),
@@ -60,6 +73,9 @@ export const classicalApi = {
   /** Rename a composer, or one genre of a composer; a name that exists joins the two. Answers how many works changed. */
   rename: (target: RenameTarget) =>
     request<{ works: number }>("/classical/rename", { method: "POST", body: target }),
+
+  /** Delete a work: its piece and its copies from other books. */
+  remove: (projectId: string) => request<{ projects: number }>(`/classical/works/${projectId}`, { method: "DELETE" }),
 
   /** Save details. Any save, even with no change, takes the Check mark off. */
   update: (projectId: string, changes: WorkChanges) =>

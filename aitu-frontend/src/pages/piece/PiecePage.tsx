@@ -61,6 +61,7 @@ import {
 } from "../../api";
 import { STEP_LABELS } from "../../components/piece/stepLabels";
 import { ROUTES } from "../../layout/routes";
+import { announceSection } from "../../layout/section";
 import { useWorkingArtifact } from "../../state/useWorkingArtifact";
 import { ConfirmDialog, EmptyState, PageHeader, PillButton, RowMenu, StepTabs } from "../../ui";
 
@@ -238,6 +239,13 @@ export function PiecePage() {
   // ------------------------------------------------------------------ the library
 
   const project = current.project;
+  // A classical work: the sidebar marks Classical, not Projects.
+  const classical = project?.classical === true;
+  useEffect(() => {
+    if (!classical) return;
+    announceSection("classical");
+    return () => announceSection(null);
+  }, [classical]);
   const library = project?.library ?? null;
   const editing = project?.editing ?? null;
   const [saving, setSaving] = useState(false);

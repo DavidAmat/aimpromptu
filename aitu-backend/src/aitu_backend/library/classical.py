@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING, Any
 
@@ -49,8 +49,15 @@ __all__ = [
     "edit",
     "file_work",
     "genre_name",
+    "SINGULAR",
     "rename",
+    "standard_title",
     "filed_ids",
+    "copies_of",
+    "groups_of",
+    "hidden_ids",
+    "shown_of",
+    "title_key",
     "works_of",
 ]
 
@@ -68,6 +75,8 @@ FIELD_OF_ATTRIBUTE = {
 }  # fmt: skip
 #: Put in ``edited`` by a save: a second filing then does not raise the review mark again.
 REVIEWED = "reviewed"
+#: Put in ``edited`` when the ontology review (:mod:`aitu_backend.library.ontology`) named the work: a second filing keeps every field.
+NAMED = "named"
 _GENRE_SOURCES = ("title", "group", "filename", "folder", "none", "user")
 
 
@@ -468,7 +477,7 @@ def _unsure_title(work: Any, file_hint: Any) -> bool:
 
 def _resolved_numbers(work: Any, file_hint: Any) -> tuple[str | None, str | None, str | None]:
     """``(opus, number, catalogue)`` of a work: from its print (the opus field, else the group), and the catalogue number
-    from the file name too; the opus and the number of a file that names one work only when the print gives none."""
+    from the file name too. The opus and the number of a file that names one work win over the print."""
     printed_opus = _printed(work, "opus")
     opus = _opus_of(printed_opus)
     catalogue = _catalogue_of(printed_opus)
@@ -477,12 +486,17 @@ def _resolved_numbers(work: Any, file_hint: Any) -> tuple[str | None, str | None
     catalogue = catalogue or group_catalogue
     number = _number_of(_printed(work, "number"))
     one_work = bool(_hint(file_hint, "one_work"))
-    if one_work and not opus and not catalogue and _hint(file_hint, "opus"):
+    if one_work and _hint(file_hint, "opus"):
+        # "scherzo_op54.pdf": the name of a file of one work says which work it is, the print often the number of the edition
+        # ("Scherzo No. 4", a plate number), so the opus and the number (or no number) of the file name are the work's.
         digits = re.match(r"\d+[a-z]?", str(_hint(file_hint, "opus")))
-        opus = f"Op. {digits.group()}" if digits else None
-    if one_work and not number and _hint(file_hint, "number"):
+        if digits:
+            opus, number = (opus if opus and opus.endswith(f" {digits.group()}") else f"Op. {digits.group()}"), None
+    elif one_work and _hint(file_hint, "catalogue"):
+        number = None  # "mazurka_b140.pdf", printed "42": the number of the piece in that edition
+    if one_work and _hint(file_hint, "number"):
         digits = re.match(r"\d+", str(_hint(file_hint, "number")))
-        number = f"No. {int(digits.group())}" if digits else None
+        number = f"No. {int(digits.group())}" if digits else number
     if not catalogue and one_work and _hint(file_hint, "catalogue"):
         catalogue = re.sub(r"^([A-Za-z]+?)\.?\s*(?=\d)", lambda m: m.group(1) + ("" if m.group(1).upper() == "BWV" else ".") + " ",
                            _squash(str(_hint(file_hint, "catalogue"))))
@@ -503,8 +517,53 @@ def _stem_title(stem: str) -> str:
     return " ".join(words)
 
 
+#: The genre folders of the section and the name of one piece of each: the standard first word of every title in it.
+SINGULAR = {
+    "Arabesques": "Arabesque", "Bagatelles": "Bagatelle", "Ballades": "Ballade", "Capriccios": "Capriccio", "Concertos": "Concerto",
+    "Écossaises": "Écossaise", "Études": "Étude", "Fantasies": "Fantaisie", "Fugues": "Fugue", "German Dances": "German Dance",
+    "Impromptus": "Impromptu", "Intermezzi": "Intermezzo", "Ländler": "Ländler", "Marches": "March", "Mazurkas": "Mazurka",
+    "Minuets": "Minuet", "Moments musicaux": "Moment musical", "Nocturnes": "Nocturne", "Polonaises": "Polonaise",
+    "Préludes": "Prélude", "Rhapsodies": "Rhapsody", "Romances": "Romance", "Rondos": "Rondo", "Scherzos": "Scherzo",
+    "Sonatas": "Sonata", "Suites": "Suite", "Toccatas": "Toccata", "Variations": "Variations", "Waltzes": "Waltz",
+}  # fmt: skip
+#: How many pieces the print holds ("Trois Nocturnes", "13 Préludes"): about the book, not about the piece.
+_COUNTS = set(
+    "deux trois quatre cinq six sept huit neuf dix onze douze quinze seize vingt zwei drei vier funf sechs sieben acht neun zehn "
+    "zwolf zwanzig two three four five seven eight nine ten twelve twenty due tre quattro cinque sei dodici dwa trzy cztery".split()
+)
+#: What may follow the genre word in a plain title: an opus, a number, a key, "bis".
+_PLAIN_TAIL = re.compile(
+    r"(?i)(?:op\.?|posth?\.?|no\.?|nr\.?|b\.?|k\.?|kv|d\.?|bwv|woo|anh\.?|bis|ter|in|[a-h](?:-?(?:flat|sharp)|is|es|s)?|flat|sharp|major|minor|dur|moll|"
+    r"\d+[a-z]?\.?)"
+)
+
+
+def standard_title(title: str, genre: str) -> str:
+    """A plain title of a genre folder in the standard of the folder, so that its titles read alike: "Trois Nocturnes Op. 9 No. 1"
+    and "Nocturne Op. 9 No. 2" both start with "Nocturne", "Etudes" and "Etude" with "Étude", "Valse" with "Waltz". A title
+    that says more than its genre ("Grande valse brillante", "Piano Concerto No. 7") is left for the title review
+    (:mod:`aitu_backend.library.ontology`)."""
+    singular = SINGULAR.get(genre)
+    if singular is None:
+        return title
+    from aitu_backend.skeleton.fields import genre_of  # noqa: PLC0415 - loads the skeleton package (and the OCR)
+
+    words = title.split()
+    while words and (_plain(words[0]).strip(".") in _COUNTS or re.fullmatch(r"\d+\.?", words[0])):
+        words.pop(0)
+    size = next((n for n in (1, 2) if genre_of(" ".join(words[:n])) == genre), 0) if words else 0
+    if not size or not all(_PLAIN_TAIL.fullmatch(word.strip(",()")) for word in words[size:]):
+        return title
+    return " ".join([singular, *words[size:]])
+
+
 def display_title(work: Work, file_hint: FileHint | None = None) -> str:
-    """The title a work's project gets: the printed title (an all-capitals title in title case, other text untouched), then
+    """The title a work's project gets: :func:`_own_title` in the standard of its genre folder (:func:`standard_title`)."""
+    return standard_title(_own_title(work, file_hint), genre_name(work)[0])[:TITLE_LIMIT]
+
+
+def _own_title(work: Work, file_hint: FileHint | None = None) -> str:
+    """The title of a work by itself: the printed title (an all-capitals title in title case, other text untouched), then
     its opus and number when the title does not already hold them ("Impromptu Op. 29", "Nocturne Op. 9 No. 2"); a work with
     no opus gets its catalogue number instead ("Mazurka B. 16 No. 2", "Sonata K. 457"). No printed title: the group's name
     plus the same; else the file name when it names one work (also when that name contradicts the printed title), else the file name and the page of the book. At most 300
@@ -635,6 +694,9 @@ def file_work(
                     db.add(row)
                 row.owner_id = project.owner_id
                 kept = set(row.edited or [])
+                if NAMED in kept:
+                    kept |= {*EDITABLE, REVIEWED}
+                    found = replace(found, review=bool(row.review))
                 if "composer" not in kept:
                     row.composer, row.composer_source = found.composer, found.composer_source
                 if "genre" not in kept:
@@ -650,7 +712,7 @@ def file_work(
                     row.source_sha1 = sha1
                 row.first_page, row.first_linea = work.start.page, work.start.linea
                 row.last_page, row.last_linea = work.end.page, work.end.linea
-                row.review = found.review and REVIEWED not in kept
+                row.review = found.review and (REVIEWED not in kept or NAMED in kept)
                 row.updated_at = utc_now()
                 db.flush()
                 return row.id
@@ -691,6 +753,8 @@ def _sort_key(entry: "Entry") -> tuple:
         row.genre == OTHER,
         _name_key(row.genre),
         _opus_key(row.opus),
+        # no opus: the catalogue number is in its place ("L. 117 No. 12" before "L. 123 No. 1"), the works with none last
+        (_first_int(row.catalogue) or 1 << 30) if not row.opus and row.catalogue else (1 << 31 if not row.opus else 0),
         _first_int(row.number) if _first_int(row.number) is not None else 1 << 30,
         _first_int(row.catalogue) if _first_int(row.catalogue) is not None else 1 << 30,
         row.source_pdf,
@@ -750,6 +814,95 @@ def works_of(owner: int) -> list[Entry]:
     """Every work of a user, in the order of the page: composers and genres by name ("Unknown composer" and "Other" last),
     then by opus number, number, catalogue number, source file and first page."""
     return _entries(owner)
+
+
+#: A file name with the opus or the catalogue number of its work: "Chopin/waltzes/waltz_op18.pdf".
+_OF_ONE_WORK = re.compile(r"(?i)[^/]*_(?:op|b|bwv|k|d)\d+[^/]*$")
+_TITLE_JUNK = re.compile(r"[\W_]+")
+
+
+def title_key(title: str) -> str:
+    """A title as it sounds: no capitals, accents or marks, the numbers without zeros. Two works of a composer never share it."""
+    return " ".join(str(int(w)) if w.isdecimal() else w for w in _TITLE_JUNK.split(_plain(title)) if w)
+
+
+def _work_ids(row: ClassicalWork) -> tuple[str, str] | None:
+    """What names the work in every book: its opus and number, else its catalogue number."""
+    name = row.opus or row.catalogue
+    return (title_key(name), title_key(row.number or "")) if name else None
+
+
+def groups_of(entries: list[Entry]) -> list[list[Entry]]:
+    """The entries by work: the same work read from several books is one group, the copy to show first.
+
+    Two rows are one work when their titles sound the same, or when their opus and number (or catalogue number) are the same and
+    they come from different books; inside one book the same number under two names is a misread number, so both stay. The copy
+    to show has a sheet, then comes from a file of its own, then is sure, then is the longest."""
+    from aitu_backend.library import opening  # noqa: PLC0415 - it imports the sheet code
+
+    above = list(range(len(entries)))
+
+    def root(i: int) -> int:
+        while above[i] != i:
+            i = above[i]
+        return i
+
+    by_title: dict[tuple[str, str], int] = {}
+    by_ids: dict[tuple[str, tuple[str, str]], list[int]] = {}
+    for i, entry in enumerate(entries):
+        composer = entry.row.composer
+        first = by_title.setdefault((composer, title_key(entry.title)), i)
+        if first != i:
+            above[root(i)] = root(first)
+        ids = _work_ids(entry.row)
+        if ids is None:
+            continue
+        same = by_ids.setdefault((composer, ids), [])
+        for other in same:
+            if root(other) == root(i):
+                break
+            books = {entries[k].row.source_pdf for k in same if root(k) == root(other)}
+            if entry.row.source_pdf not in books:
+                above[root(i)] = root(other)
+                break
+        same.append(i)
+    groups: dict[int, list[Entry]] = {}
+    for i, entry in enumerate(entries):
+        groups.setdefault(root(i), []).append(entry)
+    several = [entry for group in groups.values() if len(group) > 1 for entry in group]
+    sheets = opening.versions([(entry.row.owner_id, entry.row.project_id, entry.part_id) for entry in several])
+    files: dict[str, int] = {}
+    for entry in entries:
+        files[entry.row.source_pdf] = files.get(entry.row.source_pdf, 0) + 1
+
+    def rank(entry: Entry) -> tuple[bool, bool, bool, int, int]:
+        row = entry.row
+        return (
+            not sheets.get(row.project_id), files[row.source_pdf] > 1 or not _OF_ONE_WORK.search(row.source_pdf), bool(row.review), row.first_page - row.last_page, row.id,
+        )  # fmt: skip
+
+    return [sorted(group, key=rank) for group in groups.values()]
+
+
+def shown_of(owner: int) -> list[Entry]:
+    """The works of the page, each once (:func:`groups_of`), in the order of :func:`works_of`."""
+    shown = [group[0] for group in groups_of(works_of(owner))]
+    shown.sort(key=_sort_key)
+    return shown
+
+
+def hidden_ids(owner: int) -> set[str]:
+    """The projects that are another copy of a work of the page."""
+    return {entry.row.project_id for group in groups_of(works_of(owner)) for entry in group[1:]}
+
+
+def copies_of(owner: int, project_id: str) -> list[str]:
+    """The projects of the same work, the asked one first."""
+    for group in groups_of(works_of(owner)):
+        ids = [entry.row.project_id for entry in group]
+        if project_id in ids:
+            return [project_id, *(one for one in ids if one != project_id)]
+    return [project_id]
 
 
 def entry_of(owner: int, project_id: str) -> Entry | None:

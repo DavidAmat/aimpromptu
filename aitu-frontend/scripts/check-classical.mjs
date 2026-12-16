@@ -15,8 +15,11 @@
  *    genre's name says Join and joins the two; the review marks do not change.
  *    Edit details changes a genre and the work moves; the Check mark goes away after the save.
  * 5. Open branches survive a reload; the keyboard opens a branch and a work.
- * 6. The works are not in the Projects list (and `?classical=true` has them); Compose asks for `classical=true`.
- * 7. Screenshots at 1440 and 390 px wide.
+ * 6. The openings: drawn in the rows that have a sheet, all at the same x; play starts, a second click stops, another work
+ *    stops the first, play never opens the work, Space plays, leaving the page stops it; a work with no sheet has neither.
+ *    The sidebar marks Classical on the piece page of a work.
+ * 7. The works are not in the Projects list (and `?classical=true` has them); Compose asks for `classical=true`.
+ * 8. Screenshots at 1440 and 390 px wide.
  *
  *     npm run check:classical -- --base http://localhost:5199 --database /tmp/aitu-trial-db
  *     npm run check:classical -- --base http://localhost:5199 --out /tmp/classical
@@ -53,6 +56,7 @@ const results = [];
 const check = (label, ok, extra = '') => {
   results.push(`${ok ? '  ok  ' : '  FAIL'} ${label}${extra ? ` (${extra})` : ''}`);
 };
+const skip = (label) => results.push(`  skip ${label}`);
 const json = async (url, init) => {
   const answer = await fetch(url, init);
   if (!answer.ok) throw new Error(`${init?.method ?? 'GET'} ${url}: ${answer.status} ${await answer.text()}`);
@@ -109,6 +113,17 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+  // Every sound the page makes is kept, to see that it really plays and that it stops.
+  await page.addInitScript(() => {
+    const Native = window.Audio;
+    window.__audios = [];
+    window.Audio = function (src) {
+      const sound = new Native(src);
+      window.__audios.push(sound);
+      return sound;
+    };
+    window.Audio.prototype = Native.prototype;
+  });
   const requested = [];
   page.on('request', (r) => requested.push(r.url()));
   const shot = async (name) => {
@@ -176,7 +191,7 @@ try {
 
   // 2. Each work opens its piece, and the way back returns to /classical.
   for (const work of rows) {
-    await page.getByTestId(`work-${work.projectId}`).locator('button').first().click();
+    await page.getByTestId(`work-${work.projectId}`).locator('[data-row-button]').click();
     await page.waitForURL(`**/projects/${work.partId}**`);
     const back = page.getByRole('button', { name: 'Back to Classical' });
     const found = await back.waitFor({ timeout: 15000 }).then(() => true, () => false);
@@ -333,6 +348,74 @@ try {
   await page.goto(`${base}/projects/compose`);
   await page.waitForTimeout(800);
   check('Compose asks for the classical works', requested.some((url) => /\/projects\?.*classical=true/.test(url)));
+
+  // 6b. The openings.
+  await page.goto(`${base}/classical`);
+  await page.getByTestId('classical-tree').waitFor();
+  await openBranch(composerId);
+  for (const name of [...new Set((await ours()).map((work) => work.genre))]) await openBranch(genreId(name));
+  const fresh = await ours();
+  const withSheet = fresh.filter((work) => work.opening !== null);
+  const noSheet = fresh.filter((work) => work.opening === null);
+  const urlNow = () => new URL(page.url()).pathname;
+  if (withSheet.length === 0) {
+    skip('openings: the fixture works have no sheet, so none has an opening (the fixture must write one)');
+  } else {
+    for (const work of withSheet) await page.getByTestId(`opening-${work.projectId}`).scrollIntoViewIfNeeded();
+    const loaded = await until(async () => page.locator('[data-testid^="opening-"]').evaluateAll((nodes) => nodes.length > 0 && nodes.every((node) => node.complete && node.naturalWidth > 0)));
+    check('the opening is drawn in every row that has one', loaded && (await page.locator('[data-testid^="opening-"]').count()) >= withSheet.length, `${withSheet.length} rows`);
+    const lefts = await page.locator('[data-testid^="opening-"]').evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().left)));
+    check('its left edge is the same x in every row', lefts.length > 0 && lefts.every((left) => Math.abs(left - lefts[0]) <= 1), lefts.join(', '));
+    const heights = await Promise.all(withSheet.map((work) => page.getByTestId(`work-${work.projectId}`).evaluate((node) => node.getBoundingClientRect().height)));
+    check('a row with an opening stays low (76 px at most)', heights.every((height) => height <= 80), heights.map(Math.round).join(', '));
+    const [first, second] = withSheet;
+    const playOf = (work) => page.getByTestId(`play-${work.projectId}`);
+    const progressOf = (work) => page.getByTestId(`progress-${work.projectId}`);
+    const before = urlNow();
+    await playOf(first).click();
+    check('play starts the sound (a line moves under the opening)', await until(async () => (await progressOf(first).count()) === 1));
+    check('the sound is really playing', await page.evaluate(() => window.__audios.length > 0 && !window.__audios.at(-1).paused));
+    check('the button says Stop while it plays', (await playOf(first).getAttribute('aria-label')) === 'Stop');
+    await shot('08-playing-1440');
+    check('play does not open the work', urlNow() === before);
+    await playOf(first).click();
+    check('a second click stops it', await until(async () => (await progressOf(first).count()) === 0 && (await playOf(first).getAttribute('aria-label')) === 'Play the opening'));
+    check('and the sound is paused', await page.evaluate(() => window.__audios.every((sound) => sound.paused || !sound.getAttribute('src'))));
+    if (second) {
+      await playOf(first).click();
+      await until(async () => (await progressOf(first).count()) === 1);
+      await playOf(second).click();
+      check('starting another stops the first', await until(async () => (await progressOf(second).count()) === 1 && (await progressOf(first).count()) === 0));
+      check('only one sound plays', await page.evaluate(() => window.__audios.filter((sound) => !sound.paused).length === 1));
+      await playOf(second).click();
+      await until(async () => (await progressOf(second).count()) === 0);
+    } else {
+      skip('starting another stops the first: only one work has a sheet');
+    }
+    await playOf(first).focus();
+    await page.keyboard.press('Space');
+    check('Space on the focused button plays', await until(async () => (await progressOf(first).count()) === 1) && urlNow() === before);
+    await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Projects', exact: true }).click();
+    await page.waitForURL('**/projects');
+    check('leaving the page stops the sound', await until(() => page.evaluate(() => window.__audios.every((sound) => sound.paused || !sound.getAttribute('src')))), JSON.stringify(await page.evaluate(() => window.__audios.map((sound) => [sound.paused, sound.getAttribute('src')]))));
+    await page.goto(`${base}/classical`);
+    await page.getByTestId('classical-tree').waitFor();
+    await openBranch(composerId);
+    for (const name of [...new Set((await ours()).map((work) => work.genre))]) await openBranch(genreId(name));
+  }
+  if (noSheet.length === 0) skip('a work with no sheet: the fixture has none');
+  for (const work of noSheet) {
+    const row = page.getByTestId(`work-${work.projectId}`);
+    check(`"${work.title}" has no sheet: no opening and no play button`, (await row.getByTestId(`opening-${work.projectId}`).count()) === 0 && (await row.getByTestId(`play-${work.projectId}`).count()) === 0);
+  }
+  // The piece page of a work marks Classical in the sidebar.
+  await page.getByTestId(`work-${rows[0].projectId}`).locator('[data-row-button]').click();
+  await page.waitForURL(`**/projects/${rows[0].partId}**`);
+  const markedItems = () => page.getByRole('navigation', { name: 'Sections' }).locator('a[aria-current="page"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label') ?? node.textContent.trim()));
+  const marked = await until(async () => (await markedItems()).join('|') === 'Classical');
+  check('the sidebar marks Classical on the piece page of a work', marked, (await markedItems()).join('|'));
+  await page.goto(`${base}/classical`);
+  await page.getByTestId('classical-tree').waitFor();
 
   // 7. 390 px wide.
   await page.setViewportSize({ width: 390, height: 844 });

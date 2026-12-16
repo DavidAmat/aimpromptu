@@ -51,6 +51,7 @@ import { useAuth } from "../state/authContext";
 import { AppShell, radius, Segmented, Sidebar, type SidebarGroup } from "../ui";
 import PasswordDialog from "./PasswordDialog";
 import { ROUTES } from "./routes";
+import { SECTION_EVENT, type Section } from "./section";
 import SearchDialog from "./SearchDialog";
 import ShareDialog from "./ShareDialog";
 import ShortcutsDialog from "./ShortcutsDialog";
@@ -198,6 +199,13 @@ export function AppLayout() {
   const open = !narrow && (choice?.area === area ? choice.open : area === "list");
   const [counts, setCounts] = useState({ mine: 0, review: 0 });
   const [recount, setRecount] = useState(0);
+  // A classical work opens under /projects, and says so: the sidebar marks Classical then.
+  const [section, setSection] = useState<Section>(null);
+  useEffect(() => {
+    const on = (event: Event) => setSection((event as CustomEvent<Section>).detail);
+    window.addEventListener(SECTION_EVENT, on);
+    return () => window.removeEventListener(SECTION_EVENT, on);
+  }, []);
 
   // The numbers beside Requests and Review: counted again on each page, and when a request changes.
   useEffect(() => {
@@ -230,9 +238,9 @@ export function AppLayout() {
   const groups: SidebarGroup[] = [
     {
       items: [
-        { label: "Projects", to: ROUTES.projects, icon: <FolderIcon />, active: under(ROUTES.projects) },
+        { label: "Projects", to: ROUTES.projects, icon: <FolderIcon />, active: under(ROUTES.projects) && section !== "classical" },
         ...(user?.isMaster
-          ? [{ label: "Classical", to: ROUTES.classical, icon: <PianoIcon />, active: under(ROUTES.classical) }]
+          ? [{ label: "Classical", to: ROUTES.classical, icon: <PianoIcon />, active: under(ROUTES.classical) || section === "classical" }]
           : []),
       ],
     },

@@ -18,8 +18,6 @@ export interface ListRowProps {
   title: string;
   /** Before the title: an icon or a small picture. */
   leading?: ReactNode;
-  /** A small mark right after the title that never shrinks (the "Check" of a classical work). */
-  after?: ReactNode;
   /** A short state ("Sheet", "Notes"), in its own column. */
   status?: ReactNode;
   /** A date or a count, right-aligned in its own column. */
@@ -29,13 +27,6 @@ export interface ListRowProps {
   selected?: boolean;
   /** Steps of indentation before the row's content (the Folders view: one step per level of folder). */
   indent?: number;
-  /**
-   * For a list of long titles (the classical works): on a narrow screen the title takes the room of the date and the
-   * state, has up to two lines, and the steps of indentation are narrower.
-   */
-  compact?: boolean;
-  /** Under the title, on a narrow screen only: what the hidden state and date column say. */
-  detail?: ReactNode;
   /** Props of the row's box: drag and drop in the Folders view (implementation 04-3). */
   rowProps?: HTMLAttributes<HTMLDivElement> & { "data-drop-over"?: string };
   "data-testid"?: string;
@@ -44,23 +35,7 @@ export interface ListRowProps {
 /** One step of indentation, in px: about the width of the disclosure triangle and the folder icon. */
 export const INDENT_STEP = 28;
 
-export function ListRow({
-  title,
-  leading,
-  after,
-  status,
-  meta,
-  menu,
-  onOpen,
-  selected,
-  compact,
-  detail,
-  indent = 0,
-  rowProps,
-  "data-testid": testId,
-}: ListRowProps) {
-  /** The indentation of a narrow screen is narrower in a compact list. */
-  const step = compact ? 16 : INDENT_STEP;
+export function ListRow({ title, leading, status, meta, menu, onOpen, selected, indent = 0, rowProps, "data-testid": testId }: ListRowProps) {
   return (
     <Box
       {...rowProps}
@@ -89,39 +64,15 @@ export function ListRow({
           justifyContent: "flex-start",
           textAlign: "left",
           px: { xs: 1, sm: 1.5 },
-          ...(indent > 0 ? { pl: { xs: `${8 + indent * step}px`, sm: `${12 + indent * INDENT_STEP}px` } } : {}),
+          ...(indent > 0 ? { pl: { xs: `${8 + indent * INDENT_STEP}px`, sm: `${12 + indent * INDENT_STEP}px` } } : {}),
           py: 1.25,
           borderRadius: `${radius.row}px`,
         }}
       >
         {leading}
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography
-            noWrap
-            title={title}
-            sx={{
-              fontWeight: 500,
-              ...(compact
-                ? {
-                    // Two lines on a narrow screen, so a long title still says what it is.
-                    whiteSpace: { xs: "normal", sm: "nowrap" },
-                    display: { xs: "-webkit-box", sm: "block" },
-                    WebkitLineClamp: { xs: 2, sm: "unset" },
-                    WebkitBoxOrient: "vertical",
-                    overflowWrap: "anywhere",
-                  }
-                : {}),
-            }}
-          >
-            {title}
-          </Typography>
-          {detail ? (
-            <Typography variant="body2" color="text.secondary" noWrap sx={{ display: { xs: "block", sm: "none" } }}>
-              {detail}
-            </Typography>
-          ) : null}
-        </Box>
-        {after}
+        <Typography noWrap title={title} sx={{ flex: 1, minWidth: 0, fontWeight: 500 }}>
+          {title}
+        </Typography>
         <Box sx={{ width: 96, flexShrink: 0, color: "text.secondary", display: { xs: "none", sm: "block" } }}>
           {typeof status === "string" ? <Typography variant="body2" color="text.secondary">{status}</Typography> : status}
         </Box>
@@ -129,13 +80,7 @@ export function ListRow({
           variant="body2"
           color="text.secondary"
           noWrap
-          sx={{
-            width: { xs: compact ? 0 : 76, sm: 112 },
-            flexShrink: 0,
-            textAlign: "right",
-            fontVariantNumeric: "tabular-nums",
-            ...(compact ? { display: { xs: "none", sm: "block" } } : {}),
-          }}
+          sx={{ width: { xs: 76, sm: 112 }, flexShrink: 0, textAlign: "right", fontVariantNumeric: "tabular-nums" }}
         >
           {meta}
         </Typography>

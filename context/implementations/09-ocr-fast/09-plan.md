@@ -16,9 +16,10 @@ Branch: `feat/ocr-fast`
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
+| 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | in progress |
 | 7 | The first ingestion, documentation and merge | Opus 5.5 (orchestrator) | not started |
 
-Order: 1, then 2 + 3, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
+Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
 
 ## 1. How this plan works
 
@@ -117,6 +118,8 @@ Order: 1, then 2 + 3, then 5 + 6, then 7. Phase 3 needs only Phase 1's page set,
 | 2026-12-14 | Every phase is one orchestrator session with parallel subagents, or DeepSeek coding agents through OpenCode | The user: cheaper |
 | 2026-12-14 | Phase 4 is skipped: no cheaper networks, no accuracy loss | The app always runs on this machine with its GPU, where Phase 2 already meets the goal with the same reading; the CPU path does not matter. Phase 4 can be taken up again if a machine without a GPU is ever needed |
 | 2026-12-15 | A set of short pieces numbered only with Roman numerals (Schubert's "36 Walzer D 365" I-XXXVI) is one work, its pieces are parts (markers); a piece with its own Arabic number (Op. 28 No. 4) stays a work | The user, after the blind test of 3.8 (66 of 72 misses were such dances) |
+| 2026-12-16 | The titles of one folder follow one standard (never "Trois Nocturnes" beside "Nocturne", nor "Etudes" beside "Etude"); an agent reviews each folder. Each work shows its first right-hand notes beside its title and can play them | The user, after looking at the section: the name alone is not always enough to choose a work |
+| 2026-12-16 | The section lists works, not scans: a work found in several books is shown once, no two titles of a composer sound the same, titles never depend on the book, each folder goes by opus and then number | The user, after seeing "Fantaisie Op. 49" twice |
 
 ## 4. Phase 1: Measure: the speed bench and the accuracy gate
 
@@ -332,6 +335,24 @@ skeleton fields). **Can run at the same time as:** 5.
 
 **Done when:** a trial composer with two genres and four works shows as a tree in the app, opens each piece, and the tests pass.
 
+## 9b. Phase 6b: The section, second round
+
+**Model:** Opus 5.5 orchestrator; subagents Sonnet 5.5 (code); DeepSeek V4.1 Flash (the title agent, one request per composer). **Depends on:** 6.
+**Can run at the same time as:** 5.
+
+**Why.** The user looked at the section (2026-12-16): in one folder "Trois Nocturnes Op. 9 No. 1" sits beside "Nocturne Op. 9 No. 2", and a
+name alone does not say which work it is.
+
+**Read first:** `09-implementation-phase-6.md` sections 3 and 8.
+
+**Tasks:**
+- **6b.1** One standard for the titles of a folder: by code when a work is filed, then an agent that reviews each folder.
+- **6b.2** The opening of each work (the first notes of the right hand) drawn small beside its title, and a button that plays it.
+- **6b.3** The tree further to the left, with less indentation, so that the opening has room.
+- **6b.4** Trial works with real music (Chopin's nocturnes and études) in the trial app; the user looks at it there.
+
+**Done when:** every title of a folder follows one standard, a work with music shows and plays its opening, and the checks pass.
+
 ## 10. Phase 7: The first ingestion, documentation and merge
 
 **Model:** Opus 5.5 orchestrator; subagents Haiku 5.5 (runs), Sonnet 5.5 (checks), DeepSeek V4.1 Flash (docs). **Depends on:** 5, 6.
@@ -367,3 +388,5 @@ skeleton fields). **Can run at the same time as:** 5.
 | 2026-12-15 | 3 | 3.9 (sets as one work): seen books 0.892/0.914, the decoder plateaus; task 3.10 added (one LLM call per book as the structure reader) |
 | 2026-12-15 | 3, 5 | 3.10: the LLM reader wins (works 0.995/0.998 on 21 books, no tools); 3.11 added and done; Phase 3 done, its speed goal met only in part (46 s and 91 s for two books of more than 400 pages); task 5.6 added |
 | 2026-12-16 | 6 | Phase 6 done: the catalog is its own table on top of normal projects (revision 0011), not folders nor public songs; added to the plan's scope: the rename of a whole composer or genre, and the "Check" mark on doubtful titles |
+| 2026-12-16 | 6b | Phase 6b added after the user looked at the section: one standard for the titles of a folder (code, then an agent per folder), the opening notes of each work drawn and played in its row, less indentation |
+| 2026-12-16 | 6b, 7 | 6b.1 became an ontology of works (`library/ontology.py`). Phase 7 runs it after the ingestion; its `faults` must be empty before the user looks |
