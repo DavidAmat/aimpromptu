@@ -16,7 +16,7 @@ Branch: `feat/ocr-fast`
 | 4 | Cheaper networks: small losses for big gains | Opus 5.5 (orchestrator) | skipped (user, 2026-12-14) |
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | not started |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
-| 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | in progress |
+| 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | done |
 | 7 | The first ingestion, documentation and merge | Opus 5.5 (orchestrator) | not started |
 
 Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).

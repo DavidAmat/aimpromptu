@@ -84,7 +84,8 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
   - widened by the user to an ontology: each work once, whatever its books (`library/ontology.py`); 744 pieces -> 638 works
 - [x] 6b.2 The opening of each work: drawn and played
 - [x] 6b.3 The tree further to the left, less indentation
-- [ ] 6b.4 Trial works with real music in the trial app
+- [x] 6b.4 Trial works with real music in the trial app
+  - Chopin's 27 études and 19 nocturnes read; the user reviewed the section and closed the phase (2026-12-16)
 
 ## Phase 7: The first ingestion, documentation and merge (Opus 5.5)
 - [ ] 7.1 The first set of PDFs (the user chooses)

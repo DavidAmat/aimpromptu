@@ -1,6 +1,6 @@
 # 09-ocr-fast
 
-**State: Phases 1 and 2 done (2026-12-14): the 150-page test reads in 4.98 min on the GPU with the same reading; Phase 3 can start; Phase 4 skipped by the user (everything runs on this GPU machine).** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
+**State (2026-12-16): Phases 1, 2, 3, 6 and 6b done; Phase 4 skipped by the user (everything runs on this GPU machine); Phase 5 in progress; Phase 7 waits for it.** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
 150-page PDF in 5 minutes or less), big PDFs split into their works with a text OCR, and a first classical music section in the app
 (composer, genre folders, works). Branch `feat/ocr-fast`.
 
