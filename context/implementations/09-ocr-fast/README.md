@@ -1,6 +1,6 @@
 # 09-ocr-fast
 
-**State (2026-12-16): Phases 1, 2, 3, 5, 6 and 6b done; Phase 4 skipped by the user (everything runs on this GPU machine); Phase 7 is next.** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
+**State (2026-12-16): Phases 1, 2, 3, 5, 6 and 6b done; Phase 4 skipped by the user (everything runs on this GPU machine); Phase 7 in progress: the three books already read are in the real library (76 works in Classical); the user's look and the merge are left.** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
 150-page PDF in 5 minutes or less), big PDFs split into their works with a text OCR, and a first classical music section in the app
 (composer, genre folders, works). Branch `feat/ocr-fast`.
 
@@ -15,4 +15,5 @@
 | [`09-implementation-phase-1.md`](09-implementation-phase-1.md) | Phase 1 notes: the profiler, the gate, the baseline, the noise floor |
 | [`09-implementation-phase-2.md`](09-implementation-phase-2.md) | Phase 2 notes: the reader pool, the compiled decoders, the reuse, the app copy |
 | [`09-implementation-phase-5.md`](09-implementation-phase-5.md) | Phase 5 notes: the ingest job, the 80 % rule, the load test, the end-to-end runs |
+| [`09-implementation-phase-7.md`](09-implementation-phase-7.md) | Phase 7 notes: the three books into the real library, the faults corrected, what is left |
 | [`09-implementation-phase-6.md`](09-implementation-phase-6.md) | Phase 6 notes: the classical music section (the table, the rules of titles and genres, the page, the checks) |

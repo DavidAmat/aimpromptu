@@ -41,8 +41,11 @@ def _job_or_404(ingest_id: str) -> state.JobDir:
     return job
 
 
-def _start(ingest_id: str) -> jobs.Job:
-    return jobs.submit(lambda reporter: ingest.run_job(ingest_id, reporter), key=_key(ingest_id))
+def _start(ingest_id: str, retry_failed: bool = False) -> jobs.Job:
+    return jobs.submit(
+        lambda reporter: ingest.run_job(ingest_id, reporter, retry_failed=retry_failed),
+        key=_key(ingest_id),
+    )
 
 
 @router.post("", status_code=202)

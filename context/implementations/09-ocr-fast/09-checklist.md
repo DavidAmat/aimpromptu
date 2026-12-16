@@ -94,11 +94,14 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
   - Chopin's 27 études and 19 nocturnes read; the user reviewed the section and closed the phase (2026-12-16)
 
 ## Phase 7: The readings that exist go into the app, documentation and merge (Opus 5.5)
-- [ ] 7.1 The three books already read, resumed on a copy of the real database (no reading, no GPU)
-- [ ] 7.2 The ontology on the copy; `faults` empty; the Beethoven sonatas counted
-- [ ] 7.3 The same on the real library, after a backup
+- [x] 7.1 The three books already read, resumed on a copy of the real database (no reading, no GPU)
+  - 77 works, the same notes as Phase 5; every piece opens, plays and has its opening
+- [x] 7.2 The ontology on the copy; `faults` empty; the Beethoven sonatas counted
+  - 38 of 38 sonatas shown; two faults of the ontology and one of the resume route corrected; 7 names by eye
+- [x] 7.3 The same on the real library, after a backup
+  - 77 new projects (76 works shown); the 82 projects and every file of the user unchanged
 - [ ] 7.4 HUMAN INTERVENTION: the user looks at the section
-- [ ] 7.5 Documentation; links check
+- [x] 7.5 Documentation; links check
 - [ ] 7.6 Merge at the user's word
 
 Pending for later (plan section 10b): all of Chopin (about 2 hours), then the other composers.

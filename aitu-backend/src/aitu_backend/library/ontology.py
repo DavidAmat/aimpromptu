@@ -168,6 +168,16 @@ def _only_an_ordinal(row: Any) -> bool:
     return row.genre in SINGULAR and title.startswith(SINGULAR[row.genre]) and len(title.split()) <= 2
 
 
+def _only_a_genre(row: Any) -> bool:
+    """The print says only a genre ("NOCTURNE"), with no number, key, set or other line: the answer is the model's memory alone."""
+    stored = row.printed or {}
+    printed = stored.get("printed") or {}
+    if row.opus or row.catalogue or row.number or stored.get("group") or any(printed.get(x) for x in ("subtitle", "opus", "number", "key", "other")):
+        return False
+    title = classical.standard_title(classical._nice(printed.get("title") or ""), row.genre)
+    return row.genre in SINGULAR and title == SINGULAR[row.genre]
+
+
 def _sheet_of(entry: Entry) -> str | None:
     """The opening of the piece as it was read, for the request: the key signature and the first notes of the right hand ("key: 3
     flats; G4:4 C5:8. D5:16 Eb5:8. ..."). ``None`` when the piece has no sheet."""
@@ -230,6 +240,8 @@ def _check(one: dict[str, Any], entry: Entry, own_file: bool) -> Named | str:
         if not _sheet_of(entry):
             opus, catalogue, numbered, name = None, None, row.number, None
         sure = False
+    if not own_file and (opus or catalogue) and _only_a_genre(row):
+        sure = False  # a posthumous nocturne in C minor was answered as "Op. 55 No. 2", twice
     was = " ".join(x for x in (row.opus or row.catalogue, row.number) if x)
     now = " ".join(x for x in (opus or catalogue, numbered) if x)
     return Named(
@@ -414,6 +426,7 @@ def finish(found: Review, entries: dict[str, Entry]) -> None:
     _folders(found)
     _same_name(found)
     _one_spelling(found)
+    _printed_apart(found, entries)
     _apart(found, entries)
 
 
@@ -470,6 +483,23 @@ def _one_spelling(found: Review) -> None:
         if one.name and (one.opus or one.catalogue):
             one.name = names[(one.opus or one.catalogue, one.number, title_key(one.name))].most_common(1)[0][0]
         one.title = compose(one.folder, one.opus, one.number, one.catalogue, one.name)[: classical.TITLE_LIMIT]
+
+
+def _printed_apart(found: Review, entries: dict[str, Entry]) -> None:
+    """Pieces of one book that got one title, but whose prints have different numbers ("Op. 72 No. 3", "No. 4", "No. 5", all answered
+    as No. 3), are different works, and the page would hide all but one: each takes back its printed number, and all are to check."""
+    alike: dict[tuple[str, str], list[Named]] = {}
+    for one in found.named:
+        alike.setdefault((entries[one.project_id].row.source_pdf, title_key(one.title)), []).append(one)
+    for same in alike.values():
+        if len({entries[one.project_id].row.number for one in same} - {None}) < 2:
+            continue
+        for one in same:
+            row = entries[one.project_id].row
+            one.sure = False
+            if row.number:
+                one.opus, one.number = row.opus or one.opus, row.number
+                one.title = compose(one.folder, one.opus, one.number, one.catalogue, one.name)[: classical.TITLE_LIMIT]
 
 
 def _apart(found: Review, entries: dict[str, Entry]) -> None:

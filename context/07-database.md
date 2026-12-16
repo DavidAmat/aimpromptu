@@ -31,7 +31,7 @@ database. Every path in the folder is built by one module, `aitu_backend/storage
   history/<projectId>/           earlier states: parts/<partId>/v<N>/ before a splice or a new
                                  transcription replaced them; v<N>/ of a Private Library project
                                  before **Replace the version** or a restore replaced it (Phase 6)
-  jobs/                          reserved
+  jobs/pdf-ingest/<jobId>/       a PDF book made into works: its pages as they were read. Kept
 ```
 
 **The bundles hold the music; the tables hold who owns what.** A project is a folder, the
@@ -177,7 +177,11 @@ real database moved to it on 2026-10-29 at 23:13, after `make db-backup`. Revisi
 hard) is written into a new project of My projects, and this column names the project it was
 written from. It is not `based_on`, so a level copy is never an edit copy; it shares the metadata of
 its original's song (`library.metadata.homes`), and `project.json` keeps it too (`levelOf`), so
-`make db-reindex` restores it. The real database moved to it on 2026-10-30, after `make db-backup`.
+`make db-reindex` restores it. The real database moved to it on 2026-10-30, after `make db-backup`. Revision `0011`
+(implementation 09, Phase 6) adds `classical_works`: one row for each project that is a work of a PDF book, with its composer, genre,
+opus and place in the book ([frontend/classical.md](frontend/classical.md)). These rows live only in the table: `make db-reindex` cannot
+make them from the bundles. The real database moved to it on 2026-12-16, after a full copy
+(`/mnt/ssd2/aimpromptu/backups/database-2026-12-16-before-classical/`).
 
 **The running backend migrates the real database as soon as a new revision is in `src/`**: it
 reloads on every change of a file there, and opens the database at the newest revision. Code of an

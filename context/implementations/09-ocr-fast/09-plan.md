@@ -17,7 +17,7 @@ Branch: `feat/ocr-fast`
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | done (5-minute target not met under the 80 % rule) |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
 | 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | done |
-| 7 | The readings that exist go into the app, documentation and merge | Opus 5.5 (orchestrator) | not started |
+| 7 | The readings that exist go into the app, documentation and merge | Opus 5.5 (orchestrator) | in progress |
 
 Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
 
@@ -414,3 +414,4 @@ name alone does not say which work it is.
 | 2026-12-16 | 6b, 7 | 6b.1 became an ontology of works (`library/ontology.py`). Phase 7 runs it after the ingestion; its `faults` must be empty before the user looks |
 | 2026-12-16 | 5, 7 | Phase 5 done and closed by the user: the ingest job (`pdf_ingest/`), the image, the load test. The user's rule: the whole machine at 80 % or less (`AITU_MACHINE_MAX_PERCENT`), which leaves 7-8 readers; the 5-minute target is not met (7.1-8.1 min with the LLM). Task 7.0 added with what is left |
 | 2026-12-16 | 7 | Phase 7 cut to what is already read (the user); section 10b added with what stays pending, Chopin first |
+| 2026-12-16 | 7 | 7.1 to 7.3 and 7.5 done. The answers of the ontology on the copy were stored and applied to the real library, instead of asking again; two rules added to `library/ontology.py` |

@@ -2,8 +2,8 @@
 
 Written 2026-11-03 at the end of 04-6, from the user's words: implementation 04 stays open until these points are
 done (the user did not want to close it with them still open). Plan it with
-[`../../guidelines/guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md) and report
-with [`../../guidelines/guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md).
+[`../../archive/guidelines/guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md) and report
+with [`../../archive/guidelines/guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md).
 Read [`04-context.md`](04-context.md) sections 4, 8 and 9 first. 04-4 ("Copy this style") is **not** part of this:
 it is left for a later, larger implementation plan.
 

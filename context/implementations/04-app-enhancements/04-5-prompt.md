@@ -4,8 +4,8 @@ Written on 2026-10-31, at the end of the session that built the requests between
 session can take over. Section 1 is the user's request; section 2 is what that session built and where it stands;
 section 3 is what the stored runs show and the likely cause; section 4 lists the points for the first discussion;
 section 5 lists the other open work. The guidelines say how to work and how to report
-([`guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md),
-[`guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md)).
+([`guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md),
+[`guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md)).
 
 # 1. The request (the user's words, 2026-10-31)
 

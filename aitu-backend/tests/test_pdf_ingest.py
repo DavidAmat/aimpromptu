@@ -444,6 +444,13 @@ def test_the_api_runs_a_job(chain: Path, monkeypatch: pytest.MonkeyPatch) -> Non
         again.status_code == 409 and "no failed" in again.json()["detail"]
     )  # done, and nothing failed
     assert any(stage.stage == "write" for stage in jobs.get(app_job).history)
+    state.JobDir(ingest_id).update(status="stopped")  # a stopped job goes on from the API too
+    again = client.post(f"/pdf-ingest/{ingest_id}/resume")
+    assert again.status_code == 202, again.text
+    deadline = time.monotonic() + 120
+    while time.monotonic() < deadline and not jobs.get(again.json()["jobId"]).finished:
+        time.sleep(0.1)
+    assert client.get(f"/pdf-ingest/{ingest_id}").json()["status"] == "done"
 
 
 # ------------------------------------------------------------------------------------------------ resume after failures

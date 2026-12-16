@@ -2,8 +2,8 @@
 
 The brief, with the user's request and the evidence, is [`04-5-prompt.md`](04-5-prompt.md). The status of every task
 is in [`04-5-checklist.md`](04-5-checklist.md). Each phase writes `04-5-implementation-phase-N.md`. The guidelines:
-[`guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md) and
-[`guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md).
+[`guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md) and
+[`guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md).
 
 # 1. Context
 

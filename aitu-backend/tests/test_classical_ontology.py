@@ -294,3 +294,23 @@ def test_a_number_of_the_edition_alone_does_not_name_a_work(people: dict) -> Non
     ontology.apply(master, ontology.review(master, "Chopin", Order))
     assert (title_of(ninth), row_of(ninth).review) == ("Sonata No. 9", True)
     assert (title_of(tenth), row_of(tenth).review) == ("Sonata K. 332", False)  # its key is printed
+
+
+def test_pieces_of_a_book_with_other_printed_numbers_are_never_one_work(people: dict) -> None:
+    """Chopin's three écossaises, printed Op. 72 No. 3, 4 and 5, were all answered as No. 3, and the page showed one."""
+    master, client = people["master"]
+    for number, page in (("No. 3", 7), ("No. 4", 8), ("No. 5", 9)):
+        file_one(master, a_work("TROIS ECOSSAISES", "Op. 72", number, genre="Écossaises", page=page), "Chopin/archive/minor_works.pdf")
+    same = {"folder": "Écossaises", "opus": "Op. 72", "number": 3}
+    ontology.apply(master, ontology.review(master, "Chopin", lambda: Fake({"TROIS ECOSSAISES": same})))
+    assert [(w["title"], w["review"]) for w in works(client)] == [(f"Écossaise Op. 72 No. {n}", True) for n in (3, 4, 5)]
+    assert ontology.faults(master) == []
+
+
+def test_a_work_named_only_by_its_genre_is_to_check(people: dict) -> None:
+    """The posthumous nocturne in C minor, printed "NOCTURNE" and nothing more, was answered twice as Op. 55 No. 2."""
+    master, client = people["master"]
+    file_one(master, a_work("NOCTURNE", page=11), "Chopin/archive/minor_works.pdf")
+    answer = {"opus": "Op. 55", "number": 2}
+    ontology.apply(master, ontology.review(master, "Chopin", lambda: Fake({"NOCTURNE": answer})))
+    assert [(w["title"], w["review"]) for w in works(client)] == [("Nocturne Op. 55 No. 2", True)]

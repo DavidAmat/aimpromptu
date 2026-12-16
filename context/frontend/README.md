@@ -27,6 +27,7 @@ project. Its sections (`layout/AppLayout.tsx`):
 | Section | What it is for |
 |---|---|
 | **Projects** | The user's own projects; each one goes from its audio to its piano sheet, one step at a time |
+| **Classical** (master user only) | The piano works read from PDF books, by composer and genre ([classical.md](classical.md)) |
 | **Songs**, **Artists**, **Playlists**, **Shared** (under My library) | The user's Private Library: songs with their versions, artists with their names, the songs playlists, and the libraries other users share with the user ([music-library/private-library.md](../music-library/private-library.md), [playlists.md](playlists.md)) |
 | **Songs**, **Artists**, **Playlists** (under Public library) | The Public Library that every user shares ([music-library/ontology.md](../music-library/ontology.md)) |
 | **Requests** | The user's requests to the Public Library, with the number of those with changes asked ([music-library/requests.md](../music-library/requests.md)) |
