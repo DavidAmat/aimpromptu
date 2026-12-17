@@ -1,0 +1,260 @@
+{
+ "pdf": "Chopin/archive/variations.pdf",
+ "pdf_id": "chopin__archive__variations",
+ "pages": 55,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "blank",
+  "3": "contents",
+  "4": "blank",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 5,
+    "linea": 1
+   },
+   "end": {
+    "page": 25,
+    "linea": 5
+   },
+   "heading": "A Mademoiselle F. Müller / ALLEGRO DE CONCERT / FR. CHOPIN / Op. 46",
+   "tempo": "Allegro maestoso",
+   "printed": {
+    "title": "ALLEGRO DE CONCERT",
+    "subtitle": null,
+    "opus": "Op. 46",
+    "number": null,
+    "key": null,
+    "composer": "FR. CHOPIN",
+    "other": [
+     "A Mademoiselle F. Müller"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 26,
+    "linea": 1
+   },
+   "end": {
+    "page": 35,
+    "linea": 5
+   },
+   "heading": "A Madame Sowińska / VARIATIONS / (Sur un air national allemand) / (Oeuvre posthume)",
+   "tempo": "A capriccio",
+   "printed": {
+    "title": "VARIATIONS",
+    "subtitle": "(Sur un air national allemand)",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Madame Sowińska",
+     "(Oeuvre posthume)"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 28,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "THÈME / Andantino"
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. I / Elegantemente"
+    },
+    {
+     "start": {
+      "page": 30,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. II / Scherzando"
+    },
+    {
+     "start": {
+      "page": 31,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. III / Tranquillamente"
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "VAR. IV / Meno mosso"
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 5
+     },
+     "kind": "finale",
+     "heading": "Tempo di Valse"
+    }
+   ],
+   "uncertain": true,
+   "note": "Tempo di Valse (p32 l5) has no printed label; read as the last section (finale) because the rule makes a tempo-headed section a part"
+  },
+  {
+   "start": {
+    "page": 36,
+    "linea": 1
+   },
+   "end": {
+    "page": 48,
+    "linea": 5
+   },
+   "heading": "A Mademoiselle Emma Horsford / VARIATIONS BRILLANTES / sur le Rondeau favori: / «Je vends des Scapulaires» de Ludovic de Hérold et Halévy / Op. 12",
+   "tempo": "Allegro maestoso",
+   "printed": {
+    "title": "VARIATIONS BRILLANTES",
+    "subtitle": "sur le Rondeau favori: / «Je vends des Scapulaires» de Ludovic de Hérold et Halévy",
+    "opus": "Op. 12",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Mademoiselle Emma Horsford"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 38,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "THÈME / Allegro moderato"
+    }
+   ],
+   "uncertain": true,
+   "note": "only Introduction and Thème are printed labels; the sections at p40 l4 (scherzando), p42 l1 (Lento), p44 l3 (Scherzo vivace) have a tempo mark only and may not be separate parts; no composer name read above the first staff"
+  },
+  {
+   "start": {
+    "page": 49,
+    "linea": 1
+   },
+   "end": {
+    "page": 53,
+    "linea": 5
+   },
+   "heading": "SOUVENIR DE PAGANINI",
+   "tempo": "(Allegretto)",
+   "printed": {
+    "title": "SOUVENIR DE PAGANINI",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 54,
+    "linea": 1
+   },
+   "end": {
+    "page": 55,
+    "linea": 5
+   },
+   "heading": "VARIATION / sur la marche des Puritains de Bellini",
+   "tempo": "Largo",
+   "printed": {
+    "title": "VARIATION",
+    "subtitle": "sur la marche des Puritains de Bellini",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

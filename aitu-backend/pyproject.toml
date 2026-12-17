@@ -114,6 +114,10 @@ omr = [
     "opencv-python-headless==5.0.0.93",
     "pymupdf==1.28.2",
     "torch>=2.4",
+    # The text OCR of the work skeleton (implementation 09, `aitu_backend.skeleton.text`): Tesseract in-process. The Linux
+    # wheel carries its own Tesseract and Leptonica; the language data come from the system (the Dockerfile's apt line:
+    # tesseract-ocr-eng, -deu, -fra, -ita, -pol).
+    "tesserocr>=2.13",
 ]
 
 # NOTE: there is deliberately no `basic-pitch` extra.

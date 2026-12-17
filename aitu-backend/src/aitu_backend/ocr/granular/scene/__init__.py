@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/__init__.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/__init__.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """One pass of all the detectors of ``lab/granular/det/`` over a whole línea, put together in one JSON (the scene). The contract is ``README.md``.
 
     from aitu_backend.ocr.granular.scene import Scene, load_scene, crop_scene

@@ -1,0 +1,2938 @@
+{
+ "pdf": "Beethoven/variations.pdf",
+ "pdf_id": "beethoven__variations",
+ "pages": 202,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "contents",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "title",
+  "102": "contents",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music",
+  "171": "music",
+  "172": "music",
+  "173": "music",
+  "174": "music",
+  "175": "music",
+  "176": "music",
+  "177": "music",
+  "178": "music",
+  "179": "music",
+  "180": "music",
+  "181": "music",
+  "182": "music",
+  "183": "music",
+  "184": "music",
+  "185": "music",
+  "186": "music",
+  "187": "music",
+  "188": "music",
+  "189": "music",
+  "190": "music",
+  "191": "music",
+  "192": "music",
+  "193": "music",
+  "194": "music",
+  "195": "music",
+  "196": "music",
+  "197": "music",
+  "198": "music",
+  "199": "music",
+  "200": "music",
+  "201": "music",
+  "202": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 3,
+    "linea": 1
+   },
+   "end": {
+    "page": 11,
+    "linea": 7
+   },
+   "heading": "Der Fürstin ODESCHALCHI gewidmet. / Sechs Variationen. / Op. 34.",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Sechs Variationen.",
+    "subtitle": null,
+    "opus": "Op. 34",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Der Fürstin ODESCHALCHI gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 3,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 4,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 5,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 6,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 7,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 8,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 9,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda printed at p10 l1 is not a part (end of Var. VI)"
+  },
+  {
+   "start": {
+    "page": 12,
+    "linea": 1
+   },
+   "end": {
+    "page": 27,
+    "linea": 8
+   },
+   "heading": "Dem Grafen MORITZ von LICHNOWSKI gewidmet. / Funfzehn Variationen / (mit Fuge). / Op. 35.",
+   "tempo": "Allegretto vivace",
+   "printed": {
+    "title": "Funfzehn Variationen",
+    "subtitle": "(mit Fuge).",
+    "opus": "Op. 35",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dem Grafen MORITZ von LICHNOWSKI gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 12,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Introduzione col Basso del Tema."
+    },
+    {
+     "start": {
+      "page": 12,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "A due"
+    },
+    {
+     "start": {
+      "page": 12,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "A tre"
+    },
+    {
+     "start": {
+      "page": 12,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "A quattro"
+    },
+    {
+     "start": {
+      "page": 13,
+      "linea": 3
+     },
+     "kind": "theme",
+     "heading": "Tema."
+    },
+    {
+     "start": {
+      "page": 13,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 14,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 14,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 15,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 15,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 16,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 16,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 17,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 17,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 18,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 18,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 19,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    },
+    {
+     "start": {
+      "page": 19,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XIII."
+    },
+    {
+     "start": {
+      "page": 20,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XIV."
+    },
+    {
+     "start": {
+      "page": 20,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XV."
+    },
+    {
+     "start": {
+      "page": 23,
+      "linea": 4
+     },
+     "kind": "finale",
+     "heading": "FINALE. Alla Fuga."
+    }
+   ],
+   "uncertain": false,
+   "note": "parts: Introduzione col Basso del Tema + A due/A tre/A quattro are printed section headings (not Var. N); Coda p22 l7 not a part"
+  },
+  {
+   "start": {
+    "page": 28,
+    "linea": 1
+   },
+   "end": {
+    "page": 31,
+    "linea": 8
+   },
+   "heading": "Seinem Freunde OLIVA gewidmet. / Sechs Variationen. / Op. 76.",
+   "tempo": "Allegro risoluto",
+   "printed": {
+    "title": "Sechs Variationen.",
+    "subtitle": null,
+    "opus": "Op. 76",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Seinem Freunde OLIVA gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 28,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 28,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 28,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 30,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 30,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 32,
+    "linea": 1
+   },
+   "end": {
+    "page": 63,
+    "linea": 5
+   },
+   "heading": "Frau ANTONIA von BRENTANO gewidmet. / 33 Veränderungen / über einen Walzer von A. Diabelli. / Op. 120.",
+   "tempo": "Vivace",
+   "printed": {
+    "title": "33 Veränderungen",
+    "subtitle": "über einen Walzer von A. Diabelli.",
+    "opus": "Op. 120",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Frau ANTONIA von BRENTANO gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 32,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 34,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 34,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 35,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 36,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 37,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 38,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 38,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 40,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 40,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    },
+    {
+     "start": {
+      "page": 41,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XIII."
+    },
+    {
+     "start": {
+      "page": 42,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XIV."
+    },
+    {
+     "start": {
+      "page": 42,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XV."
+    },
+    {
+     "start": {
+      "page": 43,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XVI."
+    },
+    {
+     "start": {
+      "page": 44,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XVII."
+    },
+    {
+     "start": {
+      "page": 45,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. XVIII."
+    },
+    {
+     "start": {
+      "page": 46,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XIX."
+    },
+    {
+     "start": {
+      "page": 46,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XX."
+    },
+    {
+     "start": {
+      "page": 47,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XXI."
+    },
+    {
+     "start": {
+      "page": 48,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XXII."
+    },
+    {
+     "start": {
+      "page": 49,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXIII."
+    },
+    {
+     "start": {
+      "page": 50,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXIV."
+    },
+    {
+     "start": {
+      "page": 51,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXV."
+    },
+    {
+     "start": {
+      "page": 52,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXVI."
+    },
+    {
+     "start": {
+      "page": 52,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XXVII."
+    },
+    {
+     "start": {
+      "page": 54,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXVIII."
+    },
+    {
+     "start": {
+      "page": 54,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XXIX."
+    },
+    {
+     "start": {
+      "page": 55,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXX."
+    },
+    {
+     "start": {
+      "page": 56,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXXI."
+    },
+    {
+     "start": {
+      "page": 57,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XXXII."
+    },
+    {
+     "start": {
+      "page": 60,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XXXIII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Var. XXXII is the fugue (p57 l4); Var. XXXIII p60 l6 is the Tempo di Menuetto"
+  },
+  {
+   "start": {
+    "page": 64,
+    "linea": 1
+   },
+   "end": {
+    "page": 73,
+    "linea": 7
+   },
+   "heading": "Der Gräfin BROWNE, geb. von VIETINGHOFF gewidmet. / Zwölf Variationen / über den russischen Tanz aus dem Ballet: das Waldmädchen.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Zwölf Variationen",
+    "subtitle": "über den russischen Tanz aus dem Ballet: das Waldmädchen.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Der Gräfin BROWNE, geb. von VIETINGHOFF gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 64,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 64,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 64,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 65,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 66,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 66,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 67,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 67,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 68,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 68,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 68,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 69,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p70 l4 not a part"
+  },
+  {
+   "start": {
+    "page": 74,
+    "linea": 1
+   },
+   "end": {
+    "page": 86,
+    "linea": 8
+   },
+   "heading": "Der Gräfin von HATZFELD, geb. Gräfin von GIRODIN gewidmet. / 24 Variationen / über die Ariette: „Vieni amore“ von V. Righini.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "24 Variationen",
+    "subtitle": "über die Ariette: „Vieni amore“ von V. Righini.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Der Gräfin von HATZFELD, geb. Gräfin von GIRODIN gewidmet."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 74,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 74,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 74,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 75,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 75,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 75,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 76,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 76,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 77,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 77,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 77,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 78,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 78,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    },
+    {
+     "start": {
+      "page": 78,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XIII."
+    },
+    {
+     "start": {
+      "page": 79,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. XIV."
+    },
+    {
+     "start": {
+      "page": 79,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XV."
+    },
+    {
+     "start": {
+      "page": 80,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XVI."
+    },
+    {
+     "start": {
+      "page": 81,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XVII."
+    },
+    {
+     "start": {
+      "page": 81,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XVIII."
+    },
+    {
+     "start": {
+      "page": 81,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XIX."
+    },
+    {
+     "start": {
+      "page": 82,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XX."
+    },
+    {
+     "start": {
+      "page": 82,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XXI."
+    },
+    {
+     "start": {
+      "page": 82,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XXII."
+    },
+    {
+     "start": {
+      "page": 83,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXIII."
+    },
+    {
+     "start": {
+      "page": 84,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XXIV."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 87,
+    "linea": 1
+   },
+   "end": {
+    "page": 100,
+    "linea": 6
+   },
+   "heading": "32 Variationen / in C moll.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "32 Variationen",
+    "subtitle": "in C moll.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 87,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 87,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 87,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 88,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 88,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 88,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 88,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 89,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 89,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 89,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 90,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 90,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 91,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    },
+    {
+     "start": {
+      "page": 91,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XIII."
+    },
+    {
+     "start": {
+      "page": 91,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XIV."
+    },
+    {
+     "start": {
+      "page": 92,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XV."
+    },
+    {
+     "start": {
+      "page": 92,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XVI."
+    },
+    {
+     "start": {
+      "page": 92,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XVII."
+    },
+    {
+     "start": {
+      "page": 93,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XVIII."
+    },
+    {
+     "start": {
+      "page": 93,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XIX."
+    },
+    {
+     "start": {
+      "page": 94,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XX."
+    },
+    {
+     "start": {
+      "page": 94,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXI."
+    },
+    {
+     "start": {
+      "page": 94,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XXII."
+    },
+    {
+     "start": {
+      "page": 95,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXIII."
+    },
+    {
+     "start": {
+      "page": 95,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXIV."
+    },
+    {
+     "start": {
+      "page": 95,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XXV."
+    },
+    {
+     "start": {
+      "page": 96,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXVI."
+    },
+    {
+     "start": {
+      "page": 96,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXVII."
+    },
+    {
+     "start": {
+      "page": 96,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XXVIII."
+    },
+    {
+     "start": {
+      "page": 96,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XXIX."
+    },
+    {
+     "start": {
+      "page": 97,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XXX."
+    },
+    {
+     "start": {
+      "page": 97,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XXXI."
+    },
+    {
+     "start": {
+      "page": 98,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXXII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Var. V (p88 l4), XIV (p91 l5) and XXI (p94 l3) start mid-línea at a double bar"
+  },
+  {
+   "start": {
+    "page": 103,
+    "linea": 1
+   },
+   "end": {
+    "page": 109,
+    "linea": 7
+   },
+   "heading": "Neun Variationen / über einen Marsch von Dressler.",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": "Neun Variationen",
+    "subtitle": "über einen Marsch von Dressler.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 103,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 103,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 104,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 104,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 105,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 106,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 107,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 107,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 108,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 108,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 110,
+    "linea": 1
+   },
+   "end": {
+    "page": 115,
+    "linea": 8
+   },
+   "heading": "Dem Fürsten CARL von LICHNOWSKI gewidmet. / Neun Variationen / über das Thema: „Quanto è bello l'amor contadino“ / aus der Oper: La Molinara von Paisiello.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Neun Variationen",
+    "subtitle": "über das Thema: „Quanto è bello l'amor contadino“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Dem Fürsten CARL von LICHNOWSKI gewidmet.",
+     "aus der Oper: La Molinara von Paisiello."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 110,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 110,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 111,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 111,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 112,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 112,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 113,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 113,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 114,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 114,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 116,
+    "linea": 1
+   },
+   "end": {
+    "page": 120,
+    "linea": 8
+   },
+   "heading": "Sechs Variationen / über das Duett: „Nel cor più non mi sento“ / aus der Oper: La Molinara von Paisiello.",
+   "tempo": "(Andantino.)",
+   "printed": {
+    "title": "Sechs Variationen",
+    "subtitle": "über das Duett: „Nel cor più non mi sento“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "aus der Oper: La Molinara von Paisiello."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 116,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 116,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 117,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 117,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 118,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 118,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 119,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 121,
+    "linea": 1
+   },
+   "end": {
+    "page": 130,
+    "linea": 6
+   },
+   "heading": "Zwölf Variationen / über die Menuett à la Vigano / aus dem Ballet: Le nozze disturbate von Haibl.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Zwölf Variationen",
+    "subtitle": "über die Menuett à la Vigano",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "aus dem Ballet: Le nozze disturbate von Haibl."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 121,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 121,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 122,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 122,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 123,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 124,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 124,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 125,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 126,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 126,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 127,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 128,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 128,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 131,
+    "linea": 1
+   },
+   "end": {
+    "page": 137,
+    "linea": 7
+   },
+   "heading": "Acht Variationen / über das Thema: „Une fièvre brûlante“ / aus der Oper: Richard Coeur de Lion von Grétry.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Acht Variationen",
+    "subtitle": "über das Thema: „Une fièvre brûlante“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "aus der Oper: Richard Coeur de Lion von Grétry."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 131,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 131,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 132,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 132,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 133,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 134,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 134,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 135,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 136,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p137 l2 not a part"
+  },
+  {
+   "start": {
+    "page": 138,
+    "linea": 1
+   },
+   "end": {
+    "page": 146,
+    "linea": 7
+   },
+   "heading": "Der Gräfin BABETTE von KEGLEVICS gewidmet. / Zehn Variationen / über das Thema: „La stessa, la stessissima“ / aus der Oper: Falstaff von Salieri.",
+   "tempo": "Andante con moto",
+   "printed": {
+    "title": "Zehn Variationen",
+    "subtitle": "über das Thema: „La stessa, la stessissima“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Der Gräfin BABETTE von KEGLEVICS gewidmet.",
+     "aus der Oper: Falstaff von Salieri."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 138,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 138,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 139,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 139,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 140,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 140,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 141,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 141,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 142,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 142,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 143,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 147,
+    "linea": 1
+   },
+   "end": {
+    "page": 159,
+    "linea": 7
+   },
+   "heading": "Sieben Variationen / über das Quartett: „Kind, willst du ruhig schlafen“ / aus der Oper: das unterbrochene Opferfest von P. Winter.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Sieben Variationen",
+    "subtitle": "über das Quartett: „Kind, willst du ruhig schlafen“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "aus der Oper: das unterbrochene Opferfest von P. Winter."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 147,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 148,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 149,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 150,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 152,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 153,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 154,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 155,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p157 l1 not a part"
+  },
+  {
+   "start": {
+    "page": 160,
+    "linea": 1
+   },
+   "end": {
+    "page": 167,
+    "linea": 8
+   },
+   "heading": "Der Gräfin BROWNE gewidmet. / Acht Variationen / über das Trio: „Tändeln und Scherzen“ / aus der Oper: Soliman, oder die drei Sultaninnen von Süssmayr.",
+   "tempo": "Andante, quasi Allegretto",
+   "printed": {
+    "title": "Acht Variationen",
+    "subtitle": "über das Trio: „Tändeln und Scherzen“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "Der Gräfin BROWNE gewidmet.",
+     "aus der Oper: Soliman, oder die drei Sultaninnen von Süssmayr."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 160,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 160,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 161,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 161,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 162,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 163,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 164,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 164,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 166,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 168,
+    "linea": 1
+   },
+   "end": {
+    "page": 180,
+    "linea": 7
+   },
+   "heading": "13 Variationen / über das Thema: „Es war einmal ein alter Mann“ / aus der Oper: das rothe Käppchen von Dittersdorf.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "13 Variationen",
+    "subtitle": "über das Thema: „Es war einmal ein alter Mann“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "aus der Oper: das rothe Käppchen von Dittersdorf."
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 168,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 168,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 169,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 170,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 171,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 172,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 172,
+      "linea": 8
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 173,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 174,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    },
+    {
+     "start": {
+      "page": 175,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 176,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 176,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. XI."
+    },
+    {
+     "start": {
+      "page": 178,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XII."
+    },
+    {
+     "start": {
+      "page": 180,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XIII."
+    }
+   ],
+   "uncertain": false,
+   "note": "p172 l5 Arioso and p179 l5 Capriccio are inner sections, not parts"
+  },
+  {
+   "start": {
+    "page": 181,
+    "linea": 1
+   },
+   "end": {
+    "page": 184,
+    "linea": 8
+   },
+   "heading": "6 leichte Variationen / über ein Original-Thema.",
+   "tempo": "Andante, quasi Allegretto",
+   "printed": {
+    "title": "6 leichte Variationen",
+    "subtitle": "über ein Original-Thema.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 181,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 181,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 181,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 182,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 182,
+      "linea": 8
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 183,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 183,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p184 l6 not a part"
+  },
+  {
+   "start": {
+    "page": 185,
+    "linea": 1
+   },
+   "end": {
+    "page": 186,
+    "linea": 8
+   },
+   "heading": "6 leichte Variationen / über ein Schweizerlied.",
+   "tempo": "Andante con moto",
+   "printed": {
+    "title": "6 leichte Variationen",
+    "subtitle": "über ein Schweizerlied.",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 185,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 185,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 185,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 185,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 186,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 186,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 186,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p186 l8 not a part"
+  },
+  {
+   "start": {
+    "page": 187,
+    "linea": 1
+   },
+   "end": {
+    "page": 192,
+    "linea": 8
+   },
+   "heading": "Sieben Variationen / über das Volkslied: „God save the king.“",
+   "tempo": null,
+   "printed": {
+    "title": "Sieben Variationen",
+    "subtitle": "über das Volkslied: „God save the king.“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 187,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 187,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 187,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 188,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 188,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 189,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 190,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 190,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    }
+   ],
+   "uncertain": false,
+   "note": "Coda p191 l5 not a part"
+  },
+  {
+   "start": {
+    "page": 193,
+    "linea": 1
+   },
+   "end": {
+    "page": 197,
+    "linea": 8
+   },
+   "heading": "Fünf Variationen / über das Volkslied: „Rule Britannia.“",
+   "tempo": "Tempo moderato",
+   "printed": {
+    "title": "Fünf Variationen",
+    "subtitle": "über das Volkslied: „Rule Britannia.“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 193,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 193,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 194,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 194,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 195,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 196,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 198,
+    "linea": 1
+   },
+   "end": {
+    "page": 202,
+    "linea": 8
+   },
+   "heading": "Acht Variationen / über das Lied: „Ich hab' ein kleines Hüttchen nur.“",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Acht Variationen",
+    "subtitle": "über das Lied: „Ich hab' ein kleines Hüttchen nur.“",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 198,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "TEMA."
+    },
+    {
+     "start": {
+      "page": 198,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 198,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 199,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 200,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 200,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 201,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 202,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VII."
+    },
+    {
+     "start": {
+      "page": 202,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VIII."
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

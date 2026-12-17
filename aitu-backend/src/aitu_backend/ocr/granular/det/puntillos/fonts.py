@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/fonts.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/fonts.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Numbers drawn with fonts (serif italics for the numbers of tuplets, upright serifs and sans for fingering digits): the real glyphs of the train pages are few (138 numbers, 56 fingering digits) and a network
 trained on them alone learns their shapes, not the numeral (p1: the numbers of unseen PDFs were missed). The fonts are copied to /mnt/ssd2/aimpromptu/ocr/models/det/puntillos/fonts (own use, no pretrained weight).
 

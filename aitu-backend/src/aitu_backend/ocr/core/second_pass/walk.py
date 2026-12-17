@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/second_pass/walk.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/second_pass/walk.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The walk along the annotations: the state that goes from crop to crop, the sounding alteración of every head,
 the global grupos and printed numbers, and where each mark stands (before which column).
 

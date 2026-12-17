@@ -1,0 +1,132 @@
+{
+ "pdf": "Chopin/archive/fantasia-berceuse-barcarolle.pdf",
+ "pdf_id": "chopin__archive__fantasia-berceuse-barcarolle",
+ "pages": 36,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "title",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 3,
+    "linea": 1
+   },
+   "end": {
+    "page": 20,
+    "linea": 5
+   },
+   "heading": "A Madame la Princesse C. de Souzzo / FANTAISIE / FR. CHOPIN / Op. 49",
+   "tempo": "Tempo di marcia",
+   "printed": {
+    "title": "FANTAISIE",
+    "subtitle": null,
+    "opus": "Op. 49",
+    "number": null,
+    "key": null,
+    "composer": "FR. CHOPIN",
+    "other": [
+     "A Madame la Princesse C. de Souzzo"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "the 1 at the left of the staff is a bar number, not a piece number"
+  },
+  {
+   "start": {
+    "page": 21,
+    "linea": 1
+   },
+   "end": {
+    "page": 26,
+    "linea": 5
+   },
+   "heading": "A Mademoiselle Elise Gavard / BERCEUSE / Op. 57",
+   "tempo": "Andante",
+   "printed": {
+    "title": "BERCEUSE",
+    "subtitle": null,
+    "opus": "Op. 57",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Mademoiselle Elise Gavard"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 27,
+    "linea": 1
+   },
+   "end": {
+    "page": 36,
+    "linea": 5
+   },
+   "heading": "A Madame la Baronne de Stockhausen / BARCAROLLE / Op. 60",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "BARCAROLLE",
+    "subtitle": null,
+    "opus": "Op. 60",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Madame la Baronne de Stockhausen"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

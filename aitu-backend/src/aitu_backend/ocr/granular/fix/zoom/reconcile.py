@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/zoom/reconcile.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/zoom/reconcile.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Reconcile the beam counts of the gaps between neighbour palos of one grupo (or adorno grupo): the beams between two palos are one quantity seen from both sides, so ``right_i`` must equal ``left_{i+1}``
 (unless a stub, a short línea gruesa, lies between the two palos: that gap really has different counts on its two sides)."""
 

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/otros/alt.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/otros/alt.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The accidental printed over / beside a trino sign (``alteracion`` of ``det/README.md`` section 12): a tiny network (own code, own weights, trained here on the alteración boxes of granular TRAIN tiles and on blobs that are no accidental).
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.otros.alt --train [--steps 3000] [--hold-pdfs a,b]

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The result of the segmenter for one page, and its JSON (spec in ``README.md``).
 
 Every coordinate is in PDF points of the page as displayed (origin top left), rounded to 0.1 in the JSON.

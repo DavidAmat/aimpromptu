@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/ornament/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/ornament/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.10 an alteración under or over an ornament sign belongs to the ornament: a post hoc step ``scene JSON in -> scene JSON out``.
 
 Hard rule 11 of round 2 (the user): "an alteración under or over an ornament sign (trino, turn / grupeto, arpegio) belongs to that ornament, not to the next note." A sign printed directly above or

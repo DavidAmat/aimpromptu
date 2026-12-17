@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/zoom/posthoc.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/zoom/posthoc.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.3 the zoom step on written scenes: the beam counts (left, right, figure) of the members of grupos and of adornos-grupo in the dense / small-note parts of a línea are re-read on
 enlarged, overlapping tiles and replace the base ones, matched by palo. The structure of the base scene (which heads form which member) is kept.
 

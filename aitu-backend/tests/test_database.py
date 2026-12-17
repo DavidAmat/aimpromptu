@@ -51,7 +51,7 @@ def test_every_table_of_section_8_6_exists(_temporary_database: Path) -> None:
         "tag_values", "song_tags", "regions", "song_regions", "chart_sources", "chart_entries",
         "playlists", "playlist_items", "likes", "library_shares", "requests", "request_items",
         "request_comments", "song_lyrics", "album_artists", "album_chart_entries",
-        "song_region_popularity", "song_keys", "artist_keys",
+        "song_region_popularity", "song_keys", "artist_keys", "classical_works",
     }  # fmt: skip
     assert expected <= tables
 
@@ -77,6 +77,26 @@ def test_the_migration_runs_on_an_empty_file_too(tmp_path: Path) -> None:
     database.migrate(target)
     with sqlite3.connect(target) as connection:
         assert connection.execute("SELECT count(*) FROM genres").fetchone()[0] == len(GENRES)
+
+
+def test_the_classical_works_table_goes_away_with_its_downgrade(tmp_path: Path) -> None:
+    from alembic import command
+    from alembic.config import Config
+
+    target = tmp_path / "revisions.sqlite"
+    database.migrate(target)
+    config = Config()
+    config.set_main_option("script_location", str(Path(database.__file__).parent / "migrations"))
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{target}")
+    assert database.HEAD_REVISION == "0011"
+    command.downgrade(config, "0010")
+    with sqlite3.connect(target) as connection:
+        tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master")}
+        assert "classical_works" not in tables and "projects" in tables
+        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0010"
+    command.upgrade(config, "head")
+    with sqlite3.connect(target) as connection:
+        assert connection.execute("SELECT count(*) FROM classical_works").fetchone()[0] == 0
 
 
 def test_the_master_user_is_made_once(

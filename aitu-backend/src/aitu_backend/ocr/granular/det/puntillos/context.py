@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/context.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/context.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The finished detectors the puntillos detector may use (allowed input: ``det/README.md`` section 9): heads of ``grupos`` (g234), silencios (r3+r5+r6) and the grupos' boxes, of an image. Image only.
 
     Python:  ctx = Context("cuda"); c = ctx.of(grey_image, staffs=None)   # {"cabezas": [box...], "silencios": [{box, score, kind}], "grupos": [box...]}

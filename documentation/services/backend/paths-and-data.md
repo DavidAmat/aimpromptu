@@ -30,7 +30,7 @@ the records and folders beside it for the audio and the project bundles. The fol
   lab/frame-examples/<slug>.json             the Lab records; cache/<slug>.jpg derived
   history/<projectId>/parts/<partId>/v<N>/   earlier states of a part (§4.5)
   history/<projectId>/v<N>/                  earlier states of a Private Library project (§4.7)
-  jobs/                                      reserved for job records
+  jobs/pdf-ingest/<jobId>/                   a PDF book being made into works, or made (§5.1); kept
 ```
 
 `ensure_database_tree()` makes the top folders when the app starts, after `database.engine()` has
@@ -416,9 +416,18 @@ A video belongs to the part whose audio came out of it (V-03) and is a temporary
 
 ---
 
+### 5.1 `jobs/pdf-ingest/<jobId>/`: a PDF book
+
+Written by `pdf_ingest/state.py` (implementation 09, Phase 5), each file whole or absent: `job.json` (the book, the options, the
+status), `source.pdf`, `skeleton.decoder.json` and `skeleton.json` (the works), `pages/pNNNN.json` (the líneas read of a page),
+`works/NNN.json` (the project of a work), `report.json`, `lock`, and `seg/` while it runs. **Do not delete a folder of a job that is done:**
+its pages are the machine's reading time (27 minutes for 435 pages), and the works can be written again from them.
+
+---
+
 ## 6. `aitu.sqlite`: the tables
 
-SQLAlchemy 2 models in `aitu_backend/db/models.py`, and eight Alembic revisions:
+SQLAlchemy 2 models in `aitu_backend/db/models.py`, and eleven Alembic revisions:
 `db/migrations/versions/0001_initial.py` (every table, and the fixed lists),
 `0002_passage_projects.py` (Phase 9: `projects.kind` may be `passage`; the table is copied by
 Alembic's batch mode, which runs with foreign keys off, so no part is deleted) and
@@ -432,7 +441,8 @@ and `0007_inferred.py` (Phase 17: `song_signals`; `song_region_popularity.inferr
 `inferred`, the table copied by batch mode) and `0008_folders_and_metadata.py` (implementation 04-3,
 Phase 1: the folders and the metadata of My projects and My Library; only added) and
 `0009_song_level_metadata.py` (the same phase: the metadata rows of an edit copy move to its song;
-rows only). SQLite runs with
+rows only) and `0010` (implementation 04-3, Phase 4: `projects.level_of`) and `0011_classical_works.py` (implementation 09, Phase 6:
+`classical_works`; only added). SQLite runs with
 foreign keys on and in WAL mode. Every table of plan section 8.6 exists from Phase 3; most stay
 empty until their phase.
 
@@ -446,6 +456,7 @@ empty until their phase.
 | Playlists | `playlists` (`owner_id`: for a public playlist, the user whose request made it, Phase 14; `scope`, `title`, times), `playlist_items` (`position`, `song_id`, `project_id`: the version chosen, `from_ms`, `to_ms`: an optional stretch) | Phase 10, `library/playlists.py`: the songs playlists of the Private Library. A deleted version sets `project_id` to `NULL` (read as the song's first version); a deleted song sets `song_id` to `NULL`, and the item is dropped when the playlist is next read |
 | Social | `likes` (a user likes a public version's project once, Phase 13), `library_shares` (`owner_id` shares their whole Private Library with `shared_with_id`, read only) | Phase 13 (`library/public.py`); Phase 14 (`library/shares.py`) |
 | Folders and metadata of a user | `folders` (`owner_id`, `area`: `projects` for My projects or `library` for My Library, two independent trees; `parent_id`: `NULL` at the top, the parent folder otherwise, which deletes its child folders with it; `name`, unique among the folders of one parent ignoring case, checked by the code), `folder_projects` (`folder_id`, `project_id`) and `folder_songs` (`folder_id`, `song_id`): an item in several folders, the links deleted with the item or the folder; `private_tag_values` (`owner_id`, `category_id` of `tag_categories`, `value`: a user's own secondary key, never shown in the Public Library), `project_tags` (`project_id`, `tag_value_id`) and `private_song_tags` (`song_id`, `tag_value_id`) | Implementation 04-3, Phase 1: `library/folders.py`, `library/metadata.py`, the routes `/folders` and `/metadata`. **Add to my library** copies the public song's `song_tags` into `private_song_tags` (`library/pull.py`); **Edit** copies the song's metadata to the copy, **Save to library** adds the project's to the song and takes the project out of the folders of My projects (`library/flow.py`); **Duplicate** copies the metadata and, in My projects, the folders. A secondary key no item uses is deleted at the next change of metadata of its owner |
+| Classical works | `classical_works` (`owner_id`; `project_id`, unique: one row per project of the vault, deleted with it; `composer`, `genre` and where each comes from; `opus`, `number`, `musical_key`, `catalogue`; `printed`: the text of the print, never changed; `movements`; `source_pdf`, `source_sha1` and the first and last page and línea in the book; `review`: the **Check** mark; `edited`: the fields the user changed, and `named` once the ontology named it). The title is the project's. Two rows may be one work, read from two books: the page shows one | Implementation 09, Phases 5 to 7: `library/classical.py` (`file_work`, called by the ingest of a book), `library/ontology.py` (the names), `api/classical.py` |
 | Requests | `requests` (`kind`: `metadata`, `userVersion`, `fixedVersion`, `playlist`; `author_id`, `status`, times), `request_items` (`kind`: `newArtist`, `newSong`, `metadata`, `project`, `versionPointer`, `playlist`; `payload` as JSON, with `made` once accepted; `decision`, `comment`), `request_comments` (the conversation: `kind` `comment`, `review`, `sentAgain` or `withdrawn`; `item_id`; `parent_id`, a reply; `details` as JSON: a comment's stretch and the project of just that stretch, a review's decisions) | Phase 14, `library/requests.py` ([requests.md](../../../context/music-library/requests.md)) |
 
 Two tables are not in the list of section 8.6 and follow from it: `parts` (a part must find its

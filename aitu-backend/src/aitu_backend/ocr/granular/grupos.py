@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/grupos.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/grupos.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The líneas gruesas (beams) of one grupo, measured on the raw ink as SHAPES (Phase 3B.1, gate G2, 2026-12-09): one parallelogram per bar and
 per stub; the red box is only their bounding box. The boxes given here ARE the boxes of the dataset: nobody moves them afterwards.
 

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene6/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene6/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The chain of 3B.4.7: the post hoc steps of the families of 3B.4 in one step, ``apply(scene, img) -> (scene, info)`` (the form ``base4.posthoc --step`` calls).
 
     aitu_backend.ocr.granular.scene6.chain:apply        scene-5 + [pentagramas] + grupos + zoom + adornos + place parity

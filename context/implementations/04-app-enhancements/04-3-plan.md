@@ -18,9 +18,9 @@ Every agent of this plan reads, before any work:
 1. This file.
 2. [`04-3-prompt.md`](04-3-prompt.md): the brief in the user's own words. When the brief and this plan differ, the
    brief wins, unless section 10 records a later decision of the user.
-3. [`context/guidelines/guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md): how
+3. [`context/guidelines/guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md): how
    to report to the user (the walkthrough with SUMMARY, CRITICAL ISSUES, DECISIONS, HUMAN INTERVENTION and HAND OFF).
-4. [`context/guidelines/guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md):
+4. [`context/guidelines/guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md):
    how to write for the user (plain English, the user's terms, the reason before the action, numbered headings, no
    em dashes, no phrasal verbs).
 5. [`04-context.md`](04-context.md) and [`../03-apply-poc-research/03-context.md`](../03-apply-poc-research/03-context.md):

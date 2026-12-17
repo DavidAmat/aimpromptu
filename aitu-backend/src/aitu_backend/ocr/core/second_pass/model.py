@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/second_pass/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/second_pass/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """What the second pass gives back (`Result`) and what it works on (the records of the walk)."""
 
 from __future__ import annotations

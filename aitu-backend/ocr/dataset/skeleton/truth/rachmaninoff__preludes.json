@@ -1,0 +1,739 @@
+{
+ "pdf": "Rachmaninoff/preludes.pdf",
+ "pdf_id": "rachmaninoff__preludes",
+ "pages": 120,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "text",
+  "3": "contents",
+  "4": "blank",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "text",
+  "117": "text",
+  "118": "text",
+  "119": "text",
+  "120": "text"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 5,
+    "linea": 1
+   },
+   "end": {
+    "page": 9,
+    "linea": 2
+   },
+   "heading": "A. Arensky / Prélude / Sergei Rachmaninoff, Op. 3, № 2 / 1",
+   "tempo": "Lento",
+   "printed": {
+    "title": "Prélude",
+    "subtitle": null,
+    "opus": "Op. 3, № 2",
+    "number": "1",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": [
+     "A. Arensky"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff is the volume number (matches the contents); the opus number is in the right-hand line; Op. 3 No. 2 is a standalone heading (contents lists it under Morceaux de Fantaisie, Op. 3 but that title is not printed here), group null"
+  },
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 13,
+    "linea": 5
+   },
+   "heading": "A. Ziloti / 10 Préludes / pour Piano / Sergei Rachmaninoff, Op. 23, № 1 / 2",
+   "tempo": "Largo",
+   "printed": {
+    "title": "10 Préludes",
+    "subtitle": "pour Piano",
+    "opus": "Op. 23, № 1",
+    "number": "2",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": [
+     "A. Ziloti"
+    ]
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff is the volume number (matches the contents); the opus number is in the right-hand line"
+  },
+  {
+   "start": {
+    "page": 14,
+    "linea": 1
+   },
+   "end": {
+    "page": 19,
+    "linea": 6
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 2 / 3",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 2",
+    "number": "3",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 20,
+    "linea": 1
+   },
+   "end": {
+    "page": 23,
+    "linea": 6
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 3 / 4",
+   "tempo": "Tempo di minuetto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 3",
+    "number": "4",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 24,
+    "linea": 1
+   },
+   "end": {
+    "page": 27,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 4 / 5",
+   "tempo": "Andante cantabile",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 4",
+    "number": "5",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 28,
+    "linea": 1
+   },
+   "end": {
+    "page": 33,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 5 / 6",
+   "tempo": "Alla marcia",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 5",
+    "number": "6",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 34,
+    "linea": 1
+   },
+   "end": {
+    "page": 37,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 6 / 7",
+   "tempo": "Andante",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 6",
+    "number": "7",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 38,
+    "linea": 1
+   },
+   "end": {
+    "page": 43,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 7 / 8",
+   "tempo": "Allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 7",
+    "number": "8",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 44,
+    "linea": 1
+   },
+   "end": {
+    "page": 51,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 8 / 9",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 8",
+    "number": "9",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 52,
+    "linea": 1
+   },
+   "end": {
+    "page": 55,
+    "linea": 6
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 9 / 10",
+   "tempo": "Presto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 9",
+    "number": "10",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 56,
+    "linea": 1
+   },
+   "end": {
+    "page": 57,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 23, № 10 / 11",
+   "tempo": "Largo",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 23, № 10",
+    "number": "11",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "10 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 58,
+    "linea": 1
+   },
+   "end": {
+    "page": 60,
+    "linea": 5
+   },
+   "heading": "13 Préludes / pour Piano / Sergei Rachmaninoff, Op. 32, № 1 / 12",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": "13 Préludes",
+    "subtitle": "pour Piano",
+    "opus": "Op. 32, № 1",
+    "number": "12",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff is the volume number (matches the contents); the opus number is in the right-hand line"
+  },
+  {
+   "start": {
+    "page": 61,
+    "linea": 1
+   },
+   "end": {
+    "page": 65,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 2 / 13",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 2",
+    "number": "13",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 66,
+    "linea": 1
+   },
+   "end": {
+    "page": 69,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 3 / 14",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 3",
+    "number": "14",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 70,
+    "linea": 1
+   },
+   "end": {
+    "page": 77,
+    "linea": 4
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 4 / 15",
+   "tempo": "Allegro con brio",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 4",
+    "number": "15",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 78,
+    "linea": 1
+   },
+   "end": {
+    "page": 81,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 5 / 16",
+   "tempo": "Moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 5",
+    "number": "16",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 82,
+    "linea": 1
+   },
+   "end": {
+    "page": 85,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 6 / 17",
+   "tempo": "Allegro appassionato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 6",
+    "number": "17",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 86,
+    "linea": 1
+   },
+   "end": {
+    "page": 88,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 7 / 18",
+   "tempo": "Moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 7",
+    "number": "18",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 89,
+    "linea": 1
+   },
+   "end": {
+    "page": 92,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 8 / 19",
+   "tempo": "Vivo",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 8",
+    "number": "19",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 93,
+    "linea": 1
+   },
+   "end": {
+    "page": 97,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 9 / 20",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 9",
+    "number": "20",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 98,
+    "linea": 1
+   },
+   "end": {
+    "page": 102,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 10 / 21",
+   "tempo": "Lento",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 10",
+    "number": "21",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 103,
+    "linea": 1
+   },
+   "end": {
+    "page": 105,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 11 / 22",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 11",
+    "number": "22",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 106,
+    "linea": 1
+   },
+   "end": {
+    "page": 109,
+    "linea": 6
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 12 / 23",
+   "tempo": "Allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 12",
+    "number": "23",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  },
+  {
+   "start": {
+    "page": 110,
+    "linea": 1
+   },
+   "end": {
+    "page": 115,
+    "linea": 5
+   },
+   "heading": "Sergei Rachmaninoff, Op. 32, № 13 / 24",
+   "tempo": "Grave",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 32, № 13",
+    "number": "24",
+    "key": null,
+    "composer": "Sergei Rachmaninoff",
+    "other": []
+   },
+   "group": "13 Préludes / pour Piano",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is the right-hand opus line and the staff number"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

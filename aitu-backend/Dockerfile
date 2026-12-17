@@ -16,15 +16,28 @@
 FROM ghcr.io/astral-sh/uv:0.11.3 AS uv
 FROM denoland/deno:bin-2.9.7 AS deno
 
+# opencode, the client of the structure reader of the work skeleton (implementation 09, Phase 5, task 5.6): the release binary
+# of the same version as on the host (2.4.5; its sha256 is the one of the release's SHA256SUMS, and the extracted file is
+# byte-identical to the host's). `ADD --checksum` stops the build if the download differs. Its login is not here: it is the
+# user's OpenCode subscription, kept in /home/app (the mounted AITU_CACHE_DIR), see the comment at the ENV below.
+FROM python:3.12-slim-bookworm AS opencode
+ADD --checksum=sha256:51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff \
+    https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-x64.tar.gz /opencode.tar.gz
+RUN tar -xzf /opencode.tar.gz -C / opencode && chmod 755 /opencode
+
 FROM python:3.12-slim-bookworm
 
 # ffmpeg: the audio normaliser and yt-dlp's mp3 extraction. deno: the JavaScript runtime yt-dlp
-# needs to read YouTube's player. curl: the healthcheck.
+# needs to read YouTube's player. curl: the healthcheck. tesseract-ocr-*: the language data of the text OCR of the work
+# skeleton (`tesserocr`, a Python wheel that carries its own Tesseract library, reads them from /usr/share/tesseract-ocr/5/tessdata;
+# the `tesseract` command line is the fallback). opencode: see its stage above; it is on the PATH of every user.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg curl ca-certificates \
+        tesseract-ocr tesseract-ocr-eng tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-pol \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /uvx /usr/local/bin/
 COPY --from=deno /deno /usr/local/bin/deno
+COPY --from=opencode /opencode /usr/local/bin/opencode
 
 # The host user's id, so files written into the mounted repository belong to the host user and not
 # to root. `make build` passes the real ids.
@@ -33,6 +46,12 @@ ARG GID=1000
 RUN groupadd --gid "${GID}" app \
     && useradd --uid "${UID}" --gid "${GID}" --create-home --home-dir /home/app app \
     && install -d -o app -g app /opt/venv /opt/python /work/aimpromptu/aitu-backend
+
+# opencode keeps its login (table `credential`) and its sessions in ~/.local/share/opencode/opencode.db, its configuration in
+# ~/.config/opencode and its cache in ~/.cache/opencode: with HOME=/home/app that is the mounted AITU_CACHE_DIR, so a login made
+# once survives a new container. The user logs in once:
+#   docker compose run --rm --no-deps backend opencode auth login --standalone opencode
+# (or `docker compose exec backend ...` with the app up). Autoupdate is off: the version is pinned in the stage above.
 
 # The environment lives outside the mounted folder, so the host's own `.venv` (built for the host)
 # is never used in here and the other way round.
@@ -48,7 +67,8 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_PYTHON_DOWNLOADS=never \
     UV_FROZEN=1 \
     PATH=/opt/venv/bin:$PATH \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    OPENCODE_DISABLE_AUTOUPDATE=true
 
 USER app
 WORKDIR /work/aimpromptu/aitu-backend

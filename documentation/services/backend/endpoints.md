@@ -25,8 +25,8 @@ properties and the reasons for them are in [`context/08-security.md`](../../../c
 | Group | Routers | Check before the handler (`auth/dependencies.py`) |
 |---|---|---|
 | `OPEN_ROUTERS` | `/auth` | None for `POST /auth/login` and `POST /auth/logout`; `GET /auth/me` and `PUT /auth/password` ask for the session themselves |
-| `USER_ROUTERS` | `/audio`, `/folders`, `/library`, `/matrix`, `/metadata`, `/passages`, `/pieces`, `/playlists`, `/projects`, `/public`, `/requests`, `/shares` and `/shared`, `/sheet`, `/youtube`, `/video` | `signed_in`, then `project_rights` |
-| `MASTER_ROUTERS` | `/frame-examples`, `/admin` | `signed_in`, then `master_only` |
+| `USER_ROUTERS` | `/audio`, `/classical`, `/folders`, `/library`, `/matrix`, `/metadata`, `/passages`, `/pdf`, `/pieces`, `/playlists`, `/projects`, `/public`, `/requests`, `/shares` and `/shared`, `/sheet`, `/youtube`, `/video` | `signed_in`, then `project_rights` |
+| `MASTER_ROUTERS` | `/frame-examples`, `/admin`, `/pdf-ingest` | `signed_in`, then `master_only` |
 
 The answers of these checks:
 
@@ -41,7 +41,7 @@ The answers of these checks:
   and `/projects/{id}/edit` (the copy each makes is the asker's). Implementation 03, Phase 10 took
   `/time/{uuid}/score`, `/time/{uuid}/ladder-preview` and `/pieces/{uuid}/hands/predict` off this list
   with their routes.
-- **403** "Only the master user can open this.": a route of `/frame-examples` or `/admin` asked by
+- **403** "Only the master user can open this.": a route of `/frame-examples`, `/admin` or `/pdf-ingest` asked by
   another user.
 
 The rights table these checks apply is in [`context/08-security.md`](../../../context/08-security.md).
@@ -148,7 +148,7 @@ sheet answer is about 11 times smaller this way (634 KB median, 56 KB sent). A `
 | POST | `/passages/{id}/promotion` | What a promotion would do, without writing. |
 | POST | `/passages/{id}/promote` | **Promote**: the take into the part in one write; the passage is closed. |
 | **Projects** | `api/projects.py` | Implementation 02, Phase 5 (duplicate since Phase 3; library since Phase 6) |
-| GET | `/projects` | The current user's projects, newest change first, with the step each reached. `?layer=` repeats. |
+| GET | `/projects` | The current user's projects, newest change first, with the step each reached. `?layer=` repeats. The works of **Classical** are left out; `?classical=true` includes them. |
 | POST | `/projects` | An empty project: no audio; with `scratch`, a blank sheet that opens on the Sheet step (From scratch, Phase 8). |
 | POST | `/projects/import` | A `.aitu` file made into a new project of the Personal Vault. |
 | GET | `/projects/{id}` | One project, as the list shows it. |
@@ -215,6 +215,20 @@ sheet answer is about 11 times smaller this way (634 KB median, 56 KB sent). A `
 | GET, PATCH, DELETE | `/playlists/{id}` | One playlist with its songs; rename it or put its songs in another order; delete it. |
 | POST | `/playlists/{id}/items` | Songs added at the end. |
 | PATCH, DELETE | `/playlists/{id}/items/{item}` | Another version or a stretch of the song; take it out. |
+| **PDF pieces** | `api/pdf.py` | Implementations 07 and 08 ([pdf-reader.md](pdf-reader.md)) |
+| POST | `/pdf/upload` | A PDF becomes a new project, with no notes until its pages are read. |
+| GET | `/pdf/{uuid}`, `/pdf/{uuid}/pages/{n}.png` | The PDF of a piece and its last reading; the picture of a page. |
+| POST | `/pdf/{uuid}/read`, `/pdf/{uuid}/read/stop` | Read the chosen pages into the piece, as a job; stop it. |
+| GET | `/pdf/progress/{jobId}` | The progress of a reading (SSE). |
+| **PDF books** | `api/pdf_ingest.py` | Implementation 09, Phase 5, master user only: a whole PDF becomes one piece per work ([pdf-reader.md §5](pdf-reader.md)) |
+| GET, POST | `/pdf-ingest` | Every job, newest first; send a book (multipart `file`; `libraryPath`, `structure` `llm` or `decoder`, `titlePrefix`). |
+| GET | `/pdf-ingest/{id}`, `/pdf-ingest/{id}/progress` | One job with its works and its report; its progress (SSE). |
+| POST | `/pdf-ingest/{id}/stop`, `/pdf-ingest/{id}/resume` | Stop; go on with what is missing (`{"retryFailed": true}`: also the pages and líneas that failed). |
+| **Classical** | `api/classical.py` | Implementation 09, Phase 6: the works read from books ([classical.md](../../../context/frontend/classical.md)); only the rows of the user |
+| GET | `/classical/works` | The works, each once, in the order of the page. `opening` is the version of its first bars, `null` with no sheet. |
+| GET | `/classical/works/{projectId}/opening.svg`, `/opening.wav` (`?v=`) | The first bars of the right hand, drawn; the same bars with both hands, played. |
+| PATCH, DELETE | `/classical/works/{projectId}` | **Edit details** (it clears the Check mark); delete the work. Both act on its copies from other books too. |
+| POST | `/classical/rename` | Rename a composer, or one genre of a composer; a name that exists joins the two. |
 | **YouTube** | `api/youtube.py` | |
 | POST | `/youtube/probe` | Title and length, without downloading. |
 | POST | `/youtube/download` | Download the audio as mp3, in the request. Answers `201` and the stored audio's metadata. |

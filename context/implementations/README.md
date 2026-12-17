@@ -84,10 +84,17 @@ closed.
 |---|---|---|---|---|
 | 08 | [`08-ocr-best/`](08-ocr-best/README.md) | The OCR of printed piano sheets made reliable on every print of the user's PDFs: a dataset of real passages by casuística with a ground truth written by LLMs and checked, a benchmark with three metrics, a feedback loop that improves the OCR, then the new OCR in the app (it replaces the reader of 07). Branch `feat/ocr-best` | 2026-11-29 | **Done 2026-12-13**, merged into `master`: the reader scene-9 of Phase 3B in the app, the PDF choice visible for every user; the user accepted the pieces read in the app. [`08-plan.md`](08-ocr-best/08-plan.md) is the plan, [`08-checklist.md`](08-ocr-best/08-checklist.md) the status lookup |
 
+## 09-ocr-fast: the PDF reader made fast, and a classical music section
+
+| # | Folder | What it is | Opened | State |
+|---|---|---|---|---|
+| 09 | [`09-ocr-fast/`](09-ocr-fast/README.md) | The reader of 08 made fast (a page in 2-3 s, a 150-page PDF in 5 minutes), big PDFs split into works by a text OCR, and a classical music section (composer, genre, works). Branch `feat/ocr-fast` | 2026-12-14 | **Complete 2026-12-17.** Phases 1 to 7 done (4 skipped); all of Chopin we hold in Classical; the other composers left for later (plan, section 10b). [`09-plan.md`](09-ocr-fast/09-plan.md) is the plan, [`09-checklist.md`](09-ocr-fast/09-checklist.md) the status lookup |
+
 ## How to read this folder
 
-- **"What is being built now?"** → implementation 08, **the best OCR of piano sheets**, is done (2026-12-13):
-  [`08-ocr-best/08-plan.md`](08-ocr-best/08-plan.md). It replaced implementation 07, closed. Implementation 06, **Copy this style**, is paused during its Phase 4 and
+- **"What is being built now?"** → nothing; the last one, implementation 09, **the PDF reader made fast**, is done (2026-12-17):
+  [`09-ocr-fast/09-plan.md`](09-ocr-fast/09-plan.md). Before it, implementation 08, **the best OCR of piano sheets**, is done (2026-12-13):
+  [`08-ocr-best/08-plan.md`](08-ocr-best/08-plan.md); it replaced implementation 07, closed. Implementation 06, **Copy this style**, is paused during its Phase 4 and
   can resume from `master`: [`06-copy-this-style/06-plan.md`](06-copy-this-style/06-plan.md). Before it, Implementation 04 is done (2026-10-28): read
   [`04-app-enhancements/04-context.md`](04-app-enhancements/04-context.md) (what it changed, its open points), its
   plan [`04-plan.md`](04-app-enhancements/04-plan.md) and checklist

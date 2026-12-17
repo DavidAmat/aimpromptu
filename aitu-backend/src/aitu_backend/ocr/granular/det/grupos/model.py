@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/grupos/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/grupos/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The network of the Grupos detector: a U-Net on the raw grey image at 24 px per staff space, output at stride 2 (12 cells per space). Own code and
 weights, no pretrained weights (the rules of ``lab/granular/det/README.md``).
 

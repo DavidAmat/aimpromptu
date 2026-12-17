@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Predicts figuras sueltas (single notes and chords in no beamed group). ``Detector.detect(img, staffs)`` -> the contract of ``det/README.md`` section 10.
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.figuras.predict --run rules --tiles val|--crops-of val|--images a.png ...

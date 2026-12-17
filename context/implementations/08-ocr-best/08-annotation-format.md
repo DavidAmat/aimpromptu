@@ -54,7 +54,9 @@ Empty lines are allowed. A comment starts with `# ` (a `#` and a space) at the s
   do not make a pentagrama extra); all three are played, and a column or a grupo may hold units of any of them. A **small** pentagrama is an
   ossia or the part of another instrument, `X` (a second one, `Y`), above or below; it is not played and has its own grupos. It says so:
   `ctx U=treble L=bass X=bass,small key=2b`. The notes of a small pentagrama are small because their pentagrama is small: they get no `sm`
-  tag. Count the five-line sets of the línea: a línea gruesa or a row of ledger lines is never a pentagrama.
+  tag. Count the five-line sets of the línea: a línea gruesa or a row of ledger lines is never a pentagrama. The names follow the print
+  strictly from top to bottom: `U`, `L`, `X` for three pentagramas of one size; small ones get `X`, then `Y`, also top to bottom (added
+  2026-12-08, 3.1.3: a truth had swapped them).
 - `key=` is the armadura in force at the left edge of the crop: `0`, `1#` to `7#`, `1b` to `7b`. A change of armadura printed at the start
   of the crop is not in force at its left edge: the ctx keeps the old one and the crop starts with a `key` mark (section 7).
 - The context is **given** with the crop (it comes from the start of the línea and from the changes before the crop). The transcriber checks
@@ -281,6 +283,9 @@ more of them; a tuplet number is italic, centred on the línea gruesa of its gru
 normally equals the units under it: a 3 over 2 notes, a 4 or a 5 over 3, or a 3 over one head is fingering, unless a silencio, a puntillo or
 a bracket over whole grupos explains the difference.
 
+A number (often with a bracket) that covers a silencio and two separate grupos, not one grupo, is not written (the user's rule of the
+review round 3; added here 2026-12-08, 3.1.3).
+
 ## 7. Marks
 
 One mark per line, at its place between the column lines.
@@ -316,7 +321,9 @@ bar
   `key` mark. The numbers of the compás (3/4, C) are ignored.
 - **A change of armadura** is printed after a bar line (often a double one), in both pentagramas, often after becuadros that cancel the old
   one; it holds to the end of the línea. Printed at the start of the crop, the context keeps the old armadura and the first mark is
-  `key <new>`. Printed after the last bar line of the crop, it is not in the crop.
+  `key <new>`. Printed after the last bar line of the crop, it is not in the crop. A **courtesy armadura** at the end of a línea (the new
+  armadura printed after the last bar line, announcing the next línea) is never written, also when the segmenter makes it a compás of its
+  own (added 2026-12-08, 3.1.3).
 - A clef change printed at the end of a compás, before its bar line, is written there, before `bar`.
 - A mark may carry `@...` extra fields at its end.
 

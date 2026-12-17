@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/ledger.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/ledger.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Which pentagrama a head between two pentagramas belongs to (3B.3.5, scene-5): the ledger lines in the ink, then the palo.
 
 ``ic.place`` (``det/figuras/ink.py``) takes the nearest pentagrama and looks at ledger lines only when the two nearest are less than 1.5 staff spaces apart in distance. A head high above the lower

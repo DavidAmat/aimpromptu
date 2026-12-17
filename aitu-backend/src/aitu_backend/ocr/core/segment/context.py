@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/context.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/context.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The línea context zone: the clefs, the armadura and, when there is one, the time signature at the start of a línea.
 
 **Glyphs.** For each hand pentagrama the ink near the start of the línea is straightened (``strokes.band``, from

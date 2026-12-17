@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/subgrupos/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/subgrupos/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.8 the own beams of a grupo member: a post hoc step ``scene JSON in -> scene JSON out`` (family "grupos and subgrupos").
 
 Hard rule of the user: a member's figure comes from the líneas gruesas its own palo reaches (full beams, partial beams, stubs), never from the rest of its grupo; a staff line is never a línea gruesa.

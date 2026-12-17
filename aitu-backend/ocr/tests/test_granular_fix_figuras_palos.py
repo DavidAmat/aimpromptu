@@ -199,3 +199,11 @@ def test_an_orphan_on_the_far_end_of_a_members_palo_is_a_head_of_it():
     new, info = PA.apply(s, img)
     assert info["changes"] == {"serve": 1} and new["params"]["figuras_palos"]["changes"][0]["rule"] == "serve"
     assert new["grupos"][0]["members"][0]["heads"] == ["h0", "h1"] and new["orphans"] == [] and new["heads"][1]["owner"] == "grupo"
+
+
+def test_mean_score_leaves_out_heads_with_none():
+    """a head added by a rule has no score (Boléro Op. 19, page 8)"""
+    from aitu_backend.ocr.granular.fix.figuras import palos
+
+    assert palos._mean_score({"a": {"score": None}, "b": {"score": 0.8}}, ["a", "b"]) == 0.8
+    assert palos._mean_score({"a": {"score": None}}, ["a"]) == 0.5

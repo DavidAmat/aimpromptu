@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The user's hard rules on every predicted nota de adorno (``det/README.md`` sections 2.1, 8, 10 and 11), run by ``predict.build`` on EVERY adorno and by the tests / the measure: ``check(a, ic, gstaffs, others)`` ->
 [rule names] (empty = it obeys them).
 

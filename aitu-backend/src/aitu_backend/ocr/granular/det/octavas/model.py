@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/octavas/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/octavas/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The network of the Octavas detector: a small fully convolutional U-Net (own code, own weights, ~1 M parameters, no pretrained weight).
 
 Input: the grey image (B,1,H,W) as ink = 1 - grey/255 (H, W multiples of 32). Output at 1 / 2 of the resolution, logits (B,3,H/2,W/2): 0 ``dash`` (the ink of the dashed or dotted line of an octava, its hook

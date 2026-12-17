@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/pentagramas/detect.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/pentagramas/detect.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """A finder of pentagramas for a línea image (grey uint8, 24 px per staff space): every set of five parallel, evenly spaced, thin, long horizontal lines, at any
 spacing 10-32 px, partial width allowed (an ossia spans a few compases), slanted or curved (piecewise per block). Subphase 3B.4.1 (gate G4: "five parallel lines are a pentagrama").
 
@@ -18,6 +18,9 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from ...det.grupos import fast as FX
+
+FAST = True  # the candidates of ``_sets_in`` from the compiled loops of ``det/grupos/fast.py`` (the same sets, in the same order); False: the python loops
 BLOCK, STRIDE = 40, 20
 GAPF = 0.12  # a row of a line may miss this fraction of its block
 THIN = 0.3  # and is thin (no head, no beam) over at least this fraction
@@ -96,6 +99,32 @@ def _grid(ys, i, ki, m, d, tol):
     return got
 
 
+def _combos_py(ys, four):
+    """(i, ki, m, j, got) of every candidate of the triple loop of ``_sets_in`` that passes the grid test, in the order of the loops (the python loops)"""
+    n = len(ys)
+    for i in range(n):
+        for ki in (0, 1) if four else (0,):
+            for m in (1, 2) if four else (1,):
+                for j in range(i + 1, n):
+                    D = ys[j] - ys[i]
+                    d = D / m
+                    if d < SP_MIN:
+                        continue
+                    if d > SP_MAX:
+                        break
+                    got = _grid(ys, i, ki, m, d, max(2.0, RES * d))
+                    if ki + m > 4 or got.get(ki + m) != j or len(got) < 4:
+                        continue
+                    yield i, ki, m, j, got
+
+
+def _combos_fast(ys, four):
+    """the same, with the loops and ``_grid`` compiled (``det/grupos/fast.py``)"""
+    meta, gots = FX.sets_combos(np.asarray(ys, np.float64), bool(four), SP_MIN, SP_MAX, RES)
+    for (i, ki, m, j), g in zip(meta.tolist(), gots.tolist()):
+        yield i, ki, m, j, {k: v for k, v in enumerate(g) if v >= 0}
+
+
 def _sets_in(cands, H, partial=False, four=True, fcol=None):
     """The five-line sets of one block (the fifth line may be missing when ``four``: a beam hides it) or, ``partial``, the 2-4 line chains whose missing lines are off the image
     -> [(five y (missing ones extrapolated), n lines seen, residual)]."""
@@ -104,34 +133,22 @@ def _sets_in(cands, H, partial=False, four=True, fcol=None):
     n = len(ys)
     out = []
     if not partial:
-        for i in range(n):
-            for ki in (0, 1) if four else (0,):
-                for m in (1, 2) if four else (1,):
-                    for j in range(i + 1, n):
-                        D = ys[j] - ys[i]
-                        d = D / m
-                        if d < SP_MIN:
-                            continue
-                        if d > SP_MAX:
-                            break
-                        got = _grid(ys, i, ki, m, d, max(2.0, RES * d))
-                        if ki + m > 4 or got.get(ki + m) != j or len(got) < 4:
-                            continue
-                        ks = np.array(sorted(got))
-                        yy = np.array([ys[got[k]] for k in ks])
-                        dd, y0 = np.polyfit(ks, yy, 1)
-                        res = float(np.abs(yy - (y0 + dd * ks)).max())
-                        if any(th[got[k]] > THICK * dd + 1.0 for k in ks):  # a beam (or a bar's thick stroke), not a line
-                            continue
-                        if SP_MIN <= dd <= SP_MAX and res <= max(1.6, RES * dd) and y0 >= 1.0 and y0 + 4 * dd <= H - 2.0:  # a missing line off the image: a cut staff, not this
-                            v = [y0 + dd * k for k in range(5)]
-                            if len(ks) == 4 and fcol is not None:  # the hidden line must be under ink (a beam, a head), not on white paper
-                                kmiss = [k for k in range(5) if k not in got][0]
-                                r = max(2, int(round(0.12 * dd)))
-                                yy_ = int(round(v[kmiss]))
-                                if fcol[max(0, yy_ - r):yy_ + r + 1].max() < 0.5:
-                                    continue
-                            out.append((v, len(ks), res))
+        for i, ki, m, j, got in (_combos_fast(ys, four) if FAST else _combos_py(ys, four)):
+            ks = np.array(sorted(got))
+            yy = np.array([ys[got[k]] for k in ks])
+            dd, y0 = np.polyfit(ks, yy, 1)
+            res = float(np.abs(yy - (y0 + dd * ks)).max())
+            if any(th[got[k]] > THICK * dd + 1.0 for k in ks):  # a beam (or a bar's thick stroke), not a line
+                continue
+            if SP_MIN <= dd <= SP_MAX and res <= max(1.6, RES * dd) and y0 >= 1.0 and y0 + 4 * dd <= H - 2.0:  # a missing line off the image: a cut staff, not this
+                v = [y0 + dd * k for k in range(5)]
+                if len(ks) == 4 and fcol is not None:  # the hidden line must be under ink (a beam, a head), not on white paper
+                    kmiss = [k for k in range(5) if k not in got][0]
+                    r = max(2, int(round(0.12 * dd)))
+                    yy_ = int(round(v[kmiss]))
+                    if fcol[max(0, yy_ - r):yy_ + r + 1].max() < 0.5:
+                        continue
+                out.append((v, len(ks), res))
         return out
     for i in range(n):
         for j in range(i + 1, n):

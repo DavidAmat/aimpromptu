@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/lineas.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/lineas.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Pentagramas -> líneas: which pentagramas print one system, and which two of them are the hands.
 
 **Joins of two neighbour pentagramas** (one above the other, overlapping in x). Measured on the strokes of

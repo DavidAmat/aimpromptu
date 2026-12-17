@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/crop.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/crop.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Crop scenes (``README.md`` section 5) and the files of a scene (section 2): ``crop_scene``, ``load_scene``, ``align_crop``, ``write_scene``.
 
 The detectors always run on the whole línea; a crop scene is the línea scene cut to the box of a pasajes crop, found inside the línea by the pixel grids and checked by the normalised correlation

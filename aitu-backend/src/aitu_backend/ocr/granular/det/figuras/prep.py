@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/prep.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/prep.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The training patches of the readers of the Figuras sueltas detector, cut from the real crops of the granular ``train`` (and ``val``, for the monitor) page groups.
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.figuras.prep [--jobs 2]

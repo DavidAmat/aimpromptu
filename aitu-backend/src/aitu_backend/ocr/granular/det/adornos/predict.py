@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Predicts notas de adorno (grace notes: single ones and beamed groups of them). ``Detector.detect(img, staffs)`` -> the contract of ``det/README.md`` section 11.
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.adornos.predict --tiles val|--crops-of val|--crops a,b|--images a.png ... [--out DIR]

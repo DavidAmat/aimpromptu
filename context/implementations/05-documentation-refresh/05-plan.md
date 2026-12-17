@@ -3,7 +3,7 @@
 The status of every task is in [`05-checklist.md`](05-checklist.md). Each phase writes
 `05-implementation-phase-N.md` beside this file. The rules of the documentation are in
 [`../../00-documentation-instructions.md`](../../00-documentation-instructions.md); how to report is in
-[`../../guidelines/guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md).
+[`../../archive/guidelines/guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md).
 
 **For the agent of a phase: read sections 1 to 5, then only your phase in section 6.**
 

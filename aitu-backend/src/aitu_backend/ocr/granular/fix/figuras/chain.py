@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/figuras/chain.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/figuras/chain.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The steps of 3B.4.12 (figuras) in one post hoc step after the scene-7 chain: voices -> palos -> ganchos -> sub2 -> counts (``ON``: one switch each; all off = the scene unchanged).
 
     run7 --step aitu_backend.ocr.granular.fix.figuras.chain:step        # all on

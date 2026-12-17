@@ -2,8 +2,8 @@
 
 Written 2026-11-02 by the orchestrator of implementation 05, from the user's answers to the closing report of
 [05](../05-documentation-refresh/05-implementation-phase-20.md) (its section "Code and docs that disagree", items 4
-and 1). Plan it with [`../../guidelines/guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md)
-and report with [`../../guidelines/guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md).
+and 1). Plan it with [`../../archive/guidelines/guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md)
+and report with [`../../archive/guidelines/guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md).
 Read [`04-context.md`](04-context.md) section 8 first.
 
 ## The user's words

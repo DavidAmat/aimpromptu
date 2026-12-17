@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/render.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/render.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """PDF page -> grey image at the analysis scale of the segmenter.
 
 The segmenter measures everything in staff spaces, so it only needs a page image where one staff space is between

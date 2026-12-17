@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/reader/read.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/reader/read.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The reader (3B.3.2): a scene (what the detectors found on a línea or a crop) -> the annotation (`.ann`) and the boxes of what it wrote.
 
 Pure: no image, no network. The scene is the JSON of `lab/granular/scene/README.md` section 3; the rules are those of `reader/README.md` section 4

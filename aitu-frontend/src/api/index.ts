@@ -90,6 +90,8 @@ export type {
   SavedToLibrary,
   SaveToLibrary,
 } from "./projects";
+export { classicalApi, openingSvgUrl, openingWavUrl } from "./classical";
+export type { ComposerSource, GenreSource, RenameTarget, WorkChanges, WorkRow } from "./classical";
 export { foldersApi } from "./folders";
 export type { FolderArea, FolderRow } from "./folders";
 export { metadataApi } from "./metadata";

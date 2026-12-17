@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/veto.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/veto.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """What other detectors (and the ink) say is no puntillo (the user, 2026-12-11): the ball of a silencio, a dot of the dotted line of an octava. ``vetoes(box, score, nl_dots, ctx)`` -> the rule's name or None."""
 from __future__ import annotations
 import cv2, numpy as np

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/claves/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/claves/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Staff lines (a finder for an image that has no OCR), the standard positions of the signs of an armadura, and the RULE CHECKS of the contract
 (``lab/granular/det/README.md`` sections 2.1 and 6; the user's hard rules), run by ``measure.py`` over EVERY prediction and by ``predict.py`` before it writes one.
 

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/lineas.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/lineas.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The two detectors (grupos g234, silencios r3+r5+r6) on FULL líneas of a PDF page: the page drawn once, every línea cut at 24 px per staff space,
 both detectors run on all the líneas with one model load, the GPU in the main process and the CPU decode in a pool of at most 4 processes.
 

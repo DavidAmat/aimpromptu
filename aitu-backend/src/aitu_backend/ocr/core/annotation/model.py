@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/annotation/model.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/annotation/model.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The data model of an annotation (`.ann`), as written: nothing is computed here.
 
 See context/implementations/08-ocr-best/08-annotation-format.md. Source line numbers (``line``) are kept on

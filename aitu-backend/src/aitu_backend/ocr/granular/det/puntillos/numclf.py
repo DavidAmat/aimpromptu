@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/numclf.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/numclf.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The classifier "number of a grupo" against "any other digit" (round 4: the place of a digit (``numeros.py``) cannot tell a tuplet's 3 from a fingering 3 over the middle of a grupo).
 
 Candidates = every group of digits (1 to 3 digits read by ``digits.py``) near a pentagrama of the image. For each one:

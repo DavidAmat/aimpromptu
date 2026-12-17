@@ -1,0 +1,195 @@
+{
+ "pdf": "Liszt/consolations_liebestraum.pdf",
+ "pdf_id": "liszt__consolations_liebestraum",
+ "pages": 41,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "blank",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 3,
+    "linea": 1
+   },
+   "end": {
+    "page": 23,
+    "linea": 5
+   },
+   "heading": "Consolations / Edited and fingered by / Rafael Joseffy / Franz Liszt / 1811-1886",
+   "tempo": "Andante con moto",
+   "printed": {
+    "title": "Consolations",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": "Franz Liszt",
+    "other": [
+     "Edited and fingered by / Rafael Joseffy",
+     "1811-1886"
+    ]
+   },
+   "group": "Consolations",
+   "parts": [
+    {
+     "start": {
+      "page": 3,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "I",
+     "tempo": "Andante con moto"
+    },
+    {
+     "start": {
+      "page": 4,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "II",
+     "tempo": "Un poco più mosso"
+    },
+    {
+     "start": {
+      "page": 8,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "III",
+     "tempo": "Lento placido"
+    },
+    {
+     "start": {
+      "page": 14,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "IV",
+     "tempo": "Quasi adagio"
+    },
+    {
+     "start": {
+      "page": 16,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "V",
+     "tempo": "Andantino"
+    },
+    {
+     "start": {
+      "page": 19,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "VI",
+     "tempo": "Allegretto sempre cantabile"
+    }
+   ],
+   "uncertain": false,
+   "note": "rule 16: one work of 6 pieces (was 6 works with this group)"
+  },
+  {
+   "start": {
+    "page": 24,
+    "linea": 1
+   },
+   "end": {
+    "page": 41,
+    "linea": 5
+   },
+   "heading": "Liebesträume / Love-Dreams / Edited and fingered by / Rafael Joseffy / Franz Liszt",
+   "tempo": "Andantino, espressivo assai",
+   "printed": {
+    "title": "Liebesträume",
+    "subtitle": "Love-Dreams",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": "Franz Liszt",
+    "other": [
+     "Edited and fingered by / Rafael Joseffy"
+    ]
+   },
+   "group": "Liebesträume / Love-Dreams",
+   "parts": [
+    {
+     "start": {
+      "page": 24,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "Notturno I / Hohe Liebe / Gedicht von Uhland / Perfect Love / Poem by Uhland",
+     "tempo": "Andantino, espressivo assai"
+    },
+    {
+     "start": {
+      "page": 31,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "Notturno II / Seliger Tod / Gedicht von Uhland / Blissful Death / Poem by Uhland",
+     "tempo": "Quasi lento, abbandonandosi"
+    },
+    {
+     "start": {
+      "page": 36,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "Notturno III / „O lieb“ / Gedicht von F. Freiligrath / “O love!” / Poem by F. Freiligrath",
+     "tempo": "Poco allegro, con affetto"
+    }
+   ],
+   "uncertain": false,
+   "note": "rule 16: one work of 3 pieces (was 3 works with this group); poem verses left out of the heading; two columns read left then right; poem verses left out; the group heading Liebesträume / Love-Dreams is not printed above Notturno III, only on Notturno I and II; group inherited"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ],
+ "rule16": true
+}

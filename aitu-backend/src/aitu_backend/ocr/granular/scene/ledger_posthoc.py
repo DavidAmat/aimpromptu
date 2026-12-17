@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/scene/ledger_posthoc.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/scene/ledger_posthoc.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The ledger rule (``ledger.py``, scene-5) applied to scenes that are already written: the stored línea scenes of a split + their images -> the scenes the same `build_scene` would give with the rule on.
 
 For a trial on the final detectors' scenes (no detector cache, no GPU) and for the train split (no cache): the heads, the palos (members of grupos, heads of figuras), the staffs and the image are all in the written scene.

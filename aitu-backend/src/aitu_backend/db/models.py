@@ -34,6 +34,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    JSON,
     String,
     Text,
     UniqueConstraint,
@@ -703,6 +704,53 @@ class PrivateSongTag(Base):
     tag_value_id: Mapped[int] = mapped_column(
         ForeignKey("private_tag_values.id", ondelete="CASCADE"), primary_key=True, index=True
     )
+
+
+class ClassicalWork(Base):
+    """A piece of the classical music section (implementation 09, Phase 6, revision ``0011``): the catalog row of a
+    vault project that was read from a work of a sheet-music PDF.
+
+    The work stays a normal project (it opens, plays, prints and is deleted as any other); this row only says who it
+    is: composer, genre, opus, where it sits in its book. **The title is not here**: it is the project's title, so a
+    rename on the piece page shows in the section. The tree composer -> genre is worked out from these rows, so no
+    folder rows have to be kept in step. Deleting the project deletes the row."""
+
+    __tablename__ = "classical_works"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), unique=True
+    )
+    composer: Mapped[str] = mapped_column(String(200))
+    #: ``folder``, ``printed``, ``user`` or ``none``.
+    composer_source: Mapped[str] = mapped_column(String(16))
+    genre: Mapped[str] = mapped_column(String(200))
+    #: ``title``, ``group``, ``filename``, ``folder``, ``none`` or ``user``.
+    genre_source: Mapped[str] = mapped_column(String(16))
+    opus: Mapped[str | None] = mapped_column(String(100))
+    number: Mapped[str | None] = mapped_column(String(100))
+    musical_key: Mapped[str | None] = mapped_column(String(100))
+    #: BWV, K., D., B.: from the print, or from the file name.
+    catalogue: Mapped[str | None] = mapped_column(String(100))
+    #: The whole ``Work.printed`` and ``Work.group`` of the skeleton, never changed by an edit.
+    printed: Mapped[dict] = mapped_column(JSON, default=dict)
+    #: ``Work.parts``: index, kind, heading, page, linea.
+    movements: Mapped[list] = mapped_column(JSON, default=list)
+    #: The file in the corpus, as the caller gave it (a path relative to the corpus folder; never opened here).
+    source_pdf: Mapped[str] = mapped_column(String(500))
+    source_sha1: Mapped[str | None] = mapped_column(String(40))
+    first_page: Mapped[int] = mapped_column(Integer)
+    first_linea: Mapped[int] = mapped_column(Integer)
+    last_page: Mapped[int] = mapped_column(Integer)
+    last_linea: Mapped[int] = mapped_column(Integer)
+    #: The skeleton was unsure, or the title is (``library.classical._unsure_title``); a save of the user clears it.
+    review: Mapped[bool] = mapped_column(Boolean, default=False)
+    #: The fields the user changed (``title``, ``composer``, ``genre``, ``opus``, ``number``, ``musicalKey``,
+    #: ``catalogue``); a second filing never overwrites them. ``reviewed``: the user saved the row once.
+    edited: Mapped[list] = mapped_column(JSON, default=list)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
 
 
 # -------------------------------------------------------------------- requests

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/silencios/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/silencios/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Predicts silencios (rests): the granular tiles of a split, a list of crops, whole crops of a split, or any image of any size.
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.silencios.predict --run r1 --tiles val
@@ -17,6 +17,8 @@ import argparse, json, sys, time
 from pathlib import Path
 import cv2, numpy as np, torch, torch.nn.functional as F
 from .model import SilNet, prep, STRIDE
+from ..grupos import fast as FX
+FAST = True  # the 3 x 3 peaks of the heat map with the compiled loop of ``det/grupos/fast.py`` (the same cells, in the same order); False: torch max-pool
 
 KINDS = ("redonda-o-blanca", "negra", "corchea", "semicorchea", "fusa-o-mas-corta")
 WEIGHTS = _weights("silencios")
@@ -65,7 +67,8 @@ def decode(heat, reg, x_off=0, y_off=0, core=None, min_score=0.05, topk=150, siz
     """heat (5,h,w), reg (4,h,w) of ONE image or strip -> boxes in the image's pixels; ``core`` = (x0, x1) pixels: peaks whose cell centre is outside are dropped"""
     S = heat.max(0)
     t = torch.from_numpy(S)[None, None]
-    keep = (F.max_pool2d(t, 3, 1, 1)[0, 0].numpy() == S) & (S >= min_score)
+    keep = FX.keep_peaks(S, min_score) if FAST else None
+    if keep is None: keep = (F.max_pool2d(t, 3, 1, 1)[0, 0].numpy() == S) & (S >= min_score)
     ys, xs = np.nonzero(keep)
     out = []
     for y, x in zip(ys, xs):

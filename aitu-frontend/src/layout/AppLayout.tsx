@@ -4,7 +4,8 @@
  * The sidebar shows the sections that exist: **Projects**, **My library** (**Songs**, **Artists**;
  * Phase 6; **Playlists**, Phase 10; **Shared**, Phase 14), **Public library** (**Songs**, **Artists**,
  * **Playlists**, Phase 13), **Requests** (Phase 14), and for the master user **Admin**: **Review**
- * (Phase 14), **Users** and **Lab** (the video reader). The number beside **Requests** is the user's
+ * (Phase 14), **Users** and **Lab** (the video reader). **Classical** (implementation 09, Phase 6) is the master
+ * user's, under **Projects**. The number beside **Requests** is the user's
  * requests with changes asked, and beside **Review** the requests waiting for a review: counted
  * again on every move between pages and when a request changes.
  * It is open on the list pages and closed inside a project, where the piano roll and the piano
@@ -40,6 +41,7 @@ import LogoutIcon from "@mui/icons-material/LogoutOutlined";
 import MicIcon from "@mui/icons-material/MicExternalOnOutlined";
 import PlaylistIcon from "@mui/icons-material/QueueMusicOutlined";
 import PersonIcon from "@mui/icons-material/PersonOutlined";
+import PianoIcon from "@mui/icons-material/PianoOutlined";
 import PublicIcon from "@mui/icons-material/PublicOutlined";
 import ScienceIcon from "@mui/icons-material/ScienceOutlined";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -49,6 +51,7 @@ import { useAuth } from "../state/authContext";
 import { AppShell, radius, Segmented, Sidebar, type SidebarGroup } from "../ui";
 import PasswordDialog from "./PasswordDialog";
 import { ROUTES } from "./routes";
+import { SECTION_EVENT, type Section } from "./section";
 import SearchDialog from "./SearchDialog";
 import ShareDialog from "./ShareDialog";
 import ShortcutsDialog from "./ShortcutsDialog";
@@ -196,6 +199,13 @@ export function AppLayout() {
   const open = !narrow && (choice?.area === area ? choice.open : area === "list");
   const [counts, setCounts] = useState({ mine: 0, review: 0 });
   const [recount, setRecount] = useState(0);
+  // A classical work opens under /projects, and says so: the sidebar marks Classical then.
+  const [section, setSection] = useState<Section>(null);
+  useEffect(() => {
+    const on = (event: Event) => setSection((event as CustomEvent<Section>).detail);
+    window.addEventListener(SECTION_EVENT, on);
+    return () => window.removeEventListener(SECTION_EVENT, on);
+  }, []);
 
   // The numbers beside Requests and Review: counted again on each page, and when a request changes.
   useEffect(() => {
@@ -226,7 +236,14 @@ export function AppLayout() {
 
   const under = (prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
   const groups: SidebarGroup[] = [
-    { items: [{ label: "Projects", to: ROUTES.projects, icon: <FolderIcon />, active: under(ROUTES.projects) }] },
+    {
+      items: [
+        { label: "Projects", to: ROUTES.projects, icon: <FolderIcon />, active: under(ROUTES.projects) && section !== "classical" },
+        ...(user?.isMaster
+          ? [{ label: "Classical", to: ROUTES.classical, icon: <PianoIcon />, active: under(ROUTES.classical) || section === "classical" }]
+          : []),
+      ],
+    },
     {
       heading: "My library",
       items: [

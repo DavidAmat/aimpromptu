@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/alts.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/alts.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The alteraciones of the notas de adorno: the signs of the finished detector ``alteraciones`` (r2) that stand before a small head. A sign belongs to the nearest head on its right (the heads of the
 normal notes count: a sign nearer to a normal note is that note's), at most 1.5 spaces away, at the same place (one half space more or less)."""
 from __future__ import annotations

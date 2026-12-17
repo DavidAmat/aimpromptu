@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/frame/octavas.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/frame/octavas.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Rescues the octava lines that the octava detector FOUND but its rules DROPPED for lack of a number (3B.4.14, family "heads and the frame"): post hoc scene step.
 
     step: ``apply(scene, img) -> (scene, info)``     (``base4.posthoc`` / ``scene7.run7`` contract; the input is never changed)

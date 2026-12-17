@@ -56,20 +56,59 @@ weights).
 
 - **Weights:** 22 files, about 143 MB, in `<AITU_OMR_MODELS>/ocr08/det/` (`/home/app/omr/ocr08` in the container,
   `/mnt/ssd2/aimpromptu/home/omr/ocr08` on the host). `AITU_OCR_MODELS` names another folder.
-- **Device:** the GPU when `AITU_DEVICE` is not `cpu` and the GPU has 5 GB free; else the CPU. The reading always runs
-  in a child process, tied to `AITU_OMR_CPU_CORES` (default 16-31) with `AITU_OMR_CPU_THREADS` torch threads
-  (default 4): the fast cores of this machine reach 100 °C in seconds. The child caps its GPU memory at 4 GB.
-- **Speed (measured 2026-12-13):** on the GPU about 30 s a page of 4 to 6 líneas (7 pages of three PDFs in 165 s,
-  with the start of the child); on the CPU about 25 to 40 s per línea (a page of 4 líneas in about 2.5 minutes). On
-  the GPU most of the time is the detectors' decoders and rules, which run on the CPU cores of the child. The detector of trinos ran 57 times slower on the CPU
-  in bfloat16, so it runs in float32 there.
+- **Device:** the GPU when `AITU_DEVICE` is not `cpu` and the GPU has room; else the CPU. The reading always runs in child
+  processes, tied to `AITU_OMR_CPU_CORES` (default 16-31): the fast cores of this machine reach 100 °C in seconds.
+- **The pool** (`pdf_piece/pool.py`, implementation 09, Phase 2): on the GPU up to `AITU_OMR_GPU_WORKERS` reader processes (default
+  8, one torch thread each; about 6 GB of the card plus 1.1 GB each) read líneas at the same time; on the CPU
+  `AITU_OMR_CPU_WORKERS` (default 1) with `AITU_OMR_CPU_THREADS` threads. The slowest decoders are compiled with Numba (the cache in
+  `AITU_NUMBA_CACHE_DIR`). The reading is the same, línea by línea, as with one process.
+- **The room** (`pdf_piece/room.py`): the whole machine, every program included, stays at `AITU_MACHINE_MAX_PERCENT` (default 80) of its
+  CPU, RAM and GPU memory. Fewer readers start when less is free, and none when nothing is.
+- **Speed (2026-12-16):** 2.2 s a page on the GPU with 7 or 8 readers on a quiet machine, 3.2 s on dense pages; about 20 s a page with one
+  process before. On the CPU about 2.5 minutes a page. Most of the time is the decoders and rules, which run on the CPU cores. The
+  detector of trinos runs in float32 on the CPU (57 times slower there in bfloat16).
 
-## 5. Tests
+## 5. A whole book: the ingest job (`aitu_backend/pdf_ingest/`)
+
+One big PDF (collected sonatas, an album) becomes **one piece per work**, filed in the Classical section. For the master user: the
+routes `/pdf-ingest`, or on the host
+
+    cd aitu-backend
+    PYTHONPATH=src .venv/bin/python -m aitu_backend.pdf_ingest run BOOK.pdf --library-path Beethoven/sonatas_32.pdf
+    PYTHONPATH=src .venv/bin/python -m aitu_backend.pdf_ingest list        # also: resume ID [--retry-failed], stop ID, report ID
+    PYTHONPATH=src .venv/bin/python -m aitu_backend.library.ontology --apply   # after the last book: the names of the works
+
+`--library-path` is the hint for the composer and the genre. There is no button for it in the app.
+
+| Stage | What |
+|---|---|
+| segment | every page cut into líneas, 8 processes |
+| skeleton (`aitu_backend/skeleton/`) | where each work starts and ends, and its printed fields. First by code: the layout, a text OCR of the titles (Tesseract), a decoder over the whole book. Then one request to DeepSeek through `opencode` (the user's OpenCode subscription, no API key) corrects it. When the request fails, the skeleton of the code stays and the report says why |
+| read | every page with music, one file per page, in the GPU queue; it gives way to a transcription that waits |
+| write | each work as soon as its pages are read: a project with a PDF of only its pages, then its row in `classical_works` |
+
+- **The state** is in `.database/jobs/pdf-ingest/<id>/`, so a stop, a crash or a hot CPU (the readers end above 95 °C) loses only the open
+  pages, and `resume` does only what is missing. **Keep these folders:** with the pages read, a book can be written again in a
+  minute, with no reading (so the first three books went into the real library, implementation 09, Phase 7).
+- **Measured:** 153 pages in 7.1 and 8.1 minutes (about 5.5 to 7 of reading, the DeepSeek request beside), 435 pages in 27 minutes.
+- **In the container** `opencode` needs a login once: `docker compose run --rm --no-deps backend opencode auth login --standalone opencode`. Not
+  done yet (2026-12-16): until then a book ingested there keeps the skeleton of the code.
+- **The names:** DeepSeek says which work each piece is, twice; the code composes the title and checks it
+  (`library/ontology.py`). Look at the works with the **Check** mark, and compare the first bars with the print in a book that only
+  numbers its pieces.
+
+What the section shows is in [classical.md](../../../context/frontend/classical.md).
+
+## 6. Tests
 
 - `tests/test_pdf_piece.py`: the upload, the job, the printed sheet under edits, undo, hands, transposition, paste;
   the readings are annotations of `tests/data/pdf_piece/` through the second pass. One test reads a made-up PDF (the
   annotations drawn by the app's engine) with the real reader.
 - `tests/test_pdf_piece_reading.py`: the child process, its cores, stop, errors; a drawn page read back note for note.
 - `tests/test_pdf_piece_networks.py`: the weights, the device, the settings, the copy of the lab.
+
+- `tests/test_pdf_piece_pool.py`, `test_pdf_piece_room.py`: the pool, the room. `tests/test_pdf_ingest.py`, `test_pdf_ingest_drawn.py`: the
+  job, stop, resume, crash, the routes. `tests/test_skeleton_*.py`: the skeleton. `tests/test_classical.py`,
+  `test_classical_ontology.py`: the catalog and the names.
 
 The tests that need the weights are skipped without `AITU_OMR_MODELS`.

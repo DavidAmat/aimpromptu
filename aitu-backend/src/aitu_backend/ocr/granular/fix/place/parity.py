@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/place/parity.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/place/parity.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The parity step (3B.4.5, family E): a head beyond the staff whose scene place is even (on a ledger line) with no ledger line through its middle in the ink hangs in the space next to the last real line: its place is odd.
 
 A post hoc step on the scene (scene JSON + image in, scene JSON out; the step is the switch: not running it is the base). For each head with an even place beyond the five lines (place <= -2 or >= 10):

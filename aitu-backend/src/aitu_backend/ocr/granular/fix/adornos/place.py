@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/adornos/place.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/adornos/place.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Post hoc step of 3B.4.2 (small notes read wrong): the place (height) of a SMALL head comes from the small head's own centre on the ink.
 
 ``apply(scene, img) -> (scene, info)`` for ``aitu_backend.ocr.granular.base4.posthoc --step``. For every head with ``small: true`` of a línea scene the head's box is refit on the ink (``refit``) and its place is

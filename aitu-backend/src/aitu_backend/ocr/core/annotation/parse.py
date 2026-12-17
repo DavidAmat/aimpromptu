@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/annotation/parse.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/annotation/parse.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The parser of an annotation: text -> `Annotation`. Syntax only; the meaning is checked by `validate`.
 
 Every error is an `AnnError` with the line, the token and a message that says what is wrong and the right

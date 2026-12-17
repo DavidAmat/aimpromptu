@@ -1,0 +1,513 @@
+{
+ "pdf": "Schubert/impromptus_moments_musicals.pdf",
+ "pdf_id": "schubert__impromptus_moments_musicals",
+ "pages": 95,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "blank",
+  "3": "text",
+  "4": "title",
+  "5": "text",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 6,
+    "linea": 1
+   },
+   "end": {
+    "page": 14,
+    "linea": 6
+   },
+   "heading": "Vier Impromptus / Komponiert 1827 / Opus 90 · D 899 / 1.",
+   "tempo": "Allegro molto moderato",
+   "printed": {
+    "title": "Vier Impromptus",
+    "subtitle": "Komponiert 1827",
+    "opus": "Opus 90 · D 899",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus 90 · D 899",
+   "parts": [],
+   "uncertain": false,
+   "note": "collection title is the first heading; number 1. printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 15,
+    "linea": 1
+   },
+   "end": {
+    "page": 22,
+    "linea": 6
+   },
+   "heading": "2.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus 90 · D 899",
+   "parts": [],
+   "uncertain": false,
+   "note": "number at left of staff; part 'Coda' at (22,1) is a named closing section, not a movement/variation (rule case)"
+  },
+  {
+   "start": {
+    "page": 23,
+    "linea": 1
+   },
+   "end": {
+    "page": 29,
+    "linea": 6
+   },
+   "heading": "3.",
+   "tempo": "Andante",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus 90 · D 899",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 30,
+    "linea": 1
+   },
+   "end": {
+    "page": 39,
+    "linea": 6
+   },
+   "heading": "4.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus 90 · D 899",
+   "parts": [],
+   "uncertain": false,
+   "note": "part 'Trio' at (34,1) is a named middle section (rule case)"
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 1
+   },
+   "end": {
+    "page": 43,
+    "linea": 2
+   },
+   "heading": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Heft 1 / Opus 94 · D 780 / 1.",
+   "tempo": "Moderato",
+   "printed": {
+    "title": "Sechs Moments Musicaux",
+    "subtitle": "Komponiert wahrscheinlich 1823–1828",
+    "opus": "Opus 94 · D 780",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Heft 1"
+    ]
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": "Heft 1 kept in heading and other, not in group"
+  },
+  {
+   "start": {
+    "page": 43,
+    "linea": 3
+   },
+   "end": {
+    "page": 46,
+    "linea": 4
+   },
+   "heading": "2.",
+   "tempo": "Andantino",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": "mid-page start: number at left of staff, heading is only the number"
+  },
+  {
+   "start": {
+    "page": 46,
+    "linea": 5
+   },
+   "end": {
+    "page": 47,
+    "linea": 6
+   },
+   "heading": "3.",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": "mid-page start"
+  },
+  {
+   "start": {
+    "page": 48,
+    "linea": 1
+   },
+   "end": {
+    "page": 53,
+    "linea": 6
+   },
+   "heading": "Heft 2 / 4.",
+   "tempo": "Moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Heft 2"
+    ]
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": "part 'Coda' at (53,6) is printed above the bar in the middle of linea 6 (rule case)"
+  },
+  {
+   "start": {
+    "page": 54,
+    "linea": 1
+   },
+   "end": {
+    "page": 55,
+    "linea": 6
+   },
+   "heading": "5.",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 56,
+    "linea": 1
+   },
+   "end": {
+    "page": 57,
+    "linea": 6
+   },
+   "heading": "6.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Sechs Moments Musicaux / Komponiert wahrscheinlich 1823–1828 / Opus 94 · D 780",
+   "parts": [],
+   "uncertain": false,
+   "note": "part 'Trio' at (57,3) (rule case)"
+  },
+  {
+   "start": {
+    "page": 58,
+    "linea": 1
+   },
+   "end": {
+    "page": 70,
+    "linea": 6
+   },
+   "heading": "Vier Impromptus / Komponiert 1827 / Opus post. 142 · D 935 / 1.",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": "Vier Impromptus",
+    "subtitle": "Komponiert 1827",
+    "opus": "Opus post. 142 · D 935",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus post. 142 · D 935",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 71,
+    "linea": 1
+   },
+   "end": {
+    "page": 75,
+    "linea": 2
+   },
+   "heading": "2.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus post. 142 · D 935",
+   "parts": [],
+   "uncertain": false,
+   "note": "part 'Trio' at (72,1) (rule case); the work ends at the final bar of linea 2 of page 75 (4 flats, ritard., fermata), No. 3 starts on linea 3"
+  },
+  {
+   "start": {
+    "page": 75,
+    "linea": 3
+   },
+   "end": {
+    "page": 83,
+    "linea": 6
+   },
+   "heading": "3.",
+   "tempo": "Andante",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus post. 142 · D 935",
+   "parts": [
+    {
+     "start": {
+      "page": 75,
+      "linea": 3
+     },
+     "kind": "theme",
+     "heading": "Thema"
+    },
+    {
+     "start": {
+      "page": 76,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. I"
+    },
+    {
+     "start": {
+      "page": 77,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. II"
+    },
+    {
+     "start": {
+      "page": 78,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. III"
+    },
+    {
+     "start": {
+      "page": 80,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. IV"
+    },
+    {
+     "start": {
+      "page": 82,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V"
+    }
+   ],
+   "uncertain": false,
+   "note": "mid-page start; theme and five variations; 'lento' at (83,5) is a tempo word, not a part"
+  },
+  {
+   "start": {
+    "page": 84,
+    "linea": 1
+   },
+   "end": {
+    "page": 95,
+    "linea": 6
+   },
+   "heading": "4.",
+   "tempo": "Allegro scherzando",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "Vier Impromptus / Komponiert 1827 / Opus post. 142 · D 935",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

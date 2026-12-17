@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/heads.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/heads.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.16 a missing stacked head of a chord of small notes: a post hoc scene step ``scene JSON in -> scene JSON out``.
 
 In a worn print of small, dense chords (liszt rhapsodies p0114 l1: 32nd chords, heads 20-22 px wide, 16-19 px high at 24 px a space) a head stacked on the chord of a grupo member is in no

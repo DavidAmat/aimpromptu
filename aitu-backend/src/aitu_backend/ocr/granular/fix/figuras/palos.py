@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/figuras/palos.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/figuras/palos.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.12 a head with a printed palo and a wrong figure: a post hoc step ``scene JSON in -> scene JSON out`` (family "figuras").
 
 The reader writes a head that no unit owns (an ``orphan``) as a negra, and a loose figura with no gancho as figure 4; the print shows a palo (stem) that reaches a línea gruesa (beam) or carries ganchos (flags).
@@ -517,7 +517,7 @@ def _edge(s, img, u, hbi, changes, W) -> bool:
     if n < 1:
         return False
     left, right = (n, 0) if step_ < 0 else (0, n)
-    score = float(np.mean([hbi[i]["score"] for i in u["heads"]]))
+    score = _mean_score(hbi, u["heads"])
     m = _member(u, p, hbi, left, right, "figuras-palos:edge", score)
     g = {"id": _new_id(s, "g"), "box": [0, 0, 0, 0], "score": round(score, 3), "pentagramas": [], "members": [m], "polys": []}
     g["box"] = list(m["palo"])
@@ -571,6 +571,12 @@ def _new_id(s: dict, pre: str) -> str:
     return f"{pre}{n}"
 
 
+def _mean_score(hbi, heads) -> float:
+    """the mean score of the heads that have one (a head added by a rule has none)"""
+    known = [hbi[i]["score"] for i in heads if hbi[i].get("score") is not None]
+    return float(np.mean(known)) if known else 0.5
+
+
 def _gap_slope(comp, i):
     a, b = comp[i]["p"], comp[i + 1]["p"]
     return (b["ye"] - a["ye"]) / (b["x"] - a["x"])
@@ -582,7 +588,7 @@ def _new_grupo(s, img, comp, hbi, changes) -> None:
     if any(p["up"] != up for p in ps):
         return
     n = len(comp)
-    score = float(np.mean([hbi[i]["score"] for u in comp for i in u["heads"]]))
+    score = _mean_score(hbi, [i for u in comp for i in u["heads"]])
     slopes = [_gap_slope(comp, i) for i in range(n - 1)]
     counts = []
     for i, u in enumerate(comp):
@@ -636,7 +642,7 @@ def _into_grupo(s, img, comp, g2, hbi, changes) -> None:
         right = _count(img, px, p["ye"], p["up"], 1, slope, rr, p["sp"]) if R is not None or 1 in u["sides"] else 0
         if max(left, right) < 1:
             continue
-        score = float(np.mean([hbi[i]["score"] for i in u["heads"]]))
+        score = _mean_score(hbi, u["heads"])
         m = _member(u, p, hbi, left, right, "figuras-palos:grupo", score)
         idx = next((j for j, q in enumerate(g2["members"]) if G.palo_x(q) > px), len(g2["members"]))
         k0 = len(g2["polys"])

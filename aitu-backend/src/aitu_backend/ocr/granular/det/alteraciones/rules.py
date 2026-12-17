@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/alteraciones/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/alteraciones/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The place of a sign and the RULE CHECKS of the contract (``lab/granular/det/README.md`` sections 2.1 and 8; the user's hard rules), run by ``predict.py`` before it writes a prediction and by ``measure.py``
 over EVERY prediction of the split that reaches the threshold (so what ``predict.py`` did not take out is seen here too).
 

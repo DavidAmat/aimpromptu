@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Phase 3B plan</title>
+<style>body{font:15px/1.55 system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#222}
+table{border-collapse:collapse;font-size:13.5px;margin:8px 0}td,th{border:1px solid #ddd;padding:4px 7px;vertical-align:top}th{background:#f4f4f4}
+code{background:#f3f3f3;padding:0 3px;border-radius:3px;font-size:12.5px}h2{border-bottom:1px solid #eee;padding-bottom:3px;margin-top:28px}</style></head><body><h1>08. Phase 3B: a granular dataset and one detector per casuística: implementation plan</h1>
+<p>The user starts the OCR again from its base (prompt: <a href="08-phase3B-prompt.md"><code>08-phase3B-prompt.md</code></a>). First a new dataset, <strong>granular</strong>: small
+crops of one casuística each (a grupo, a silencio, a clave, an alteración...), with labelled boxes, built mostly by code from the OCR that already
+works and the annotations of the dataset we have (now called <strong>pasajes</strong>). The user checks it in a grid. Then one detector per casuística, trained
+and corrected in rounds until it makes almost no errors on its own granular set. Everything moves forward only after the user's check.</p>
+<p>Branch: <code>feat/ocr-best</code>. Main plan: <a href="08-plan.md"><code>08-plan.md</code></a>. Phase 3.1 (<a href="08-plan-phase-3.1.md"><code>08-plan-phase-3.1.md</code></a>), Phase 4 and Phase 5
+are paused in the background; Phase 3B reuses their code where this plan says so.</p>
+<h2>0. Status</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Title</th>
+<th>Model</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3B.1</td>
+<td>The granular dataset</td>
+<td>Opus 5.5 (orchestrator)</td>
+<td>not started</td>
+</tr>
+<tr>
+<td>3B.2</td>
+<td>One detector per casuística</td>
+<td>Opus 5.5 (orchestrator)</td>
+<td>not started</td>
+</tr>
+<tr>
+<td>3B.3</td>
+<td>The reader from the detectors, and the LLM as a checker</td>
+<td>to plan after 3B.2</td>
+<td>not planned</td>
+</tr>
+</tbody>
+</table>
+<p>Order: 3B.1, then (after the user's OK on the granular dataset) 3B.2, then 3B.3.</p>
+<h2>1. How this plan works</h2>
+<ul>
+<li>One phase, one AI session. Read this plan, <a href="08-checklist.md"><code>08-checklist.md</code></a> (section "Phase 3B") and the <strong>Read first</strong> list of your
+  phase. Read nothing else until a task needs it. Do only the tasks of your phase.</li>
+<li>The session is the <strong>orchestrator of its phase</strong> (<a href="../../guidelines/guideline-orchestrator.md"><code>guideline-orchestrator.md</code></a>): it gives the
+  work to subagents with the model this plan names, checks their reports and decides the technical details itself.</li>
+<li><strong>The user's gates (section 2.8) are the exception to the usual rule "never stop for an approval"</strong>: the user asked to validate each step.
+  At a gate, stop, give the link and wait.</li>
+<li>Work only in the branch <code>feat/ocr-best</code>. Never create a branch. At the end, commit only the files of your phase. Push or merge only when the
+  user asks.</li>
+<li>Tick a box in the checklist only when the task is verified. If the result changed the plan, add one line under the box.</li>
+<li>Write <code>08-implementation-phase-3B.X.md</code> while you work (X = 1, 2). Only AI agents read it: technical, every number with its source.</li>
+<li>If the plan is wrong, edit your phase or a later one, and add a row to the change log (section 7). Never edit <code>08-phase3B-prompt.md</code>.</li>
+<li>Other sessions of Phase 3.1 may still be open: read a shared file (this plan, the checklist) again just before you edit it.</li>
+<li>At the start, set your phase to "in progress" in section 0. At the end: notes, checklist, section 0, final message.</li>
+</ul>
+<h2>2. Rules for every phase</h2>
+<h3>2.1 Words</h3>
+<ul>
+<li><strong>pasajes</strong>: the dataset we have (<code>aitu-backend/ocr/dataset/samples/</code>: 1 533 crops of one or more compases, the truth as <code>.ann</code> text per crop,
+  splits in <code>splits.csv</code> and <code>splits-3.1.csv</code>).</li>
+<li><strong>granular</strong>: the new dataset of this phase. One <strong>sample</strong> = one small image (a <strong>tile</strong>) around one element, with labelled boxes.</li>
+<li><strong>categoría</strong>: the first level of granular (section 2.3). <strong>subgrupo</strong>: the second level. <strong>rasgo</strong>: a tag to filter by, not a level.</li>
+<li><strong>the OCR of today</strong>: the dense network D3L (<code>/mnt/ssd2/aimpromptu/ocr/models/r3/D3L/last.pt</code>) plus the rules of <code>lab/ocrs/layer1*.py</code>
+  (staff lines refit on the ink, ledger lines, stems, joins). It is what the viewer <code>lab/ocrview/</code> draws.</li>
+<li>Never invent a name for the user (no v1, v2, e04). In a message to the user, say what a thing is.</li>
+</ul>
+<h3>2.2 What we trust and what we check</h3>
+<ul>
+<li><strong>Trusted</strong> (heads F1 0.991 on pasajes val): staff lines, ledger lines, head positions and pentagrama, stems. They are not categories and
+  the user does not review them.</li>
+<li><strong>Checked</strong>: everything that the categories of section 2.3 hold. The label (figure, sign, clave, number) comes from the <strong>pasajes truth</strong>
+  where code can match it to the OCR's boxes; from <strong>Haiku 5.5</strong> where the truth has no such element (silencios) or the match fails (grupos);
+  never from Opus.</li>
+</ul>
+<h3>2.3 The categories and their subgrupos (the user's list; keep it short)</h3>
+<table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Subgrupos</th>
+<th>Rasgos (filters, not levels)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figuras sueltas</td>
+<td>redonda, blanca, negra, corchea, semicorchea, fusa o semifusa, acorde, la misma nota a los dos lados del palo</td>
+<td>con puntillo, palo arriba / abajo, en líneas adicionales</td>
+</tr>
+<tr>
+<td>Grupos</td>
+<td>2 corcheas, 3 corcheas, más de 3 corcheas, 2 semicorcheas, 3 semicorcheas, más de 3 semicorcheas, 1 corchea y 1 semicorchea, corcheas y semicorcheas, fusas y semifusas, otros</td>
+<td>líneas gruesas inclinadas hacia arriba / hacia abajo, varias líneas gruesas paralelas, líneas gruesas muy juntas, palos arriba y abajo, entre las dos manos, con alteración, con silencio en medio, que cruza la barra</td>
+</tr>
+<tr>
+<td>Silencios</td>
+<td>redonda o blanca, negra, corchea, semicorchea, fusa o más corta</td>
+<td>con puntillo</td>
+</tr>
+<tr>
+<td>Alteraciones</td>
+<td>sostenido, bemol, becuadro, doble sostenido, doble bemol</td>
+<td>pequeña, entre paréntesis, dentro de un grupo, en un acorde</td>
+</tr>
+<tr>
+<td>Puntillos y números</td>
+<td>puntillo, doble puntillo, picado (no es puntillo), número de tresillo, número con corchete</td>
+<td></td>
+</tr>
+<tr>
+<td>Claves</td>
+<td>clave de sol, clave de fa</td>
+<td>al inicio de línea, en medio de la línea, pequeña</td>
+</tr>
+<tr>
+<td>Armadura</td>
+<td>sostenidos, bemoles, cambio de armadura con becuadros</td>
+<td>al inicio de línea, en medio de la línea</td>
+</tr>
+<tr>
+<td>Notas de adorno</td>
+<td>figuras, grupos</td>
+<td>con alteración</td>
+</tr>
+<tr>
+<td>Octavas</td>
+<td>8va, 8vb, 15ma o 15mb</td>
+<td>inicio, fin, línea entera dentro del tile</td>
+</tr>
+<tr>
+<td>Otros</td>
+<td>trinos (tr), trinos (zigzag), otros</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A new subgrupo needs the user's word. A rare case goes to "otros" with a rasgo.</li>
+<li>A note in no grupo is never in Grupos; a grupo never in Figuras sueltas.</li>
+</ul>
+<h3>2.4 The sample</h3>
+<ul>
+<li>Files: <code>aitu-backend/ocr/dataset/granular/</code> (<code>categories.yaml</code> = section 2.3, <code>samples.jsonl</code>, <code>splits.csv</code>, <code>reviews.jsonl</code>); tiles (PNG)
+  in <code>/mnt/ssd2/aimpromptu/ocr/granular/tiles/</code> (no scan image in git).</li>
+<li>One line of <code>samples.jsonl</code>: <code>id</code>, <code>categoria</code>, <code>subgrupo</code>, <code>rasgos</code>, <code>crop</code> (the pasajes crop it comes from), <code>tile</code> (file), <code>tile_box</code> (in
+  crop pixels), <code>boxes</code> (list of <code>{label, x0, y0, x1, y1}</code> in tile pixels, plus the fields of that label: pentagrama, place, figure, sign...),
+  <code>source</code> (<code>auto</code> = truth and OCR agree, <code>haiku</code>, <code>user</code>), <code>status</code> (<code>auto</code>, <code>to-review</code>, <code>accepted</code>, <code>rejected</code>), <code>split</code>.</li>
+<li>Tile: 24 px per staff space (as pasajes), the element plus 1.5 staff spaces of margin, the staff lines of its pentagrama always inside.</li>
+<li>Boxes are <strong>measured on the ink</strong> (the connected ink of the symbol, with the staff lines taken away), never a fixed size: the user wants to
+  see the real sizes (small alteraciones, notas de adorno).</li>
+<li>Labels of boxes: <code>cabeza</code>, <code>palo</code>, <code>linea-gruesa</code> (one box per beam segment, with its level), <code>gancho</code>, <code>grupo</code> (the whole grupo),
+  <code>silencio</code>, <code>alteracion</code>, <code>puntillo</code>, <code>numero</code>, <code>corchete</code>, <code>clave</code>, <code>armadura</code> (the whole signature) and <code>signo-armadura</code> (each sign),
+  <code>octava-numero</code> (the 8 or 15), <code>octava-linea</code> (the dashed line), <code>trino</code>.</li>
+</ul>
+<h3>2.5 Splits</h3>
+<ul>
+<li>granular is built <strong>only from pasajes <code>train</code> and <code>dev</code></strong> (<code>splits-3.1.csv</code>: 948 + 154 crops). Pasajes <code>val</code> and <code>test</code> stay untouched: they
+  measure the whole reader at the end (3B.3).</li>
+<li>granular has its own <code>train</code> / <code>val</code> / <code>test</code> (70 / 15 / 15 %), cut by PDF page groups (all samples of one page in one split), stratified by
+  subgrupo.</li>
+</ul>
+<h3>2.6 Models and limits</h3>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator of each phase, error patterns of a detector (a few errors, zoomed)</td>
+<td>Opus 5.5</td>
+</tr>
+<tr>
+<td>Code: matcher, tile cutter, review page, training</td>
+<td>Sonnet 5.5 subagent</td>
+</tr>
+<tr>
+<td>Labels on images (grupos, silencios), fixed runs</td>
+<td>Haiku 5.5 subagent</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Opus never labels the dataset</strong> (the user). Opus looks only at a few errors at a time.</li>
+<li>Haiku: <strong>at most 4 subagents at the same time</strong>, about 10 tiles per subagent, a JSON answer. A cap of <strong>60 Haiku subagents per phase</strong>
+  (about 600 tiles); above it, stop and ask the user. Report the count of Haiku subagents in every message.</li>
+<li>No ChatGPT (Codex) and no OpenCode calls in Phase 3B.</li>
+<li>Machine: CPU jobs on cores 16-31 with 4 to 6 threads (<code>taskset -c 16-31</code>); GPU only through kb-compute (project <code>aimpromptu</code>), claimed and
+  released by the session; <code>aitu-backend/src</code> untouched.</li>
+</ul>
+<h3>2.7 The review page</h3>
+<ul>
+<li>A page served by a small Python server on port <strong>8103</strong> (<code>lab/granular/review.py</code>), link <code>http://192.168.0.112:8103/</code>.</li>
+<li><strong>A grid of 3 columns</strong>, one feed. Filters: categoría, subgrupo, rasgo, source, status. Each tile shows its boxes in colours by label, with
+  the subgrupo written below.</li>
+<li>One click on a tile marks it wrong (red border), a second click adds a short comment; the marks are saved in <code>reviews.jsonl</code> at once.</li>
+<li>Order inside a filter: the samples from Haiku first, then random. A count per subgrupo at the top.</li>
+</ul>
+<h3>2.8 The user's gates</h3>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>When</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>after 3B.1.4 (the Haiku pilot on grupos)</td>
+<td>20-30 grupo tiles with Haiku's answer beside the truth, on the review page</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>end of 3B.1</td>
+<td>the whole granular dataset on the review page</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>after each detector of 3B.2</td>
+<td>its results on its granular <code>test</code>, the errors first</td>
+</tr>
+</tbody>
+</table>
+<p>At a gate the session stops with a short message (the link, the counts, what to look at) and waits.</p>
+<h2>3. Decisions of the user</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-08</td>
+<td>Phase 3B starts the OCR again from its base; Phases 3.1, 4 and 5 stay paused in the background</td>
+<td>"empezar otra vez desde cero y hacerlo poco a poco y con mis validaciones"</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>A new dataset "granular" beside "pasajes", built from the OCR of today and the pasajes annotations</td>
+<td>The prompt</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>Heads, stems and staff lines of the OCR of today are trusted</td>
+<td>The prompt</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>Haiku 5.5 labels grupos (pilot of 20-30) and other cases the truth lacks; Opus never calibrates the whole dataset</td>
+<td>The prompt</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>Few categorías, the user's list; subgrupos only inside them; Figuras sueltas and Grupos apart; notas de adorno a categoría of its own</td>
+<td>The prompt</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>The review page is a grid of 3 columns, filtered by categoría and subgrupo</td>
+<td>The prompt</td>
+</tr>
+<tr>
+<td>2026-12-08</td>
+<td>One detector per casuística, improved in rounds (errors -&gt; patterns by Opus -&gt; more samples -&gt; train again)</td>
+<td>The prompt</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Phase 3B.1: The granular dataset</h2>
+<p><strong>Model:</strong> Opus 5.5 (orchestrator). <strong>Depends on:</strong> nothing. <strong>Can run at the same time as:</strong> nothing of 3B.</p>
+<p><strong>Why.</strong> A detector is only as good as its examples. Pasajes holds the right answers as text per crop; granular puts them on boxes, one
+casuística per tile, so that each detector learns and is measured on exactly its case.</p>
+<p><strong>Read first:</strong> this plan; <a href="08-annotation-format.md"><code>08-annotation-format.md</code></a> sections 1 to 11 (the <code>.ann</code> format); <code>aitu-backend/ocr/lab/ocrview/build.py</code>
+(how the OCR of today is run on a crop and its boxes cut); <code>lab/ocrs/layer1.py</code>, <code>layer1_staff.py</code>, <code>layer1_stems.py</code>, <code>layer1_marks.py</code>;
+<code>lab/train/align/</code> (the alignment of truth heads to detections, from Phase 4); <code>aitu_ocr/annotation/</code> (parser).</p>
+<p><strong>Tasks:</strong>
+- <strong>3B.1.1</strong> <code>dataset/granular/categories.yaml</code> from section 2.3, and the sample format of section 2.4 with a validator and tests.
+  (subagent: Sonnet 5.5)
+- <strong>3B.1.2</strong> The OCR of today on every pasajes <code>train</code> and <code>dev</code> crop (D3L on the CPU, about 0.4 s a crop, about 8 minutes), its detections
+  kept as in <code>lab/ocrview/</code>. (subagent: Haiku 5.5 runs the command)
+- <strong>3B.1.3</strong> The matcher (<code>lab/granular/match.py</code>): for each truth element of a crop, find the OCR's boxes that hold it (heads by pentagrama,
+  place and column order; a unit's stem; a grupo = the stems of its units; signs and puntillos beside their head; clefs and armadura in the
+  context zone of the línea or at their column). A full match gives a sample with <code>source auto</code>; a partial one goes to a list of failures
+  with its reason. Categories by source of the label:
+  - from the truth and the OCR: Figuras sueltas, Grupos, Alteraciones, Puntillos y números, Claves, Armadura, Notas de adorno, Octavas, trinos;
+  - with no truth (the format does not write silencios): Silencios, from candidates on the ink (a blob inside the staff band that is no head,
+    stem, beam, sign, clef or text) labelled by Haiku (3B.1.5).
+  Tests on 10 hand-picked crops. (subagent: Sonnet 5.5)
+- <strong>3B.1.4</strong> The Haiku pilot on grupos: 25 tiles of predicted grupos, varied (the matcher's failures first: grupos joined across silencios,
+  steep and close líneas gruesas, palos arriba y abajo, between the two manos). Haiku sees the clean tile and the same tile with the stems
+  numbered, and answers in JSON: the real grupos (which stems) and the figure of each note. The orchestrator compares with the truth and writes
+  Haiku's accuracy. <strong>Gate G1.</strong> (parallel: up to 4 Haiku 5.5 subagents)
+- <strong>3B.1.5</strong> The Haiku labels at scale, only where code cannot decide: the grupos the matcher failed (if G1 shows Haiku is right in at least
+  9 of 10 cases; else those grupos go to the user's review as <code>to-review</code>), and the silencio candidates (a pilot of 30 first, the same rule).
+  A Haiku answer that contradicts the truth is never accepted alone: it becomes <code>to-review</code>. (parallel: up to 4 Haiku 5.5 subagents, cap of
+  section 2.6)
+- <strong>3B.1.6</strong> Tiles and splits: cut every sample (section 2.4), measure the boxes on the ink, set the rasgos by code (slope of the líneas gruesas,
+  gap between them, stems up and down, sizes against the head size of the línea), the splits of section 2.5. Target per subgrupo: up to 200
+  train, 30 val, 30 test; a subgrupo under 30 samples is listed with its count, and the generator of synthetic crops (<code>aitu_ocr/synth/</code>) is
+  proposed for it in 3B.2, not used here. (subagent: Sonnet 5.5)
+- <strong>3B.1.7</strong> The review page of section 2.7. (subagent: Sonnet 5.5)
+- <strong>3B.1.8</strong> The orchestrator's check: 5 tiles per subgrupo, zoomed, boxes against the image; a subgrupo with a wrong tile is checked again
+  after the fix. Then <strong>gate G2</strong>: the user reviews; every mark of the user is applied (a wrong sample fixed or rejected, a pattern of marks
+  fixed in the code and the subgrupo built again), and the dataset is frozen as granular 1.</p>
+<p><strong>Done when:</strong> granular 1 exists with its counts per categoría and subgrupo, every sample passes the validator, and the user has given the OK
+on the review page (G2).</p>
+<h2>5. Phase 3B.2: One detector per casuística</h2>
+<p><strong>Model:</strong> Opus 5.5 (orchestrator). <strong>Depends on:</strong> 3B.1 and the user's OK at G2. <strong>Can run at the same time as:</strong> nothing.</p>
+<p><strong>Why.</strong> The OCR of today fails most on figures and grupos (509 wrong figures in 90 of 243 pasajes val crops) and has no detector of its own
+for silencios, armaduras, octavas and trinos. A small detector per casuística, measured on its own granular set, shows exactly where it fails.</p>
+<p><strong>Read first:</strong> this plan; <code>08-implementation-phase-3B.1.md</code>; <code>dataset/granular/</code>; <code>lab/train/dense/</code> (the network D3L comes from, and how it
+trains); <code>aitu_ocr/synth/</code> (synthetic crops); <a href="08-implementation-subphase-3.1.4.md"><code>08-implementation-subphase-3.1.4.md</code></a> sections 4 to 7
+(how heads reached 0.991).</p>
+<p><strong>Order of the detectors</strong> (the weakest first): Grupos (líneas gruesas, members, figures), Silencios, Claves and Armadura, Octavas,
+Alteraciones and Puntillos y números, Figuras sueltas, Notas de adorno, Otros.</p>
+<p><strong>Tasks (the same loop for each detector):</strong>
+- <strong>3B.2.1</strong> The first version: a small detector of the boxes of its categoría, trained on granular <code>train</code> (GPU through kb-compute), with
+  the same licence rules as the networks of Phase 4 (own code, no pretrained weights). Measure on granular <code>val</code>: precision and recall per
+  label and per subgrupo, box overlap, and time per tile. (subagent: Sonnet 5.5)
+- <strong>3B.2.2</strong> Does it generalise: run it on pasajes <code>train</code> and <code>dev</code> crops that are not in granular; where the truth can say right or wrong,
+  count the errors; draw 30 of its detections on the viewer for the orchestrator.
+- <strong>3B.2.3</strong> The round: Opus (the orchestrator) looks at up to 10 errors, zoomed, and names the patterns (for example "two líneas gruesas
+  2 px apart read as one"). Add samples of that pattern (from pasajes by the matcher, from Haiku within the cap, or synthetic), train again,
+  measure on the same <code>val</code>. One line per round in the notes: pattern, samples added, numbers before and after.
+- <strong>3B.2.4</strong> Stop a detector when its granular <code>val</code> has precision and recall of 0.99 or more on every subgrupo with at least 30 samples, or
+  after three rounds with no gain; then measure it once on granular <code>test</code>. <strong>Gate G3</strong>: the user sees its results, the errors first.
+- <strong>3B.2.5</strong> The viewer of <code>lab/ocrview/</code> gets one layer per new detector, so that the user can compare it with the OCR of today on pasajes.</p>
+<p><strong>Done when:</strong> every detector of the order above has its numbers on granular <code>test</code> and the user's OK at G3; the notes list what each one
+still fails and why.</p>
+<h2>6. Phase 3B.3: The reader from the detectors, and the LLM as a checker</h2>
+<p>Planned after 3B.2, with the user. The idea of the user: code turns the detections into the annotation (pitch from place and clave, figure from
+palo, ganchos and líneas gruesas, grupos from the grupo detector, silencios removed); then an LLM receives the línea and zoomed patches with
+the boxes and the proposed notes, and only corrects small things. Measured on pasajes <code>val</code>, the dataset that 3B.1 and 3B.2 never touch.</p>
+<h2>7. Change log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Phase</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-08</td>
+<td>plan</td>
+<td>Written from <code>08-phase3B-prompt.md</code></td>
+</tr>
+</tbody>
+</table></body></html>

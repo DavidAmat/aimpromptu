@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/size.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/size.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The size step of 3B.4.16: a post hoc scene step that measures every note head against the staff space and the normal heads of its línea and marks the small ones ``small: true`` (the reader writes ``sm``).
 
 The scene's own ``small`` flag (``det/adornos/sizes.py``) takes the p75 of all the línea's head widths as the normal size, so a línea where most heads are small (a run of small notes, a left-hand figure) is missed.
@@ -59,6 +59,8 @@ def measure(scene: dict, cfg: Cfg | None = None) -> dict:
     small_st = {i for i, s in staffs.items() if s.get("small") or sp[i] < cfg.small_staff * top}
     rows = {}
     for h in scene.get("heads", []):
+        if h.get("pentagrama") is None:  # no staff to measure it by
+            continue
         b = h["box"]
         s = sp.get(int(h["pentagrama"]), NOMINAL)
         rows[h["id"]] = {"w24": (b[2] - b[0]) * NOMINAL / s, "h24": (b[3] - b[1]) * NOMINAL / s, "skip": int(h["pentagrama"]) in small_st}
@@ -84,6 +86,8 @@ def apply(scene: dict, img=None, cfg: Cfg | None = None, on: bool | None = None)
     out = copy.deepcopy(scene)
     if not (ON if on is None else on):
         return out, {}
+    # an orphan on no staff is a mark beside the system (the brace) taken for a small head: the reader cannot place it
+    out["heads"] = [h for h in out.get("heads", []) if h.get("pentagrama") is not None or h.get("owner") != "orphan"]
     m = measure(out, cfg)
     flag = {hid: r["small"] for hid, r in m.items() if not r["skip"]}  # the measured flag of every head of a normal staff
     adorno = _adorno_ids(out)

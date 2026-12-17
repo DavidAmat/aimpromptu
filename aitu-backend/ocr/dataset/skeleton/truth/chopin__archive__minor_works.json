@@ -1,0 +1,424 @@
+{
+ "pdf": "Chopin/archive/minor_works.pdf",
+ "pdf_id": "chopin__archive__minor_works",
+ "pages": 55,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "title",
+  "3": "title",
+  "4": "text",
+  "5": "contents",
+  "6": "contents",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "text"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 7,
+    "linea": 1
+   },
+   "end": {
+    "page": 19,
+    "linea": 6
+   },
+   "heading": "A Madame la Comtesse E. de Flahaut / BOLÉRO / FR. CHOPIN / Op. 19",
+   "tempo": "Molto allegro",
+   "printed": {
+    "title": "BOLÉRO",
+    "subtitle": null,
+    "opus": "Op. 19",
+    "number": null,
+    "key": null,
+    "composer": "FR. CHOPIN",
+    "other": [
+     "A Madame la Comtesse E. de Flahaut"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "the label INTRODUCTION at the first staff is a section label, not heading; no parts (the Boléro proper follows without a printed heading, Più lento p8 l1, Allegro vivace p9 l5)"
+  },
+  {
+   "start": {
+    "page": 20,
+    "linea": 1
+   },
+   "end": {
+    "page": 29,
+    "linea": 5
+   },
+   "heading": "TARENTELLE / Op. 43",
+   "tempo": "Presto",
+   "printed": {
+    "title": "TARENTELLE",
+    "subtitle": null,
+    "opus": "Op. 43",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 30,
+    "linea": 1
+   },
+   "end": {
+    "page": 32,
+    "linea": 6
+   },
+   "heading": "MARCHE FUNÈBRE / (D'après l'édition posthume publiée par J. Fontana) / Op. 72, No 2",
+   "tempo": "Tempo di marcia",
+   "printed": {
+    "title": "MARCHE FUNÈBRE",
+    "subtitle": "(D'après l'édition posthume publiée par J. Fontana)",
+    "opus": "Op. 72, No 2",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "same piece as the next work, printed twice in two editions (Fontana, Oxford)"
+  },
+  {
+   "start": {
+    "page": 33,
+    "linea": 1
+   },
+   "end": {
+    "page": 35,
+    "linea": 5
+   },
+   "heading": "MARCHE FUNÈBRE / (D'après l'édition d'Oxford) / Op. 72, No 2",
+   "tempo": "Tempo di marcia",
+   "printed": {
+    "title": "MARCHE FUNÈBRE",
+    "subtitle": "(D'après l'édition d'Oxford)",
+    "opus": "Op. 72, No 2",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 36,
+    "linea": 1
+   },
+   "end": {
+    "page": 37,
+    "linea": 2
+   },
+   "heading": "TROIS ÉCOSSAISES / Op. 72, No 3 / I",
+   "tempo": "Vivace",
+   "printed": {
+    "title": "TROIS ÉCOSSAISES",
+    "subtitle": null,
+    "opus": "Op. 72",
+    "number": "No 3",
+    "key": null,
+    "composer": null,
+    "other": [
+     "I"
+    ]
+   },
+   "group": "TROIS ÉCOSSAISES",
+   "parts": [],
+   "uncertain": false,
+   "note": "three works (the contents page lists Op. 72 No 3, 4, 5 apart); a single work with 3 parts is the alternative"
+  },
+  {
+   "start": {
+    "page": 37,
+    "linea": 3
+   },
+   "end": {
+    "page": 38,
+    "linea": 1
+   },
+   "heading": "Op. 72, No 4 / II",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 72, No 4",
+    "number": "II",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "TROIS ÉCOSSAISES",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 38,
+    "linea": 2
+   },
+   "end": {
+    "page": 39,
+    "linea": 5
+   },
+   "heading": "Op. 72, No 5 / III",
+   "tempo": null,
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": "Op. 72, No 5",
+    "number": "III",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "TROIS ÉCOSSAISES",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 1
+   },
+   "end": {
+    "page": 42,
+    "linea": 5
+   },
+   "heading": "NOCTURNE",
+   "tempo": "Andante sostenuto",
+   "printed": {
+    "title": "NOCTURNE",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 43,
+    "linea": 1
+   },
+   "end": {
+    "page": 45,
+    "linea": 6
+   },
+   "heading": "NOCTURNE",
+   "tempo": "Lento con gran espressione",
+   "printed": {
+    "title": "NOCTURNE",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 46,
+    "linea": 1
+   },
+   "end": {
+    "page": 48,
+    "linea": 5
+   },
+   "heading": "CONTREDANSE",
+   "tempo": "(Allegretto)",
+   "printed": {
+    "title": "CONTREDANSE",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 49,
+    "linea": 1
+   },
+   "end": {
+    "page": 49,
+    "linea": 4
+   },
+   "heading": "CANTABILE",
+   "tempo": "(Andantino)",
+   "printed": {
+    "title": "CANTABILE",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 1
+   },
+   "end": {
+    "page": 50,
+    "linea": 5
+   },
+   "heading": "FEUILLE D'ALBUM",
+   "tempo": "Moderato",
+   "printed": {
+    "title": "FEUILLE D'ALBUM",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 51,
+    "linea": 1
+   },
+   "end": {
+    "page": 51,
+    "linea": 5
+   },
+   "heading": "LARGO",
+   "tempo": "Largo",
+   "printed": {
+    "title": "LARGO",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 52,
+    "linea": 1
+   },
+   "end": {
+    "page": 54,
+    "linea": 6
+   },
+   "heading": "FUGA",
+   "tempo": "(Andante)",
+   "printed": {
+    "title": "FUGA",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

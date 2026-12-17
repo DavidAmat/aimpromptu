@@ -22,6 +22,7 @@ import cv2
 import numpy as np
 
 from . import assemble as A
+from . import reuse as RE
 
 GPU_BYTES = 4 * 1024**3
 
@@ -77,6 +78,8 @@ class Scene:
             self._cap(self.gpu_bytes)
             if big_lock is not None:
                 self._guard_big_raw()
+        self.memo = RE.MapsMemo()  # the Grupos maps of a línea kept for its staff re-read (``hold_maps``); composes with the big lock: a hit takes neither the lock nor the card
+        self.gdet.raw = self.memo.wrap(self.gdet.raw)
         self._pun_ctx = __import__("lab.granular.det.puntillos.context", fromlist=["grupo_of"])
 
     def _cap(self, nbytes: int):
@@ -100,6 +103,10 @@ class Scene:
                     st["gpu_s"] += time.perf_counter() - t1
 
         self.gdet.raw = raw
+
+    def hold_maps(self, on: bool) -> None:
+        """on: the Grupos network maps of the images read from now on are kept (a second ``read`` of the same image, with other staffs, takes them instead of the network: ``reuse``); off: they are dropped"""
+        self.memo.set_active(on)
 
     def _grupos(self, img, gst):
         """``gdet.predict(img, staffs=gst)`` split in its two halves: the network pass here, the decode in the decoder's process when there is one. -> a function that gives the result (waits for it)"""

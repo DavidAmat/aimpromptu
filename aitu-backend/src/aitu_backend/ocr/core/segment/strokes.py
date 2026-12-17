@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/aitu_ocr/segment/strokes.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/aitu_ocr/segment/strokes.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Vertical strokes that cross a whole pentagrama: the candidates for bar lines, the system line and joins.
 
 For each pentagrama the ink is first **straightened**: column by column, the rows are shifted so that the five lines

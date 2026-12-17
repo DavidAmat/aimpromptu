@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/tipnet.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/tipnet.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The reader of a small note's tip (own network, trained by ``train.py``): from the window around the free end of a palo, on the image enlarged by 1.35 (``figuras.prep.tip_patch``: the tip at row 14, the stem at
 column 29, the heads below), the number of ganchos (0 .. 4) and whether a slash (``gr/``) crosses the palo. The weights start from the Figuras reader (``f4a``, our own) and are fitted on real notas de adorno
 and on normal palos shrunk like them, with a slash drawn across half of them."""

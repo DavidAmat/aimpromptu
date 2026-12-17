@@ -3,8 +3,8 @@
 Written on 2026-10-30, at the end of implementation 04-3, from the user's request in the chat. Section 1 is the
 request in the user's words; section 2 lists what already exists in the app and may be reused; section 3 lists the
 points to settle in the first discussion. The guidelines say how to work and how to report
-([`guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md),
-[`guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md)).
+([`guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md),
+[`guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md)).
 
 # 1. The request (the user's words)
 

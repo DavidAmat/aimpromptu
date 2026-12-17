@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/chords.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/chords.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The chord step of 3B.4.16 (small notes, dense passages): a post hoc scene step ``scene JSON in -> scene JSON out`` that gives a chord its heads back and stops a solid head being read as hollow.
 
 In a worn print of small, dense notes the detectors cut a stacked head from its stem (the head ends an orphan, or a figura with no palo) and call a solid head ``hollow`` (so the reader writes a whole note and

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/claves/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/claves/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Predicts claves and armaduras: the granular tiles of a split, a list of crops, whole crops of a split, any image of any size, or ``Detector`` from Python (whole líneas).
 
     cd aitu-backend && PYTHONPATH=ocr taskset -c 16-31 .venv/bin/python -m aitu_backend.ocr.granular.det.claves.predict --run r1 --tiles val
@@ -23,6 +23,8 @@ from pathlib import Path
 import cv2, numpy as np, torch, torch.nn.functional as F
 from .model import ClaNet, prep, STRIDE, NCH
 from . import rules as R
+from ..grupos import fast as FX
+FAST = True  # the 3 x 3 peaks of the heat map with the compiled loop of ``det/grupos/fast.py`` (the same cells, in the same order); False: torch max-pool
 
 WEIGHTS = _weights("claves")
 OUT = Path("/mnt/ssd2/aimpromptu/ocr/granular/det/claves")
@@ -74,7 +76,8 @@ def peaks(heat, reg, x_off=0, y_off=0, core=None, min_score=0.05, size=None):
     """heat (6,h,w), reg (4,h,w) of one image or strip -> candidate items {box, cls, score, probs} in the image's pixels (per channel peaks, then NMS across channels)"""
     out = []
     t = torch.from_numpy(heat)[None]
-    keep = (F.max_pool2d(t, 3, 1, 1)[0].numpy() == heat) & (heat >= min_score)
+    keep = FX.keep_peaks(heat, min_score) if FAST else None
+    if keep is None: keep = (F.max_pool2d(t, 3, 1, 1)[0].numpy() == heat) & (heat >= min_score)
     for k, y, x in zip(*np.nonzero(keep)):
         cx, cy = x * STRIDE + (STRIDE - 1) / 2.0 + x_off, y * STRIDE + (STRIDE - 1) / 2.0 + y_off
         if core is not None and not (core[0] <= cx < core[1]): continue

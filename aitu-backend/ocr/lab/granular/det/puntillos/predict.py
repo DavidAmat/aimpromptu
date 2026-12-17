@@ -25,6 +25,8 @@ import cv2, numpy as np, torch, torch.nn.functional as F
 from .model import PunNet, prep, STRIDE, NCH, NN, class_to_n
 from . import rules as R, known as K, numeros as NU, digits as DG
 from ... import tiles as T
+from ..grupos import fast as FX
+FAST = True  # the 3 x 3 peaks of the heat map with the compiled loop of ``det/grupos/fast.py`` (the same cells, in the same order); False: torch max-pool
 
 WEIGHTS = Path("/mnt/ssd2/aimpromptu/ocr/models/det/puntillos")
 OUT = Path("/mnt/ssd2/aimpromptu/ocr/granular/det/puntillos")
@@ -73,8 +75,10 @@ def peaks(heat, reg, ncls, x_off=0, y_off=0, core=None, min_score=0.05, size=Non
     """heat (4,h,w), reg (4,h,w), ncls (NN,h,w) of one image or strip -> candidates {box, cls, score, n, n_prob, neg} in the image's pixels. ``neg`` = the strongest of the two negative classes near the peak."""
     out = []
     t = torch.from_numpy(heat)[None]
-    keep = (F.max_pool2d(t, 3, 1, 1)[0].numpy() == heat) & (heat >= min_score)
-    neg = F.max_pool2d(torch.from_numpy(heat[2:4]).max(0)[0][None, None], 5, 1, 2)[0, 0].numpy()
+    keep = FX.keep_peaks(heat, min_score) if FAST else None
+    if keep is None: keep = (F.max_pool2d(t, 3, 1, 1)[0].numpy() == heat) & (heat >= min_score)
+    neg = FX.neg_pool(heat[2:4]) if FAST else None
+    if neg is None: neg = F.max_pool2d(torch.from_numpy(heat[2:4]).max(0)[0][None, None], 5, 1, 2)[0, 0].numpy()
     for k, y, x in zip(*np.nonzero(keep[:2].astype(np.uint8))):
         cx, cy = x * STRIDE + (STRIDE - 1) / 2.0 + x_off, y * STRIDE + (STRIDE - 1) / 2.0 + y_off
         if core is not None and not (core[0] <= cx < core[1]): continue

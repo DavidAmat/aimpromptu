@@ -1,0 +1,1496 @@
+{
+ "pdf": "Mozart/sonatas.pdf",
+ "pdf_id": "mozart__sonatas",
+ "pages": 313,
+ "split": "blind",
+ "page_kinds": {
+  "1": "title",
+  "2": "music",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music",
+  "171": "music",
+  "172": "music",
+  "173": "music",
+  "174": "music",
+  "175": "music",
+  "176": "music",
+  "177": "music",
+  "178": "music",
+  "179": "music",
+  "180": "music",
+  "181": "music",
+  "182": "music",
+  "183": "music",
+  "184": "music",
+  "185": "music",
+  "186": "music",
+  "187": "music",
+  "188": "music",
+  "189": "music",
+  "190": "music",
+  "191": "music",
+  "192": "music",
+  "193": "music",
+  "194": "music",
+  "195": "music",
+  "196": "music",
+  "197": "music",
+  "198": "music",
+  "199": "music",
+  "200": "music",
+  "201": "music",
+  "202": "music",
+  "203": "music",
+  "204": "music",
+  "205": "music",
+  "206": "music",
+  "207": "music",
+  "208": "music",
+  "209": "music",
+  "210": "music",
+  "211": "music",
+  "212": "music",
+  "213": "music",
+  "214": "music",
+  "215": "music",
+  "216": "music",
+  "217": "music",
+  "218": "music",
+  "219": "music",
+  "220": "music",
+  "221": "music",
+  "222": "music",
+  "223": "music",
+  "224": "music",
+  "225": "music",
+  "226": "music",
+  "227": "music",
+  "228": "music",
+  "229": "music",
+  "230": "music",
+  "231": "music",
+  "232": "music",
+  "233": "music",
+  "234": "music",
+  "235": "music",
+  "236": "music",
+  "237": "music",
+  "238": "music",
+  "239": "music",
+  "240": "music",
+  "241": "music",
+  "242": "music",
+  "243": "music",
+  "244": "music",
+  "245": "music",
+  "246": "music",
+  "247": "music",
+  "248": "music",
+  "249": "music",
+  "250": "music",
+  "251": "music",
+  "252": "music",
+  "253": "music",
+  "254": "music",
+  "255": "music",
+  "256": "music",
+  "257": "music",
+  "258": "music",
+  "259": "music",
+  "260": "music",
+  "261": "music",
+  "262": "music",
+  "263": "music",
+  "264": "music",
+  "265": "music",
+  "266": "music",
+  "267": "music",
+  "268": "music",
+  "269": "music",
+  "270": "music",
+  "271": "music",
+  "272": "music",
+  "273": "music",
+  "274": "music",
+  "275": "music",
+  "276": "music",
+  "277": "music",
+  "278": "music",
+  "279": "music",
+  "280": "music",
+  "281": "music",
+  "282": "music",
+  "283": "music",
+  "284": "music",
+  "285": "music",
+  "286": "music",
+  "287": "music",
+  "288": "music",
+  "289": "music",
+  "290": "music",
+  "291": "music",
+  "292": "music",
+  "293": "music",
+  "294": "music",
+  "295": "music",
+  "296": "music",
+  "297": "music",
+  "298": "music",
+  "299": "music",
+  "300": "music",
+  "301": "music",
+  "302": "music",
+  "303": "music",
+  "304": "music",
+  "305": "music",
+  "306": "music",
+  "307": "music",
+  "308": "music",
+  "309": "music",
+  "310": "music",
+  "311": "music",
+  "312": "music",
+  "313": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 2,
+    "linea": 1
+   },
+   "end": {
+    "page": 12,
+    "linea": 7
+   },
+   "heading": "SONATA I. / W. A. MOZART",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "I.",
+    "key": null,
+    "composer": "W. A. MOZART",
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 2,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 6,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 11,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegretto grazioso."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 13,
+    "linea": 1
+   },
+   "end": {
+    "page": 26,
+    "linea": 6
+   },
+   "heading": "SONATA II.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "II.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 13,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 17,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 20,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Presto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 27,
+    "linea": 1
+   },
+   "end": {
+    "page": 40,
+    "linea": 5
+   },
+   "heading": "SONATA III.",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "III.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 27,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro moderato."
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante cantabile"
+    },
+    {
+     "start": {
+      "page": 35,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegretto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 41,
+    "linea": 1
+   },
+   "end": {
+    "page": 49,
+    "linea": 6
+   },
+   "heading": "SONATA IV.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "IV.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 41,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 47,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "Allegretto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 1
+   },
+   "end": {
+    "page": 61,
+    "linea": 7
+   },
+   "heading": "SONATA V.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "V.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 50,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 56,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 58,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 62,
+    "linea": 1
+   },
+   "end": {
+    "page": 73,
+    "linea": 7
+   },
+   "heading": "SONATA VI.",
+   "tempo": "Allegro assai",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "VI.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 62,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro assai."
+    },
+    {
+     "start": {
+      "page": 67,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Presto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 74,
+    "linea": 1
+   },
+   "end": {
+    "page": 91,
+    "linea": 6
+   },
+   "heading": "SONATA VII.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "VII.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 74,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 80,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 83,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro assai."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 92,
+    "linea": 1
+   },
+   "end": {
+    "page": 107,
+    "linea": 6
+   },
+   "heading": "SONATA VIII.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "VIII.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 92,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 98,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 102,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 108,
+    "linea": 1
+   },
+   "end": {
+    "page": 123,
+    "linea": 6
+   },
+   "heading": "SONATA IX.",
+   "tempo": "Andante grazioso",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "IX.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 108,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Tema. / Andante grazioso."
+    },
+    {
+     "start": {
+      "page": 108,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 110,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 111,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 112,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 113,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. V. / Adagio."
+    },
+    {
+     "start": {
+      "page": 115,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI. / Allegro."
+    },
+    {
+     "start": {
+      "page": 116,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Menuetto."
+    },
+    {
+     "start": {
+      "page": 120,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Alla Turca / Allegretto / Rondo"
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); 'Tema.' above first staff is the theme label, kept in the part heading not the work heading; variations are flat parts of the sonata (no nested level); Trio (118,1) not a part"
+  },
+  {
+   "start": {
+    "page": 124,
+    "linea": 1
+   },
+   "end": {
+    "page": 143,
+    "linea": 6
+   },
+   "heading": "SONATA X.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "X.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 124,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 132,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante cantabile."
+    },
+    {
+     "start": {
+      "page": 136,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegretto grazioso."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 144,
+    "linea": 1
+   },
+   "end": {
+    "page": 162,
+    "linea": 6
+   },
+   "heading": "SONATA XI.",
+   "tempo": "Allegro con spirito",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XI.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 144,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro con spirito."
+    },
+    {
+     "start": {
+      "page": 150,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante un poco Adagio."
+    },
+    {
+     "start": {
+      "page": 154,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegretto grazioso."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 163,
+    "linea": 1
+   },
+   "end": {
+    "page": 181,
+    "linea": 6
+   },
+   "heading": "SONATA XII.",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XII.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 163,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro moderato."
+    },
+    {
+     "start": {
+      "page": 170,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 170,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 170,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 171,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 172,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Menuetto. / Allegretto."
+    },
+    {
+     "start": {
+      "page": 174,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); theme at (170,1) has no printed 'Tema' word, only the analysis mark 'Th.' above the staff, so heading is the tempo only; Trio (173,2) not a part"
+  },
+  {
+   "start": {
+    "page": 182,
+    "linea": 1
+   },
+   "end": {
+    "page": 199,
+    "linea": 6
+   },
+   "heading": "SONATA XIII.",
+   "tempo": "Allegro con spirito",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XIII.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 182,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro con spirito."
+    },
+    {
+     "start": {
+      "page": 188,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante con espressione."
+    },
+    {
+     "start": {
+      "page": 191,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); Andante/Presto/Adagio/Tempo I inside the Rondo (page 196) are tempo changes, not parts"
+  },
+  {
+   "start": {
+    "page": 200,
+    "linea": 1
+   },
+   "end": {
+    "page": 215,
+    "linea": 7
+   },
+   "heading": "SONATA XIV.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XIV.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 200,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 206,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 210,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegretto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number)"
+  },
+  {
+   "start": {
+    "page": 216,
+    "linea": 1
+   },
+   "end": {
+    "page": 239,
+    "linea": 7
+   },
+   "heading": "SONATA XV.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XV.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 216,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 223,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondeau en Polonaise. / Andante."
+    },
+    {
+     "start": {
+      "page": 227,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Tema. / Andante."
+    },
+    {
+     "start": {
+      "page": 227,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. I."
+    },
+    {
+     "start": {
+      "page": 228,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. II."
+    },
+    {
+     "start": {
+      "page": 229,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. III."
+    },
+    {
+     "start": {
+      "page": 230,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV."
+    },
+    {
+     "start": {
+      "page": 231,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V."
+    },
+    {
+     "start": {
+      "page": 231,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VI."
+    },
+    {
+     "start": {
+      "page": 232,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VII. / Minore."
+    },
+    {
+     "start": {
+      "page": 233,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII. / Maggiore."
+    },
+    {
+     "start": {
+      "page": 233,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. IX."
+    },
+    {
+     "start": {
+      "page": 234,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X."
+    },
+    {
+     "start": {
+      "page": 235,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XI. / Adagio cantabile."
+    },
+    {
+     "start": {
+      "page": 238,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. XII. / Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); pages 236 and 237 are identical in the PDF (duplicated page); both are music"
+  },
+  {
+   "start": {
+    "page": 240,
+    "linea": 1
+   },
+   "end": {
+    "page": 259,
+    "linea": 6
+   },
+   "heading": "SONATA XVI.",
+   "tempo": "Allegro maestoso",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XVI.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 240,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro maestoso."
+    },
+    {
+     "start": {
+      "page": 248,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante cantabile con espressione."
+    },
+    {
+     "start": {
+      "page": 254,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Presto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); pages 242 and 243 are identical in the PDF (duplicated page)"
+  },
+  {
+   "start": {
+    "page": 260,
+    "linea": 1
+   },
+   "end": {
+    "page": 279,
+    "linea": 7
+   },
+   "heading": "SONATA XVII. / W. A. MOZART",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XVII.",
+    "key": null,
+    "composer": "W. A. MOZART",
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 260,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 268,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Andante."
+    },
+    {
+     "start": {
+      "page": 273,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Rondo. / Allegretto."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); there is no 'SONATA XVIII' in the file (XVII is followed by XIX); Minore at (276,4) is a section of the Rondo, not a part"
+  },
+  {
+   "start": {
+    "page": 280,
+    "linea": 1
+   },
+   "end": {
+    "page": 287,
+    "linea": 6
+   },
+   "heading": "SONATA XIX.",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "SONATA",
+    "subtitle": null,
+    "opus": null,
+    "number": "XIX.",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 280,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 283,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Menuetto I."
+    },
+    {
+     "start": {
+      "page": 285,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    }
+   ],
+   "uncertain": false,
+   "note": "abbreviation legend (P.T., HS ... in English and German) printed under the heading is not heading (explanatory text, not title/opus/number); Menuetto II (283,5) is the trio of the minuet, not labeled as a part"
+  },
+  {
+   "start": {
+    "page": 288,
+    "linea": 1
+   },
+   "end": {
+    "page": 301,
+    "linea": 7
+   },
+   "heading": "Sonata k.457, by Wolfgang Amadeus Mozart",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Sonata",
+    "subtitle": null,
+    "opus": "k.457",
+    "number": null,
+    "key": null,
+    "composer": "Wolfgang Amadeus Mozart",
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 288,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 293,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 297,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Molto allegro."
+    }
+   ],
+   "uncertain": true,
+   "note": "the second printed line 'Courtesy of http://www.sheetmusicarchive.com' is a source/publisher credit, left out of the heading (rule 14 would include it)"
+  },
+  {
+   "start": {
+    "page": 302,
+    "linea": 1
+   },
+   "end": {
+    "page": 313,
+    "linea": 6
+   },
+   "heading": "Sonata K.570 in B-flat Major / by Wolfgang Amadeus Mozart",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Sonata",
+    "subtitle": null,
+    "opus": "K.570",
+    "number": null,
+    "key": "B-flat Major",
+    "composer": "Wolfgang Amadeus Mozart",
+    "other": []
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 302,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro."
+    },
+    {
+     "start": {
+      "page": 307,
+      "linea": 2
+     },
+     "kind": "movement",
+     "heading": "Adagio."
+    },
+    {
+     "start": {
+      "page": 310,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegretto."
+    }
+   ],
+   "uncertain": true,
+   "note": "lines 'courtesy of The Sheet Music Archive: / http://www.sheetmusicarchive.com' are a source credit, left out of the heading (rule 14 would include it)"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

@@ -2,8 +2,8 @@
 
 The brief, with the user's words, is [`04-7-prompt.md`](04-7-prompt.md). The status of every task is in
 [`04-7-checklist.md`](04-7-checklist.md). Each phase writes `04-7-implementation-phase-N.md`. The guidelines:
-[`guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md) and
-[`guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md). Read
+[`guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md) and
+[`guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md). Read
 [`04-context.md`](04-context.md) sections 4, 8 and 9 first. 04-4 ("Copy this style") is not part of this.
 
 # 1. Context

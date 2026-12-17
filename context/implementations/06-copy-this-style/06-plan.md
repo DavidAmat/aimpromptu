@@ -3,8 +3,8 @@
 The brief, with the user's words, is [`04-4-prompt.md`](../04-app-enhancements/04-4-prompt.md) (written during 04-3,
 left for a larger plan by the user on 2026-11-03). The status of every task is in [`06-checklist.md`](06-checklist.md).
 Each phase writes `06-implementation-phase-N.md`. The guidelines:
-[`guidelines-implementation-plan.md`](../../guidelines/guidelines-implementation-plan.md) and
-[`guidelines-communication-with-user.md`](../../guidelines/guidelines-communication-with-user.md). Read
+[`guidelines-implementation-plan.md`](../../archive/guidelines/guidelines-implementation-plan.md) and
+[`guidelines-communication-with-user.md`](../../archive/guidelines/guidelines-communication-with-user.md). Read
 [`03-context.md`](../03-apply-poc-research/03-context.md) and
 [`04-context.md`](../04-app-enhancements/04-context.md) (sections 4, 8, 9 and 10) first, then
 [`context/ai/README.md`](../../ai/README.md), [`stretch.md`](../../ai/stretch.md),

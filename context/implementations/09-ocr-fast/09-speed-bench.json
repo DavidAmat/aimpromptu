@@ -1,0 +1,503 @@
+{
+ "version": 1,
+ "written": "2026-12-14T11:25:34+00:00",
+ "seed": 9,
+ "root": "/mnt/ssd2/aimpromptu/ocr/partituras",
+ "pages": [
+  {
+   "pdf": "Beethoven/piano-compositions-ii.pdf",
+   "page": 160,
+   "composer": "Beethoven",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 17,
+   "density": 0.0651,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Beethoven/sonatas_32.pdf",
+   "page": 348,
+   "composer": "Beethoven",
+   "lineas": 9,
+   "staffs": 18,
+   "bars": 52,
+   "density": 0.0607,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Beethoven/sonatas_32.pdf",
+   "page": 374,
+   "composer": "Beethoven",
+   "lineas": 9,
+   "staffs": 18,
+   "bars": 69,
+   "density": 0.0701,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Beethoven/variations.pdf",
+   "page": 14,
+   "composer": "Beethoven",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 31,
+   "density": 0.0786,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Beethoven/variations.pdf",
+   "page": 17,
+   "composer": "Beethoven",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 41,
+   "density": 0.0753,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Brahms/works_1.pdf",
+   "page": 87,
+   "composer": "Brahms",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 37,
+   "density": 0.0725,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Brahms/works_2.pdf",
+   "page": 20,
+   "composer": "Brahms",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 34,
+   "density": 0.1468,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Brahms/works_2.pdf",
+   "page": 149,
+   "composer": "Brahms",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 40,
+   "density": 0.1534,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Chopin/archive/chopin_op2_variations.pdf",
+   "page": 9,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 12,
+   "bars": 12,
+   "density": 0.1487,
+   "class": "dense",
+   "why": "named set: Op. 2 p9-11"
+  },
+  {
+   "pdf": "Chopin/archive/chopin_op2_variations.pdf",
+   "page": 10,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 12,
+   "bars": 12,
+   "density": 0.1597,
+   "class": "dense",
+   "why": "named set: Op. 2 p9-11"
+  },
+  {
+   "pdf": "Chopin/archive/chopin_op2_variations.pdf",
+   "page": 11,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 11,
+   "bars": 17,
+   "density": 0.141,
+   "class": "dense",
+   "why": "named set: Op. 2 p9-11"
+  },
+  {
+   "pdf": "Chopin/archive/variations.pdf",
+   "page": 27,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 8,
+   "density": 0.0813,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Chopin/fantasia-berceuse-barcarolle/berceuse_op57.pdf",
+   "page": 1,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 15,
+   "density": 0.0651,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Chopin/mazurkas/mazurka_b85.pdf",
+   "page": 1,
+   "composer": "Chopin",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 26,
+   "density": 0.0617,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Chopin/nocturnes/nocturne_op9_no2.pdf",
+   "page": 1,
+   "composer": "Chopin",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 14,
+   "density": 0.0861,
+   "class": "dense",
+   "why": "named set: Nocturne Op. 9/2 p1-2"
+  },
+  {
+   "pdf": "Chopin/nocturnes/nocturne_op9_no2.pdf",
+   "page": 2,
+   "composer": "Chopin",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 11,
+   "density": 0.0921,
+   "class": "dense",
+   "why": "named set: Nocturne Op. 9/2 p1-2"
+  },
+  {
+   "pdf": "Debussy/full_works.pdf",
+   "page": 53,
+   "composer": "Debussy",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 30,
+   "density": 0.1456,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Debussy/full_works.pdf",
+   "page": 284,
+   "composer": "Debussy",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 20,
+   "density": 0.1331,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Debussy/full_works.pdf",
+   "page": 396,
+   "composer": "Debussy",
+   "lineas": 4,
+   "staffs": 12,
+   "bars": 15,
+   "density": 0.1644,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Liszt/consolations_liebestraum.pdf",
+   "page": 12,
+   "composer": "Liszt",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 11,
+   "density": 0.0785,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Liszt/early_and_late_works.pdf",
+   "page": 44,
+   "composer": "Liszt",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 13,
+   "density": 0.0837,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Liszt/rhapsodies.pdf",
+   "page": 61,
+   "composer": "Liszt",
+   "lineas": 4,
+   "staffs": 12,
+   "bars": 33,
+   "density": 0.0435,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Liszt/rhapsodies_ii.pdf",
+   "page": 66,
+   "composer": "Liszt",
+   "lineas": 4,
+   "staffs": 11,
+   "bars": 14,
+   "density": 0.0536,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Mozart/klavierstucke.pdf",
+   "page": 123,
+   "composer": "Mozart",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 31,
+   "density": 0.063,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Mozart/piano_concerto_no3.pdf",
+   "page": 9,
+   "composer": "Mozart",
+   "lineas": 8,
+   "staffs": 16,
+   "bars": 31,
+   "density": 0.1814,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Mozart/piano_concerto_no7.pdf",
+   "page": 16,
+   "composer": "Mozart",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 16,
+   "density": 0.0648,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Mozart/piano_concerto_no8.pdf",
+   "page": 7,
+   "composer": "Mozart",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 27,
+   "density": 0.1035,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Rachmaninoff/piano_concerto_no3.pdf",
+   "page": 29,
+   "composer": "Rachmaninoff",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 16,
+   "density": 0.2561,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Rachmaninoff/preludes.pdf",
+   "page": 93,
+   "composer": "Rachmaninoff",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 11,
+   "density": 0.0812,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Rachmaninoff/sonatas.pdf",
+   "page": 94,
+   "composer": "Rachmaninoff",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 18,
+   "density": 0.0696,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Rachmaninoff/variation_theme_paganini.pdf",
+   "page": 3,
+   "composer": "Rachmaninoff",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 18,
+   "density": 0.0649,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schubert/Klavierstucke_i.pdf",
+   "page": 101,
+   "composer": "Schubert",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 27,
+   "density": 0.059,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schubert/impromptus_moments_musicals.pdf",
+   "page": 6,
+   "composer": "Schubert",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 31,
+   "density": 0.0906,
+   "class": "dense",
+   "why": "named set: Schubert Impromptus p6-7"
+  },
+  {
+   "pdf": "Schubert/impromptus_moments_musicals.pdf",
+   "page": 7,
+   "composer": "Schubert",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 24,
+   "density": 0.0804,
+   "class": "medium",
+   "why": "named set: Schubert Impromptus p6-7"
+  },
+  {
+   "pdf": "Schubert/sonatas_ii.pdf",
+   "page": 204,
+   "composer": "Schubert",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 31,
+   "density": 0.0766,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schubert/sonatas_ii.pdf",
+   "page": 226,
+   "composer": "Schubert",
+   "lineas": 7,
+   "staffs": 14,
+   "bars": 44,
+   "density": 0.0648,
+   "class": "light",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schumman/piano_works_1.pdf",
+   "page": 97,
+   "composer": "Schumman",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 15,
+   "density": 0.1183,
+   "class": "dense",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schumman/piano_works_2.pdf",
+   "page": 133,
+   "composer": "Schumman",
+   "lineas": 6,
+   "staffs": 12,
+   "bars": 22,
+   "density": 0.076,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schumman/piano_works_3.pdf",
+   "page": 167,
+   "composer": "Schumman",
+   "lineas": 4,
+   "staffs": 8,
+   "bars": 14,
+   "density": 0.0773,
+   "class": "medium",
+   "why": "stratified"
+  },
+  {
+   "pdf": "Schumman/piano_works_4.pdf",
+   "page": 187,
+   "composer": "Schumman",
+   "lineas": 5,
+   "staffs": 10,
+   "bars": 11,
+   "density": 0.0828,
+   "class": "medium",
+   "why": "stratified"
+  }
+ ],
+ "test150": {
+  "pdf": "Schubert/Klavierstucke_i.pdf",
+  "pages": 153,
+  "why": "a real volume of 153 pages holding several works, no text layer; mean density 0.072 (median of the corpus sample 0.075), mean 5.9 líneas a page (median 5); closest to 150 pages among the volumes in 140-170 pages ranked by density, líneas and size",
+  "alternatives": [
+   {
+    "pdf": "Mozart/klavierstucke.pdf",
+    "pages": 170,
+    "score": 0.577
+   },
+   {
+    "pdf": "Rachmaninoff/sonatas.pdf",
+    "pages": 147,
+    "score": 0.644
+   },
+   {
+    "pdf": "Brahms/works_2.pdf",
+    "pages": 161,
+    "score": 0.664
+   },
+   {
+    "pdf": "Schubert/Klavierstucke_ii.pdf",
+    "pages": 154,
+    "score": 0.812
+   }
+  ]
+ },
+ "classes": {
+  "light_below": 0.0658,
+  "dense_from": 0.0847,
+  "basis": "terciles of 1142 sampled pages"
+ },
+ "summary": {
+  "pages": 40,
+  "pdfs": 30,
+  "composers": [
+   "Beethoven",
+   "Brahms",
+   "Chopin",
+   "Debussy",
+   "Liszt",
+   "Mozart",
+   "Rachmaninoff",
+   "Schubert",
+   "Schumman"
+  ],
+  "lineas": 218,
+  "candidates": 1160,
+  "candidates_failed_or_empty": 16,
+  "classes": {
+   "light": 11,
+   "medium": 14,
+   "dense": 15
+  }
+ }
+}

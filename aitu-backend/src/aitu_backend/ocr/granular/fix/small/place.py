@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/small/place.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/small/place.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.16 the place of a SMALL head on ledger lines, from the staff's geometry: a post hoc step ``scene JSON in -> scene JSON out``.
 
 The scene's ``place`` of a head outside the staff comes from the ledger lines found on the ink beside the head (``det/figuras/ink.Ink.place``). Beside a small head

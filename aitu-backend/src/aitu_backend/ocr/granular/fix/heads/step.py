@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/heads/step.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/heads/step.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """3B.4.10 the heads of a chord: a post hoc step ``scene JSON in -> scene JSON out``.
 
 Hard rule 10 of round 2 (the user): "two heads of a second in a chord are two heads". Two heads of one unit (a grupo member = one stem, a figura, an adorno member) in one pentagrama that stand side by side

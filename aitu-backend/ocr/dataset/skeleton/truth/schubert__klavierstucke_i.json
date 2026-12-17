@@ -1,0 +1,1401 @@
+{
+ "pdf": "Schubert/Klavierstucke_i.pdf",
+ "pdf_id": "schubert__klavierstucke_i",
+ "pages": 153,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "title",
+  "3": "text",
+  "4": "contents",
+  "5": "contents",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 6,
+    "linea": 1
+   },
+   "end": {
+    "page": 9,
+    "linea": 7
+   },
+   "heading": "1. Fantasie in c / D 2 E / 1811",
+   "tempo": "Largo",
+   "printed": {
+    "title": "Fantasie in c",
+    "subtitle": null,
+    "opus": "D 2 E",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1811"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 11,
+    "linea": 6
+   },
+   "heading": "2. Andante in C / D 29 / 9. September 1812",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Andante in C",
+    "subtitle": null,
+    "opus": "D 29",
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "9. September 1812"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 12,
+    "linea": 1
+   },
+   "end": {
+    "page": 14,
+    "linea": 7
+   },
+   "heading": "3. Fuge in G / D 24 B / Sommer - Herbst 1812 (?)",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Fuge in G",
+    "subtitle": null,
+    "opus": "D 24 B",
+    "number": "3.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Sommer - Herbst 1812 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 15,
+    "linea": 1
+   },
+   "end": {
+    "page": 18,
+    "linea": 7
+   },
+   "heading": "4. Fuge in C / D 24 A / Sommer - Herbst 1812 (?)",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Fuge in C",
+    "subtitle": null,
+    "opus": "D 24 A",
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Sommer - Herbst 1812 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 19,
+    "linea": 1
+   },
+   "end": {
+    "page": 21,
+    "linea": 6
+   },
+   "heading": "5. Fuge in d / D 24 C / 1812 - 1813 (?)",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": "Fuge in d",
+    "subtitle": null,
+    "opus": "D 24 C",
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1812 - 1813 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 22,
+    "linea": 1
+   },
+   "end": {
+    "page": 23,
+    "linea": 7
+   },
+   "heading": "6. Fuge in d / D 13 / 1812 - 1813 (?)",
+   "tempo": "Allegro maestoso",
+   "printed": {
+    "title": "Fuge in d",
+    "subtitle": null,
+    "opus": "D 13",
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1812 - 1813 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 24,
+    "linea": 1
+   },
+   "end": {
+    "page": 24,
+    "linea": 5
+   },
+   "heading": "7. Menuett in cis / D 600 / Anfang 1814 (?)",
+   "tempo": "Minuetto",
+   "printed": {
+    "title": "Menuett in cis",
+    "subtitle": null,
+    "opus": "D 600",
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Anfang 1814 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 25,
+    "linea": 1
+   },
+   "end": {
+    "page": 38,
+    "linea": 6
+   },
+   "heading": "8. Zehn Variationen in F / D 156 / 15. Februar 1815",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Zehn Variationen in F",
+    "subtitle": null,
+    "opus": "D 156",
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "15. Februar 1815"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 25,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Thema *) / Andante"
+    },
+    {
+     "start": {
+      "page": 26,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. I"
+    },
+    {
+     "start": {
+      "page": 27,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II"
+    },
+    {
+     "start": {
+      "page": 28,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. III / Più moto"
+    },
+    {
+     "start": {
+      "page": 29,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. IV"
+    },
+    {
+     "start": {
+      "page": 30,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. V / Andante con moto"
+    },
+    {
+     "start": {
+      "page": 31,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VI"
+    },
+    {
+     "start": {
+      "page": 32,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VII / Scherzando"
+    },
+    {
+     "start": {
+      "page": 33,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VIII"
+    },
+    {
+     "start": {
+      "page": 34,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IX / Adagio"
+    },
+    {
+     "start": {
+      "page": 35,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X / Allegro"
+    },
+    {
+     "start": {
+      "page": 38,
+      "linea": 1
+     },
+     "kind": "finale",
+     "heading": "Presto"
+    }
+   ],
+   "uncertain": false,
+   "note": "heading 'Thema' kept as the theme part, not in the work heading"
+  },
+  {
+   "start": {
+    "page": 39,
+    "linea": 1
+   },
+   "end": {
+    "page": 41,
+    "linea": 6
+   },
+   "heading": "9. Adagio in G / D 178 / Erste Fassung *) / 8. April 1815",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio in G",
+    "subtitle": null,
+    "opus": "D 178",
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Erste Fassung *)",
+     "8. April 1815"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 42,
+    "linea": 1
+   },
+   "end": {
+    "page": 43,
+    "linea": 6
+   },
+   "heading": "10. Menuett in a / D 277 A / September 1815 (?)",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Menuett in a",
+    "subtitle": null,
+    "opus": "D 277 A",
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "September 1815 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 44,
+    "linea": 1
+   },
+   "end": {
+    "page": 45,
+    "linea": 6
+   },
+   "heading": "11. Menuett in A / D 334 / vor Herbst 1815",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Menuett in A",
+    "subtitle": null,
+    "opus": "D 334",
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "vor Herbst 1815"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 46,
+    "linea": 1
+   },
+   "end": {
+    "page": 59,
+    "linea": 6
+   },
+   "heading": "12. Drei Klavierstücke / D 459 A / 1816 (?)",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Drei Klavierstücke",
+    "subtitle": null,
+    "opus": "D 459 A",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "12.",
+     "1816 (?)"
+    ]
+   },
+   "group": "Drei Klavierstücke / D 459 A",
+   "parts": [
+    {
+     "start": {
+      "page": 46,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "I.",
+     "tempo": "Adagio"
+    },
+    {
+     "start": {
+      "page": 50,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "II. / Scherzo",
+     "tempo": "Allegro"
+    },
+    {
+     "start": {
+      "page": 53,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "III.",
+     "tempo": "Allegro patetico"
+    }
+   ],
+   "uncertain": true,
+   "note": "rule 16: one work of 3 pieces (was 3 works with this group); Trio at (52,1) not a part"
+  },
+  {
+   "start": {
+    "page": 60,
+    "linea": 1
+   },
+   "end": {
+    "page": 67,
+    "linea": 6
+   },
+   "heading": "13. Rondo in E / D 506 (aus op. post. 145) *) / Juni 1817 (?)",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Rondo in E",
+    "subtitle": null,
+    "opus": "op. post. 145",
+    "number": "13.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "D 506",
+     "Juni 1817 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 68,
+    "linea": 1
+   },
+   "end": {
+    "page": 77,
+    "linea": 6
+   },
+   "heading": "14. Dreizehn Variationen über ein Thema / von Anselm Hüttenbrenner / D 576 / August 1817",
+   "tempo": "Andantino",
+   "printed": {
+    "title": "Dreizehn Variationen über ein Thema",
+    "subtitle": "von Anselm Hüttenbrenner",
+    "opus": "D 576",
+    "number": "14.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "August 1817"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 68,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Thema / Andantino"
+    },
+    {
+     "start": {
+      "page": 68,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. I"
+    },
+    {
+     "start": {
+      "page": 69,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II"
+    },
+    {
+     "start": {
+      "page": 69,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. III"
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IV"
+    },
+    {
+     "start": {
+      "page": 70,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. V"
+    },
+    {
+     "start": {
+      "page": 71,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. VI"
+    },
+    {
+     "start": {
+      "page": 72,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. VII"
+    },
+    {
+     "start": {
+      "page": 72,
+      "linea": 5
+     },
+     "kind": "variation",
+     "heading": "Var. VIII"
+    },
+    {
+     "start": {
+      "page": 73,
+      "linea": 2
+     },
+     "kind": "variation",
+     "heading": "Var. IX"
+    },
+    {
+     "start": {
+      "page": 74,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. X"
+    },
+    {
+     "start": {
+      "page": 74,
+      "linea": 6
+     },
+     "kind": "variation",
+     "heading": "Var. XI"
+    },
+    {
+     "start": {
+      "page": 75,
+      "linea": 3
+     },
+     "kind": "variation",
+     "heading": "Var. XII"
+    },
+    {
+     "start": {
+      "page": 76,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XIII / Allegro"
+    }
+   ],
+   "uncertain": false,
+   "note": "heading 'Thema' kept as the theme part, not in the work heading"
+  },
+  {
+   "start": {
+    "page": 78,
+    "linea": 1
+   },
+   "end": {
+    "page": 83,
+    "linea": 6
+   },
+   "heading": "15. Zwei Scherzi / D 593 / November 1817",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Zwei Scherzi",
+    "subtitle": null,
+    "opus": "D 593",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "15.",
+     "November 1817"
+    ]
+   },
+   "group": "Zwei Scherzi / D 593",
+   "parts": [
+    {
+     "start": {
+      "page": 78,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "I.",
+     "tempo": "Allegretto"
+    },
+    {
+     "start": {
+      "page": 81,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "II.",
+     "tempo": "Allegro moderato"
+    }
+   ],
+   "uncertain": true,
+   "note": "rule 16: one work of 2 pieces (was 2 works with this group); Trio at (80,1) not a part; Trio at (83,1) not a part"
+  },
+  {
+   "start": {
+    "page": 84,
+    "linea": 1
+   },
+   "end": {
+    "page": 86,
+    "linea": 6
+   },
+   "heading": "16. Klavierstück in A / D 604 / 1816 oder Juli 1817",
+   "tempo": null,
+   "printed": {
+    "title": "Klavierstück in A",
+    "subtitle": null,
+    "opus": "D 604",
+    "number": "16.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1816 oder Juli 1817"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "no tempo word printed"
+  },
+  {
+   "start": {
+    "page": 87,
+    "linea": 1
+   },
+   "end": {
+    "page": 101,
+    "linea": 6
+   },
+   "heading": "17. Fantasie in C („Grazer Fantasie“) / D 605 A / 1818 (?)",
+   "tempo": "Moderato con espressione",
+   "printed": {
+    "title": "Fantasie in C",
+    "subtitle": "(„Grazer Fantasie“)",
+    "opus": "D 605 A",
+    "number": "17.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1818 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "inner sections (Alla polacca, Tempo I, Moderato con espressione at (96,3)) are not parts"
+  },
+  {
+   "start": {
+    "page": 102,
+    "linea": 1
+   },
+   "end": {
+    "page": 103,
+    "linea": 7
+   },
+   "heading": "18. Marsch in E / D 606 / 1818 (?)",
+   "tempo": "Allegro con brio",
+   "printed": {
+    "title": "Marsch in E",
+    "subtitle": null,
+    "opus": "D 606",
+    "number": "18.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1818 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Trio at (103,2) not a part"
+  },
+  {
+   "start": {
+    "page": 104,
+    "linea": 1
+   },
+   "end": {
+    "page": 107,
+    "linea": 5
+   },
+   "heading": "19. Adagio in E / D 612 / April 1818",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio in E",
+    "subtitle": null,
+    "opus": "D 612",
+    "number": "19.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "April 1818"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 108,
+    "linea": 1
+   },
+   "end": {
+    "page": 109,
+    "linea": 6
+   },
+   "heading": "20. Variation in c über einen Walzer von Anton Diabelli / D 718 / Anton Diabelli",
+   "tempo": "Vivace",
+   "printed": {
+    "title": "Variation in c über einen Walzer von Anton Diabelli",
+    "subtitle": null,
+    "opus": "D 718",
+    "number": "20.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Anton Diabelli"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 108,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Thema / Vivace"
+    },
+    {
+     "start": {
+      "page": 109,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. XXXVIII"
+    }
+   ],
+   "uncertain": false,
+   "note": "Thema is Diabelli's waltz; Var. XXXVIII is Schubert's single variation (printed 'Franz Schubert / März 1821', not heading)"
+  },
+  {
+   "start": {
+    "page": 110,
+    "linea": 1
+   },
+   "end": {
+    "page": 111,
+    "linea": 6
+   },
+   "heading": "21. Marsch in h / D deest / 15. August 1822",
+   "tempo": "Allegro assai",
+   "printed": {
+    "title": "Marsch in h",
+    "subtitle": null,
+    "opus": "D deest",
+    "number": "21.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "15. August 1822"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Trio at (111,1) not a part"
+  },
+  {
+   "start": {
+    "page": 112,
+    "linea": 1
+   },
+   "end": {
+    "page": 120,
+    "linea": 5
+   },
+   "heading": "22. Ouvertüre zu der Oper „Alfonso und Estrella“ / D 759 A - op. 69 / November 1822",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Ouvertüre zu der Oper „Alfonso und Estrella“",
+    "subtitle": null,
+    "opus": "op. 69",
+    "number": "22.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "D 759 A",
+     "November 1822"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Allegro at (112,5) is a tempo change, not a part"
+  },
+  {
+   "start": {
+    "page": 121,
+    "linea": 1
+   },
+   "end": {
+    "page": 121,
+    "linea": 6
+   },
+   "heading": "1. Fuge in C / D 24 D / Sommer 1812 (?)",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": "Fuge in C",
+    "subtitle": null,
+    "opus": "D 24 D",
+    "number": "1.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Sommer 1812 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "Anhang: no collection heading printed in the PDF, group null"
+  },
+  {
+   "start": {
+    "page": 122,
+    "linea": 1
+   },
+   "end": {
+    "page": 123,
+    "linea": 6
+   },
+   "heading": "2. Allegro moderato in C / D 347 / 1813 (?)",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": "Allegro moderato in C",
+    "subtitle": null,
+    "opus": "D 347",
+    "number": "2.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1813 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 124,
+    "linea": 1
+   },
+   "end": {
+    "page": 129,
+    "linea": 6
+   },
+   "heading": "3. Vier Fugenentwürfe / D 37 A / 1813 (?)",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Vier Fugenentwürfe",
+    "subtitle": null,
+    "opus": "D 37 A",
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": [
+     "3.",
+     "1813 (?)"
+    ]
+   },
+   "group": "Vier Fugenentwürfe / D 37 A",
+   "parts": [
+    {
+     "start": {
+      "page": 124,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "I.",
+     "tempo": "Allegro"
+    },
+    {
+     "start": {
+      "page": 125,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "II. / Erste Fassung"
+    },
+    {
+     "start": {
+      "page": 128,
+      "linea": 3
+     },
+     "kind": "piece",
+     "heading": "II. / Zweite Fassung (T. 47 ff.)"
+    },
+    {
+     "start": {
+      "page": 129,
+      "linea": 1
+     },
+     "kind": "piece",
+     "heading": "III."
+    },
+    {
+     "start": {
+      "page": 129,
+      "linea": 4
+     },
+     "kind": "piece",
+     "heading": "IV."
+    }
+   ],
+   "uncertain": true,
+   "note": "rule 16: one work of 5 pieces (was 5 works with this group); no tempo word printed"
+  },
+  {
+   "start": {
+    "page": 130,
+    "linea": 1
+   },
+   "end": {
+    "page": 130,
+    "linea": 5
+   },
+   "heading": "4. Fuge in e / D 41 A / 1813",
+   "tempo": "Allegro moderato",
+   "printed": {
+    "title": "Fuge in e",
+    "subtitle": null,
+    "opus": "D 41 A",
+    "number": "4.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1813"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 131,
+    "linea": 1
+   },
+   "end": {
+    "page": 131,
+    "linea": 6
+   },
+   "heading": "5. Fuge in e / D 71 B / Juli 1813",
+   "tempo": "Maestoso",
+   "printed": {
+    "title": "Fuge in e",
+    "subtitle": null,
+    "opus": "D 71 B",
+    "number": "5.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Juli 1813"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 132,
+    "linea": 1
+   },
+   "end": {
+    "page": 133,
+    "linea": 6
+   },
+   "heading": "6. Adagio in G / D 178 / Zweite Fassung / April 1815 (?)",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio in G",
+    "subtitle": null,
+    "opus": "D 178",
+    "number": "6.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Zweite Fassung",
+     "April 1815 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 134,
+    "linea": 1
+   },
+   "end": {
+    "page": 135,
+    "linea": 5
+   },
+   "heading": "7. Zehn Variationen in F / D 156 / Zweite Fassung des Themas und der Variation II / nach 12. Oktober 1815",
+   "tempo": "Andante molto",
+   "printed": {
+    "title": "Zehn Variationen in F",
+    "subtitle": null,
+    "opus": "D 156",
+    "number": "7.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Zweite Fassung des Themas und der Variation II",
+     "nach 12. Oktober 1815"
+    ]
+   },
+   "group": null,
+   "parts": [
+    {
+     "start": {
+      "page": 134,
+      "linea": 1
+     },
+     "kind": "theme",
+     "heading": "Thema / Andante molto"
+    },
+    {
+     "start": {
+      "page": 135,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. II"
+    }
+   ],
+   "uncertain": false,
+   "note": "heading 'Thema' kept as the theme part, not in the work heading"
+  },
+  {
+   "start": {
+    "page": 136,
+    "linea": 1
+   },
+   "end": {
+    "page": 141,
+    "linea": 6
+   },
+   "heading": "8. Allegretto in C / D 346 / 1815 oder 1816 (?)",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Allegretto in C",
+    "subtitle": null,
+    "opus": "D 346",
+    "number": "8.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1815 oder 1816 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 142,
+    "linea": 1
+   },
+   "end": {
+    "page": 144,
+    "linea": 6
+   },
+   "heading": "9. Andantino in C / D 348 / 1816 (?)",
+   "tempo": "Andantino",
+   "printed": {
+    "title": "Andantino in C",
+    "subtitle": null,
+    "opus": "D 348",
+    "number": "9.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1816 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 145,
+    "linea": 1
+   },
+   "end": {
+    "page": 147,
+    "linea": 6
+   },
+   "heading": "10. Adagio in C / D 349 / 1816 (?)",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio in C",
+    "subtitle": null,
+    "opus": "D 349",
+    "number": "10.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "1816 (?)"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 148,
+    "linea": 1
+   },
+   "end": {
+    "page": 153,
+    "linea": 6
+   },
+   "heading": "11. Fantasie in C *) / D 605 / Zwischen 1821 und 1823",
+   "tempo": null,
+   "printed": {
+    "title": "Fantasie in C",
+    "subtitle": null,
+    "opus": "D 605",
+    "number": "11.",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Zwischen 1821 und 1823"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "no tempo word printed above the first staff; Allegro moderato at (150,1) is a tempo change"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ],
+ "rule16": true
+}

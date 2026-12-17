@@ -2,8 +2,9 @@
  * **Search** (`⌘K` or `Ctrl+K`): find a song of My library or a project, and open it (plan section
  * 6.2).
  *
- * It looks at the songs of the Private Library (by title and artist) and the projects of Projects
- * (by title), which load when the dialog opens and are filtered live. Under them come the Public
+ * It looks at the songs of the Private Library (by title and artist), the projects of Projects
+ * (by title) and, for the master user, the classical works (by title, composer, genre, opus, number and
+ * catalogue; they are not in the project list), which load when the dialog opens and are filtered live. Under them come the Public
  * Library's most popular songs and artists that match (Phase 13), asked of the backend after a
  * pause in the typing (it has about 9,000 songs). The arrows move through the results and Enter
  * opens the one marked.
@@ -20,7 +21,9 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import SearchIcon from "@mui/icons-material/Search";
 import { useNavigate } from "react-router-dom";
-import { libraryApi, projectsApi, publicApi } from "../api";
+import { classicalApi, libraryApi, projectsApi, publicApi } from "../api";
+import { useAuth } from "../state/authContext";
+import { matchesWork, wordsOf } from "../pages/classical/classicalTree";
 import { ROUTES } from "./routes";
 import { relativeTime } from "../ui";
 
@@ -39,11 +42,15 @@ interface Found {
   detail: string;
   /** What the words are matched against. */
   text: string;
+  /** Its own way to match the query, in place of `text`: a classical work compares numbers whole. */
+  matches?: (query: string) => boolean;
   to: string;
 }
 
 export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isMaster = user?.isMaster ?? false;
   const [items, setItems] = useState<Found[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -53,8 +60,13 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
-    Promise.all([libraryApi.songs(controller.signal), projectsApi.list(["vault"], controller.signal)])
-      .then(([songs, projects]) => {
+    Promise.all([
+      libraryApi.songs(controller.signal),
+      projectsApi.list(["vault"], controller.signal),
+      // The works are the master user's; a failure here leaves the rest of the search as it was.
+      isMaster ? classicalApi.works(controller.signal).catch(() => []) : Promise.resolve([]),
+    ])
+      .then(([songs, projects, works]) => {
         const found: Found[] = [
           ...songs.map((song) => {
             const artists = song.artists.map((artist) => artist.name).join(", ");
@@ -73,6 +85,17 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
             text: (project.title || "Untitled project").toLowerCase(),
             to: ROUTES.project(project.parts[0] ?? project.id),
           })),
+          ...works.map((work) => {
+            const detail = [work.composer, work.genre].join(", ");
+            return {
+              key: `work-${work.projectId}`,
+              title: work.title,
+              detail,
+              text: "",
+              matches: (query: string) => matchesWork(work, wordsOf(query)),
+              to: ROUTES.project(work.partId),
+            };
+          }),
         ];
         setItems(found);
         setError(null);
@@ -81,7 +104,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
         if (!controller.signal.aborted) setError(caught instanceof Error ? caught.message : "The search could not be loaded.");
       });
     return () => controller.abort();
-  }, [open]);
+  }, [open, isMaster]);
 
   // The Public Library: its most popular matches, once the typing pauses.
   useEffect(() => {
@@ -123,7 +146,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
   const results = useMemo(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const all = items ?? [];
-    const matching = words.length === 0 ? all : all.filter((item) => words.every((word) => item.text.includes(word)));
+    const matching = words.length === 0 ? all : all.filter((item) => item.matches?.(query) ?? words.every((word) => item.text.includes(word)));
     const fromPublic = found && found.query === query.trim() && words.length > 0 ? found.items : [];
     return [...matching.slice(0, MAX_RESULTS), ...fromPublic];
   }, [items, query, found]);

@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/fix/grupos/geom.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/fix/grupos/geom.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Pure geometry of the grupos fix (no image needed except in the column rule of ``chord_target``): where the beams of a grupo stand at an x, who the neighbouring members are, which heads may join a grupo
 (``candidate_units``), where (``join_target``) and which member a stacked head belongs to (``chord_target``).
 

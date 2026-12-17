@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/adornos/sizes.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/adornos/sizes.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The size of a head against the normal heads of the same image, and what a small unit is (``det/README.md`` section 11: a small head is 0.75 of the normal ones or less, 0.85 or more is normal)."""
 from __future__ import annotations
 import numpy as np

@@ -1,0 +1,202 @@
+{
+ "pdf": "Liszt/dances_for_piano_i.pdf",
+ "pdf_id": "liszt__dances_for_piano_i",
+ "pages": 62,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "text",
+  "3": "music",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 3,
+    "linea": 1
+   },
+   "end": {
+    "page": 8,
+    "linea": 5
+   },
+   "heading": "VALSE MÉLANCOLIQUE",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "VALSE MÉLANCOLIQUE",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 9,
+    "linea": 1
+   },
+   "end": {
+    "page": 22,
+    "linea": 6
+   },
+   "heading": "VALSE DE CONCERT / sur deux motifs de Lucia et Parisina",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": "VALSE DE CONCERT",
+    "subtitle": "sur deux motifs de Lucia et Parisina",
+    "opus": null,
+    "number": null,
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "later tempo words (Allegro p13, Allegro appassionato p14, Meno allegro p10) are tempo changes inside one waltz, not parts"
+  },
+  {
+   "start": {
+    "page": 23,
+    "linea": 1
+   },
+   "end": {
+    "page": 36,
+    "linea": 5
+   },
+   "heading": "VALSE OUBLIÉE No.2",
+   "tempo": "Allegro vivace",
+   "printed": {
+    "title": "VALSE OUBLIÉE",
+    "subtitle": null,
+    "opus": null,
+    "number": "No.2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 37,
+    "linea": 1
+   },
+   "end": {
+    "page": 48,
+    "linea": 5
+   },
+   "heading": "VALSE OUBLIÉE No.3",
+   "tempo": "Allegro non troppo",
+   "printed": {
+    "title": "VALSE OUBLIÉE",
+    "subtitle": null,
+    "opus": null,
+    "number": "No.3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 49,
+    "linea": 1
+   },
+   "end": {
+    "page": 62,
+    "linea": 5
+   },
+   "heading": "GALOP in A minor",
+   "tempo": null,
+   "printed": {
+    "title": "GALOP in A minor",
+    "subtitle": null,
+    "opus": null,
+    "number": null,
+    "key": "A minor",
+    "composer": null,
+    "other": []
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "parts Introduction. (49,1) and Galopp. (50,1) are printed section words, not movements (rule case); no tempo word at the first staff, only 'Introduction.'"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

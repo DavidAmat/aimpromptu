@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/puntillos/rules.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/puntillos/rules.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """The RULE CHECKS of the contract (``lab/granular/det/README.md`` section 9; the user's hard rules), run by ``predict.py`` over EVERY prediction before it is written (what it takes out goes to
 ``dropped``) and by ``measure.py`` / ``measure_lineas.py`` over every prediction that reaches the threshold.
 

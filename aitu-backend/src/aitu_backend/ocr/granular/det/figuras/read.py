@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/figuras/read.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/figuras/read.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Readers of a unit: hollow or filled head, and the ganchos of a palo. ``RuleReader`` reads them on the ink (the first measure of what rules alone give); ``NetReader`` (``readnet.py``) is the small
 network that replaces what the rules get wrong."""
 from __future__ import annotations

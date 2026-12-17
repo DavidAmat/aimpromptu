@@ -1,4 +1,4 @@
-# Copied from aitu-backend/ocr/lab/granular/det/grupos/predict.py by ocr/lab/export_app.py (lab commit f63f284e9400). Do not edit: change the lab and copy again.
+# Copied from aitu-backend/ocr/lab/granular/det/grupos/predict.py by ocr/lab/export_app.py (lab commit a74a27a5a610). Do not edit: change the lab and copy again.
 """Predict grupos (beamed groups) with the trained network: the granular tiles of a split, a list of crops, or images. One model load for many images.
 
     cd aitu-backend && PYTHONPATH=ocr CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m aitu_backend.ocr.granular.det.grupos.predict --run g234 --tiles val
@@ -40,8 +40,11 @@ import cv2
 import numpy as np
 import torch
 
+from . import fast as FX
 from .model import GruposNet, split
 
+FAST = True  # the compiled kernels of ``fast.py`` (the same output, byte for byte); False: the python and numpy code alone (the old decode, the oracle of the replay)
+GPU_MEAN = True  # ``Detector.raw``: the members of the ensemble are summed and divided on the GPU and each map is copied to the CPU once (the same float32 adds in the same order, a true float32 division: the same bytes); False: each member's maps are copied and averaged in numpy
 SP = 24.0
 STRIDE = 2
 WEIGHTS = _weights("grupos")
@@ -53,6 +56,8 @@ SCORE_THR = 0.05  # chosen on granular val: tiles 237 of 237 right at 0.05 to 0.
 
 
 def peaks(m: np.ndarray, thr: float):
+    if FAST:
+        return FX.peaks(m, thr)
     t = torch.from_numpy(m)[None, None]
     pk = (t == torch.nn.functional.max_pool2d(t, 3, 1, 1)) & (t >= thr)
     ys, xs = torch.nonzero(pk[0, 0], as_tuple=True)
@@ -81,6 +86,8 @@ class Detector:
         pad[:h, :w] = img
         x = torch.from_numpy(pad).float().div(255)[None, None].to(self.dev)
         cut = (-(-h // STRIDE), -(-w // STRIDE))
+        if GPU_MEAN and self.dev == "cuda":
+            return self._raw_gpu(x, cut, (h, w))
         g = lambda t: t[0, ..., :cut[0], :cut[1]].cpu().numpy()
         acc = None
         for net in self.nets:
@@ -93,6 +100,29 @@ class Detector:
             acc = r if acc is None else {k: acc[k] + r[k] for k in r}
         out = {k: v / len(self.nets) for k, v in acc.items()}
         out["shape"] = (h, w)
+        return out
+
+    def _raw_gpu(self, x, cut, shape) -> dict:
+        """``raw`` with the ensemble mean on the GPU: the maps of each member (sigmoid / softmax as before) are added in the member order in float32 and divided by the number of members with a true
+        division (a 0-d tensor on the card as divisor: a python scalar would be multiplied by its reciprocal), then copied once."""
+        g = lambda t: t[0, ..., :cut[0], :cut[1]]
+        acc = None
+        for net in self.nets:
+            with torch.autocast(self.dev, dtype=torch.bfloat16, enabled=self.dev == "cuda"):
+                y = net(x)
+            o = split(y.float())
+            r = {"beam": g(torch.sigmoid(o["beam"]))[0], "palo": g(torch.sigmoid(o["palo"]))[0], "head": g(torch.sigmoid(o["head"]))[0], "head_reg": g(o["head_reg"]),
+                 "tip": g(torch.sigmoid(o["tip"]))[0], "tip_reg": g(o["tip_reg"]), "left": g(torch.softmax(o["left"], 1)), "right": g(torch.softmax(o["right"], 1)),
+                 "kind": g(torch.softmax(o["kind"], 1)), "link": g(o["link"]), "depth": g(torch.softmax(o["depth"], 1))}
+            if acc is None:
+                acc = {k: v.clone() for k, v in r.items()}  # (a copy of the cropped view: the members' buffers are freed as the loop goes on)
+            else:
+                for k in acc:
+                    acc[k] += r[k]  # in place: the same float32 sum as ``acc + r``
+            del y, o, r
+        n = torch.tensor(float(len(self.nets)), dtype=torch.float32, device=self.dev)
+        out = {k: (v / n).cpu().numpy() for k, v in acc.items()}
+        out["shape"] = shape
         return out
 
     def predict(self, img: np.ndarray, staffs=None, **kw) -> dict:
@@ -362,6 +392,9 @@ def palo_end(m, t, gap: int = 2) -> float:
     cols = slice(max(cx - 1, 0), min(cx + 2, W))
     step = 1 if t["base"][1] > t["tip"][1] else -1
     y = int(t["tip"][1] / STRIDE)
+    if FAST and pm.dtype == np.float32 and max(cx - 1, 0) < min(cx + 2, W):  # (an empty slice raises below: the python code keeps doing so)
+        last = FX.walk(pm, max(cx - 1, 0), min(cx + 2, W), y, y, step, gap, np.float32(0.3))
+        return float((last + 0.5) * STRIDE)
     last, miss = y, 0
     while 0 <= y < H:
         if pm[y, cols].max() >= 0.3:
@@ -392,6 +425,9 @@ def stem_run(m, x: float, y: float, sign: float, gap: int = 2) -> float:
     yy = int(y / STRIDE)
     last, miss, step = yy, 0, int(sign)
     yy += step * 2  # the tip cell itself lies on the beam
+    if FAST and pm.dtype == np.float32 and max(cx - 1, 0) < min(cx + 2, W):
+        last = FX.walk(pm, max(cx - 1, 0), min(cx + 2, W), yy, last, step, gap, np.float32(0.3))
+        return abs(last - int(y / STRIDE)) * STRIDE
     while 0 <= yy < H:
         if pm[yy, cols].max() >= 0.3:
             last, miss = yy, 0
@@ -701,6 +737,8 @@ def finish(grupos, palos, T, heads, m, img, find, max_hyp=24, staffs=None, repai
     the first and the last palo, whatever the height. ``staffs``: the optional pentagramas (``staffs.Staffs``)."""
     from aitu_backend.ocr.granular import grupos as GR
 
+    if FAST:
+        GR = FX.GRF
     bi = GR.image(img) if find and grupos else None
     lazy = {}
 
@@ -727,7 +765,7 @@ def finish(grupos, palos, T, heads, m, img, find, max_hyp=24, staffs=None, repai
                 g["hyp"] = hyp
             elif repair:
                 if "closed" not in lazy:
-                    lazy["closed"] = GR.BeamImage(_closed(img))
+                    lazy["closed"] = GR.BeamImage(_closed(img)) if not FAST else FX.beam_image(_closed(img))
                 polys, red, pbox, _r, hyp = _search(GR, lazy["closed"], g, ms, T, palos, max_hyp)
                 if polys:
                     g["hyp"], g["repaired"] = hyp, "closed"

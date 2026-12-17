@@ -1,0 +1,2089 @@
+{
+ "pdf": "Mozart/klavierstucke.pdf",
+ "pdf_id": "mozart__klavierstucke",
+ "pages": 170,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "contents",
+  "3": "contents",
+  "4": "music",
+  "5": "music",
+  "6": "music",
+  "7": "music",
+  "8": "music",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "music",
+  "63": "music",
+  "64": "music",
+  "65": "music",
+  "66": "music",
+  "67": "music",
+  "68": "music",
+  "69": "music",
+  "70": "music",
+  "71": "music",
+  "72": "music",
+  "73": "music",
+  "74": "music",
+  "75": "music",
+  "76": "music",
+  "77": "music",
+  "78": "music",
+  "79": "music",
+  "80": "music",
+  "81": "music",
+  "82": "music",
+  "83": "music",
+  "84": "music",
+  "85": "music",
+  "86": "music",
+  "87": "music",
+  "88": "music",
+  "89": "music",
+  "90": "music",
+  "91": "music",
+  "92": "music",
+  "93": "music",
+  "94": "music",
+  "95": "music",
+  "96": "music",
+  "97": "music",
+  "98": "music",
+  "99": "music",
+  "100": "music",
+  "101": "music",
+  "102": "music",
+  "103": "music",
+  "104": "music",
+  "105": "music",
+  "106": "music",
+  "107": "music",
+  "108": "music",
+  "109": "music",
+  "110": "music",
+  "111": "music",
+  "112": "music",
+  "113": "music",
+  "114": "music",
+  "115": "music",
+  "116": "music",
+  "117": "music",
+  "118": "music",
+  "119": "music",
+  "120": "music",
+  "121": "music",
+  "122": "music",
+  "123": "music",
+  "124": "music",
+  "125": "music",
+  "126": "music",
+  "127": "music",
+  "128": "music",
+  "129": "music",
+  "130": "music",
+  "131": "music",
+  "132": "music",
+  "133": "music",
+  "134": "music",
+  "135": "music",
+  "136": "music",
+  "137": "music",
+  "138": "music",
+  "139": "music",
+  "140": "music",
+  "141": "music",
+  "142": "music",
+  "143": "music",
+  "144": "music",
+  "145": "music",
+  "146": "music",
+  "147": "music",
+  "148": "music",
+  "149": "music",
+  "150": "music",
+  "151": "music",
+  "152": "music",
+  "153": "music",
+  "154": "music",
+  "155": "music",
+  "156": "music",
+  "157": "music",
+  "158": "music",
+  "159": "music",
+  "160": "music",
+  "161": "music",
+  "162": "music",
+  "163": "music",
+  "164": "music",
+  "165": "music",
+  "166": "music",
+  "167": "music",
+  "168": "music",
+  "169": "music",
+  "170": "music"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 4,
+    "linea": 1
+   },
+   "end": {
+    "page": 4,
+    "linea": 5
+   },
+   "heading": "A. DIE ERSTEN STÜCKE / Menuett und Trio / Komponiert 1761 oder 1762 in Salzburg / Köchel-Verz. 1 / 1.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett und Trio",
+    "subtitle": "Komponiert 1761 oder 1762 in Salzburg",
+    "opus": "Köchel-Verz. 1",
+    "number": "1",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 5,
+    "linea": 1
+   },
+   "end": {
+    "page": 5,
+    "linea": 3
+   },
+   "heading": "Menuett / Komponiert im Januar 1762 in Salzburg / Köchel-Verz. 2 / 2.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert im Januar 1762 in Salzburg",
+    "opus": "Köchel-Verz. 2",
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 5,
+    "linea": 4
+   },
+   "end": {
+    "page": 6,
+    "linea": 1
+   },
+   "heading": "Allegro / Komponiert 4. März 1762 in Salzburg / Köchel-Verz. 3 / 3.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Allegro",
+    "subtitle": "Komponiert 4. März 1762 in Salzburg",
+    "opus": "Köchel-Verz. 3",
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 6,
+    "linea": 2
+   },
+   "end": {
+    "page": 6,
+    "linea": 5
+   },
+   "heading": "Menuett / Komponiert 11. Mai 1762 in Salzburg / Köchel-Verz. 4 / 4.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert 11. Mai 1762 in Salzburg",
+    "opus": "Köchel-Verz. 4",
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 7,
+    "linea": 1
+   },
+   "end": {
+    "page": 7,
+    "linea": 5
+   },
+   "heading": "Menuett / Komponiert 5. Juli 1762 in Salzburg / Köchel-Verz. 5 / 5.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert 5. Juli 1762 in Salzburg",
+    "opus": "Köchel-Verz. 5",
+    "number": "5",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 8,
+    "linea": 1
+   },
+   "end": {
+    "page": 9,
+    "linea": 7
+   },
+   "heading": "Allegro / Komponiert im Sommer 1763 in Salzburg / Köchel-Verz. 9a / 6.",
+   "tempo": "(Allegro)",
+   "printed": {
+    "title": "Allegro",
+    "subtitle": "Komponiert im Sommer 1763 in Salzburg",
+    "opus": "Köchel-Verz. 9a",
+    "number": "6",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "A. DIE ERSTEN STÜCKE",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 10,
+    "linea": 5
+   },
+   "heading": "B. DAS LONDONER SKIZZENBUCH / Allegro / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 1 / 1.",
+   "tempo": null,
+   "printed": {
+    "title": "Allegro",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 1",
+    "number": "1",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 11,
+    "linea": 1
+   },
+   "end": {
+    "page": 11,
+    "linea": 4
+   },
+   "heading": "Andantino / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 2 / 2.",
+   "tempo": null,
+   "printed": {
+    "title": "Andantino",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 2",
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 11,
+    "linea": 5
+   },
+   "end": {
+    "page": 12,
+    "linea": 2
+   },
+   "heading": "Menuett / Komponiert 1764 in London / Köchel-Verz.³ 15c / 3.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15c",
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 12,
+    "linea": 3
+   },
+   "end": {
+    "page": 12,
+    "linea": 6
+   },
+   "heading": "Rondeau / Komponiert 1764 in London / Köchel-Verz.³ 15d / 4.",
+   "tempo": null,
+   "printed": {
+    "title": "Rondeau",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15d",
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 13,
+    "linea": 1
+   },
+   "end": {
+    "page": 13,
+    "linea": 2
+   },
+   "heading": "Contredanse / Komponiert 1764 in London / Köchel-Verz.³ 15e / 5.",
+   "tempo": null,
+   "printed": {
+    "title": "Contredanse",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15e",
+    "number": "5",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 13,
+    "linea": 3
+   },
+   "end": {
+    "page": 13,
+    "linea": 5
+   },
+   "heading": "Tempo di Minuetto / Komponiert 1764 in London / Köchel-Verz.³ 15f / 6.",
+   "tempo": null,
+   "printed": {
+    "title": "Tempo di Minuetto",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15f",
+    "number": "6",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 14,
+    "linea": 1
+   },
+   "end": {
+    "page": 14,
+    "linea": 3
+   },
+   "heading": "Präludium für Orgel oder Klavier / Komponiert 1764 in London / Köchel-Verz.³ 15g / 7.",
+   "tempo": null,
+   "printed": {
+    "title": "Präludium für Orgel oder Klavier",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15g",
+    "number": "7",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 14,
+    "linea": 4
+   },
+   "end": {
+    "page": 14,
+    "linea": 5
+   },
+   "heading": "Contredanse / Komponiert 1764 in London / Köchel-Verz.³ 15h / 8.",
+   "tempo": null,
+   "printed": {
+    "title": "Contredanse",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15h",
+    "number": "8",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 15,
+    "linea": 1
+   },
+   "end": {
+    "page": 16,
+    "linea": 1
+   },
+   "heading": "Minuetto mit Minore / Komponiert 1764 in London / Köchel-Verz.³ 15 i/k / 9.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto mit Minore",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 i/k",
+    "number": "9",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 16,
+    "linea": 2
+   },
+   "end": {
+    "page": 16,
+    "linea": 5
+   },
+   "heading": "Contredanse mit Minore / Komponiert 1764 in London / Köchel-Verz.³ 15 l / 10.",
+   "tempo": null,
+   "printed": {
+    "title": "Contredanse mit Minore",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 l",
+    "number": "10",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 17,
+    "linea": 1
+   },
+   "end": {
+    "page": 17,
+    "linea": 5
+   },
+   "heading": "Minuetto / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 4 / 11.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 4",
+    "number": "11",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 18,
+    "linea": 1
+   },
+   "end": {
+    "page": 18,
+    "linea": 5
+   },
+   "heading": "Andante / Komponiert 1764 in London / Köchel-Verz.³ 15 n / 12.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 n",
+    "number": "12",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 19,
+    "linea": 1
+   },
+   "end": {
+    "page": 19,
+    "linea": 7
+   },
+   "heading": "Andante / Komponiert 1764 in London / Köchel-Verz.³ 15 o / 13.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 o",
+    "number": "13",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 20,
+    "linea": 1
+   },
+   "end": {
+    "page": 22,
+    "linea": 6
+   },
+   "heading": "Sonatensatz / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 3 / 14.",
+   "tempo": null,
+   "printed": {
+    "title": "Sonatensatz",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 3",
+    "number": "14",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 23,
+    "linea": 1
+   },
+   "end": {
+    "page": 24,
+    "linea": 1
+   },
+   "heading": "Andante, Präludium / Komponiert 1764 in London / Köchel-Verz.³ 15 q / 15.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante, Präludium",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 q",
+    "number": "15",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 24,
+    "linea": 2
+   },
+   "end": {
+    "page": 25,
+    "linea": 4
+   },
+   "heading": "Andante / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 7 / 16.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 7",
+    "number": "16",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 25,
+    "linea": 5
+   },
+   "end": {
+    "page": 26,
+    "linea": 1
+   },
+   "heading": "Kleines Rondeau mit Minore / Komponiert 1764 in London / Köchel-Verz.³ 15 s / 17.",
+   "tempo": null,
+   "printed": {
+    "title": "Kleines Rondeau mit Minore",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 s",
+    "number": "17",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 26,
+    "linea": 2
+   },
+   "end": {
+    "page": 29,
+    "linea": 6
+   },
+   "heading": "Sonatensatz / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 5 / 18.",
+   "tempo": null,
+   "printed": {
+    "title": "Sonatensatz",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 5",
+    "number": "18",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 30,
+    "linea": 1
+   },
+   "end": {
+    "page": 30,
+    "linea": 6
+   },
+   "heading": "Siciliano / Komponiert 1764 in London / Köchel-Verz.³ 15 u / 19.",
+   "tempo": null,
+   "printed": {
+    "title": "Siciliano",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 u",
+    "number": "19",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 31,
+    "linea": 1
+   },
+   "end": {
+    "page": 32,
+    "linea": 7
+   },
+   "heading": "Sonaten-Finalsatz / Komponiert 1764 in London / Köchel-Verz.³ 15 v / 20.",
+   "tempo": null,
+   "printed": {
+    "title": "Sonaten-Finalsatz",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 v",
+    "number": "20",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 33,
+    "linea": 1
+   },
+   "end": {
+    "page": 34,
+    "linea": 3
+   },
+   "heading": "Allemande / Komponiert 1764 in London / Köchel-Verz.³ 15 w / 21.",
+   "tempo": null,
+   "printed": {
+    "title": "Allemande",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 w",
+    "number": "21",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 34,
+    "linea": 4
+   },
+   "end": {
+    "page": 35,
+    "linea": 6
+   },
+   "heading": "Finale einer Sonate, Sinfonieskizze / Komponiert 1764 in London / Köchel-Verz. Anh. 109b Nr. 6 / 22.",
+   "tempo": null,
+   "printed": {
+    "title": "Finale einer Sonate, Sinfonieskizze",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 6",
+    "number": "22",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 36,
+    "linea": 1
+   },
+   "end": {
+    "page": 36,
+    "linea": 3
+   },
+   "heading": "Minuetto / Komponiert 1764 in London / Köchel-Verz.³ 15 y / 23.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 y",
+    "number": "23",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 36,
+    "linea": 4
+   },
+   "end": {
+    "page": 37,
+    "linea": 7
+   },
+   "heading": "Gigue / Komponiert 1764 in London / Köchel-Verz.³ 15 z / 24.",
+   "tempo": null,
+   "printed": {
+    "title": "Gigue",
+    "subtitle": "Komponiert 1764 in London",
+    "opus": "Köchel-Verz.³ 15 z",
+    "number": "24",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 38,
+    "linea": 1
+   },
+   "end": {
+    "page": 38,
+    "linea": 7
+   },
+   "heading": "Schlußsatz einer Sonate / Komponiert 1764/65 in London / Köchel-Verz.³ 15 aa / 25.",
+   "tempo": null,
+   "printed": {
+    "title": "Schlußsatz einer Sonate",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 aa",
+    "number": "25",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 39,
+    "linea": 1
+   },
+   "end": {
+    "page": 40,
+    "linea": 1
+   },
+   "heading": "Schlußsatz einer Sonate / Komponiert 1764/65 in London / Köchel-Verz.³ 15 bb / 26.",
+   "tempo": null,
+   "printed": {
+    "title": "Schlußsatz einer Sonate",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 bb",
+    "number": "26",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 2
+   },
+   "end": {
+    "page": 41,
+    "linea": 6
+   },
+   "heading": "Tempo di Minuetto / Komponiert 1764/65 in London / Köchel-Verz.³ 15 cc / 27.",
+   "tempo": null,
+   "printed": {
+    "title": "Tempo di Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 cc",
+    "number": "27",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": "title read on the sheet; the crop above línea 2 starts under the title"
+  },
+  {
+   "start": {
+    "page": 42,
+    "linea": 1
+   },
+   "end": {
+    "page": 43,
+    "linea": 4
+   },
+   "heading": "Andante, Entwurf eines Sinfoniesatzes / Komponiert 1764/65 in London / Köchel-Verz.³ 15 dd / 28.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante, Entwurf eines Sinfoniesatzes",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 dd",
+    "number": "28",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 43,
+    "linea": 5
+   },
+   "end": {
+    "page": 44,
+    "linea": 2
+   },
+   "heading": "Minuetto / Komponiert 1764/65 in London / Köchel-Verz.³ 15 ee / 29.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 ee",
+    "number": "29",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 44,
+    "linea": 3
+   },
+   "end": {
+    "page": 44,
+    "linea": 5
+   },
+   "heading": "Minuetto / Komponiert 1764/65 in London / Köchel-Verz. Anh. 109b Nr. 8 / 30.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 8",
+    "number": "30",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 45,
+    "linea": 1
+   },
+   "end": {
+    "page": 45,
+    "linea": 7
+   },
+   "heading": "Contredanse en rondeau / Komponiert 1764/65 in London / Köchel-Verz.³ 15 gg / 31.",
+   "tempo": null,
+   "printed": {
+    "title": "Contredanse en rondeau",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 gg",
+    "number": "31",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 46,
+    "linea": 1
+   },
+   "end": {
+    "page": 46,
+    "linea": 6
+   },
+   "heading": "Rondeau / Komponiert 1764/65 in London / Köchel-Verz.³ 15 hh / 32.",
+   "tempo": null,
+   "printed": {
+    "title": "Rondeau",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 hh",
+    "number": "32",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 47,
+    "linea": 1
+   },
+   "end": {
+    "page": 48,
+    "linea": 1
+   },
+   "heading": "Andante / Komponiert 1764/65 in London / Köchel-Verz.³ 15 ii / 33.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 ii",
+    "number": "33",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 48,
+    "linea": 2
+   },
+   "end": {
+    "page": 49,
+    "linea": 4
+   },
+   "heading": "Sonatensatz, Entwurf für Orchester / Komponiert 1764/65 in London / Köchel-Verz.³ 15 kk / 34.",
+   "tempo": null,
+   "printed": {
+    "title": "Sonatensatz, Entwurf für Orchester",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 kk",
+    "number": "34",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 49,
+    "linea": 5
+   },
+   "end": {
+    "page": 50,
+    "linea": 2
+   },
+   "heading": "Finalsatz einer Sonate / Komponiert 1764/65 in London / Köchel-Verz. Anh. 109b Nr. 9 / 35.",
+   "tempo": "Presto",
+   "printed": {
+    "title": "Finalsatz einer Sonate",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz. Anh. 109b Nr. 9",
+    "number": "35",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 3
+   },
+   "end": {
+    "page": 50,
+    "linea": 4
+   },
+   "heading": "Andante / Komponiert 1764/65 in London / Köchel-Verz.³ 15 mm / 36.",
+   "tempo": null,
+   "printed": {
+    "title": "Andante",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 mm",
+    "number": "36",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 5
+   },
+   "end": {
+    "page": 50,
+    "linea": 6
+   },
+   "heading": "Tempo di Minuetto / Komponiert 1764/65 in London / Köchel-Verz.³ 15 oo / 37.",
+   "tempo": null,
+   "printed": {
+    "title": "Tempo di Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 oo",
+    "number": "37",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 51,
+    "linea": 1
+   },
+   "end": {
+    "page": 51,
+    "linea": 3
+   },
+   "heading": "Minuetto / Komponiert 1764/65 in London / Köchel-Verz.³ 15 pp / 38.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 pp",
+    "number": "38",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 51,
+    "linea": 4
+   },
+   "end": {
+    "page": 51,
+    "linea": 5
+   },
+   "heading": "Minuetto / Komponiert 1764/65 in London / Köchel-Verz.³ 15 qq / 39.",
+   "tempo": null,
+   "printed": {
+    "title": "Minuetto",
+    "subtitle": "Komponiert 1764/65 in London",
+    "opus": "Köchel-Verz.³ 15 qq",
+    "number": "39",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "B. DAS LONDONER SKIZZENBUCH",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 52,
+    "linea": 1
+   },
+   "end": {
+    "page": 52,
+    "linea": 3
+   },
+   "heading": "C. STÜCKE AUS DEN JAHREN 1770-1778 / Menuett / Komponiert im April 1770 in Bologna oder Rom / Köchel-Verz. 94 / 1.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert im April 1770 in Bologna oder Rom",
+    "opus": "Köchel-Verz. 94",
+    "number": "1",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "C. STÜCKE AUS DEN JAHREN 1770-1778",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 52,
+    "linea": 4
+   },
+   "end": {
+    "page": 56,
+    "linea": 7
+   },
+   "heading": "Allegro einer Sonate / Komponiert Ende 1774 in Salzburg / Köchel-Verz. 312 / 2.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Allegro einer Sonate",
+    "subtitle": "Komponiert Ende 1774 in Salzburg",
+    "opus": "Köchel-Verz. 312",
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "C. STÜCKE AUS DEN JAHREN 1770-1778",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 57,
+    "linea": 1
+   },
+   "end": {
+    "page": 60,
+    "linea": 6
+   },
+   "heading": "Capriccio / Komponiert Mitte Juli 1778 in Paris / Köchel-Verz. 395 / 3.",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": "Capriccio",
+    "subtitle": "Komponiert Mitte Juli 1778 in Paris",
+    "opus": "Köchel-Verz. 395",
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "C. STÜCKE AUS DEN JAHREN 1770-1778",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 61,
+    "linea": 1
+   },
+   "end": {
+    "page": 65,
+    "linea": 7
+   },
+   "heading": "Acht Menuette mit Trios / Komponiert Anfang 1779 in Salzburg / Köchel-Verz. 315a / 4. I",
+   "tempo": "(Menuetto)",
+   "printed": {
+    "title": "Acht Menuette mit Trios",
+    "subtitle": "Komponiert Anfang 1779 in Salzburg",
+    "opus": "Köchel-Verz. 315a",
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "C. STÜCKE AUS DEN JAHREN 1770-1778",
+   "parts": [
+    {
+     "start": {
+      "page": 61,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "4. I / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 61,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "II / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 62,
+      "linea": 3
+     },
+     "kind": "movement",
+     "heading": "III / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 63,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "IV / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 63,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "V / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 64,
+      "linea": 2
+     },
+     "kind": "movement",
+     "heading": "VI / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 64,
+      "linea": 6
+     },
+     "kind": "movement",
+     "heading": "VII / (Menuetto)"
+    },
+    {
+     "start": {
+      "page": 65,
+      "linea": 3
+     },
+     "kind": "movement",
+     "heading": "VIII / (Menuetto)"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 66,
+    "linea": 1
+   },
+   "end": {
+    "page": 72,
+    "linea": 6
+   },
+   "heading": "D. STÜCKE AUS DEN JAHREN 1781-1791 / Erster Satz einer Sonate / Ergänzt von Abbé Stadler / Komponiert 1781 in Wien / Köchel-Verz. 400 / 1.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Erster Satz einer Sonate",
+    "subtitle": "Komponiert 1781 in Wien",
+    "opus": "Köchel-Verz. 400",
+    "number": "1",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Ergänzt von Abbé Stadler"
+    ]
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 73,
+    "linea": 1
+   },
+   "end": {
+    "page": 76,
+    "linea": 6
+   },
+   "heading": "Fuge für Klavier zu vier oder zwei Händen / Komponiert im Frühjahr 1782 in Wien / Köchel-Verz. 401 / 2.",
+   "tempo": null,
+   "printed": {
+    "title": "Fuge für Klavier zu vier oder zwei Händen",
+    "subtitle": "Komponiert im Frühjahr 1782 in Wien",
+    "opus": "Köchel-Verz. 401",
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 77,
+    "linea": 1
+   },
+   "end": {
+    "page": 86,
+    "linea": 6
+   },
+   "heading": "Fantasie mit einer Fuge / Komponiert im April 1782 in Wien / Köchel-Verz. 394 / 3.",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Fantasie mit einer Fuge",
+    "subtitle": "Komponiert im April 1782 in Wien",
+    "opus": "Köchel-Verz. 394",
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [
+    {
+     "start": {
+      "page": 83,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Fuge (Andante maestoso)"
+    }
+   ],
+   "uncertain": true,
+   "note": "parts: only the printed title Fuge at p83 línea 1 is a part; the Adagio/Andante/Più Adagio/Primo tempo sections are tempo changes inside one fantasy (mostly mid-línea)"
+  },
+  {
+   "start": {
+    "page": 87,
+    "linea": 1
+   },
+   "end": {
+    "page": 95,
+    "linea": 5
+   },
+   "heading": "Sonatensatz (Fantasie) für Klavier und Violine / Bearbeitung für Klavier und Ergänzung von Abbé Stadler / Komponiert im August oder September 1782 in Wien / Köchel-Verz. 396 / 4.",
+   "tempo": "(Adagio)",
+   "printed": {
+    "title": "Sonatensatz (Fantasie) für Klavier und Violine",
+    "subtitle": "Komponiert im August oder September 1782 in Wien",
+    "opus": "Köchel-Verz. 396",
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Bearbeitung für Klavier und Ergänzung von Abbé Stadler"
+    ]
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 96,
+    "linea": 1
+   },
+   "end": {
+    "page": 99,
+    "linea": 7
+   },
+   "heading": "Fantasie / Komponiert 1782 in Wien / Köchel-Verz. 397 / 5.",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Fantasie",
+    "subtitle": "Komponiert 1782 in Wien",
+    "opus": "Köchel-Verz. 397",
+    "number": "5",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": true,
+   "note": "no parts: Adagio (p96 l4), Presto (p98 l2), Tempo primo (p98 l4), Allegretto (p98 l7) are tempo sections of one fantasy, not movements"
+  },
+  {
+   "start": {
+    "page": 100,
+    "linea": 1
+   },
+   "end": {
+    "page": 108,
+    "linea": 5
+   },
+   "heading": "Klaviersuite: Ouverture - Allemande - Courante / Komponiert 1782 in Wien / Köchel-Verz. 399 / 6.",
+   "tempo": "Grave",
+   "printed": {
+    "title": "Klaviersuite: Ouverture - Allemande - Courante",
+    "subtitle": "Komponiert 1782 in Wien",
+    "opus": "Köchel-Verz. 399",
+    "number": "6",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [
+    {
+     "start": {
+      "page": 100,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Ouverture (Grave)"
+    },
+    {
+     "start": {
+      "page": 105,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allemande (Andante)"
+    },
+    {
+     "start": {
+      "page": 107,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Courante (Allegretto)"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 109,
+    "linea": 1
+   },
+   "end": {
+    "page": 109,
+    "linea": 3
+   },
+   "heading": "Kleiner Trauermarsch / „Marche funèbre del Signor Maestro Contrapuncto“ / Komponiert 1784 in Wien / Köchel-Verz.³ 453a / 7.",
+   "tempo": null,
+   "printed": {
+    "title": "Kleiner Trauermarsch",
+    "subtitle": "Komponiert 1784 in Wien",
+    "opus": "Köchel-Verz.³ 453a",
+    "number": "7",
+    "key": null,
+    "composer": null,
+    "other": [
+     "„Marche funèbre del Signor Maestro Contrapuncto“"
+    ]
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 109,
+    "linea": 4
+   },
+   "end": {
+    "page": 115,
+    "linea": 6
+   },
+   "heading": "Rondo / Komponiert 10. Januar 1786 in Wien / Köchel-Verz. 485 / 8.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Rondo",
+    "subtitle": "Komponiert 10. Januar 1786 in Wien",
+    "opus": "Köchel-Verz. 485",
+    "number": "8",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 116,
+    "linea": 1
+   },
+   "end": {
+    "page": 124,
+    "linea": 5
+   },
+   "heading": "Sonatensatz und Menuett / Komponiert im Spätsommer 1786 in Wien / Köchel-Verz. Anh. 136 / 9.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Sonatensatz und Menuett",
+    "subtitle": "Komponiert im Spätsommer 1786 in Wien",
+    "opus": "Köchel-Verz. Anh. 136",
+    "number": "9",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [
+    {
+     "start": {
+      "page": 116,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro"
+    },
+    {
+     "start": {
+      "page": 123,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Menuetto Allegretto"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 125,
+    "linea": 1
+   },
+   "end": {
+    "page": 132,
+    "linea": 5
+   },
+   "heading": "Sechs deutsche Tänze mit Trios (Alternativos) / für Orchester / Komponiert 6. Februar 1787 in Prag, Klavierauszug Wien 1790 / Köchel-Verz. 509 / 10. I",
+   "tempo": null,
+   "printed": {
+    "title": "Sechs deutsche Tänze mit Trios (Alternativos) / für Orchester",
+    "subtitle": "Komponiert 6. Februar 1787 in Prag, Klavierauszug Wien 1790",
+    "opus": "Köchel-Verz. 509",
+    "number": "10",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [
+    {
+     "start": {
+      "page": 125,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "10. I"
+    },
+    {
+     "start": {
+      "page": 125,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "II"
+    },
+    {
+     "start": {
+      "page": 126,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "III"
+    },
+    {
+     "start": {
+      "page": 127,
+      "linea": 4
+     },
+     "kind": "movement",
+     "heading": "IV"
+    },
+    {
+     "start": {
+      "page": 128,
+      "linea": 4
+     },
+     "kind": "movement",
+     "heading": "V"
+    },
+    {
+     "start": {
+      "page": 130,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "VI"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 133,
+    "linea": 1
+   },
+   "end": {
+    "page": 142,
+    "linea": 6
+   },
+   "heading": "Rondo / Komponiert 11. März 1786 in Wien / Köchel-Verz. 511 / 11.",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Rondo",
+    "subtitle": "Komponiert 11. März 1786 in Wien",
+    "opus": "Köchel-Verz. 511",
+    "number": "11",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 143,
+    "linea": 1
+   },
+   "end": {
+    "page": 146,
+    "linea": 6
+   },
+   "heading": "Adagio / Komponiert 19. März 1788 in Wien / Köchel-Verz. 540 / 12.",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio",
+    "subtitle": "Komponiert 19. März 1788 in Wien",
+    "opus": "Köchel-Verz. 540",
+    "number": "12",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 147,
+    "linea": 1
+   },
+   "end": {
+    "page": 158,
+    "linea": 7
+   },
+   "heading": "Sonate: Allegro - Rondo Allegretto - Thema / Komponiert nach dem 26. Juni 1788 in Wien / Köchel-Verz. Anh. 135 und Köchel-Verz. 54 / 13.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Sonate: Allegro - Rondo Allegretto - Thema",
+    "subtitle": "Komponiert nach dem 26. Juni 1788 in Wien",
+    "opus": "Köchel-Verz. Anh. 135 und Köchel-Verz. 54",
+    "number": "13",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [
+    {
+     "start": {
+      "page": 147,
+      "linea": 1
+     },
+     "kind": "movement",
+     "heading": "Allegro"
+    },
+    {
+     "start": {
+      "page": 152,
+      "linea": 5
+     },
+     "kind": "movement",
+     "heading": "Allegretto"
+    },
+    {
+     "start": {
+      "page": 154,
+      "linea": 4
+     },
+     "kind": "theme",
+     "heading": "Thema Allegretto"
+    },
+    {
+     "start": {
+      "page": 155,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. I"
+    },
+    {
+     "start": {
+      "page": 155,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. II"
+    },
+    {
+     "start": {
+      "page": 156,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. III"
+    },
+    {
+     "start": {
+      "page": 156,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. IVa"
+    },
+    {
+     "start": {
+      "page": 157,
+      "linea": 1
+     },
+     "kind": "variation",
+     "heading": "Var. IVb"
+    },
+    {
+     "start": {
+      "page": 157,
+      "linea": 4
+     },
+     "kind": "variation",
+     "heading": "Var. V (Minore)"
+    },
+    {
+     "start": {
+      "page": 157,
+      "linea": 7
+     },
+     "kind": "variation",
+     "heading": "Var. VI (Maggiore)"
+    }
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 159,
+    "linea": 1
+   },
+   "end": {
+    "page": 160,
+    "linea": 3
+   },
+   "heading": "Eine kleine Gigue / Komponiert 17. (16.) Mai 1789 in Leipzig / Köchel-Verz. 574 / 14.",
+   "tempo": "Allegro",
+   "printed": {
+    "title": "Eine kleine Gigue",
+    "subtitle": "Komponiert 17. (16.) Mai 1789 in Leipzig",
+    "opus": "Köchel-Verz. 574",
+    "number": "14",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 160,
+    "linea": 4
+   },
+   "end": {
+    "page": 162,
+    "linea": 7
+   },
+   "heading": "Menuett / Trio von Abbé Stadler / Komponiert 1790 in Wien / Köchel-Verz. 355 / 15.",
+   "tempo": null,
+   "printed": {
+    "title": "Menuett",
+    "subtitle": "Komponiert 1790 in Wien",
+    "opus": "Köchel-Verz. 355",
+    "number": "15",
+    "key": null,
+    "composer": null,
+    "other": [
+     "Trio von Abbé Stadler"
+    ]
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 163,
+    "linea": 1
+   },
+   "end": {
+    "page": 169,
+    "linea": 6
+   },
+   "heading": "Andante für eine Walze in eine kleine Orgel / Komponiert 4. Mai 1791 in Wien / Köchel-Verz. 616 / 16.",
+   "tempo": "Andante",
+   "printed": {
+    "title": "Andante für eine Walze in eine kleine Orgel",
+    "subtitle": "Komponiert 4. Mai 1791 in Wien",
+    "opus": "Köchel-Verz. 616",
+    "number": "16",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "start": {
+    "page": 170,
+    "linea": 1
+   },
+   "end": {
+    "page": 170,
+    "linea": 6
+   },
+   "heading": "Adagio für Harmonika / Komponiert im ersten Halbjahr 1791 in Wien / Köchel-Verz. 356 / 17.",
+   "tempo": "Adagio",
+   "printed": {
+    "title": "Adagio für Harmonika",
+    "subtitle": "Komponiert im ersten Halbjahr 1791 in Wien",
+    "opus": "Köchel-Verz. 356",
+    "number": "17",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "D. STÜCKE AUS DEN JAHREN 1781-1791",
+   "parts": [],
+   "uncertain": false,
+   "note": ""
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}

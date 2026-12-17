@@ -1,0 +1,733 @@
+{
+ "pdf": "Chopin/archive/preludes.pdf",
+ "pdf_id": "chopin__archive__preludes",
+ "pages": 62,
+ "split": "dev",
+ "page_kinds": {
+  "1": "title",
+  "2": "title",
+  "3": "text",
+  "4": "text",
+  "5": "text",
+  "6": "text",
+  "7": "text",
+  "8": "contents",
+  "9": "music",
+  "10": "music",
+  "11": "music",
+  "12": "music",
+  "13": "music",
+  "14": "music",
+  "15": "music",
+  "16": "music",
+  "17": "music",
+  "18": "music",
+  "19": "music",
+  "20": "music",
+  "21": "music",
+  "22": "music",
+  "23": "music",
+  "24": "music",
+  "25": "music",
+  "26": "music",
+  "27": "music",
+  "28": "music",
+  "29": "music",
+  "30": "music",
+  "31": "music",
+  "32": "music",
+  "33": "music",
+  "34": "music",
+  "35": "music",
+  "36": "music",
+  "37": "music",
+  "38": "music",
+  "39": "music",
+  "40": "music",
+  "41": "music",
+  "42": "music",
+  "43": "music",
+  "44": "music",
+  "45": "music",
+  "46": "music",
+  "47": "music",
+  "48": "music",
+  "49": "music",
+  "50": "music",
+  "51": "music",
+  "52": "music",
+  "53": "music",
+  "54": "music",
+  "55": "music",
+  "56": "music",
+  "57": "music",
+  "58": "music",
+  "59": "music",
+  "60": "music",
+  "61": "music",
+  "62": "blank"
+ },
+ "works": [
+  {
+   "start": {
+    "page": 9,
+    "linea": 1
+   },
+   "end": {
+    "page": 9,
+    "linea": 5
+   },
+   "heading": "A son ami Camille Pleyel / PRÉLUDES / FR. CHOPIN / Op. 28 / 1",
+   "tempo": "Agitato",
+   "printed": {
+    "title": "PRÉLUDES",
+    "subtitle": null,
+    "opus": "Op. 28",
+    "number": "1",
+    "key": null,
+    "composer": "FR. CHOPIN",
+    "other": [
+     "A son ami Camille Pleyel"
+    ]
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "number printed at the left of the staff; group = PRÉLUDES + Op. 28 of this heading"
+  },
+  {
+   "start": {
+    "page": 10,
+    "linea": 1
+   },
+   "end": {
+    "page": 10,
+    "linea": 5
+   },
+   "heading": "2",
+   "tempo": "Lento",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "2",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 11,
+    "linea": 1
+   },
+   "end": {
+    "page": 12,
+    "linea": 6
+   },
+   "heading": "3",
+   "tempo": "Vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "3",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 13,
+    "linea": 1
+   },
+   "end": {
+    "page": 13,
+    "linea": 6
+   },
+   "heading": "4",
+   "tempo": "Largo",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "4",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 14,
+    "linea": 1
+   },
+   "end": {
+    "page": 14,
+    "linea": 6
+   },
+   "heading": "5",
+   "tempo": "Molto allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "5",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 15,
+    "linea": 1
+   },
+   "end": {
+    "page": 15,
+    "linea": 6
+   },
+   "heading": "6",
+   "tempo": "Lento assai",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "6",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 16,
+    "linea": 1
+   },
+   "end": {
+    "page": 16,
+    "linea": 3
+   },
+   "heading": "7",
+   "tempo": "Andantino",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "7",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 16,
+    "linea": 4
+   },
+   "end": {
+    "page": 19,
+    "linea": 5
+   },
+   "heading": "8",
+   "tempo": "Molto agitato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "8",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "mid-page start: only the number at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 20,
+    "linea": 1
+   },
+   "end": {
+    "page": 20,
+    "linea": 5
+   },
+   "heading": "9",
+   "tempo": "Largo",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "9",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 21,
+    "linea": 1
+   },
+   "end": {
+    "page": 21,
+    "linea": 5
+   },
+   "heading": "10",
+   "tempo": "Molto allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "10",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 22,
+    "linea": 1
+   },
+   "end": {
+    "page": 22,
+    "linea": 5
+   },
+   "heading": "11",
+   "tempo": "Vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "11",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 23,
+    "linea": 1
+   },
+   "end": {
+    "page": 25,
+    "linea": 6
+   },
+   "heading": "12",
+   "tempo": "Presto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "12",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 26,
+    "linea": 1
+   },
+   "end": {
+    "page": 27,
+    "linea": 6
+   },
+   "heading": "13",
+   "tempo": "Lento",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "13",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 28,
+    "linea": 1
+   },
+   "end": {
+    "page": 28,
+    "linea": 6
+   },
+   "heading": "14",
+   "tempo": "Allegro pesante",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "14",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 29,
+    "linea": 1
+   },
+   "end": {
+    "page": 31,
+    "linea": 6
+   },
+   "heading": "15",
+   "tempo": "Sostenuto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "15",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 32,
+    "linea": 1
+   },
+   "end": {
+    "page": 35,
+    "linea": 5
+   },
+   "heading": "16",
+   "tempo": "Presto con fuoco",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "16",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 36,
+    "linea": 1
+   },
+   "end": {
+    "page": 39,
+    "linea": 5
+   },
+   "heading": "17",
+   "tempo": "Allegretto",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "17",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 40,
+    "linea": 1
+   },
+   "end": {
+    "page": 41,
+    "linea": 4
+   },
+   "heading": "18",
+   "tempo": "Molto allegro",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "18",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 42,
+    "linea": 1
+   },
+   "end": {
+    "page": 44,
+    "linea": 5
+   },
+   "heading": "19",
+   "tempo": "Vivace",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "19",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 45,
+    "linea": 1
+   },
+   "end": {
+    "page": 45,
+    "linea": 3
+   },
+   "heading": "20",
+   "tempo": "Largo",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "20",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 45,
+    "linea": 4
+   },
+   "end": {
+    "page": 47,
+    "linea": 5
+   },
+   "heading": "21",
+   "tempo": "Cantabile",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "21",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "mid-page start: only the number at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 48,
+    "linea": 1
+   },
+   "end": {
+    "page": 49,
+    "linea": 5
+   },
+   "heading": "22",
+   "tempo": "Molto agitato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "22",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 50,
+    "linea": 1
+   },
+   "end": {
+    "page": 51,
+    "linea": 5
+   },
+   "heading": "23",
+   "tempo": "Moderato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "23",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 52,
+    "linea": 1
+   },
+   "end": {
+    "page": 55,
+    "linea": 6
+   },
+   "heading": "24",
+   "tempo": "Allegro appassionato",
+   "printed": {
+    "title": null,
+    "subtitle": null,
+    "opus": null,
+    "number": "24",
+    "key": null,
+    "composer": null,
+    "other": []
+   },
+   "group": "PRÉLUDES / Op. 28",
+   "parts": [],
+   "uncertain": false,
+   "note": "heading is only the number printed at the left of the staff"
+  },
+  {
+   "start": {
+    "page": 56,
+    "linea": 1
+   },
+   "end": {
+    "page": 59,
+    "linea": 6
+   },
+   "heading": "A Mademoiselle la Princesse Elisabeth Czernicheff / PRÉLUDE / Op. 45 / 25",
+   "tempo": "Sostenuto",
+   "printed": {
+    "title": "PRÉLUDE",
+    "subtitle": null,
+    "opus": "Op. 45",
+    "number": "25",
+    "key": null,
+    "composer": null,
+    "other": [
+     "A Mademoiselle la Princesse Elisabeth Czernicheff"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "standalone prelude; the number 25 is the one of this edition's series, printed at the staff"
+  },
+  {
+   "start": {
+    "page": 60,
+    "linea": 1
+   },
+   "end": {
+    "page": 61,
+    "linea": 5
+   },
+   "heading": "A mon ami Pierre Wolff / PRÉLUDE / 26",
+   "tempo": "Presto con leggierezza",
+   "printed": {
+    "title": "PRÉLUDE",
+    "subtitle": null,
+    "opus": null,
+    "number": "26",
+    "key": null,
+    "composer": null,
+    "other": [
+     "A mon ami Pierre Wolff"
+    ]
+   },
+   "group": null,
+   "parts": [],
+   "uncertain": false,
+   "note": "standalone prelude (no opus printed); number 26 printed at the staff"
+  }
+ ],
+ "labelers": [
+  "readerA",
+  "readerB",
+  "judge"
+ ]
+}
