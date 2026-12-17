@@ -17,7 +17,7 @@ Branch: `feat/ocr-fast`
 | 5 | The ingestion pipeline: many PDFs, the whole machine | Opus 5.5 (orchestrator) | done (5-minute target not met under the 80 % rule) |
 | 6 | The classical music section in the app | Opus 5.5 (orchestrator) | done |
 | 6b | The section, second round: one standard for titles, the opening notes of each work | Opus 5.5 (orchestrator) | done |
-| 7 | The readings that exist go into the app, documentation and merge | Opus 5.5 (orchestrator) | in progress |
+| 7 | The readings that exist go into the app, documentation and merge | Opus 5.5 (orchestrator) | done (2026-12-17, merged into `master`) |
 
 Order: 1, then 2 + 3, then 5 + 6, then 6b, then 7. Phase 3 needs only Phase 1's page set, so it runs beside Phase 2. Phase 4 is skipped (section 3).
 
@@ -389,8 +389,11 @@ name alone does not say which work it is.
 
 ## 10b. Pending, not in this plan's phases (the user, 2026-12-16: "in the future, not now")
 
-- **Chopin, first of all:** the 235 files of `partituras/Chopin/` read into the real library, about 2 hours (30 s a file). The nocturnes and études were read for the
-  user's review of Phase 6b and deleted with the trial database by mistake: they must be read again. **Keep every reading** (its job folder) from now on.
+- **Chopin: done in the night of 2026-12-17.** 202 works read into the real library (201 one-work files and the Op. 2 variations of `archive/`), 207 shown with the 5 of
+  Phase 7, 0 failed líneas; the files of `archive/` are the same prints as the one-work files. Second versions of a work (11 files) and works already there were not read. Queue, table of works and
+  logs: `/mnt/ssd2/aimpromptu/ocr/fast/chopin/` (`queue.py`, `names/ontology_chopin.py`: titles from a table, no LLM; the key read in each sheet agrees with it). The job
+  folders are kept. Backup before: `/mnt/ssd2/aimpromptu/backups/database-2026-12-17-before-chopin/`. A host script needs `AITU_DEVICE=cuda`, or it reads on the CPU.
+  Two crashes of the reader fixed (`fix/small/size.py`: an orphan head on no staff; `fix/figuras/palos.py`: a head with no score).
 - Then the other composers: 272 PDFs and 8,167 pages in all, about 9 to 10 hours (estimate).
 - From Phase 5: the `opencode` login in the container and an ingest there (`docker compose run --rm --no-deps backend opencode auth login --standalone opencode`);
   a reading beside the loaded transcription model (11 GB: start the backend with `AITU_PRELOAD_ENGINE=none` for a big ingestion).
@@ -415,3 +418,5 @@ name alone does not say which work it is.
 | 2026-12-16 | 5, 7 | Phase 5 done and closed by the user: the ingest job (`pdf_ingest/`), the image, the load test. The user's rule: the whole machine at 80 % or less (`AITU_MACHINE_MAX_PERCENT`), which leaves 7-8 readers; the 5-minute target is not met (7.1-8.1 min with the LLM). Task 7.0 added with what is left |
 | 2026-12-16 | 7 | Phase 7 cut to what is already read (the user); section 10b added with what stays pending, Chopin first |
 | 2026-12-16 | 7 | 7.1 to 7.3 and 7.5 done. The answers of the ontology on the copy were stored and applied to the real library, instead of asking again; two rules added to `library/ontology.py` |
+| 2026-12-17 | 10b | All of Chopin we hold read into the real library (the user, in the night) |
+| 2026-12-17 | 7 | The user looked at the section and accepted it; 09 done, merged into `master`. Section 10b stays for later (the other composers) |

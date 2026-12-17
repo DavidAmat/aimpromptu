@@ -100,8 +100,10 @@ Skipped by the user (2026-12-14): everything runs on this machine with its GPU, 
   - 38 of 38 sonatas shown; two faults of the ontology and one of the resume route corrected; 7 names by eye
 - [x] 7.3 The same on the real library, after a backup
   - 77 new projects (76 works shown); the 82 projects and every file of the user unchanged
-- [ ] 7.4 HUMAN INTERVENTION: the user looks at the section
+- [x] 7.4 HUMAN INTERVENTION: the user looks at the section
+  - accepted 2026-12-17, with all of Chopin (207 works)
 - [x] 7.5 Documentation; links check
-- [ ] 7.6 Merge at the user's word
+- [x] 7.6 Merge at the user's word
+  - merged into `master` 2026-12-17
 
 Pending for later (plan section 10b): all of Chopin (about 2 hours), then the other composers.

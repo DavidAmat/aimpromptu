@@ -59,6 +59,8 @@ def measure(scene: dict, cfg: Cfg | None = None) -> dict:
     small_st = {i for i, s in staffs.items() if s.get("small") or sp[i] < cfg.small_staff * top}
     rows = {}
     for h in scene.get("heads", []):
+        if h.get("pentagrama") is None:  # no staff to measure it by
+            continue
         b = h["box"]
         s = sp.get(int(h["pentagrama"]), NOMINAL)
         rows[h["id"]] = {"w24": (b[2] - b[0]) * NOMINAL / s, "h24": (b[3] - b[1]) * NOMINAL / s, "skip": int(h["pentagrama"]) in small_st}
@@ -84,6 +86,8 @@ def apply(scene: dict, img=None, cfg: Cfg | None = None, on: bool | None = None)
     out = copy.deepcopy(scene)
     if not (ON if on is None else on):
         return out, {}
+    # an orphan on no staff is a mark beside the system (the brace) taken for a small head: the reader cannot place it
+    out["heads"] = [h for h in out.get("heads", []) if h.get("pentagrama") is not None or h.get("owner") != "orphan"]
     m = measure(out, cfg)
     flag = {hid: r["small"] for hid, r in m.items() if not r["skip"]}  # the measured flag of every head of a normal staff
     adorno = _adorno_ids(out)

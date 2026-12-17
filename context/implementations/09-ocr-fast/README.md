@@ -1,6 +1,6 @@
 # 09-ocr-fast
 
-**State (2026-12-16): Phases 1, 2, 3, 5, 6 and 6b done; Phase 4 skipped by the user (everything runs on this GPU machine); Phase 7 in progress: the three books already read are in the real library (76 works in Classical); the user's look and the merge are left.** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
+**State (2026-12-17): done and merged into `master`. Phases 1, 2, 3, 5, 6, 6b and 7 done; Phase 4 skipped by the user. In the real library: the three books of Phase 7 and all of Chopin we hold (207 works). Left for later: the other composers (plan, section 10b).** The PDF reader of implementation 08 made fast (a page in 2 to 3 s at most, a
 150-page PDF in 5 minutes or less), big PDFs split into their works with a text OCR, and a first classical music section in the app
 (composer, genre folders, works). Branch `feat/ocr-fast`.
 

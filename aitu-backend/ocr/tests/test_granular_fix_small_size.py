@@ -140,3 +140,14 @@ def test_rule_two_heads_one_unit():
     boxes = {"heads": [{"line": 2, "part": "U", "unit": 0, "head": k, "id": f"h{k}", "box": hs[k]["box"]} for k in range(2)]}
     v = R.check(dict(lin, _linea=lin), reading, boxes)
     assert len(v) == 1
+
+
+def test_an_orphan_on_no_staff_is_dropped():
+    """the brace taken for a small head (Nocturne Op. 9 No. 1, first línea): it has no staff, and stopped the whole línea"""
+    from aitu_backend.ocr.granular.fix.small import size
+
+    ghost = {"id": "h0", "box": [32, 368, 45, 394], "pentagrama": None, "small": True, "owner": "orphan"}
+    note = {"id": "h1", "box": [100, 100, 129, 124], "pentagrama": 0, "small": False, "owner": "figura"}
+    staff = {"index": 0, "lines": [[0, 80, 104, 128, 152, 176], [500, 80, 104, 128, 152, 176]]}
+    out, _ = size.apply({"staffs": [staff], "heads": [ghost, note]})
+    assert [h["id"] for h in out["heads"]] == ["h1"]
