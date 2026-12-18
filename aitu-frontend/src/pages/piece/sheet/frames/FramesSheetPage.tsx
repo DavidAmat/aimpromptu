@@ -1368,7 +1368,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           <ScorePlayer
             compact
             audioUuid={audioUuid}
-            version={`${openedAtRevision ?? 0}.${audioLoads.loads}`}
+            version={`${openedAtRevision ?? 0}.${audioLoads.loads}.${sound.playKey}`}
             scoreSeconds={scoreSeconds}
             onTime={reportTime}
             controlsRef={player}

@@ -286,6 +286,31 @@ def test_a_folder_keeps_at_most_four_sound_files(tmp_path: Path) -> None:
     assert (folder / "sound-0100.wav").is_file() and len(list(folder.glob("sound-*.wav"))) <= 4
 
 
+def test_a_piece_file_is_flac_and_the_prune_covers_both_formats(tmp_path: Path) -> None:
+    folder = tmp_path / "pdf"
+    flac = render.make_now(folder / "sound-aaaa.flac", audio_job())
+    assert flac.read_bytes()[:4] == b"fLaC"
+    info = sf.info(str(flac))
+    assert (info.format, info.subtype, info.samplerate, info.channels) == (
+        "FLAC",
+        "PCM_16",
+        44_100,
+        2,
+    )
+    assert render.PIECE_SUFFIX == ".flac" and render.PIECE_MEDIA_TYPE == "audio/flac"
+    old = folder / "sound-0001.wav"  # a file of the older format
+    render.make_now(old, audio_job())
+    assert sf.info(str(old)).format == "WAV"
+    os.utime(old, (1, 1))
+    os.utime(flac, (2, 2))
+    for number in range(2, 8):
+        render.make_now(folder / f"sound-{number:04d}.flac", audio_job())
+        os.utime(folder / f"sound-{number:04d}.flac", (1_000 + number, 1_000 + number))
+    names = sorted(p.name for p in folder.glob("sound-*"))
+    assert len(names) == render.KEEP_FILES and "sound-0001.wav" not in names
+    assert "sound-aaaa.flac" not in names and names[-1] == "sound-0007.flac"
+
+
 # ------------------------------------------------------------------------------------------- the facade, the routes
 
 

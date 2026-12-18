@@ -14,7 +14,6 @@ from __future__ import annotations
 import io
 import os
 import time
-import wave
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -22,6 +21,7 @@ from typing import Any
 import numpy as np
 import pymupdf
 import pytest
+import soundfile as sf
 from fastapi.testclient import TestClient
 
 from aitu_backend.audio import store as audio_store
@@ -679,10 +679,10 @@ def test_a_passage_pasted_into_a_pdf_piece_keeps_the_print(client: TestClient) -
     assert marks(part, 0, last) == before
     assert any(n.frame >= last for n in sheet.notes)
     assert not bundle.read_timeline(part).audio and status.piece_status(part).scratch
-    assert played(client, part).headers["content-type"] == "audio/wav"
+    assert played(client, part).headers["content-type"] == "audio/flac"
     # the sound of the new notes is made; the one of the old notes may stay (at most 4 files are kept)
-    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")]
-    assert f"sound-{sound.key(part)}.wav" in names and len(names) <= 4
+    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.flac")]
+    assert f"sound-{sound.key(part)}.flac" in names and len(names) <= 4
 
 
 def test_the_ai_does_not_write_a_printed_sheet(client: TestClient) -> None:
@@ -712,25 +712,27 @@ def test_a_pdf_piece_plays_its_piano_sound(client: TestClient) -> None:
     piece.write(part, lineas_of("bars"), pages=[1])
     response = played(client, part)
     assert response.status_code == 200 and response.headers["content-type"] == sound.MEDIA_TYPE
-    with wave.open(io.BytesIO(response.content)) as handle:
-        # the sampled piano: stereo, 16 bits, 44.1 kHz
-        assert (handle.getframerate(), handle.getnchannels(), handle.getsampwidth()) == (
-            44_100,
-            2,
-            2,
-        )
-        seconds = handle.getnframes() / handle.getframerate()
+    assert response.headers["content-type"] == "audio/flac" and response.content[:4] == b"fLaC"
+    info = sf.info(io.BytesIO(response.content))
+    # the sampled piano: stereo, 16 bits, 44.1 kHz, FLAC
+    assert (info.samplerate, info.channels, info.subtype, info.format) == (
+        44_100,
+        2,
+        "PCM_16",
+        "FLAC",
+    )
+    seconds = info.frames / info.samplerate
     notes = stored_notes(part)
     assert seconds > float(np.max(notes.on_ms + notes.len_ms)) / 1000
-    first = sorted(paths.pdf_dir(part).glob("sound-*.wav"))
-    assert [p.name for p in first] == [f"sound-{sound.key(part)}.wav"]
+    first = sorted(paths.pdf_dir(part).glob("sound-*.flac"))
+    assert [p.name for p in first] == [f"sound-{sound.key(part)}.flac"]
     # a note taken off: the sound is made again; the older one stays (a folder keeps at most 4)
     ref = drawn(client, part)["notes"][0]["ref"]
     client.post(f"/sheet/{part}/remove", params={"width": 120}, json={"notes": [ref]})
     assert played(client, part).status_code == 200
-    now = sorted(paths.pdf_dir(part).glob("sound-*.wav"))
+    now = sorted(paths.pdf_dir(part).glob("sound-*.flac"))
     assert first[0] in now and len(now) == 2
-    assert f"sound-{sound.key(part)}.wav" in [p.name for p in now]
+    assert f"sound-{sound.key(part)}.flac" in [p.name for p in now]
 
 
 def test_the_sheet_answer_names_the_sound_of_the_notes(client: TestClient) -> None:
@@ -754,8 +756,8 @@ def test_the_sheet_answer_names_the_sound_of_the_notes(client: TestClient) -> No
     after = response.json()
     assert after["soundKey"] and after["soundKey"] != before["soundKey"]
     assert played(client, part).status_code == 200
-    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")]
-    assert f"sound-{after['soundKey']}.wav" in names and len(names) <= 4
+    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.flac")]
+    assert f"sound-{after['soundKey']}.flac" in names and len(names) <= 4
     # ... and says that the sound is made, in the answer
     assert {after["soundState"], before["soundState"]} <= {"ready", "preparing"}
     assert drawn(client, part)["soundState"] == "ready"

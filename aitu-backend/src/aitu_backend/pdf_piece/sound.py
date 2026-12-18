@@ -6,7 +6,7 @@ with the pedal lifted at every bar line, the equalizer and the room of the user'
 (:mod:`aitu_backend.sound`). It is the file that ``GET /audio/{uuid}/file`` serves for such a piece, a change of the
 project's rule "only recorded audio plays", for PDF pieces only.
 
-The file is ``sound-<key>.wav`` in the part's ``pdf/`` folder: its key names the notes, the bar lines and the setting
+The file is ``sound-<key>.flac`` (16-bit stereo 44.1 kHz FLAC) in the part's ``pdf/`` folder: its key names the notes, the bar lines and the setting
 (:func:`key`), so a change of any of them is another file and the Sheet tab loads the sound again. A render takes
 seconds, so it runs in the background (:func:`state`, :func:`file_if_ready`); :func:`wav_for` waits for it.
 """
@@ -37,9 +37,9 @@ __all__ = [
     "wav_for",
 ]
 
-#: The file made for a piece (its suffix and media type are in one place, :mod:`aitu_backend.sound.render`).
-FORMAT_SUFFIX = render.FORMAT_SUFFIX
-MEDIA_TYPE = render.MEDIA_TYPE
+#: The file made for a piece (FLAC: its suffix and media type are in :mod:`aitu_backend.sound.render`).
+FORMAT_SUFFIX = render.PIECE_SUFFIX
+MEDIA_TYPE = render.PIECE_MEDIA_TYPE
 
 #: What :func:`state` says: the file is there, it is being made, the last render failed, there is nothing to play.
 READY, PREPARING, FAILED, NONE = render.READY, render.PREPARING, render.FAILED, "none"

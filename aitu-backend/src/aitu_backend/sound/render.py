@@ -30,6 +30,8 @@ __all__ = [
     "FORMAT_SUFFIX",
     "KEEP_FILES",
     "MEDIA_TYPE",
+    "PIECE_MEDIA_TYPE",
+    "PIECE_SUFFIX",
     "PREPARING",
     "READY",
     "cache_key",
@@ -44,9 +46,15 @@ __all__ = [
 
 log = logging.getLogger(__name__)
 
-#: The file made for a piece: its name suffix and its media type are only here.
+#: The short files (the opening of the Classical page, the previews of Settings): WAV.
 FORMAT_SUFFIX = ".wav"
 MEDIA_TYPE = "audio/wav"
+#: The sound file of a PDF piece (long: 49 MB against 127 MB for 12 minutes, and as exact a seek as WAV
+#: in Chromium): FLAC. The name suffix of a file says its format (see :func:`write_audio`).
+PIECE_SUFFIX = ".flac"
+PIECE_MEDIA_TYPE = "audio/flac"
+#: The soundfile format and subtype of each file suffix.
+_FORMATS = {FORMAT_SUFFIX: ("WAV", "PCM_16"), PIECE_SUFFIX: ("FLAC", "PCM_16")}
 #: How many ``sound-*`` files a folder keeps (the newest ones).
 KEEP_FILES = 4
 #: A piece with no notes has this much silence.
@@ -176,10 +184,12 @@ def setting_version(sound: setting.SoundSetting) -> str:
     return hashlib.sha256(text.encode("ascii")).hexdigest()[:8]
 
 
-def write_audio(path: Path, audio: np.ndarray, sr: int) -> None:
-    """Write the audio as the file of :data:`FORMAT_SUFFIX` (stereo, 16-bit PCM). The name of
-    ``path`` may end in anything (a ``.tmp``): the format is named here, not by the suffix."""
-    sf.write(str(path), audio, sr, format="WAV", subtype="PCM_16")
+def write_audio(path: Path, audio: np.ndarray, sr: int, *, suffix: str = FORMAT_SUFFIX) -> None:
+    """Write the audio as a stereo 16-bit file of the format of ``suffix`` (:data:`FORMAT_SUFFIX`, WAV, or
+    :data:`PIECE_SUFFIX`, FLAC). The name of ``path`` may end in anything (a ``.tmp``): the format is named
+    by ``suffix``, not by the name."""
+    kind, subtype = _FORMATS[suffix]
+    sf.write(str(path), audio, sr, format=kind, subtype=subtype)
 
 
 # ------------------------------------------------------------------------------- background renders
@@ -195,7 +205,11 @@ _failed: dict[str, str] = {}
 
 def _prune(path: Path) -> None:
     """Keep the newest :data:`KEEP_FILES` sound files of the folder, and always ``path``."""
-    files = [p for p in path.parent.glob(f"sound-*{FORMAT_SUFFIX}") if p.is_file()]
+    files = [
+        p
+        for p in path.parent.glob("sound-*")
+        if p.suffix in _FORMATS and p.is_file()  # a ``.tmp`` of a render under way is not one
+    ]
     files.sort(key=lambda p: p.stat().st_mtime_ns, reverse=True)
     keep = {path, *files[:KEEP_FILES]}
     for old in files:
@@ -209,7 +223,7 @@ def _run(path: Path, job: Callable[[], tuple[np.ndarray, int]]) -> None:
     try:
         audio, sr = job()
         path.parent.mkdir(parents=True, exist_ok=True)
-        write_audio(tmp, audio, sr)
+        write_audio(tmp, audio, sr, suffix=path.suffix if path.suffix in _FORMATS else FORMAT_SUFFIX)
         tmp.replace(path)
         _prune(path)
     except BaseException as exc:
