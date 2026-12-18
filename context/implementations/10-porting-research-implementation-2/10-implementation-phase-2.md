@@ -21,3 +21,20 @@ Chosen (7 excerpts, from 0 ms to the bar line closest to 25 s; the first bar lin
 The excerpts are stored by work (composer, genre, opus, number) and resolved to the master's project at run time, so a new reading
 of a work keeps its excerpt. **Ballade No. 1 Op. 23** (4f642033fc304a8293721fa4690da72e, last bar line at 809 s = 13.5 min) is the
 long work of the speed target (12 minutes in 60 s).
+
+## Result
+
+- Table `sound_settings` (user_id PK -> users.id ON DELETE CASCADE, setting JSON, updated_at), revision 0012, live on the real
+  database since 2026-12-18 (backup before: `/mnt/ssd2/aimpromptu/.database-20261218-124819.tar.zst`). `sound/store.py`: mine ->
+  master's -> DEFAULT; an invalid row counts as none.
+- API `api/sound.py` (USER_ROUTERS): GET/PUT/DELETE `/sound/setting`, GET `/sound/excerpts`, GET `/sound/excerpts/{id}/ours.wav?s=`
+  (base64url of the canonical JSON; immutable cache with `s`), GET `/sound/excerpts/{id}/real.wav`. Previews in
+  `tmp/<user>/sound-preview/`, newest 60. Reference "ours" = the pianist's MIDI with only the tone of the setting (level, EQ, room),
+  cut after the warm-up, normalized to -18 LUFS like the real one. Chopin = notes before end_ms + 2 s tail.
+- Live: a reference pair 2.5 s cold, a Chopin excerpt 1.8 s cold; the 17 default renders were warmed before the gate (30.7 s).
+- Page `aitu-frontend/src/pages/settings/` (SettingsPage, ExcerptLists, SoundControls, useExcerptPlayer, words), route `/settings`,
+  sidebar item "Settings" for every signed-in user. Synthetic room is labelled "Made room". `check:settings` green.
+- `check:piano-sound` (temporary copy of Nocturne Op. 9 No. 2): preparing 4.85 s, `audio/flac` (206), 117.35 s audio vs last note
+  end 112.75 s; seek lands at 0.0 ms at 2 s, middle and end; cursor trails the audio by 10-14 ms median while playing (one animation
+  frame); setting change -> new key, new file; Play mode plays; copy deleted; 0 setting rows after.
+- The ScorePlayer URL now carries the sound key (`?v=<rev>.<loads>.<key>`), so a reload never reuses an old cached file.

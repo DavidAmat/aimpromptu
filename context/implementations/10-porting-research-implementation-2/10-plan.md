@@ -13,9 +13,9 @@ Branch: `feat/piano-sound` (the name the hand-off proposes).
 | Phase | Title | Model | Status |
 |---|---|---|---|
 | 0 | Install and prove | Opus 5.5 (orchestrator) | done |
-| 1 | The engine in the backend | Opus 5.5 (orchestrator) | in progress |
-| 2 | Settings: storage, API and page | Opus 5.5 (orchestrator) | not started |
-| 3 | The user's listening gate | Opus 5.5 (orchestrator) | not started |
+| 1 | The engine in the backend | Opus 5.5 (orchestrator) | done |
+| 2 | Settings: storage, API and page | Opus 5.5 (orchestrator) | done |
+| 3 | The user's listening gate | Opus 5.5 (orchestrator) | in progress |
 | 4 | Docs and closure | Opus 5.5 (orchestrator) | not started |
 | 5 | Transkun in the app (only with the user's yes) | Opus 5.5 (orchestrator) | not started |
 
@@ -154,3 +154,5 @@ Only with the user's yes at the end of Phase 4 (HANDOFF section 6). Planned then
 | Date | Phase | Change |
 |---|---|---|
 | 2026-12-18 | - | Plan written. |
+| 2026-12-18 | 1 | Chunked parallel rendering added (`sound/chunks.py`): one process missed the 60 s target (83.5 s for 13.5 min). Format FLAC. |
+| 2026-12-18 | 2 | The reference pairs use the pianist's own pedal and velocities; the setting's pedal and velocity controls apply only to the Chopin excerpts. Excerpts of the master's library are read by every user (second cross-user read, to write in `07-database.md` in Phase 4). |

@@ -8,17 +8,17 @@
 - [x] 0.5 The 10 reference renders pass length, clipping, onset and level checks (offset 0.25 ms: none applied; 0 clips; level -6.2 LUFS; EQ default measured)
 
 ## Phase 1: The engine in the backend (Opus 5.5 orchestrator)
-- [ ] 1.1 Setting, pedal and MIDI modules with tests
-- [ ] 1.2 Effects chain with tests
-- [ ] 1.3 Assets, engine, render, cache, facade; callers and old tests
-- [ ] 1.4 File format chosen by the timing rule; "Preparing the sound" state
-- [ ] 1.5 Speed targets and the full test suite
+- [x] 1.1 Setting, pedal and MIDI modules with tests (46 tests)
+- [x] 1.2 Effects chain with tests (EQ error at most 0.38 dB, wet level exact, LUFS within 0.003)
+- [x] 1.3 Assets, engine, render, cache, facade; callers and old tests (manifest 691 files; 202 while preparing)
+- [x] 1.4 File format chosen by the timing rule; "Preparing the sound" state (FLAC; seek error 0.0 ms in the Sheet tab)
+- [x] 1.5 Speed targets and the full test suite (13.5-min Ballade in 11.2 s, 25 s in 1.6 s; suite green but 1 failure from 09: the reader copy differs from the lab)
 
 ## Phase 2: Settings: storage, API and page (Opus 5.5 orchestrator)
-- [ ] 2.1 Table `sound_settings` and the sound API with tests
-- [ ] 2.2 The Chopin excerpts
-- [ ] 2.3 The Settings page
-- [ ] 2.4 Browser check: save, Sheet tab with the saved setting, reference pairs
+- [x] 2.1 Table `sound_settings` and the sound API with tests (revision 0012 live, 0 rows; 34 tests)
+- [x] 2.2 The Chopin excerpts (7 works, about 25 s each)
+- [x] 2.3 The Settings page (check:settings green)
+- [x] 2.4 Browser check: save, Sheet tab with the saved setting, reference pairs (check:piano-sound green on a copy; setting row removed after)
 
 ## Phase 3: The user's listening gate (Opus 5.5 orchestrator)
 - [ ] 3.1 The user listened and said yes (fixes listed below)
