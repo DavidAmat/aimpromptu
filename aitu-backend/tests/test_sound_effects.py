@@ -96,9 +96,10 @@ def test_add_room_wet_level_length_and_dry_part() -> None:
         y = fx.add_room(x, ir, wet_db)
         assert y.dtype == np.float32
         assert y.shape == (len(x) + len(ir) - 1, 2)
-        # the dry part is not delayed: before the first wet sample, output == input
+        # the dry part is not delayed: before the first wet sample, output == input (the float32 FFT of the wet
+        # part leaves noise of about 1e-9 there)
         pre = int(0.010 * SR) - 5
-        assert np.array_equal(y[:pre], x[:pre])
+        assert np.allclose(y[:pre], x[:pre], rtol=0, atol=1e-7)
         wet = y[: len(x)].astype(np.float64) - x
         measured = 20 * math.log10(rms(wet) / rms(x))
         assert abs(measured - wet_db) < 0.1
@@ -271,3 +272,80 @@ def test_chain_end_to_end() -> None:
     # without a room the length is unchanged
     dry = fx.chain(x, SR, level_db=0.0, eq_db=[0.0] * 7, ir=None, wet_db=-18.0)
     assert dry.shape == x.shape and dry.dtype == np.float32
+
+
+# ----------------------------------------------------------------------------------------------
+# speed: the pieces and threads give the same answer as the plain computation
+
+
+def test_convolve_long_equals_one_oaconvolve() -> None:
+    from scipy.signal import oaconvolve
+
+    x = noise(12.0, seed=3)
+    ir = np.random.default_rng(4).standard_normal((20_000, 2)).astype(np.float32) * 0.01
+    got = fx.convolve_long(x, ir)
+    want = np.stack(
+        [oaconvolve(x[:, c].astype(np.float64), ir[:, c].astype(np.float64)) for c in range(2)],
+        axis=1,
+    )
+    assert got.shape == want.shape and got.dtype == np.float32
+    assert np.max(np.abs(got - want)) < 1e-5 * np.max(np.abs(want))
+    mono = fx.convolve_long(x, ir[:, 0])  # a mono response is used for both channels
+    assert np.allclose(mono[:, 1], mono[:, 0] * 0 + fx.convolve_long(x, ir[:, [0, 0]])[:, 1])
+
+
+def test_equalizer_fir_equals_the_curve_on_the_fft_of_the_whole() -> None:
+    from scipy.fft import irfft, next_fast_len, rfft, rfftfreq
+
+    gains = (12.0, -12.0, 12.0, -12.0, 12.0, -12.0, 12.0)  # the hardest curve the setting allows
+    x = noise(15.0, seed=5)
+    n_fft = next_fast_len(len(x) + SR)
+    h = 10.0 ** (fx.eq_curve_db(rfftfreq(n_fft, 1.0 / SR), gains) / 20.0)
+    want = irfft(rfft(x.astype(np.float64), n_fft, axis=0) * h[:, None], n_fft, axis=0)[: len(x)]
+    got = fx.equalize(x, SR, gains)
+    assert np.max(np.abs(got - want)) < 1e-4 * np.max(np.abs(want))
+
+
+def test_loudness_in_pieces_equals_the_filter_on_the_whole() -> None:
+    from scipy.signal import lfilter
+
+    x = noise(30.0, seed=6) * np.linspace(0.2, 1.5, 30 * SR)[:, None].astype(
+        np.float32
+    )  # it changes along the way
+    b, a = fx._k_weighting(SR)
+    y = x.astype(np.float64)
+    for i in range(2):
+        y = lfilter(b[i], a[i], y, axis=0)
+    assert np.allclose(fx._weighted_energy(x, SR), np.sum(y * y, axis=1), rtol=1e-9, atol=1e-14)
+
+
+def test_the_limiter_touches_only_the_stretches_around_the_peaks() -> None:
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+    x = noise(20.0, seed=7) * 0.3
+    for at in (
+        3,
+        44_100 * 5 + 17,
+        44_100 * 5 + 300,
+        44_100 * 12,
+        len(x) - 2,
+    ):  # two peaks close together, one at an edge
+        x[at] = 0.99
+    y = fx.soft_limit(x, SR, -1.0)
+    ceiling = 10.0 ** (-1.0 / 20.0)
+    knee = ceiling * 10.0 ** (-fx.KNEE_DB / 20.0)
+    peak = np.max(np.abs(x.astype(np.float64)), axis=1)  # the plain way, on the whole signal
+    wanted = np.ones_like(peak)
+    over = peak > knee
+    wanted[over] = (
+        knee + (ceiling - knee) * np.tanh((peak[over] - knee) / (ceiling - knee))
+    ) / peak[over]
+    half = int(round(fx.LIMITER_LOOKAHEAD_MS * 1e-3 * SR))
+    wanted = uniform_filter1d(
+        minimum_filter1d(wanted, 2 * half + 1, mode="nearest"), 2 * half + 1, mode="nearest"
+    )
+    want = np.clip(x * wanted[:, None], -ceiling, ceiling).astype(np.float32)
+    assert np.array_equal(y, want)
+    assert np.array_equal(
+        fx.soft_limit(x * 0.1, SR, -1.0), (x * 0.1).astype(np.float32)
+    )  # no peak: unchanged

@@ -14,11 +14,12 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy.fft import irfft, next_fast_len, rfft, rfftfreq
+from scipy.fft import irfft, rfftfreq
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, lfilter, oaconvolve, resample_poly, sosfilt
 
@@ -48,6 +49,16 @@ RELATIVE_GATE_LU = -10.0
 KNEE_DB = 3.0
 LIMITER_LOOKAHEAD_MS = 5.0
 
+# Speed: the long convolutions and the K-weighting filter of a long piece are cut in time into
+# pieces that run in at most this many threads (scipy releases the GIL), in float32 where the
+# precision allows it. The results equal the one-piece computation to float32 noise.
+WORKERS = 4
+#: The equalizer is an FIR of 2 * EQ_HALF_TAPS samples at 44.1 kHz (scaled with the rate).
+EQ_HALF_TAPS = 16384
+#: The K-weighting filters each piece after this much earlier signal, so the pieces join exactly
+#: (the filters forget their past in tens of milliseconds).
+FILTER_WARMUP_S = 1.0
+
 
 def _check_stereo(x: np.ndarray, name: str = "x") -> None:
     if x.ndim != 2 or x.shape[1] != 2:
@@ -55,8 +66,15 @@ def _check_stereo(x: np.ndarray, name: str = "x") -> None:
 
 
 def _rms(x: np.ndarray) -> float:
-    """RMS over the whole array (all channels)."""
-    return float(np.sqrt(np.mean(np.square(x, dtype=np.float64)))) if x.size else 0.0
+    """RMS over the whole array (all channels), summed in float64 a piece at a time."""
+    if not x.size:
+        return 0.0
+    flat = x.reshape(-1)
+    total = 0.0
+    for start in range(0, flat.size, 1 << 21):
+        piece = flat[start : start + (1 << 21)].astype(np.float64)
+        total += float(np.dot(piece, piece))
+    return math.sqrt(total / flat.size)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -84,12 +102,57 @@ def eq_curve_db(freqs_hz: np.ndarray, gains_db: Sequence[float]) -> np.ndarray:
     return g[i] + s * (g[i + 1] - g[i])
 
 
+def _cut(n: int, parts: int) -> list[tuple[int, int]]:
+    """``n`` samples cut into at most ``parts`` pieces ``(start, stop)`` of about the same length."""
+    parts = max(1, min(parts, n))
+    edges = np.linspace(0, n, parts + 1).astype(np.int64)
+    return [(int(a), int(b)) for a, b in zip(edges[:-1], edges[1:]) if b > a]
+
+
+def convolve_long(x: np.ndarray, ir: np.ndarray) -> np.ndarray:
+    """The full convolution of the stereo ``x`` (n, 2) with ``ir`` (m,) or (m, 2): float32 (n + m - 1, 2).
+
+    The signal is cut in time into pieces that are convolved (FFT, float32) in :data:`WORKERS`
+    threads, and the results are added where they belong (overlap-add), so it is the same
+    convolution as one ``oaconvolve`` call, to float32 noise.
+    """
+    x = np.asarray(x, dtype=np.float32)
+    h = np.asarray(ir, dtype=np.float32)
+    if h.ndim == 1:
+        h = np.stack([h, h], axis=1)
+    n, m = len(x), len(h)
+    out = np.zeros((n + m - 1, 2), dtype=np.float32)
+    # About two pieces for each channel and worker, each at least four times as long as the response.
+    parts = max(1, min(WORKERS, n // (4 * m)))
+    jobs = [(c, a, b) for c in range(2) for a, b in _cut(n, parts)]
+
+    def run(job: tuple[int, int, int]) -> np.ndarray:
+        c, a, b = job
+        return oaconvolve(x[a:b, c], h[:, c])
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for (c, a, _b), piece in zip(jobs, pool.map(run, jobs)):
+            out[a : a + len(piece), c] += piece
+    return out
+
+
+def _eq_fir(sr: int, gains_db: np.ndarray) -> tuple[np.ndarray, int]:
+    """The zero-phase impulse response of the equalizer curve and its half length: ``2 * half``
+    samples with the centre at index ``half``. The curve is smooth, so the response is short."""
+    half = max(int(round(EQ_HALF_TAPS * sr / 44_100.0)), 64)
+    grid = 8 * half  # a long grid so the tail that is cut does not wrap round
+    h = 10.0 ** (eq_curve_db(rfftfreq(grid, 1.0 / sr), gains_db) / 20.0)
+    ir = np.roll(irfft(h, grid), half)[: 2 * half]
+    return ir, half
+
+
 def equalize(x: np.ndarray, sr: int, gains_db: Sequence[float]) -> np.ndarray:
     """Zero-phase 7-band equalizer.
 
     ``gains_db`` has seven values: below 125 Hz, 125-250, 250-500, 500-1k, 1k-2k, 2k-4k and above
-    4k. The curve multiplies the FFT of the whole signal (padded by one second), so nothing moves
-    in time. All-zero gains return the input unchanged.
+    4k. The curve is a symmetric FIR of about 0.75 s (its tail is far below -100 dB: the curve is
+    smooth), applied by overlap-add FFT convolution, so nothing moves in time. All-zero gains
+    return the input unchanged.
     """
     _check_stereo(x)
     g = np.asarray(gains_db, dtype=np.float64)
@@ -97,11 +160,8 @@ def equalize(x: np.ndarray, sr: int, gains_db: Sequence[float]) -> np.ndarray:
         raise ValueError(f"gains_db needs 7 values, got {g.shape}")
     if not np.any(g) or len(x) == 0:
         return x.astype(np.float32, copy=True)
-    n = len(x)
-    n_fft = next_fast_len(n + int(sr))
-    spectrum = rfft(x.astype(np.float64), n_fft, axis=0)
-    h = 10.0 ** (eq_curve_db(rfftfreq(n_fft, 1.0 / sr), g) / 20.0)
-    return irfft(spectrum * h[:, None], n_fft, axis=0)[:n].astype(np.float32)
+    ir, half = _eq_fir(int(sr), g)
+    return convolve_long(x, ir)[half : half + len(x)]
 
 
 # ----------------------------------------------------------------------------------------------
@@ -196,20 +256,22 @@ def add_room(x: np.ndarray, ir: np.ndarray, wet_db: float) -> np.ndarray:
     input gives silence (no division by zero).
     """
     _check_stereo(x)
-    ir = np.asarray(ir, dtype=np.float64)
+    ir = np.asarray(ir)
     if ir.ndim == 1:
         ir = ir[:, None]
     n, m = len(x), len(ir)
-    out = np.zeros((n + m - 1, 2), dtype=np.float64)
-    out[:n] = x
     if n == 0 or m == 0:
-        return out.astype(np.float32)
-    wet = oaconvolve(x.astype(np.float64), ir, axes=0)
+        out = np.zeros((n + m - 1, 2), dtype=np.float32)
+        out[:n] = x
+        return out
+    wet = convolve_long(x, ir)
     wet_rms = _rms(wet[:n])
     if wet_rms > 0.0:
-        wet *= _rms(x) * 10.0 ** (wet_db / 20.0) / wet_rms
-        out += wet
-    return out.astype(np.float32)
+        wet *= np.float32(_rms(x) * 10.0 ** (wet_db / 20.0) / wet_rms)
+    else:
+        wet[:] = 0.0
+    wet[:n] += x
+    return wet
 
 
 # ----------------------------------------------------------------------------------------------
@@ -237,24 +299,45 @@ def _k_weighting(sr: int) -> tuple[np.ndarray, np.ndarray]:
     return np.stack([b1, b2]), np.stack([a1, a2])
 
 
+def _weighted_energy(x: np.ndarray, sr: int) -> np.ndarray:
+    """The energy of each sample after the K-weighting, summed over the two channels: float64 (n,).
+
+    The signal is cut in time into pieces filtered in :data:`WORKERS` threads; each piece starts
+    :data:`FILTER_WARMUP_S` before its own start, so the join is exact to float noise.
+    """
+    b, a = _k_weighting(int(sr))
+    n = len(x)
+    warm = int(FILTER_WARMUP_S * sr)
+    energy = np.empty(n, dtype=np.float64)
+    pieces = _cut(n, WORKERS * 2 if n >= 8 * warm else 1)
+
+    def run(span: tuple[int, int]) -> None:
+        start, stop = span
+        first = max(0, start - warm)
+        y = x[first:stop].astype(np.float64)
+        for i in range(2):
+            y = lfilter(b[i], a[i], y, axis=0)
+        energy[start:stop] = np.einsum("ij,ij->i", y, y)[start - first :]
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        list(pool.map(run, pieces))
+    return energy
+
+
 def loudness_lufs(x: np.ndarray, sr: int) -> float:
     """Integrated loudness in LUFS by ITU-R BS.1770-4: K-weighting, 400 ms blocks with 75 %
     overlap, absolute gate at -70 LUFS and relative gate 10 LU under the gated mean. Both channels
     have weight 1. Returns ``-inf`` for silence. A signal shorter than one block counts as one
     block."""
     _check_stereo(x)
-    b, a = _k_weighting(int(sr))
-    y = x.astype(np.float64)
-    for i in range(2):
-        y = lfilter(b[i], a[i], y, axis=0)
-    n = len(y)
+    n = len(x)
     if n == 0:
         return -math.inf
     block = min(int(round(BLOCK_S * sr)), n)
     step = max(1, int(round(BLOCK_STEP_S * sr)))
     starts = np.arange(0, n - block + 1, step)
-    csum = np.vstack([np.zeros((1, 2)), np.cumsum(y * y, axis=0)])
-    z = ((csum[starts + block] - csum[starts]) / block).sum(axis=1)  # channel weights are 1
+    csum = np.concatenate([[0.0], np.cumsum(_weighted_energy(x, sr))])
+    z = (csum[starts + block] - csum[starts]) / block  # channel weights are 1
     with np.errstate(divide="ignore"):
         loud = -0.691 + 10.0 * np.log10(z)
     keep = loud > ABSOLUTE_GATE_LUFS
@@ -275,20 +358,37 @@ def soft_limit(x: np.ndarray, sr: int, peak_dbfs: float = -1.0) -> np.ndarray:
     from the larger absolute value) is applied with a look-ahead: a centred minimum over 5 ms each
     side followed by a centred moving average of the same width, so the gain never exceeds what
     each sample needs and the signal does not move in time.
+
+    Only the stretches around the samples over the knee are touched (a piece is mostly under it);
+    the rest of the signal is returned as it is.
     """
     ceiling = 10.0 ** (peak_dbfs / 20.0)
     knee = ceiling * 10.0 ** (-KNEE_DB / 20.0)
-    peak = np.max(np.abs(x.astype(np.float64)), axis=1)
-    over = peak > knee
-    wanted = np.ones_like(peak)
-    p = peak[over]
-    wanted[over] = (knee + (ceiling - knee) * np.tanh((p - knee) / (ceiling - knee))) / p
-    if over.any():
-        half = max(1, int(round(LIMITER_LOOKAHEAD_MS * 1e-3 * sr)))
+    out = np.array(x, dtype=np.float32, copy=True)
+    if not len(x):
+        return out
+    peak = np.maximum(np.abs(x[:, 0]), np.abs(x[:, 1]))
+    over = np.flatnonzero(peak > knee)
+    if over.size == 0:
+        return out
+    half = max(1, int(round(LIMITER_LOOKAHEAD_MS * 1e-3 * sr)))
+    reach = 2 * half  # the minimum and then the average each reach `half` samples
+    # Over-samples closer than twice the reach share a stretch; a stretch is padded by the reach
+    # (the gain is 1 beyond it, which is also what the "nearest" edge of the filters repeats).
+    breaks = np.flatnonzero(np.diff(over) > 2 * reach + 2) + 1
+    firsts = np.concatenate([[0], breaks])
+    lasts = np.concatenate([breaks - 1, [over.size - 1]])
+    for first, last in zip(over[firsts], over[lasts]):
+        lo, hi = max(0, int(first) - reach - 1), min(len(x), int(last) + reach + 2)
+        seg = x[lo:hi].astype(np.float64)
+        p = np.max(np.abs(seg), axis=1)
+        wanted = np.ones_like(p)
+        up = p > knee
+        wanted[up] = (knee + (ceiling - knee) * np.tanh((p[up] - knee) / (ceiling - knee))) / p[up]
         wanted = minimum_filter1d(wanted, 2 * half + 1, mode="nearest")
         wanted = uniform_filter1d(wanted, 2 * half + 1, mode="nearest")
-    y = x * wanted[:, None]
-    return np.clip(y, -ceiling, ceiling).astype(np.float32)
+        out[lo:hi] = np.clip(seg * wanted[:, None], -ceiling, ceiling).astype(np.float32)
+    return out
 
 
 def normalize(

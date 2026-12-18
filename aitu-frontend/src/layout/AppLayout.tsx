@@ -44,6 +44,7 @@ import PersonIcon from "@mui/icons-material/PersonOutlined";
 import PianoIcon from "@mui/icons-material/PianoOutlined";
 import PublicIcon from "@mui/icons-material/PublicOutlined";
 import ScienceIcon from "@mui/icons-material/ScienceOutlined";
+import SettingsIcon from "@mui/icons-material/SettingsOutlined";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { requestsApi } from "../api";
 import { COUNTS_EVENT } from "../pages/requests/words";
@@ -293,6 +294,11 @@ export function AppLayout() {
       ],
     });
   }
+
+  // Settings (implementation 10, Phase 2): last, for every signed-in user, just above the user menu.
+  groups.push({
+    items: [{ label: "Settings", to: ROUTES.settings, icon: <SettingsIcon />, active: under(ROUTES.settings) }],
+  });
 
   return (
     <AppShell

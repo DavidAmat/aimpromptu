@@ -108,6 +108,7 @@ import type { SheetStep } from "../SheetPage";
 import { besideOnScreen, clearOfRange, firstLineBoxOf, screenBoxOf } from "../toolboxPlacement";
 import { AiHistoryPanel } from "./AiHistoryPanel";
 import { AiRunPanel } from "./AiRunPanel";
+import { useSoundReady } from "./useSoundReady";
 import { ENHANCE_PANEL_WIDTH, type BatchPreview } from "./batches";
 import { EnhanceDialog, type EnhanceTab, type StretchHand } from "./EnhanceDialog";
 import { FramesLyricsToolbox } from "./FramesLyricsToolbox";
@@ -235,7 +236,11 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
     useFramesSheet(audioUuid, width, {
     onChanged: step.onChanged,
   });
-  const audioRevision = sheet ? `${sheet.audioRevision}:${sheet.soundKey ?? ""}` : null;
+  // The sound of a PDF piece is made in the background (implementation 10): the player loads it, and loads a new one,
+  // only when it is ready, and keeps the old one (and its place) until then.
+  const sound = useSoundReady(audioUuid, sheet ? sheet.soundKey : undefined, sheet?.soundState);
+  const soundWaiting = sound.state !== "ready";
+  const audioRevision = sheet && sound.playKey !== null ? `${sheet.audioRevision}:${sound.playKey}` : null;
   if (audioRevision !== null && audioRevision !== audioLoads.revision) {
     // Set while drawing (React's pattern for state that follows a value): the first answer only notes the revision.
     setAudioLoads((now) => ({ revision: audioRevision, loads: now.revision === null ? now.loads : now.loads + 1 }));
@@ -390,13 +395,13 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const fromMs = playView?.fromMs ?? null;
   const [startedAt, setStartedAt] = useState<string | null>(null);
   useEffect(() => {
-    if (!sheet || fromMs === null || startedAt === `${audioUuid}:${fromMs}`) return;
+    if (!sheet || soundWaiting || fromMs === null || startedAt === `${audioUuid}:${fromMs}`) return;
     const wait = window.setTimeout(() => {
       player.current?.seek(fromMs / 1000);
       setStartedAt(`${audioUuid}:${fromMs}`);
     }, 120);
     return () => window.clearTimeout(wait);
-  }, [sheet, fromMs, startedAt, audioUuid, player]);
+  }, [sheet, soundWaiting, fromMs, startedAt, audioUuid, player]);
 
   // A take just promoted (Record in Sheet): the cursor goes where it went in. Its undo is the last step of the log.
   const promoted = (location.state as { promoted?: { part: string; atMs: number } } | null)?.promoted ?? null;
@@ -1148,6 +1153,8 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           shortcut="Space"
           icon={playing ? <PauseIcon /> : <PlayArrowIcon />}
           onClick={() => player.current?.toggle()}
+          disabled={soundWaiting}
+          disabledTitle="Preparing the sound…"
           placement={placement}
           data-testid={id("sheet-play")}
         />
@@ -1345,7 +1352,19 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             }
           />
         ) : null}
-        {sheet && !empty ? (
+        {sheet && !empty && soundWaiting ? (
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }} role="status" data-testid="sound-state">
+            <Typography variant="body2" color="text.secondary">
+              {sound.state === "failed" ? "The sound could not be made." : "Preparing the sound…"}
+            </Typography>
+            {sound.state === "failed" ? (
+              <PillButton kind="quiet" size="small" onClick={sound.retry} data-testid="sound-retry">
+                Try again
+              </PillButton>
+            ) : null}
+          </Stack>
+        ) : null}
+        {sheet && !empty && sound.playKey !== null ? (
           <ScorePlayer
             compact
             audioUuid={audioUuid}
@@ -1354,7 +1373,7 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             onTime={reportTime}
             controlsRef={player}
             onPlaying={reportPlaying}
-            keys={!playMode && role !== "current"}
+            keys={!playMode && role !== "current" && !soundWaiting}
             headless={playMode}
             stopAt={playView?.toMs != null ? playView.toMs / 1000 : null}
             onEnded={playView?.onEnded}

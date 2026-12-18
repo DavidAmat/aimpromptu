@@ -60,6 +60,31 @@ def _temporary_database(
     database.forget_engines()
 
 
+def pytest_configure(config: pytest.Config) -> None:
+    config.addinivalue_line(
+        "markers",
+        "real_sound: the piano sound is made by the real renderer, not the fake of tests/sound_fakes.py",
+    )
+
+
+@pytest.fixture(autouse=True)
+def _fake_piano(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """The piano sound of a PDF piece is a fast fake (no renderer, no samples), unless the test is marked
+    ``real_sound``. The background worker is waited for before the fake goes, so no render of one test runs in the
+    next."""
+    if request.node.get_closest_marker("real_sound") is not None:
+        yield
+        return
+    import sound_fakes  # noqa: PLC0415
+
+    from aitu_backend.sound import render  # noqa: PLC0415
+
+    sound_fakes.calls.clear()
+    monkeypatch.setattr(render, "render", sound_fakes.fake_render)
+    yield
+    render.wait_idle()
+
+
 def _as_master() -> CurrentUser:
     return CurrentUser(ensure_master_user(), "master", "master")
 

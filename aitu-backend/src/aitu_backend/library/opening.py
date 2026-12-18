@@ -1,8 +1,9 @@
 """The opening of a work of the classical section (implementation 09, Phase 6b, section 8.1 of the notes): the first bars of
 its right hand drawn small on one staff, and the same stretch played with both hands.
 
-* :func:`version` is what ``WorkRow.opening`` holds: the size and the time of ``sheet.f1`` and the design of this module,
-  one ``stat`` a row; ``None`` when the part has no sheet. A new sheet is a new version.
+* :func:`version` is what ``WorkRow.opening`` holds: the size and the time of ``sheet.f1``, the design of this module and
+  the user's sound setting, one ``stat`` a row; ``None`` when the part has no sheet. A new sheet or a new sound setting is
+  a new version.
 * :func:`stretch` cuts the stretch: it starts at the first note of the right hand and ends at a bar line, the most bars
   (at most :data:`MAX_BARS`) that fit in :data:`MAX_WIDTH` staff spaces, at least one; a first bar that is longer is cut
   after the last column that fits (never inside a beam or a tuplet). Only the notes of the right hand go in: the left hand
@@ -11,8 +12,9 @@ its right hand drawn small on one staff, and the same stretch played with both h
   staves, so the picture is made of the system it plans with the second staff, the brace and the joining line taken
   away, the bar lines cut at the staff and the box cut to the staff and its ink. No page furniture, a transparent
   background, 5 px a staff space.
-* :func:`wav_file` plays the same stretch, both hands, with the sound of ``pdf_piece/sound.py``: only the notes of the
-  stretch are synthesized, at most :data:`MAX_SECONDS` long, with a short fade.
+* :func:`wav_file` plays the same stretch, both hands, with the sampled piano of ``aitu_backend/sound`` and the bar lines
+  of the stretch: only the notes of the stretch are rendered, at most :data:`MAX_SECONDS` long, with a short fade (stereo,
+  16 bits, 44.1 kHz).
 
 Both are kept as files beside the temporary files of the part (``tmp/<user>/<part>/opening/``), named by the version, and
 made again when the sheet changes. The module imports no OCR and no torch; the engine, the notes and the sound are
@@ -81,6 +83,18 @@ def version_of_path(sheet_path: Path) -> str | None:
     return f"{DESIGN}.{stat.st_size}.{stat.st_mtime_ns // 1_000_000}"
 
 
+def _sound_version() -> str:
+    """The part of every version that changes with the sound setting of the user of this request."""
+    from aitu_backend.sound import render, store  # noqa: PLC0415
+
+    return render.setting_version(store.setting_for_current_user())
+
+
+def _versioned(found: str | None, sound_version: str) -> str | None:
+    """``found`` with the sound setting's version at its end; ``None`` stays ``None``."""
+    return None if found is None else f"{found}.{sound_version}"
+
+
 def _sheet_path(layer_dir: Path, project_id: str, part_id: str) -> Path:
     return layer_dir / project_id / "parts" / part_id / "sheet.f1"
 
@@ -89,13 +103,15 @@ def version(owner: int, project_id: str, part_id: str | None, layer: str = "vaul
     """The opening version of one work (its project must be in ``layer``, the vault for a filed work)."""
     if not part_id:
         return None
-    return version_of_path(_sheet_path(paths.layer_dir(owner, layer), project_id, part_id))
+    found = version_of_path(_sheet_path(paths.layer_dir(owner, layer), project_id, part_id))
+    return _versioned(found, _sound_version()) if found is not None else None
 
 
 def versions(items: list[tuple[int, str, str | None]]) -> dict[str, str | None]:
     """``{project id: version}`` for ``(owner, project id, first part id)`` of many works: one ``stat`` each."""
     roots: dict[int, Path] = {}
     out: dict[str, str | None] = {}
+    sound_version = _sound_version()
     for owner, project_id, part_id in items:
         if not part_id:
             out[project_id] = None
@@ -103,7 +119,9 @@ def versions(items: list[tuple[int, str, str | None]]) -> dict[str, str | None]:
         root = roots.get(owner)
         if root is None:
             root = roots[owner] = paths.layer_dir(owner, "vault")
-        out[project_id] = version_of_path(_sheet_path(root, project_id, part_id))
+        out[project_id] = _versioned(
+            version_of_path(_sheet_path(root, project_id, part_id)), sound_version
+        )
     return out
 
 
@@ -295,7 +313,7 @@ def _kept(folder: Path, path: Path, pattern: str) -> None:
 def _sheet_text(owner: int, project_id: str, part_id: str) -> tuple[str, str]:
     """``(version, text of sheet.f1)``; ``FileNotFoundError`` when there is no sheet."""
     path = _sheet_path(paths.layer_dir(owner, "vault"), project_id, part_id)
-    found = version_of_path(path)
+    found = _versioned(version_of_path(path), _sound_version())
     if found is None:
         raise FileNotFoundError(f"The part {part_id} has no sheet")
     return found, path.read_text(encoding="utf-8")
@@ -332,19 +350,28 @@ def svg_file(owner: int, project_id: str, part_id: str) -> tuple[str, Path]:
 # ------------------------------------------------------------------------------------------------------------- the sound
 
 
-def sound_of(events: list[Any], start_ms: float, end_ms: float) -> Any:
-    """The int16 samples (22 050 Hz, mono) of the notes of ``events`` (``NoteEvent``) that start in ``[start_ms, end_ms)``,
-    from ``start_ms`` on, at most :data:`MAX_SECONDS` long, with a fade at its end. Only these notes are synthesized."""
+def sound_of(
+    events: list[Any],
+    start_ms: float,
+    end_ms: float,
+    bar_frames: list[int] | None = None,
+    sound: Any = None,
+) -> Any:
+    """The audio (float32, shape ``(n, 2)``, :data:`RATE` Hz) of the notes of ``events`` (``NoteEvent``) that start in
+    ``[start_ms, end_ms)``, from ``start_ms`` on, at most :data:`MAX_SECONDS` long, with a fade at its end. Only these
+    notes are rendered. ``bar_frames`` are the columns of the bar lines of the sheet (the pedal is lifted at those inside
+    the stretch); ``sound`` is the sound setting (the current user's when ``None``)."""
     import numpy as np  # noqa: PLC0415
 
-    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
     from aitu_backend.pmn import events_file  # noqa: PLC0415
+    from aitu_backend.sound import engine, render, store  # noqa: PLC0415
 
+    rate = engine.SAMPLE_RATE
     # the onsets of a printed sheet are on the 40 ms columns: a note of a column starts within half a column of it
     half = FRAME_MS / 2
     chosen = [e for e in events if not e.removed and start_ms - half <= e.start * 1000.0 < end_ms - half]
     if not chosen:
-        return np.zeros(int(0.5 * sound.RATE), dtype=np.int16)
+        return np.zeros((int(0.5 * rate), 2), dtype=np.float32)
     first = min(e.start for e in chosen)  # the sound starts with its first note
     seconds = min(MAX_SECONDS, end_ms / 1000.0 - first + 0.4)
     inside = [
@@ -352,22 +379,25 @@ def sound_of(events: list[Any], start_ms: float, end_ms: float) -> Any:
         for e in chosen
         if e.start - first < seconds
     ]
-    samples = sound.synthesize(events_file.notes_from_events(inside))
-    count = int(seconds * sound.RATE)
-    samples = samples[:count] if len(samples) >= count else np.pad(samples, (0, count - len(samples)))
-    fade = min(int(FADE_SECONDS * sound.RATE), count)
+    bar_ms = sorted({frame * FRAME_MS - first * 1000.0 for frame in bar_frames or []})
+    bar_ms = [time for time in bar_ms if 0.0 < time < seconds * 1000.0]
+    audio, sample_rate = render.render(
+        events_file.notes_from_events(inside), bar_ms, sound or store.setting_for_current_user()
+    )
+    count = int(seconds * sample_rate)
+    audio = audio[:count] if len(audio) >= count else np.pad(audio, ((0, count - len(audio)), (0, 0)))
+    fade = min(int(FADE_SECONDS * sample_rate), count)
     if fade:
-        ramp = 0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, fade))
-        samples = samples.copy()
-        samples[count - fade :] = (samples[count - fade :] * ramp).astype(samples.dtype)
-    return samples
+        ramp = (0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, fade))).astype(np.float32)
+        audio = audio.copy()
+        audio[count - fade :] *= ramp[:, None]
+    return audio
 
 
 def wav_file(owner: int, project_id: str, part_id: str) -> tuple[str, Path]:
-    """``(version, path)`` of the sound of a work's opening, made when there is none for its sheet and its notes now."""
-    from scipy.io import wavfile  # noqa: PLC0415
-
-    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+    """``(version, path)`` of the sound of a work's opening, made when there is none for its sheet, its notes and the
+    sound setting now. The version holds the setting's, so another setting is another file."""
+    from aitu_backend.sound import engine, render, store  # noqa: PLC0415
     from aitu_backend.transcription import pipeline  # noqa: PLC0415
 
     found, text = _sheet_text(owner, project_id, part_id)
@@ -377,20 +407,25 @@ def wav_file(owner: int, project_id: str, part_id: str) -> tuple[str, Path]:
         raise FileNotFoundError(f"The part {part_id} has no notes") from exc
     stamp = f"{notes_stat.st_size}-{notes_stat.st_mtime_ns // 1_000_000}"
     folder = _folder(owner, part_id)
-    path = folder / f"opening-{found}-{re.sub(r'[^0-9-]', '', stamp)}.wav"
+    path = folder / f"opening-{found}-{re.sub(r'[^0-9-]', '', stamp)}{render.FORMAT_SUFFIX}"
     with _lock:
         if path.is_file():
             return found, path
-    cut = stretch(_read(text))
+    sheet = _read(text)
+    cut = stretch(sheet)
     stored = pipeline.load_note_events(part_id)
     if cut is None or stored is None:
         raise FileNotFoundError(f"The right hand of {part_id} plays nothing")
-    samples = sound_of(stored.events, cut.start * FRAME_MS, cut.end * FRAME_MS)
+    chosen = store.setting_for_current_user()  # taken here: the render may run on the background worker
+    frames = [frame for frame, _kind in sheet.bar_lines if cut.start < frame < cut.end]
+    # the render waits its turn in the line of the process (one piano render at a time), and writes the file whole
+    render.make_now(
+        path,
+        lambda: (
+            sound_of(stored.events, cut.start * FRAME_MS, cut.end * FRAME_MS, frames, chosen),
+            engine.SAMPLE_RATE,
+        ),
+    )
     with _lock:
-        folder.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
-        with tmp.open("wb") as handle:
-            wavfile.write(handle, sound.RATE, samples)
-        tmp.replace(path)
-        _kept(folder, path, "opening-*.wav")
+        _kept(folder, path, f"opening-*{render.FORMAT_SUFFIX}")
     return found, path

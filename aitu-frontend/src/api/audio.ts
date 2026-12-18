@@ -12,6 +12,15 @@ export type AudioSource =
   /** Read from the PDF of a printed sheet (implementation 07): no recording, a piano sound made from its notes. */
   | "pdf";
 
+/** The state of the piano sound of a piece read from a PDF (`"none"`: this part has no such sound). */
+export type SoundState = "ready" | "preparing" | "failed" | "none";
+
+export interface SoundStateAnswer {
+  state: SoundState;
+  key: string | null;
+  error?: string | null;
+}
+
 export interface AudioTimeRange {
   startSeconds: number;
   endSeconds: number;
@@ -216,6 +225,22 @@ export const audioApi = {
 
   /** The cuts and the frame table of the selected region. */
   cuts: (uuid: string, signal?: AbortSignal) => request<CutsState>(`/audio/${uuid}/cuts`, { signal }),
+
+  /** The piano sound of a piece read from a PDF: made in the background, so it may not be ready yet. */
+  soundState: (uuid: string, signal?: AbortSignal) => request<SoundStateAnswer>(`/audio/${uuid}/sound-state`, { signal }),
+
+  /**
+   * Ask for the sound once more: the file route starts the render again when the last one failed (answering 202,
+   * not the file). Only the answer's head is read: a ready file is not downloaded here.
+   */
+  retrySound: async (uuid: string): Promise<void> => {
+    const stop = new AbortController();
+    try {
+      await fetch(buildUrl(`/audio/${uuid}/file`), { signal: stop.signal, cache: "no-store" });
+    } finally {
+      stop.abort();
+    }
+  },
 
   /**
    * Save the cuts. Refused with 409 when `baseRevision` is not the stored one any more, so a page

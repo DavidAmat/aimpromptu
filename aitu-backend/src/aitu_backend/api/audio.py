@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from aitu_backend.audio import formats, ingest, piece_audio, store
@@ -578,6 +578,26 @@ def put_cuts(audio_uuid: str, body: CutsRequest) -> CutsResponse:
     return _cuts_response(audio_uuid)
 
 
+@router.get("/{audio_uuid}/sound-state")
+def sound_state(audio_uuid: str) -> dict[str, Any]:
+    """Whether the piano sound of a PDF piece is made: ``{"state": "ready" | "preparing" | "failed", "key"}`` (the
+    Sheet tab asks it while ``GET /audio/{uuid}/file`` answers 202). A missing file starts its render; a failed
+    render is tried again only by ``GET /audio/{uuid}/file``; a ``"failed"`` answer also has an ``error`` (the
+    reason). 404 for a part that does not play this sound, or has no notes."""
+    _found(audio_uuid)
+    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+
+    if not sound.plays(audio_uuid):
+        raise HTTPException(status_code=404, detail="This piece does not play a piano sound.")
+    chosen, key, _ = sound.status_of(audio_uuid)
+    if chosen == sound.NONE:
+        raise HTTPException(status_code=404, detail="This piece has no notes yet.")
+    answer: dict[str, Any] = {"state": chosen, "key": key}
+    if chosen == sound.FAILED:
+        answer["error"] = sound.failure(audio_uuid)
+    return answer
+
+
 @router.get("/{audio_uuid}/file")
 def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = False) -> Any:
     """Serve the audio of the piece for playback.
@@ -593,17 +613,27 @@ def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = Fal
     The answer is revalidated on each play (`no-cache`), because saving other cuts changes it.
 
     **A piece read from a PDF** (implementation 07, Phase 7) has no recording: it plays a piano sound made from its
-    notes (``pdf_piece.sound``), made again when the notes change.
+    notes (``pdf_piece.sound``), made again when its notes, its bar lines or the user's sound setting change. A render
+    takes seconds: while the file is not made the answer is 202 with ``{"state", "key"}`` and ``Retry-After: 1``
+    (``GET /audio/{uuid}/sound-state`` says when it is ready); a render that failed is tried again by this request.
     """
     _found(audio_uuid)
     from aitu_backend.pdf_piece import sound  # noqa: PLC0415
 
     if sound.plays(audio_uuid):
-        try:
-            path = sound.wav_for(audio_uuid)
-        except FileNotFoundError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
-        return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "no-cache"})
+        chosen, key, path = sound.status_of(audio_uuid, retry=True)
+        if chosen == sound.NONE:
+            raise HTTPException(
+                status_code=404,
+                detail="This piece has no notes yet: read the pages of its PDF first.",
+            )
+        if path is None:
+            return JSONResponse(
+                {"state": chosen, "key": key}, status_code=202, headers={"Retry-After": "1"}
+            )
+        return FileResponse(
+            path, media_type=sound.MEDIA_TYPE, headers={"Cache-Control": "no-cache"}
+        )
     if not original:
         try:
             piece = piece_audio.ensure(audio_uuid)

@@ -226,6 +226,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
             "history": edits.history(audio_uuid),
             "audioRevision": stored.header.audio_revision if stored is not None else 0,
             "soundKey": None,
+            "soundState": None,
             "timings": {},
         }
     running = job.job_of(audio_uuid)
@@ -245,6 +246,7 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
         picture = build.draw(text, width)
     except Exception as exc:  # pragma: no cover - a sheet the engine cannot draw is a bug to see
         raise HTTPException(status_code=500, detail=f"The sheet could not be drawn: {exc}") from exc
+    sound_state, sound_key, _ = sound.status_of(audio_uuid)
     ends = edits.note_ends(stored.events, printed=build.is_printed(text))
     for note in picture["notes"]:
         note["end"] = ends.get(note["ref"])
@@ -264,7 +266,9 @@ def _answer(audio_uuid: str, width: float) -> dict[str, Any]:
         # A paste and its undo change the audio too: the page's player loads it again when this changes.
         "audioRevision": stored.header.audio_revision,
         # A piece read from a PDF plays a sound made from its notes (implementation 07): it changes with them.
-        "soundKey": sound.key(audio_uuid),
+        "soundKey": sound_key,
+        # ... and says whether that sound is made ("ready", "preparing", "failed"); null where there is no key.
+        "soundState": sound_state if sound_key is not None else None,
     }
 
 

@@ -13,11 +13,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from aitu_backend.library import classical, opening
-from aitu_backend.pdf_piece import sound
+from aitu_backend.sound import engine, render, setting
 from aitu_backend.sheet.sheet import f1
 from aitu_backend.storage import bundle, paths
 from aitu_backend.transcription import pipeline
 from aitu_backend.transcription.engine import NoteEvent
+import sound_fakes
 from test_classical import a_work, file_one, people  # noqa: F401 - `people` is a fixture
 
 pytestmark = pytest.mark.real_login
@@ -292,8 +293,10 @@ def test_the_row_carries_a_version_that_costs_one_stat_and_the_routes_answer_for
     assert found and found.startswith(opening.DESIGN + ".")
     sheet = paths.part_frames_path(project)
     stat = sheet.stat()
-    assert found == f"{opening.DESIGN}.{stat.st_size}.{stat.st_mtime_ns // 1_000_000}"
+    # the version of the sheet and, at its end, the version of the sound setting (8 hex characters)
+    assert found == f"{opening.DESIGN}.{stat.st_size}.{stat.st_mtime_ns // 1_000_000}.{render.setting_version(setting.DEFAULT)}"
     assert opening.versions([(master, project, project)]) == {project: found}
+    assert opening.version(master, project, project) == found
     picture = client.get(f"/classical/works/{project}/opening.svg", params={"v": found})
     assert picture.status_code == 200 and picture.headers["content-type"].startswith("image/svg+xml")
     assert picture.headers["cache-control"] == "private, max-age=31536000, immutable"
@@ -348,23 +351,23 @@ def wav_info(raw: bytes, tmp_path: Path) -> tuple[int, int, int, list[int]]:
         return handle.getframerate(), handle.getnchannels(), handle.getsampwidth(), samples
 
 
-def test_the_sound_is_the_stretch_with_both_hands_and_a_fade(people: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_sound_is_the_stretch_with_both_hands_and_a_fade(people: dict, tmp_path: Path) -> None:
     master, client = people["master"]
     piece = plain(10)  # four bars of 50 frames: 8 s of the music would be 10 s, the opening is 200 frames = 8 s
     project = work_with_sheet(master, piece)
-    synthesized: list[int] = []
-    real = sound.synthesize
-    monkeypatch.setattr(sound, "synthesize", lambda notes: (synthesized.append(len(notes.live())), real(notes))[1])
     answer = client.get(f"/classical/works/{project}/opening.wav")
     assert answer.status_code == 200
     rate, channels, width, samples = wav_info(answer.content, tmp_path)
-    assert (rate, channels, width) == (sound.RATE, 1, 2)
-    # only the notes of the stretch were synthesized: four bars, a left note and four right notes each
-    assert synthesized == [4 * 5]
+    # the sampled piano: stereo, 16 bits, 44.1 kHz
+    assert (rate, channels, width) == (engine.SAMPLE_RATE, 2, 2)
+    # only the notes of the stretch were rendered: four bars, a left note and four right notes each
+    assert [call["notes"] for call in sound_fakes.calls] == [4 * 5]
+    # the bar lines inside the stretch lift the pedal (50 frames = 2 s apart); the one that closes it does not
+    assert sound_fakes.calls[0]["bar_ms"] == [2000.0, 4000.0, 6000.0]
     # 4 bars of 50 frames = 8 s; the sound is at most MAX_SECONDS long
-    assert len(samples) == int(opening.MAX_SECONDS * sound.RATE)
-    assert max(abs(s) for s in samples[: sound.RATE]) > 1000  # it sounds from the start
-    tail = samples[-int(0.02 * sound.RATE) :]
+    assert len(samples) == int(opening.MAX_SECONDS * rate) * 2
+    assert max(abs(s) for s in samples[: rate * 2]) > 1000  # it sounds from the start
+    tail = samples[-int(0.02 * rate) * 2 :]
     assert max(abs(s) for s in tail) < 50  # and fades out
 
 
@@ -375,19 +378,38 @@ def test_the_length_of_a_short_stretch_is_its_music_and_a_tail(people: dict, tmp
     end = stretch_of(piece).end
     assert end == 50 + 37 + 1
     rate, _, _, samples = wav_info(client.get(f"/classical/works/{project}/opening.wav").content, tmp_path)
-    assert len(samples) == int((end * 0.04 + 0.4) * rate)
+    assert len(samples) == int((end * 0.04 + 0.4) * rate) * 2
 
 
-def test_the_sound_starts_at_the_first_note_of_the_right_hand(people: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_sound_starts_at_the_first_note_of_the_right_hand(people: dict) -> None:
     master, client = people["master"]
     project = work_with_sheet(master, plain(8, right_from=2))  # two bars of the left hand alone first
-    seen: list[list[float]] = []
-    real = sound.synthesize
-    monkeypatch.setattr(sound, "synthesize", lambda notes: (seen.append(sorted(float(x) for x in notes.live().on_ms)), real(notes))[1])
     assert client.get(f"/classical/works/{project}/opening.wav").status_code == 200
+    seen = [sound_fakes.calls[0]["on_ms"]]
     assert seen[0][0] == pytest.approx(0.0, abs=1.0)  # the first note of the stretch is at 0
     assert seen[0][-1] < 4 * 50 * 40  # inside four bars
     assert len(seen[0]) == 4 * 5
+
+
+def test_another_sound_setting_is_another_version_and_another_file(
+    people: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The ``?v=`` of the row changes with the user's sound setting, and the sound is made again with it."""
+    from aitu_backend.sound import store
+
+    master, client = people["master"]
+    project = work_with_sheet(master, plain(10))
+    first = listed(client, project)["opening"]
+    assert client.get(f"/classical/works/{project}/opening.wav", params={"v": first}).status_code == 200
+    brighter = setting.SoundSetting(eq_db=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6.0))
+    monkeypatch.setattr(store, "setting_for_current_user", lambda: brighter)
+    now = listed(client, project)["opening"]
+    assert now != first and now.split(".")[:3] == first.split(".")[:3]
+    assert client.get(f"/classical/works/{project}/opening.wav", params={"v": now}).status_code == 200
+    assert [call["setting"] for call in sound_fakes.calls] == [setting.DEFAULT, brighter]
+    # the file of the older setting is gone: one opening sound is kept
+    folder = paths.tmp_dir() / str(master) / project / "opening"
+    assert len(list(folder.glob("opening-*.wav"))) == 1
 
 
 def test_the_classical_rules_still_see_the_row(people: dict) -> None:

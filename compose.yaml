@@ -42,6 +42,8 @@ services:
       # `aitu_backend.pdf_piece.networks.check` checks their size and SHA-256. The tests of the PDF
       # reader read the same variable.
       AITU_OMR_MODELS: /home/app/omr
+      # The piano samples, the rooms and the reference passages of the piece sound, outside git, checked against sound/assets.json.
+      AITU_SOUND_DIR: /home/app/sound
       # The model of the LLM when the user chooses none; empty: the default of aitu_backend/config.py.
       AITU_LLM_MODEL: ${AITU_LLM_MODEL:-}
       # The AI: required, the default model of every run is an OpenAI one. Until the container is created

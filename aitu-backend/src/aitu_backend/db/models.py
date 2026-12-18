@@ -753,6 +753,25 @@ class ClassicalWork(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
 
 
+# -------------------------------------------------------------------- sound
+
+
+class SoundSettingRow(Base):
+    """The piano sound setting a user saved (implementation 10, Phase 2, revision ``0012``): one row per user.
+
+    ``setting`` is the JSON of :class:`aitu_backend.sound.setting.SoundSetting`; it is checked when it is read, and a row
+    that no longer passes (an older version) counts as none. A user with no row plays with the master user's row, and with
+    none either, with the default of the code. Deleting the user deletes the row."""
+
+    __tablename__ = "sound_settings"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    setting: Mapped[dict] = mapped_column(JSON)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
+
+
 # -------------------------------------------------------------------- requests
 
 

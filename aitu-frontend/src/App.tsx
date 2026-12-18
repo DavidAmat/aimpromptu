@@ -53,6 +53,7 @@ import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ComposePage from "./pages/compose/ComposePage";
 import ClassicalPage from "./pages/classical/ClassicalPage";
+import SettingsPage from "./pages/settings/SettingsPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import AudioTab from "./pages/piece/AudioTab";
 import NotesTab from "./pages/piece/NotesTab";
@@ -132,6 +133,8 @@ export default function App() {
           />
         ) : null}
         <Route path={ROUTES.projects} element={<ProjectsPage />} />
+        {/* Settings (implementation 10, Phase 2): the piano sound, for every signed-in user. */}
+        <Route path={ROUTES.settings} element={<SettingsPage />} />
         {/* Classical (implementation 09, Phase 6): the works read from sheet-music PDFs; only the master user ingests them. */}
         <Route
           path={ROUTES.classical}

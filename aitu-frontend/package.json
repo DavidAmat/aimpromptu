@@ -38,6 +38,7 @@
     "check:copy-style": "node scripts/check-copy-style.mjs",
     "check:folders": "node scripts/check-folders.mjs",
     "check:classical": "node scripts/check-classical.mjs",
+    "check:settings": "node scripts/check-settings.mjs",
     "measure:lyric-fonts": "node scripts/measure-lyric-fonts.mjs"
   },
   "dependencies": {

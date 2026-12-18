@@ -57,6 +57,17 @@ ANN = {key: (DATA / f"{name}.ann").read_text(encoding="utf-8") for key, name in 
 EVERY = list(ANN)
 
 
+def played(client: TestClient, part: str) -> Any:
+    """``GET /audio/{part}/file`` once the piano sound is made: the answer is 202 while it is (a render runs in the
+    background), then the file."""
+    deadline = time.monotonic() + 20
+    while True:
+        response = client.get(f"/audio/{part}/file")
+        if response.status_code != 202 or time.monotonic() > deadline:
+            return response
+        time.sleep(0.02)
+
+
 def lineas_of(*keys: str) -> list[Linea]:
     """One línea per annotation, in order, all on page 1."""
     return [Linea(page=1, linea=i + 1, ann=ANN[key]) for i, key in enumerate(keys)]
@@ -668,8 +679,10 @@ def test_a_passage_pasted_into_a_pdf_piece_keeps_the_print(client: TestClient) -
     assert marks(part, 0, last) == before
     assert any(n.frame >= last for n in sheet.notes)
     assert not bundle.read_timeline(part).audio and status.piece_status(part).scratch
-    assert client.get(f"/audio/{part}/file").headers["content-type"] == "audio/wav"
-    assert len(list(paths.pdf_dir(part).glob("sound-*.wav"))) == 1
+    assert played(client, part).headers["content-type"] == "audio/wav"
+    # the sound of the new notes is made; the one of the old notes may stay (at most 4 files are kept)
+    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")]
+    assert f"sound-{sound.key(part)}.wav" in names and len(names) <= 4
 
 
 def test_the_ai_does_not_write_a_printed_sheet(client: TestClient) -> None:
@@ -693,38 +706,31 @@ def test_the_ai_does_not_write_a_printed_sheet(client: TestClient) -> None:
 # ------------------------------------------------------------------ the sound
 
 
-def test_the_piano_sound_of_the_notes(client: TestClient) -> None:
-    notes = stored_notes(written(client, "beams"))
-    samples = sound.synthesize(notes)
-    end = float(np.max(notes.on_ms + notes.len_ms)) / 1000
-    assert abs(len(samples) / sound.RATE - (end + sound.RELEASE_S + sound.TAIL_S)) < 0.01
-    first = int(float(np.min(notes.on_ms)) / 1000 * sound.RATE)
-    assert np.abs(samples[: max(first - 10, 0)]).max(initial=0) == 0
-    assert 0.2 * 32767 < np.abs(samples).max() <= 0.9 * 32767 + 1
-    assert (
-        sound.tone(21).shape == sound.tone(108).shape
-        and abs(float(np.abs(sound.tone(60)).max()) - 1) < 1e-6
-    )
-
-
 def test_a_pdf_piece_plays_its_piano_sound(client: TestClient) -> None:
     part = upload(client)["partId"]
     assert client.get(f"/audio/{part}/file").status_code == 404
     piece.write(part, lineas_of("bars"), pages=[1])
-    response = client.get(f"/audio/{part}/file")
-    assert response.status_code == 200 and response.headers["content-type"] == "audio/wav"
+    response = played(client, part)
+    assert response.status_code == 200 and response.headers["content-type"] == sound.MEDIA_TYPE
     with wave.open(io.BytesIO(response.content)) as handle:
-        assert handle.getframerate() == sound.RATE and handle.getnchannels() == 1
-        seconds = handle.getnframes() / sound.RATE
+        # the sampled piano: stereo, 16 bits, 44.1 kHz
+        assert (handle.getframerate(), handle.getnchannels(), handle.getsampwidth()) == (
+            44_100,
+            2,
+            2,
+        )
+        seconds = handle.getnframes() / handle.getframerate()
     notes = stored_notes(part)
     assert seconds > float(np.max(notes.on_ms + notes.len_ms)) / 1000
     first = sorted(paths.pdf_dir(part).glob("sound-*.wav"))
-    # a note taken off: the sound is made again, the old one removed
+    assert [p.name for p in first] == [f"sound-{sound.key(part)}.wav"]
+    # a note taken off: the sound is made again; the older one stays (a folder keeps at most 4)
     ref = drawn(client, part)["notes"][0]["ref"]
     client.post(f"/sheet/{part}/remove", params={"width": 120}, json={"notes": [ref]})
-    assert client.get(f"/audio/{part}/file").status_code == 200
+    assert played(client, part).status_code == 200
     now = sorted(paths.pdf_dir(part).glob("sound-*.wav"))
-    assert len(now) == 1 and now != first
+    assert first[0] in now and len(now) == 2
+    assert f"sound-{sound.key(part)}.wav" in [p.name for p in now]
 
 
 def test_the_sheet_answer_names_the_sound_of_the_notes(client: TestClient) -> None:
@@ -747,10 +753,12 @@ def test_the_sheet_answer_names_the_sound_of_the_notes(client: TestClient) -> No
     assert response.status_code == 200, response.text
     after = response.json()
     assert after["soundKey"] and after["soundKey"] != before["soundKey"]
-    assert client.get(f"/audio/{part}/file").status_code == 200
-    assert [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")] == [
-        f"sound-{after['soundKey']}.wav"
-    ]
+    assert played(client, part).status_code == 200
+    names = [p.name for p in paths.pdf_dir(part).glob("sound-*.wav")]
+    assert f"sound-{after['soundKey']}.wav" in names and len(names) <= 4
+    # ... and says that the sound is made, in the answer
+    assert {after["soundState"], before["soundState"]} <= {"ready", "preparing"}
+    assert drawn(client, part)["soundState"] == "ready"
     assert sound.key(upload(client)["partId"]) is None
     song = audio_store.create("Song", audio_store.AudioSource.UPLOAD, "wav").uuid
     assert not sound.plays(song) and sound.key(song) is None
@@ -792,4 +800,4 @@ def test_a_made_up_pdf_read_on_the_cpu_from_upload_to_sheet(
     assert kept.record.printed and build.is_printed(kept.text)
     body = drawn(client, part)
     assert body["printed"] and len(body["notes"]) == len(result.sheet.notes)
-    assert client.get(f"/audio/{part}/file").status_code == 200
+    assert played(client, part).status_code == 200
