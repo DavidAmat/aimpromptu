@@ -9,7 +9,7 @@ Package `aitu-backend/src/aitu_backend/sound/`:
 | `setting.py` | `SoundSetting` (pydantic, frozen, version 1): level_db, eq_db (7-tuple), room {kind maestro/synthetic/none, year, wet_db, rt60_s, predelay_ms, brightness}, pedal {on, up_before_ms, down_after_ms, depth}, velocity {base, top_accent, bar_accent}. `DEFAULT` ("MAESTRO hall": EQ (-5, -3, 1.5, 0, 1, 1.5, 5), room maestro 2011, wet -18). `PRESETS` (12: maestro-hall, dry, maestro-<year> x10). `canonical_json`, `setting_hash` (16 hex). |
 | `pedal.py` | `bar_times_ms`, `pedal_events` (D2: down at 0; up 10 ms before each bar line, down 80 ms after; close lifts merged; with no bar lines a lift at each bass change, at most once per 1000 ms; up at the end), `velocities` (base + (v-64), top accent on the highest right-hand note of each chord, bar accent). |
 | `midi.py` | `write_midi` (type 0, `TICKS_PER_MS` 20, +0.05 ms bias so events never fall on a block edge; CC20-23=127 at tick 0, CC64, notes; same-key overlaps cut), `notes_from`. |
-| `engine.py` | `render_wav` (subprocess `sfizz_render -s 44100 -q 2 -b 441`), `EngineError`, `ENGINE_VERSION = "salamander-6.3/sfizz-1.2.3/chain-2"`. |
+| `engine.py` | `render_wav` (subprocess `sfizz_render -s 44100 -q 2 -b 441`), `EngineError`, `ENGINE_VERSION = "salamander-6.3/sfizz-1.2.3/chain-2"` (`chain-3` since Phase 3: fixed gain, segments). |
 | `chunks.py` | Splits a performance > 60 s with bar lines into at most 4 chunks at bar lines; each chunk carries the pedal events until 6 s after its last note-off; chunks render in parallel and are summed at sample-exact offsets. |
 | `effects.py` | gain -> 7-band zero-phase EQ (32768-tap FIR) -> room (MAESTRO IR from 10 ms on, decorrelated right channel by an all-pass; or the synthetic three-band room) at a measured wet level -> loudness normalize to -18 LUFS (BS.1770) with a soft limiter at -1 dBFS. |
 | `render.py` | `render(notes, bar_ms, setting)`, `cache_key` (notes, bar lines, setting hash, ENGINE_VERSION), one background worker, states ready/preparing/failed, at most 4 sound files per part folder. |
@@ -58,5 +58,4 @@ macOS 13+ plays it). Scripts: `/tmp/claude-1000/s/604762833713/scratchpad/format
 ## Findings
 
 - `sfizz_render` writes 16-bit WAV only. Its time offset is 0.25 ms (none applied).
-- `soundfile` is only a transitive dependency of the optional extras; the image has it. Add it to `pyproject.toml` if a base install
-  without extras must start (not done).
+- `soundfile` was only a transitive dependency of the optional extras; it is declared in `pyproject.toml` since Phase 4.

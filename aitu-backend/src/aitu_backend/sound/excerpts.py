@@ -56,7 +56,7 @@ log = logging.getLogger(__name__)
 EXCERPTS = Path(__file__).with_name("excerpts.json")
 #: Part of every file name: raise it when the way an excerpt is cut or finished changes.
 EXCERPTS_VERSION = "e1"
-#: Every excerpt comes out at this loudness (the reference pairs and the works alike).
+#: The reference pairs (real and ours) come out at this loudness; the Chopin excerpts take the fixed gain of the pieces (chain-3).
 TARGET_LUFS = -18.0
 #: How many preview files a user's folder keeps (the newest).
 KEEP_FILES = 60
