@@ -7,16 +7,21 @@
  * The one thing it writes outside the copy is the master user's sound setting (step c), which it puts back at the end:
  * the row is deleted again when there was none, and saved again when there was one.
  *
- * a. The Sheet tab of the copy shows "Preparing the sound…" (when the render is not yet done) and then the player; the
- *    audio request answers 200 with `audio/flac`.
+ * Since implementation 10, Phase 3 the Sheet tab plays a PDF piece as a stream of 10-second segments through Web Audio
+ * (`SegmentPlayer`); the page hands its clock and its schedule to the script as `window.__aituEngine` (set by
+ * `window.__aituDebug`). The tempo is covered by `check-tempo.mjs`; this script keeps the sound itself: the copy gets the tempo 1
+ * saved, so that all of its piece plays.
+ *
+ * a. The Sheet tab of the copy shows "Preparing the sound…" (when the first segment is not yet made) and then the player; the
+ *    segments answer 200 with `audio/flac`, and the sound lasts at least up to the last note.
  * b. Play, then seek to 2 s, to the middle and to 5 s before the end; at each, after 1.5 s of playing, the cursor
- *    (`[data-frames-cursor]`, its `data-ms`) is compared with the audio element's `currentTime`. The cursor is drawn from the
- *    last `currentTime` the player reported on an animation frame, so it is one or two frames (17 to 33 ms) behind the audio
- *    by construction; the rule of the plan (within 20 ms) is read on the cursor of a paused player, which is the last
- *    reported time, and the playing samples are shown for the picture. The audio lasts at least up to the last note.
- * c. `PUT /sound/setting` with the "dry" preset: the Sheet tab reloaded asks for another sound (the `v` of the audio address
- *    and the key of `/audio/{id}/sound-state` change), and the new file plays. `DELETE /sound/setting` puts it back.
- * d. Play mode of the same copy starts and plays (`currentTime` advances).
+ *    (`[data-frames-cursor]`, its `data-ms`) is compared with the audio clock of the engine. The cursor is drawn from the last
+ *    time the player reported on an animation frame, so it is one or two frames (17 to 33 ms) behind the clock by construction;
+ *    the rule of the plan (within 20 ms) is read on the cursor of a paused player, which is the last reported time, and the
+ *    playing samples are shown for the picture.
+ * c. `PUT /sound/setting` with the "dry" preset: the plan of the piece has another key, and the segments of the new sound play.
+ *    `DELETE /sound/setting` puts it back.
+ * d. Play mode of the same copy starts and plays (the audio clock advances).
  *
  *     npm run check:piano-sound
  *     npm run check:piano-sound -- --base http://localhost:5173 --project c91c002d52214ed2baa1d3e8afe421b8
@@ -88,21 +93,13 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
-  // Every audio element the page makes is kept, to read where it is.
   await page.addInitScript(() => {
-    const Native = window.Audio;
-    window.__audios = [];
-    window.Audio = function (src) {
-      const sound = new Native(src);
-      window.__audios.push(sound);
-      return sound;
-    };
-    window.Audio.prototype = Native.prototype;
+    window.__aituDebug = true; // the player hands its audio clock and its schedule to the page
   });
-  const fileAnswers = [];
-  page.on('response', async (r) => {
-    if (new URL(r.url()).pathname === `/api/audio/${part}/file`) {
-      fileAnswers.push({ status: r.status(), type: r.headers()['content-type'], url: r.url(), length: Number(r.headers()['content-length'] ?? 0) });
+  const segmentAnswers = [];
+  page.on('response', (r) => {
+    if (/\/api\/audio\/[0-9a-f-]+\/sound\/[0-9a-f]+\/\d+\.flac$/.test(new URL(r.url()).pathname)) {
+      segmentAnswers.push({ status: r.status(), type: r.headers()['content-type'], url: r.url() });
     }
   });
   const until = async (test, ms = 30000) => {
@@ -113,18 +110,12 @@ try {
     }
     return false;
   };
+  /** The audio clock of the player: its position in seconds of audio, whether it is paused, and the length of the sound. */
   const audio = () =>
     page.evaluate(() => {
-      const a = window.__audios.at(-1);
-      return a ? { time: a.currentTime, duration: a.duration, paused: a.paused, src: a.src, count: window.__audios.length } : null;
-    });
-  /** What the file route answers for the audio the page has: a one-byte range, which says the type and the whole size. */
-  const fileInfo = () =>
-    page.evaluate(async () => {
-      const src = window.__audios.at(-1).src;
-      const answer = await fetch(src, { headers: { Range: 'bytes=0-0' } });
-      const total = Number(/\/(\d+)$/.exec(answer.headers.get('content-range') ?? '')?.[1] ?? 0);
-      return { status: answer.status, type: answer.headers.get('content-type'), total, src };
+      const e = window.__aituEngine?.debug();
+      const slider = document.querySelector('[aria-label="Position in the piece"]');
+      return e ? { time: e.position, paused: e.mode === 'paused', mode: e.mode, stalls: e.stalls, total: slider ? Number(slider.getAttribute('aria-valuemax')) : 0 } : null;
     });
   const cursor = async () => Number(await page.locator('[data-frames-cursor]').first().getAttribute('data-ms'));
 
@@ -141,47 +132,44 @@ try {
     return { ready, preparing, ms: Date.now() - begin };
   }
 
+  // The copy plays the whole piece at tempo 1: a tempo is saved for it (the row goes with the copy), and rendered.
+  const saved = await send('PUT', `${api}/audio/${part}/sound-tempo`, { tempo: 1 });
+  const planOf = async () => json(`${api}/audio/${part}/sound-plan?tempo=1`);
+  await until(async () => (await planOf()).ready.length === saved.segmentCount, 180000);
+
   // a. The Sheet tab.
   const first = await openSheet();
-  check('the Sheet tab shows the player once the sound is ready', first.ready, `${first.ms} ms from the address to an enabled Play${first.preparing ? '; "Preparing the sound…" was shown' : '; the sound was ready at once'}`);
+  check('the Sheet tab shows the player once the first segment is made', first.ready, `${first.ms} ms from the address to an enabled Play${first.preparing ? '; "Preparing the sound…" was shown' : '; the sound was ready at once'}`);
   await page.getByTestId('sheet-play').click();
   check('Play starts the sound', await until(async () => ((await audio())?.time ?? 0) > 0.3));
   const meta = await audio();
-  const answer = fileAnswers.find((a) => a.status === 200 || a.status === 206);
-  const info = await fileInfo();
-  check('the audio request answers 200 (or 206, a range of it) with audio/flac', Boolean(answer) && answer.type === 'audio/flac' && info.type === 'audio/flac', `the page's request: ${answer ? `${answer.status} ${answer.type}` : 'none seen'}; a range request: ${info.status} ${info.type}; the file is ${info.total} bytes`);
-  note('the answers of the file route to the player', fileAnswers.map((a) => a.status).join(','));
-  check('the audio lasts at least up to the last note', meta.duration >= lastEnd, `audio ${meta.duration.toFixed(3)} s, last note ends ${lastEnd.toFixed(3)} s, first note starts ${firstStart.toFixed(3)} s`);
-  const firstKey = (await json(`${api}/audio/${part}/sound-state`)).key;
-  const firstSrc = meta.src;
+  const answer = segmentAnswers.find((a) => a.status === 200);
+  check('the segments answer 200 with audio/flac', Boolean(answer) && answer.type === 'audio/flac', answer ? `${answer.status} ${answer.type}` : 'none seen');
+  note('the answers for the segments the player asked', segmentAnswers.map((a) => a.status).join(','));
+  const firstPlan = await planOf();
+  check('the sound lasts at least up to the last note', firstPlan.totalSeconds >= lastEnd, `audio ${firstPlan.totalSeconds.toFixed(3)} s, last note ends ${lastEnd.toFixed(3)} s, first note starts ${firstStart.toFixed(3)} s`);
+  check('the player reports no stall', meta.stalls === 0);
+  const firstKey = firstPlan.key;
   await page.screenshot({ path: path.join(out, '01-sheet-playing.png') });
 
   // b. The cursor in time, at the start, the middle and the end.
   const targets = [
     ['start (2 s)', 2],
-    ['middle', meta.duration / 2],
-    ['end (5 s before)', meta.duration - 5],
+    ['middle', meta.total / 2],
+    ['end (5 s before)', meta.total - 5],
   ];
   for (const [name, target] of targets) {
-    // Seek on the playing audio, as a jump of the player does (it plays across a seek).
+    // Seek on the playing sound, as a jump of the player does (it plays across a seek).
     if ((await audio()).paused) await page.getByTestId('sheet-play').click();
-    await page.waitForFunction(() => !window.__audios.at(-1).paused);
-    const landed = await page.evaluate(
-      (t) =>
-        new Promise((resolve) => {
-          const a = window.__audios.at(-1);
-          a.addEventListener('seeked', () => resolve(a.currentTime), { once: true });
-          a.currentTime = t;
-        }),
-      target,
-    );
+    await until(async () => !(await audio()).paused, 5000);
+    await page.evaluate((t) => window.__aituEngine.seek(t), target);
     await page.waitForTimeout(1500);
     const samples = [];
     for (let i = 0; i < 12; i += 1) {
       const pair = await page.evaluate(() => {
-        const a = window.__audios.at(-1);
+        const e = window.__aituEngine.debug();
         const c = document.querySelector('[data-frames-cursor]');
-        return { audio: a.currentTime * 1000, cursor: Number(c?.getAttribute('data-ms')), paused: a.paused };
+        return { audio: e.position * 1000, cursor: Number(c?.getAttribute('data-ms')) };
       });
       samples.push(pair.audio - pair.cursor);
       await page.waitForTimeout(90);
@@ -189,18 +177,18 @@ try {
     const lit = await page.locator('[data-lit]').count();
     // Pause, and let the last reported time settle: the cursor of a paused player is the last time it was told.
     await page.getByTestId('sheet-play').click();
-    await page.waitForFunction(() => window.__audios.at(-1).paused);
+    await until(async () => (await audio()).paused, 5000);
     await page.waitForTimeout(400);
-    const paused = await page.evaluate(() => {
-      const a = window.__audios.at(-1);
-      return { audio: a.currentTime * 1000, cursor: Number(document.querySelector('[data-frames-cursor]').getAttribute('data-ms')) };
-    });
+    const paused = await page.evaluate(() => ({
+      audio: window.__aituEngine.debug().position * 1000,
+      cursor: Number(document.querySelector('[data-frames-cursor]').getAttribute('data-ms')),
+    }));
     const gap = paused.audio - paused.cursor;
     const advanced = paused.audio - target * 1000;
     check(
       `${name}: the cursor is within 20 ms of the audio`,
       Math.abs(gap) <= 20 && advanced > 1300,
-      `seek landed ${((landed - target) * 1000).toFixed(2)} ms from ${target.toFixed(3)} s; played ${advanced.toFixed(0)} ms; paused audio ${paused.audio.toFixed(1)} ms, cursor ${paused.cursor} ms, gap ${gap.toFixed(1)} ms; while playing the cursor was behind by median ${median(samples).toFixed(1)} ms (min ${Math.min(...samples).toFixed(1)}, max ${Math.max(...samples).toFixed(1)}); ${lit} notes lit`,
+      `played ${advanced.toFixed(0)} ms from ${target.toFixed(3)} s; paused audio clock ${paused.audio.toFixed(1)} ms, cursor ${paused.cursor} ms, gap ${gap.toFixed(1)} ms; while playing the cursor was behind by median ${median(samples).toFixed(1)} ms (min ${Math.min(...samples).toFixed(1)}, max ${Math.max(...samples).toFixed(1)}); ${lit} notes lit`,
     );
   }
 
@@ -209,18 +197,15 @@ try {
   await send('PUT', `${api}/sound/setting`, dry);
   changed = true;
   check('the sound setting is saved', (await json(`${api}/sound/setting`)).source === 'mine');
-  fileAnswers.length = 0;
+  segmentAnswers.length = 0;
   const second = await openSheet();
   check('the Sheet tab of the new setting shows the player', second.ready, `${second.ms} ms${second.preparing ? '; "Preparing the sound…" was shown' : ''}`);
-  const nextKey = (await json(`${api}/audio/${part}/sound-state`)).key;
-  check('the key of the sound changed', nextKey !== firstKey, `${firstKey} -> ${nextKey}`);
+  const nextPlan = await planOf();
+  check('the key of the sound changed', nextPlan.key !== firstKey, `${firstKey} -> ${nextPlan.key}`);
   await page.getByTestId('sheet-play').click();
   check('the new sound plays', await until(async () => ((await audio())?.time ?? 0) > 0.5));
-  const afterAudio = await audio();
-  const secondInfo = await fileInfo();
-  // A reload loads the page's audio at the same address (`?v=0.0`): the server answers with the file of the new key.
-  note('the audio address', `${new URL(firstSrc).search} before, ${new URL(afterAudio.src).search} after the reload`);
-  check('the new file is audio/flac and another file', secondInfo.type === 'audio/flac' && secondInfo.total !== info.total, `${secondInfo.total} bytes against ${info.total}`);
+  const requested = segmentAnswers.filter((a) => a.url.includes(nextPlan.key));
+  check('the segments of the new sound are audio/flac', requested.length > 0 && requested.every((a) => a.type === 'audio/flac' || a.status === 202), `${requested.length} answers: ${requested.map((a) => a.status).join(',')}`);
   await page.getByTestId('sheet-play').click();
   // Put the setting back now: Play mode below plays the master's own sound again.
   await send('DELETE', `${api}/sound/setting`);

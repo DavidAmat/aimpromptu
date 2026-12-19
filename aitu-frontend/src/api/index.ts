@@ -13,7 +13,7 @@ export type { Me } from "./auth";
 export { adminApi } from "./admin";
 export type { AdminUser } from "./admin";
 
-export { audioApi, SUPPORTED_AUDIO_SUFFIXES } from "./audio";
+export { audioApi, soundSegmentUrl, SUPPORTED_AUDIO_SUFFIXES } from "./audio";
 export type {
   AudioItem,
   AudioSource,
@@ -24,8 +24,9 @@ export type {
   CutsState,
   FramePeaks,
   KeptRange,
-  SoundState,
-  SoundStateAnswer,
+  SoundPlan,
+  SoundProgress,
+  SoundTempo,
   WaveformPeaks,
 } from "./audio";
 

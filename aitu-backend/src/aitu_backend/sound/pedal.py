@@ -15,7 +15,14 @@ import numpy.typing as npt
 
 from aitu_backend.sound.setting import PedalSetting, VelocitySetting
 
-__all__ = ["CHORD_MS", "MIN_LIFT_GAP_MS", "bar_times_ms", "pedal_events", "velocities"]
+__all__ = [
+    "CHORD_MS",
+    "MIN_LIFT_GAP_MS",
+    "bar_times_ms",
+    "lift_times",
+    "pedal_events",
+    "velocities",
+]
 
 #: Onsets this close together (from the first of them) are one chord.
 CHORD_MS = 20.0
@@ -71,6 +78,14 @@ def _bass_change_times(onsets_ms: npt.ArrayLike, keys: npt.ArrayLike) -> list[fl
     return times
 
 
+def lift_times(
+    onsets_ms: npt.ArrayLike, keys: npt.ArrayLike, bar_ms: list[float]
+) -> list[float]:
+    """The times (ms, ascending) where the pedal is lifted: the bar times, or with no bar times the changes of the
+    bass. The rule of :func:`pedal_events` and the places where a long performance may be cut (:mod:`.chunks`)."""
+    return sorted(bar_ms) if len(bar_ms) else _bass_change_times(onsets_ms, keys)
+
+
 def pedal_events(
     onsets_ms: npt.ArrayLike,
     keys: npt.ArrayLike,
@@ -87,9 +102,8 @@ def pedal_events(
     """
     if not pedal.on:
         return [(0.0, 0)]
-    lift_times = list(bar_ms) if len(bar_ms) else _bass_change_times(onsets_ms, keys)
     spans: list[list[float]] = []
-    for time in sorted(lift_times):
+    for time in lift_times(onsets_ms, keys, bar_ms):
         if not 0 < time < end_ms:
             continue
         up = max(time - pedal.up_before_ms, 0.0)

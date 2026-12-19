@@ -40,6 +40,7 @@
     "check:classical": "node scripts/check-classical.mjs",
     "check:settings": "node scripts/check-settings.mjs",
     "check:piano-sound": "node scripts/check-piano-sound.mjs",
+    "check:tempo": "node scripts/check-tempo.mjs",
     "measure:lyric-fonts": "node scripts/measure-lyric-fonts.mjs"
   },
   "dependencies": {

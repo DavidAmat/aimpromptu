@@ -41,6 +41,11 @@ interface ProgressBarProps {
   /** The playable stretch, shaded on the track. Defaults to the whole piece. */
   rangeStart?: number;
   rangeEnd?: number;
+  /**
+   * What is loaded, as `[from, to]` seconds: a lighter band under the played part, as the bar of a streaming player
+   * shows it. When given, it is drawn in place of the shaded stretch.
+   */
+  bufferedRanges?: ReadonlyArray<readonly [number, number]>;
 }
 
 export function ProgressBar({
@@ -49,6 +54,7 @@ export function ProgressBar({
   onSeek,
   rangeStart = 0,
   rangeEnd = durationSeconds,
+  bufferedRanges,
 }: ProgressBarProps) {
   useScheme();
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -144,16 +150,36 @@ export function ProgressBar({
             overflow: "hidden",
           }}
         >
-          <Box
-            sx={{
-              position: "absolute",
-              left: `${rangeLeft * 100}%`,
-              width: `${rangeWidth * 100}%`,
-              top: 0,
-              bottom: 0,
-              backgroundColor: grays.silver,
-            }}
-          />
+          {bufferedRanges ? (
+            bufferedRanges.map(([from, to]) => (
+              <Box
+                key={`${from}-${to}`}
+                className="scrub-buffered"
+                data-from={from}
+                data-to={to}
+                sx={{
+                  position: "absolute",
+                  left: `${Math.min(1, Math.max(0, from / total)) * 100}%`,
+                  width: `${Math.min(1, Math.max(0, (to - from) / total)) * 100}%`,
+                  top: 0,
+                  bottom: 0,
+                  backgroundColor: grays.silver,
+                  transition: "width 200ms linear",
+                }}
+              />
+            ))
+          ) : (
+            <Box
+              sx={{
+                position: "absolute",
+                left: `${rangeLeft * 100}%`,
+                width: `${rangeWidth * 100}%`,
+                top: 0,
+                bottom: 0,
+                backgroundColor: grays.silver,
+              }}
+            />
+          )}
           <Box
             sx={{
               position: "absolute",

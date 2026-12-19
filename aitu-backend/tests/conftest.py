@@ -77,12 +77,15 @@ def _fake_piano(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch)
         return
     import sound_fakes  # noqa: PLC0415
 
-    from aitu_backend.sound import render  # noqa: PLC0415
+    from aitu_backend.sound import render, segments, stream  # noqa: PLC0415
 
     sound_fakes.calls.clear()
     monkeypatch.setattr(render, "render", sound_fakes.fake_render)
+    monkeypatch.setattr(segments, "_render_wav", sound_fakes.fake_engine)
     yield
     render.wait_idle()
+    stream.wait_idle()
+    stream.forget()
 
 
 def _as_master() -> CurrentUser:

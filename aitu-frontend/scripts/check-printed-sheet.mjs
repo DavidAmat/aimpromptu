@@ -205,7 +205,10 @@ try {
       const kind = bar ? 'bar' : opens ? 'grupo' : 'inside';
       gaps.push({ a, b, kind, speed: ((b.x - a.x) / (b.ms - a.ms)) * 40 });
     }
-    // Played from the start: the cursor sampled at every animation frame.
+    // Played from the start: the cursor sampled at every animation frame. The sound of a PDF piece is made when it is first played
+    // (implementation 10, Phase 3): Play is enabled, and Space plays, once the first segment is made.
+    await page.getByTestId('sheet-play').waitFor({ timeout: 60000 });
+    for (let waited = 0; waited < 60000 && !(await page.getByTestId('sheet-play').isEnabled()); waited += 100) await page.waitForTimeout(100);
     await page.keyboard.press('Space');
     const lastMs = sheet.columns[sheet.columns.length - 1].ms;
     const samples = await page.evaluate(async (until) => {

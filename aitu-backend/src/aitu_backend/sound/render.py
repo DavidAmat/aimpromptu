@@ -23,7 +23,7 @@ import numpy as np
 import soundfile as sf
 
 from aitu_backend.pmn.notes import Notes
-from aitu_backend.sound import assets, chunks, effects, engine, midi, pedal, setting
+from aitu_backend.sound import engine, midi, segments, setting
 
 __all__ = [
     "FAILED",
@@ -40,6 +40,7 @@ __all__ = [
     "make_now",
     "render",
     "setting_version",
+    "stream_key",
     "wait_idle",
     "write_audio",
 ]
@@ -57,8 +58,6 @@ PIECE_MEDIA_TYPE = "audio/flac"
 _FORMATS = {FORMAT_SUFFIX: ("WAV", "PCM_16"), PIECE_SUFFIX: ("FLAC", "PCM_16")}
 #: How many ``sound-*`` files a folder keeps (the newest ones).
 KEEP_FILES = 4
-#: A piece with no notes has this much silence.
-SILENCE_S = 0.5
 
 READY = "ready"
 PREPARING = "preparing"
@@ -67,91 +66,21 @@ FAILED = "failed"
 
 # ------------------------------------------------------------------------------------------ the chain
 
-
-_rooms: dict[tuple, np.ndarray] = {}
-_rooms_lock = threading.Lock()
-
-
-def _room_ir(room: setting.RoomSetting, sr: int) -> np.ndarray | None:
-    """The impulse response of the room of the setting (kept in memory), ``None`` for no room."""
-    if room.kind == "none":
-        return None
-    if room.kind == "maestro":
-        key: tuple = ("maestro", room.year, sr)
-    else:
-        key = ("synthetic", room.rt60_s, room.predelay_ms, room.brightness, sr)
-    with _rooms_lock:
-        found = _rooms.get(key)
-    if found is not None:
-        return found
-    if room.kind == "maestro":
-        assets.check()
-        ir = effects.maestro_room_ir(assets.room_path(room.year), sr)
-    else:
-        ir = effects.synthetic_room_ir(sr, room.rt60_s, room.predelay_ms, room.brightness)
-    with _rooms_lock:
-        _rooms[key] = ir
-    return ir
-
-
-def _dry_audio(
-    on_ms: np.ndarray,
-    len_ms: np.ndarray,
-    keys: np.ndarray,
-    levels: np.ndarray,
-    events: list[tuple[float, int]],
-    bar_ms: list[float],
-    end_ms: float,
-) -> tuple[np.ndarray, int]:
-    """The piano's audio of the performance, before any effect.
-
-    A performance of more than a minute with bar lines is cut at bar lines into up to four pieces
-    (:mod:`.chunks`) that are played by that many renderer processes together and added at their
-    offsets; any other performance is played whole by one process.
-    """
-    count = chunks.count_for(end_ms)
-    pieces = chunks.split(on_ms, len_ms, keys, levels, events, bar_ms, count) if count > 1 else []
-    if len(pieces) < 2:
-        return engine.render_wav(on_ms, len_ms, keys, levels, events)
-
-    def play(piece: chunks.Chunk) -> tuple[np.ndarray, int]:
-        return engine.render_wav(
-            piece.on_ms, piece.len_ms, piece.keys, piece.velocities, piece.pedal
-        )
-
-    with ThreadPoolExecutor(max_workers=len(pieces), thread_name_prefix="piano-chunk") as pool:
-        played = list(pool.map(play, pieces))
-    rate = played[0][1]
-    return chunks.mix([(p.offset(rate), audio) for p, (audio, _) in zip(pieces, played)]), rate
+#: The room of a setting (kept in memory), for the callers that finish audio themselves (the Settings excerpts).
+_room_ir = segments.room_ir
 
 
 def render(
-    notes: Notes, bar_ms: list[float], sound: setting.SoundSetting
+    notes: Notes, bar_ms: list[float], sound: setting.SoundSetting, tempo: float = 1.0
 ) -> tuple[np.ndarray, int]:
-    """The audio of the live notes with the bar lines at ``bar_ms``: ``(float32 (n, 2), sample rate)``.
+    """The audio of the live notes with the bar lines at ``bar_ms``, at ``tempo``: ``(float32 (n, 2), sample rate)``.
 
-    A piece with no notes is half a second of silence. Raises :class:`engine.EngineError` or
-    :class:`assets.SoundAssetsError` when the piano cannot play.
+    The whole performance is played a piece at a time and finished as the streamed segments are
+    (:mod:`.segments`): level, equalizer, room, the fixed gain of a piece and the soft limiter. A piece with no notes
+    is half a second of silence. Raises :class:`engine.EngineError` or :class:`assets.SoundAssetsError` when the
+    piano cannot play.
     """
-    on_ms, len_ms, keys, hands, velocity = midi.notes_from(notes)
-    if on_ms.size == 0:
-        return (
-            np.zeros((int(SILENCE_S * engine.SAMPLE_RATE), 2), dtype=np.float32),
-            engine.SAMPLE_RATE,
-        )
-    levels = pedal.velocities(on_ms, keys, hands, velocity, bar_ms, sound.velocity)
-    end_ms = float(np.max(on_ms + len_ms))
-    events = pedal.pedal_events(on_ms, keys, bar_ms, end_ms, sound.pedal)
-    audio, sr = _dry_audio(on_ms, len_ms, keys, levels, events, bar_ms, end_ms)
-    out = effects.chain(
-        audio,
-        sr,
-        level_db=sound.level_db,
-        eq_db=sound.eq_db,
-        ir=_room_ir(sound.room, sr),
-        wet_db=sound.room.wet_db,
-    )
-    return out, sr
+    return segments.render_all(notes, bar_ms, sound, tempo)
 
 
 def cache_key(notes: Notes, bar_ms: list[float], sound: setting.SoundSetting) -> str:
@@ -175,6 +104,13 @@ def cache_key(notes: Notes, bar_ms: list[float], sound: setting.SoundSetting) ->
     digest.update(setting.setting_hash(sound).encode("ascii"))
     digest.update(engine.ENGINE_VERSION.encode("ascii"))
     return digest.hexdigest()[:16]
+
+
+def stream_key(key: str, tempo: float) -> str:
+    """16 hex characters that name the segments of the audio ``key`` at ``tempo`` (see :func:`cache_key`): they are the
+    name of the folder that holds them."""
+    text = f"{key}|tempo={segments.clean_tempo(tempo):.3f}|segments={segments.SEGMENT_S}"
+    return hashlib.sha256(text.encode("ascii")).hexdigest()[:16]
 
 
 def setting_version(sound: setting.SoundSetting) -> str:

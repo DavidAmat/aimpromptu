@@ -22,7 +22,7 @@ import sound_fakes
 from aitu_backend.matrix.keys import LOWEST_MIDI
 from aitu_backend.pdf_piece import piece, sound
 from aitu_backend.pmn.notes import HAND_LEFT, HAND_RIGHT, Notes
-from aitu_backend.sound import assets, chunks, effects, engine, midi, pedal, render, setting
+from aitu_backend.sound import assets, effects, engine, render, setting
 from aitu_backend.main import create_app
 from aitu_backend.storage import paths
 from aitu_backend.transcription import split_cache
@@ -337,7 +337,9 @@ def test_a_pdf_piece_answers_202_while_its_sound_is_made(
     assert answer.status_code == 202 and answer.headers["retry-after"] == "1"
     assert answer.json() == {"state": "preparing", "key": key}
     assert client.get(f"/audio/{part}/sound-state").json() == {"state": "preparing", "key": key}
-    assert client.get(f"/sheet/{part}", params={"width": 120}).json()["soundState"] == "preparing"
+    # The sheet only names the sound: the Sheet tab plays the stream of the tempo, made when asked (Phase 3).
+    sheet = client.get(f"/sheet/{part}", params={"width": 120}).json()
+    assert sheet["soundKey"] == key and sheet["soundState"] == "ready"
     gate.set()
     render.wait_idle()
     assert client.get(f"/audio/{part}/sound-state").json() == {"state": "ready", "key": key}
@@ -356,7 +358,6 @@ def test_a_failed_render_is_said_and_asked_again_by_the_file_route(
     render.wait_idle()
     answer = client.get(f"/audio/{part}/sound-state").json()
     assert answer["state"] == "failed" and "no piano" in answer["error"] and answer["key"]
-    assert client.get(f"/sheet/{part}", params={"width": 120}).json()["soundState"] == "failed"
     monkeypatch.setattr(render, "render", sound_fakes.fake_render)
     assert client.get(f"/audio/{part}/file").status_code == 202  # the request starts it again
     render.wait_idle()
@@ -409,7 +410,8 @@ def loudness_and_peak(audio: np.ndarray, sr: int) -> tuple[float, float]:
 )
 def test_a_two_hand_score_renders_with_the_real_piano() -> None:
     """About 6 s of music in two hands with two bar lines: stereo 44.1 kHz, as long as the notes, no NaN, the peak
-    under -1 dBFS and the loudness at -18 LUFS within 1 LU."""
+    under -1 dBFS and a loudness that is the fixed gain's (a piece is no longer normalized to -18 LUFS: Phase 3), within 3 LU
+    of it."""
     started = time.monotonic()
     assets.check()
     checked = time.monotonic() - started
@@ -442,180 +444,8 @@ def test_a_two_hand_score_renders_with_the_real_piano() -> None:
     assert len(audio) / sr >= end_ms / 1000
     assert np.isfinite(audio).all()
     lufs, peak = loudness_and_peak(audio, sr)
-    assert peak <= -1.0 + 1e-6 and abs(lufs + 18.0) <= 1.0, (lufs, peak)
+    assert peak <= -1.0 + 1e-6 and -24.0 <= lufs <= -12.0, (lufs, peak)
     print(  # noqa: T201 - the numbers of the report
         f"real piano: check {checked:.2f} s, render {seconds:.2f} s for {len(audio) / sr:.1f} s of audio, "
         f"{lufs:.2f} LUFS, peak {peak:.2f} dBFS"
     )
-
-
-# ------------------------------------------------------------------- a long piece in pieces, side by side
-
-
-def long_performance(seconds: float = 200.0, bar_s: float = 2.0003):
-    """Notes every 0.25 s on a few keys (some of them the same key a moment apart), long ones too, with bar lines every
-    ``bar_s`` seconds (not on the 10 ms grid) and the pedal of the setting: the arguments of the renderer.
-    """
-    count = int(seconds / 0.25)
-    on = np.arange(count) * 250.0
-    keys = 48 + (np.arange(count) * 7) % 5 * 3  # five keys, so a key comes back every 1.25 s
-    length = np.where(np.arange(count) % 9 == 0, 4300.0, 400.0)
-    levels = np.full(count, 64)
-    bars = [float(b) for b in np.arange(1, int(seconds / bar_s)) * bar_s * 1000.0]
-    end = float(np.max(on + length))
-    events = pedal.pedal_events(on, keys, bars, end, DEFAULT.pedal)
-    return on, length, keys, levels, events, bars, end
-
-
-def test_a_long_piece_is_cut_at_bar_lines_and_every_note_is_in_one_piece() -> None:
-    on, length, keys, levels, events, bars, _end = long_performance()
-    pieces = chunks.split(on, length, keys, levels, events, bars, 4)
-    assert len(pieces) == 4 and pieces[0].start_ms == 0
-    starts = [p.start_ms for p in pieces]
-    assert starts == sorted(set(starts)) and all(s % chunks.GRID_MS == 0 for s in starts)
-    # every cut is the bar line nearest to a quarter of the piece (on the grid): the pieces are about as long
-    grid = {round(b / chunks.GRID_MS) * chunks.GRID_MS for b in bars}
-    assert all(s in grid for s in starts[1:])
-    # a note in the piece that holds its onset, counted from the start of the piece; none twice, none lost
-    want, got = midi.note_spans(on, length, keys), []
-    for one, stop in zip(pieces, [*starts[1:], None]):
-        assert (one.on_ms >= 0).all() and (stop is None or (one.on_ms < stop - one.start_ms).all())
-        got += list(zip((one.on_ms + one.start_ms).astype(int), one.keys))
-    assert sorted(got) == sorted(zip(want[0][want[2]], keys[want[2]]))
-    # a note ends where it ends in the whole, also when the next note of its key is in the next piece
-    ends = sorted(
-        int(one.on_ms[i] + one.start_ms + one.len_ms[i])
-        for one in pieces
-        for i in range(len(one.on_ms))
-    )
-    assert ends == sorted(int(e) for e in want[1][want[2]])
-
-
-def test_the_pedal_of_a_piece_starts_with_its_state_and_ends_after_its_last_note() -> None:
-    on, length, keys, levels, events, bars, _end = long_performance()
-    pieces = chunks.split(on, length, keys, levels, events, bars, 4)
-    whole = [(int(round(t)), v) for t, v in events]
-    for one in pieces:
-        t0 = one.start_ms
-        first_time, first_value = one.pedal[0]
-        assert first_time == 0.0
-        assert (
-            first_value == [v for t, v in whole if t <= t0][-1]
-        )  # the state of the pedal at the cut
-        # the other events are events of the whole, moved by the start of the piece, in order
-        later = [(int(t) + t0, v) for t, v in one.pedal[1:]]
-        assert later == sorted(later)
-        assert all(e in whole for e in later)
-        # every note is let go of (the last event is a lift) and the pedal is that of the whole for a while after
-        last_off = max(int(one.on_ms[i] + one.len_ms[i]) for i in range(len(one.on_ms))) + t0
-        assert one.pedal[-1][1] == 0
-        expected = [e for e in whole if t0 < e[0] <= last_off + chunks.PEDAL_TAIL_MS]
-        assert later[: len(expected)] == expected
-
-
-def test_a_piece_starts_on_a_whole_number_of_samples_and_pieces_add_up() -> None:
-    on, length, keys, levels, events, bars, _end = long_performance()
-    pieces = chunks.split(on, length, keys, levels, events, bars, 4)
-    for one in pieces:
-        assert one.offset(44_100) == one.start_ms * 441 // 10  # 44.1 samples a millisecond, exactly
-    parts = [(3, np.ones((5, 2), np.float32)), (6, np.full((4, 2), 2.0, np.float32))]
-    out = chunks.mix(parts)
-    assert out.shape == (10, 2) and out.dtype == np.float32
-    assert out[:, 0].tolist() == [0, 0, 0, 1, 1, 1, 3, 3, 2, 2]
-
-
-def test_how_many_pieces_and_where_the_cuts_are() -> None:
-    assert [chunks.count_for(s * 1000.0) for s in (0, 30, 60, 61, 125, 190, 12 * 60, 3600)] == [
-        1,
-        1,
-        1,
-        2,
-        3,
-        4,
-        4,
-        4,
-    ]
-    assert chunks.cut_points([], 100_000.0, 4) == []  # no bar lines: no cut
-    assert chunks.cut_points([1000.0, 50_000.0, 52_000.0, 99_000.0], 100_000.0, 2) == [50_000]
-    assert chunks.cut_points([1000.0, 2000.0], 100_000.0, 4) == [
-        2000
-    ]  # the same bar line twice is one cut
-    assert chunks.cut_points([1000.0], 100_000.0, 1) == []
-
-
-class CountingEngine:
-    """A fake renderer: a burst at each note, a tone that goes on until the note ends, so the pieces added up must be
-    the whole. It counts how many calls run together."""
-
-    def __init__(self) -> None:
-        self.calls: list[tuple[int, list]] = []
-        self.running = 0
-        self.most_running = 0
-        self._lock = threading.Lock()
-
-    def __call__(self, on_ms, len_ms, keys, velocities, events, out_dir=None):
-        with self._lock:
-            self.running += 1
-            self.most_running = max(self.most_running, self.running)
-            self.calls.append((len(on_ms), list(events)))
-        try:
-            time.sleep(0.02)
-            on = np.asarray(on_ms, dtype=np.float64)
-            ends = on + np.asarray(len_ms, dtype=np.float64)
-            out = np.zeros((int(np.max(ends) * 44.1) + 4410, 2), dtype=np.float32)
-            for start, end, key in zip(on, ends, keys):
-                a, b = int(round(start * 44.1)), int(round(end * 44.1))
-                out[a:b, 0] += 0.001 * (int(key) % 12 + 1)
-                out[a : a + 20, 1] += 0.01
-            return out, 44_100
-        finally:
-            with self._lock:
-                self.running -= 1
-
-
-def test_the_pieces_are_played_together_and_added_into_the_sound_of_the_whole(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    on, length, keys, levels, events, bars, end = long_performance(200.0)
-    fake = CountingEngine()
-    monkeypatch.setattr(engine, "render_wav", fake)
-    mixed, sr = render._dry_audio(on, length, keys, levels, events, bars, end)
-    assert sr == 44_100 and len(fake.calls) == 4 and 2 <= fake.most_running <= chunks.MAX_CHUNKS
-    assert sum(n for n, _ in fake.calls) == len(on)  # every note was played once
-    whole = CountingEngine()
-    monkeypatch.setattr(engine, "render_wav", whole)
-    # the whole in one call: the same notes (those that the MIDI keeps), with the same ends
-    starts, ends, kept = midi.note_spans(on, length, keys)
-    single, _ = whole(
-        starts[kept].astype(float), (ends - starts)[kept].astype(float), keys[kept], levels, events
-    )
-    n = min(len(single), len(mixed))
-    assert abs(len(single) - len(mixed)) <= 4410 + 1
-    assert np.allclose(mixed[:n], single[:n], atol=1e-6)
-
-
-def test_a_short_piece_or_one_with_no_bar_lines_is_one_call(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    on, length, keys, levels, events, bars, end = long_performance(40.0)
-    fake = CountingEngine()
-    monkeypatch.setattr(engine, "render_wav", fake)
-    render._dry_audio(on, length, keys, levels, events, bars, end)
-    assert len(fake.calls) == 1 and fake.calls[0][0] == len(
-        on
-    )  # under a minute: the arguments as they come
-    on, length, keys, levels, events, _bars, end = long_performance(200.0)
-    fake.calls.clear()
-    render._dry_audio(on, length, keys, levels, events, [], end)  # long, but no bar line to cut at
-    assert len(fake.calls) == 1 and fake.calls[0][0] == len(on)
-
-
-def test_a_failed_piece_fails_the_render(monkeypatch: pytest.MonkeyPatch) -> None:
-    on, length, keys, levels, events, bars, end = long_performance(200.0)
-
-    def broken(*args, **kwargs):
-        raise engine.EngineError("a piece failed")
-
-    monkeypatch.setattr(engine, "render_wav", broken)
-    with pytest.raises(engine.EngineError, match="a piece failed"):
-        render._dry_audio(on, length, keys, levels, events, bars, end)

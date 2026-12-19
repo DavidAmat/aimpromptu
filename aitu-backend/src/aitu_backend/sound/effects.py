@@ -146,6 +146,16 @@ def _eq_fir(sr: int, gains_db: np.ndarray) -> tuple[np.ndarray, int]:
     return ir, half
 
 
+def eq_fir(sr: int, gains_db: Sequence[float]) -> tuple[np.ndarray, int] | None:
+    """The equalizer of :func:`equalize` as its FIR and half length (see :func:`_eq_fir`), ``None`` when all the gains
+    are zero (the equalizer then changes nothing). A chunk of a long piece is convolved with it in full (``n + 2 * half
+    - 1`` samples starting ``half`` samples before the chunk) and the pieces are added where they belong."""
+    g = np.asarray(gains_db, dtype=np.float64)
+    if g.shape != (7,):
+        raise ValueError(f"gains_db needs 7 values, got {g.shape}")
+    return _eq_fir(int(sr), g) if np.any(g) else None
+
+
 def equalize(x: np.ndarray, sr: int, gains_db: Sequence[float]) -> np.ndarray:
     """Zero-phase 7-band equalizer.
 
@@ -245,6 +255,13 @@ def synthetic_room_ir(sr: int, rt60_s: float, predelay_ms: float, brightness: fl
             ir += _band_noise(rng, n, sr, lo, hi) * np.exp(-np.log(1000.0) * t / rt)
         out[predelay:, ch] = ir / math.sqrt(np.sum(ir**2))
     return out[:length].astype(np.float32)
+
+
+def wet_scale(dry: np.ndarray, wet: np.ndarray, wet_db: float) -> float:
+    """The factor that sets the wet signal (``dry`` through the room, ``wet``, over the length of ``dry``) to ``wet_db`` dB
+    re the RMS of ``dry``; 0 for a silent one. It is what :func:`add_room` measures, taken once for a whole piece."""
+    wet_rms = _rms(wet[: len(dry)])
+    return _rms(dry) * 10.0 ** (wet_db / 20.0) / wet_rms if wet_rms > 0.0 else 0.0
 
 
 def add_room(x: np.ndarray, ir: np.ndarray, wet_db: float) -> np.ndarray:
@@ -401,6 +418,17 @@ def normalize(
     if not math.isfinite(loud):
         return np.zeros_like(x, dtype=np.float32)
     return soft_limit(gain(x, target_lufs - loud), sr, peak_dbfs)
+
+
+# ----------------------------------------------------------------------------------------------
+# the fixed finish of a piece
+
+
+#: The gain after the room, in dB, of a piece, an excerpt or an opening, followed by the soft limiter: the same for every
+#: piece, so a piece can be finished a part at a time (it needs no look at the whole, as the normalization to -18 LUFS
+#: does). Calibrated so that the median of the seven Chopin excerpts of ``excerpts.json`` at the default setting is
+#: -18 LUFS (measured -27.02 LUFS at 0 dB: 9.0 dB; Phase 3 notes).
+PIECE_GAIN_DB = 9.0
 
 
 # ----------------------------------------------------------------------------------------------

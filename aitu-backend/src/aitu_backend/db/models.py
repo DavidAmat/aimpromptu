@@ -772,6 +772,26 @@ class SoundSettingRow(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
 
 
+class PieceTempoRow(Base):
+    """The tempo a user chose for a piece read from a PDF (implementation 10, Phase 3, revision ``0013``): one row per
+    user and piece.
+
+    The sound of the piece is rendered at this tempo (1 is the score's own speed, 0.5 twice as slow). The tempo in force is
+    the user's own row, else the master user's row for that piece, else none (the piece plays a preview of 10 seconds
+    until a tempo is saved). Deleting the user or the piece deletes the row."""
+
+    __tablename__ = "piece_tempos"
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    part_id: Mapped[str] = mapped_column(
+        ForeignKey("parts.id", ondelete="CASCADE"), primary_key=True
+    )
+    tempo: Mapped[float] = mapped_column(Float)
+    updated_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utc_now)
+
+
 # -------------------------------------------------------------------- requests
 
 

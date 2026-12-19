@@ -22,8 +22,33 @@ BURST_S = 0.05
 calls: list[dict[str, Any]] = []
 
 
+def fake_engine(
+    on_ms: Any,
+    len_ms: Any,
+    midi_keys: Any,
+    velocities: Any,
+    pedal_events: Any,
+    out_dir: Any = None,
+) -> tuple[np.ndarray, int]:
+    """A fast stand-in for :func:`aitu_backend.sound.engine.render_wav` (the streamed pieces of the tests): the burst of
+    each note at its onset in a signal that lasts to the last note end or pedal event plus a tail. Deterministic, and the
+    sound of a note does not depend on the others, so the pieces add up to the whole."""
+    on = np.asarray(on_ms, dtype=np.float64)
+    length = np.asarray(len_ms, dtype=np.float64)
+    last = max(float(np.max(on + length)) if on.size else 0.0, pedal_events[-1][0] if pedal_events else 0.0)
+    out = np.zeros((int((last / 1000.0 + TAIL_S) * RATE) + 1, 2), dtype=np.float32)
+    size = int(BURST_S * RATE)
+    t = np.arange(size) / RATE
+    for start_ms, key, level in zip(on, midi_keys, velocities):
+        start = int(round(float(start_ms) * RATE / 1000.0))
+        tone = 0.002 * int(level) * np.sin(2 * np.pi * 440.0 * 2.0 ** ((int(key) - 69) / 12.0) * t)
+        part = out[start : start + size]
+        part += tone[: len(part), None].astype(np.float32)
+    return out, RATE
+
+
 def fake_render(
-    notes: Notes, bar_ms: list[float], sound: setting.SoundSetting
+    notes: Notes, bar_ms: list[float], sound: setting.SoundSetting, tempo: float = 1.0
 ) -> tuple[np.ndarray, int]:
     on_ms, len_ms, keys, _hands, _velocity = midi.notes_from(notes)
     calls.append(
@@ -32,6 +57,7 @@ def fake_render(
             "on_ms": [float(x) for x in on_ms],
             "bar_ms": list(bar_ms),
             "setting": sound,
+            "tempo": tempo,
         }
     )
     end_s = float(np.max(on_ms + len_ms)) / 1000.0 if on_ms.size else 0.0

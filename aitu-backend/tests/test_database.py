@@ -88,13 +88,14 @@ def test_the_classical_works_table_goes_away_with_its_downgrade(tmp_path: Path) 
     config = Config()
     config.set_main_option("script_location", str(Path(database.__file__).parent / "migrations"))
     config.set_main_option("sqlalchemy.url", f"sqlite:///{target}")
-    assert database.HEAD_REVISION == "0012"
+    assert database.HEAD_REVISION == "0013"
     command.downgrade(config, "0010")
     with sqlite3.connect(target) as connection:
         tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master")}
         assert (
             "classical_works" not in tables
             and "sound_settings" not in tables
+            and "piece_tempos" not in tables
             and "projects" in tables
         )
         assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0010"

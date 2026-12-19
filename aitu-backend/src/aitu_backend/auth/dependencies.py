@@ -50,6 +50,9 @@ READ_ROUTES = frozenset(
         "/projects/{project_id}/duplicate",
         "/projects/{project_id}/edit",
         "/sheet/{audio_uuid}/llm/level-copy",
+        # The tempo a user chose for a PDF piece is a setting of that user (a table of its own), not an edit of the
+        # piece: a piece open read only takes it too (implementation 10, Phase 3).
+        "/audio/{audio_uuid}/sound-tempo",
     }
 )
 

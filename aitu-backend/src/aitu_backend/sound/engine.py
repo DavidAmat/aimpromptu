@@ -21,7 +21,7 @@ from aitu_backend.sound import assets, midi
 __all__ = ["ENGINE_VERSION", "SAMPLE_RATE", "EngineError", "render_wav"]
 
 #: Part of every cache key: raise it when the samples, the renderer or the effects chain change.
-ENGINE_VERSION = "salamander-6.3/sfizz-1.2.3/chain-2"
+ENGINE_VERSION = "salamander-6.3/sfizz-1.2.3/chain-3"
 SAMPLE_RATE = 44_100
 #: The renderer's block size and quality. The block is 10 ms: the pieces of a long performance start on a multiple
 #: of 10 ms (:mod:`.chunks`), a whole number of blocks, so a note is rendered exactly the same in a piece and in
