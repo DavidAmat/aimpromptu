@@ -30,6 +30,7 @@ project. Its sections (`layout/AppLayout.tsx`):
 | **Classical** (master user only) | The piano works read from PDF books, by composer and genre ([classical.md](classical.md)) |
 | **Songs**, **Artists**, **Playlists**, **Shared** (under My library) | The user's Private Library: songs with their versions, artists with their names, the songs playlists, and the libraries other users share with the user ([music-library/private-library.md](../music-library/private-library.md), [playlists.md](playlists.md)) |
 | **Songs**, **Artists**, **Playlists** (under Public library) | The Public Library that every user shares ([music-library/ontology.md](../music-library/ontology.md)) |
+| **Settings** (last, every user) | The piano sound, tuned by ear and saved ([piano-sound.md](piano-sound.md)) |
 | **Requests** | The user's requests to the Public Library, with the number of those with changes asked ([music-library/requests.md](../music-library/requests.md)) |
 | **Review** (under Admin, master user only) | The requests waiting for a review, with their number |
 | **Users** (under Admin, master user only) | Every user: **New user**, **Reset password**, **Disable** / **Enable** |

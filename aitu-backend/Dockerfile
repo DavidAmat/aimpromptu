@@ -28,7 +28,7 @@ RUN tar -xzf /opencode.tar.gz -C / opencode && chmod 755 /opencode
 # sfizz_render, the offline piano renderer (the sound of the piano, implementation 10): sfizz 1.2.3 (BSD-2), built from the
 # release tarball (which carries its own externals) with only the command-line renderer: no JACK, no plugins, no tests. It reads an
 # SFZ sample set (Accurate-Salamander) and a MIDI file and writes a stereo WAV (`sfizz_render --sfz X.sfz --midi Y.mid --wav out.wav
-# -s 44100 -q 2 -b 1024`). It is built here, on the same Debian as the final stage, so the libraries it links to are the ones the
+# -s 44100 -q 2 -b 441`). It is built here, on the same Debian as the final stage, so the libraries it links to are the ones the
 # final stage has; the compilers stay in this stage and only the binary travels. `ADD --checksum` stops the build if the download differs.
 FROM python:3.12-slim-bookworm AS sfizz
 RUN apt-get update \

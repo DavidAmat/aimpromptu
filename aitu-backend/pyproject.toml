@@ -42,6 +42,9 @@ dependencies = [
     # The default AI of every run (implementation 04-3, Phase 5): OpenAI's Responses API and the key of
     # `.env` (OPENAI_API_KEY, required).
     "openai>=3.41.0",
+    # Reads the WAV of the piano renderer and writes the WAV and FLAC files of the piano sound (implementation 10,
+    # `aitu_backend.sound`). It was only a transitive dependency of the optional extras.
+    "soundfile>=0.14.0",
 ]
 
 [project.optional-dependencies]

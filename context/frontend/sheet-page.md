@@ -108,11 +108,13 @@ written at once, as one step of undo kept by the backend.
 
 ## 8. The cursor and the recording
 
-- The recording plays in `ScorePlayer.tsx` (`compact`: the scrub bar only). The page keeps the player's time and whether
+- The recording plays in `ScorePlayer.tsx` (`compact`: the scrub bar only); a PDF piece plays in `SegmentPlayer.tsx` with the same props. The page keeps the player's time and whether
   it plays. The cursor is placed by time, not by column: `geometry.ts` (`placeAt`) reads the column the time falls in.
 - **Speed** (implementation 07, Phase 9), the field beside Play in the header and the floating bar, takes any number from
   0.25 to 4 (`0.87`, `1,24`); the pitch stays the same and the cursor follows. It lasts while the sheet is open and is
-  1 again when the sheet is opened. It is not in Play mode and not on the page of a passage.
+  1 again when the sheet is opened. It is not in Play mode and not on the page of a passage. **A piece read from a PDF** plays
+  with `SegmentPlayer` instead (implementation 10): its Speed is a **tempo that the backend renders** (never stretched) and a **Save**
+  button beside it keeps it for the piece; the bar shows the loaded stretches ([piano-sound.md](piano-sound.md)).
 - A frame is 40 ms. The cursor's line is drawn between two columns of the drawing.
 - While it plays, the notes the cursor reaches are lit: the noteheads of its column, and a decoration note only from
   its own onset (`headsByColumn`, `laterOnsets`). A lyrics piece lights while its frames sound.

@@ -91,10 +91,15 @@ sheet answer is about 11 times smaller this way (634 KB median, 56 KB sent). A `
 | DELETE | `/audio/{uuid}/files/{index}` | Take one file out (not the last one). |
 | POST | `/audio/{uuid}/trim` | Persist a range as a new child audio, with lineage. Refused on a piece with cuts. |
 | GET | `/audio/{uuid}/file` | Stream the audio of the piece (the edited audio once cuts are saved). |
+| GET | `/audio/{uuid}/sound-plan`, `/sound-state`, `/sound/{key}`, `/sound/{key}/{index}.flac` | The piano sound of a PDF piece as 10-second segments at a tempo, and its progress (implementation 10; [piano-sound.md](piano-sound.md)). |
+| GET PUT DELETE | `/audio/{uuid}/sound-tempo` | The tempo saved for a PDF piece (implementation 10). |
 | GET | `/audio/{uuid}/range` | Stream one range of `normalized.wav`. |
 | GET | `/audio/{uuid}/waveform` | Min/max peaks for the waveform view, of the edited audio when there are cuts. |
 | GET | `/audio/{uuid}/frames/peaks` | One min/max pair per 10 ms time frame of the original (implementation 08). |
 | GET PUT | `/audio/{uuid}/cuts` | The selected region: the cuts and the frame table (implementation 08). |
+| **Piano sound** | `api/sound.py` | |
+| GET PUT DELETE | `/sound/setting` | The user's piano sound setting: the one in force and where it comes from, save it, back to default (implementation 10). |
+| GET | `/sound/excerpts`, `/sound/excerpts/{id}/ours.wav`, `/sound/excerpts/{id}/real.wav` | The two lists of Settings and their audio; `ours.wav?s=` plays an unsaved setting ([piano-sound.md](piano-sound.md)). |
 | **Transcription** | `api/matrix.py` | |
 | GET | `/matrix/engines` | The engines the page may offer. Only `muscriptor` now. |
 | GET | `/matrix/engine` | The one engine: installed, device, loaded, waiting jobs, load error (implementation 08). |
@@ -455,6 +460,9 @@ the notes by the length of the cuts before the playhead. The user's rule (2026-0
 the cuts are saved, the edited audio is the audio of the piece. Only the Audio tab asks for
 `original=true`, because it draws the cuts on the original so a reader can restore one. A missing
 edited file is written on the first request (`audio/piece_audio.py`, `ensure`).
+
+**A piece read from a PDF** has no recording: this route answers its piano sound at tempo 1, `sound-<key>.flac` (202 while it is made);
+the Sheet tab plays the segments instead ([piano-sound.md](piano-sound.md)).
 
 Every answer of this route carries `Cache-Control: no-cache`, because the same address serves other
 bytes after the cuts change. `GET /audio/{uuid}/range` and the range edit still read

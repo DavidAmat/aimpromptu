@@ -1,7 +1,7 @@
 # The PDF sheet reader
 
 A user uploads the PDF of a printed piano sheet, chooses its pages, and gets a piece: the notes that sound
-(`notes.pmn`), the sheet as printed (`sheet.f1`, `printed=1`) and a piano sound made from the notes. Since
+(`notes.pmn`), the sheet as printed (`sheet.f1`, `printed=1`) and a piano sound made from the notes ([piano-sound.md](piano-sound.md)). Since
 implementation 08, Phase 5 (2026-12-13) the reader is the **scene-9 reader** of implementation 08, Phase 3B; the
 reader of implementation 07 (`aitu_backend/omr/`) was removed.
 

@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
 import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -27,8 +28,25 @@ import ExcerptLists from "./ExcerptLists";
 import SoundControls from "./SoundControls";
 import { useExcerptPlayer } from "./useExcerptPlayer";
 
-const CREDIT =
-  "Piano samples: Accurate-Salamander Grand Piano 6.3 (Accurate-Salamander Project, from the Salamander Grand Piano V3 by Alexander Holm), CC-BY 3.0. Rooms learned by DDSP-Piano on MAESTRO recordings (non-commercial).";
+const SAMPLES_URL = "https://www.ir.isas.jaxa.jp/~cyamauch/AccurateSalamander/";
+const LICENCE_URL = "https://creativecommons.org/licenses/by/3.0/";
+
+/** The credit the CC-BY licence of the piano samples asks for: author, licence and a link to the project. */
+function Credit() {
+  return (
+    <>
+      Piano samples:{" "}
+      <Link href={SAMPLES_URL} target="_blank" rel="noopener noreferrer" color="inherit">
+        Accurate-Salamander Grand Piano 6.3
+      </Link>{" "}
+      (Accurate-Salamander Project, from the Salamander Grand Piano V3 by Alexander Holm),{" "}
+      <Link href={LICENCE_URL} target="_blank" rel="noopener noreferrer" color="inherit">
+        CC-BY 3.0
+      </Link>
+      . Rooms learned by DDSP-Piano on MAESTRO recordings (non-commercial).
+    </>
+  );
+}
 
 const SOURCE_TEXT: Record<SettingSource, string> = {
   mine: "Your saved sound",
@@ -211,7 +229,7 @@ export function SettingsPage() {
         ) : null}
 
         <Typography component="footer" sx={{ fontSize: 12, color: "text.secondary", mt: 4, maxWidth: 720 }}>
-          {CREDIT}
+          <Credit />
         </Typography>
       </Box>
     </PageBody>

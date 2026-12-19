@@ -119,7 +119,7 @@ is the bridge, and its five rules still bind new work.
 - Cloud hosting, CI/CD, production images, HTTPS ([05-deployment.md](05-deployment.md))
 - Public sign-up, email, password recovery
 - Offline downloads per project (decision Q-7: left for the production version)
-- A synthesized sound from the notes: only recorded audio plays, except a piece read from a PDF (implementation 07, Phase 7), which plays a simple synthesized piano made from its notes
+- A synthesized sound from the notes: only recorded audio plays, except a piece read from a PDF (implementation 07, Phase 7), which plays a sampled grand piano made from its notes, at a tempo the user chooses ([backend/piano-sound.md](backend/piano-sound.md))
 
 ## Where to look deeper
 

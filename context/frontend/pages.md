@@ -11,6 +11,7 @@ is plan section 6.3 of [implementation 02](../implementations/02-private-web-app
 | Path | Page | Notes |
 |---|---|---|
 | `/classical` | `ClassicalPage` (`pages/classical/`) | Master user only. The works read from PDF books, by composer and genre, with their first bars ([classical.md](classical.md)) |
+| `/settings` | `SettingsPage` (`pages/settings/`) | **Settings** (implementation 10), for every signed-in user: the two lists of excerpts, the controls of the piano sound, **Save as my sound**, **Back to default**, and the credit of the samples ([piano-sound.md](piano-sound.md)) |
 | `/login` | `LoginPage` | **Sign in**: Username, Password. Outside the shell and open to all. Returns to `?next=` (an address of this app only) |
 | `/` | | Redirects to `/projects` |
 | `/projects` | `ProjectsPage` | The Personal Vault, newest change first; **New project** (From source, From scratch, From other projects, Import); per row **Open**, **Duplicate**, **Export**, **Rename**, **Folders…**, **Info**, **Play** (enabled once the project reaches its Sheet step), **Delete** (**Discard changes** and **Open the song** on an edit copy, which says **Editing**) |

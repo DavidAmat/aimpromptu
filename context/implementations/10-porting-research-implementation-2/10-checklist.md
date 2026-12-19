@@ -21,12 +21,12 @@
 - [x] 2.4 Browser check: save, Sheet tab with the saved setting, reference pairs (check:piano-sound green on a copy; setting row removed after)
 
 ## Phase 3: The user's listening gate (Opus 5.5 orchestrator)
-- [ ] 3.1 The user listened and said yes (fixes listed below)
+- [x] 3.1 The user listened and said yes on 2026-12-19: "suena bien, sin huecos" (the only fix asked was the per-piece tempo, 3.2)
 - [x] 3.2 Per-piece tempo, rendered in 10-second segments (at the user's request): table `piece_tempos` (0013), segments in the backend, `SegmentPlayer`, Save, loaded band (preview in 1.0-1.5 s; Ballade No. 1 whole in 20.9 s at t=1, 35.3 s at t=0.5; join -36.6 / -38.6 dB on the Nocturne, -32.5 dB on the Ballade; backend 2234 passed; `check:tempo` 36 green; notes in `10-implementation-phase-3-tempo.md`)
 
 ## Phase 4: Docs and closure (Opus 5.5 orchestrator)
-- [ ] 4.1 Backend, frontend and platform docs
-- [ ] 4.2 Implementation README, checklist, index
+- [x] 4.1 Backend, frontend and platform docs (`backend/piano-sound.md`, `frontend/piano-sound.md`, `documentation/services/backend/piano-sound.md`; `07-database.md` 0012, 0013 and the three cross-user reads; `02-tech-stack.md` sfizz stage and licences; `04-local-development.md` checks and assets; `soundfile` declared; links on the Settings credit)
+- [x] 4.2 Implementation README, checklist, index (`README.md` of 10, row in `implementations/README.md`, `00-index.md`; link check 0 broken)
 - [ ] 4.3 Question about Phase 5 asked
 
 ## Phase 5: Transkun in the app (only with the user's yes)

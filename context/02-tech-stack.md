@@ -17,6 +17,8 @@ Locked versions from lockfiles. Re-read `uv.lock` and `package-lock.json` when u
 | MIDI | mido 1.3.3 (base dependency since implementation 08: the MIDI adapter of `pmn/`) |
 | Database | SQLAlchemy 2.1.3, Alembic 1.20.0 (the records of `.database/aitu.sqlite`, [07-database.md](07-database.md)) |
 | AI | openai 3.41.0 and anthropic 2.2.0, the SDKs of the two providers of the LLM; imported only when a run starts ([ai/README.md](ai/README.md)) |
+| Audio files | soundfile 0.14.0 (a base dependency since implementation 10: reads the WAV of the piano renderer, writes the WAV and FLAC files of the piano sound), with scipy for the effects and mido for the MIDI |
+| Piano sound | Accurate-Salamander Grand Piano 6.3 (SFZ samples) played by `sfizz_render` 1.2.3, a binary of the image; the samples are outside git ([backend/piano-sound.md](backend/piano-sound.md)) |
 | Images | pillow 12.3.0 (the video reader's frames) |
 | Passwords | argon2-cffi 25.1.0 (`>=23.1.0`): Argon2id hashes with its default parameters (`auth/passwords.py`, implementation 02, Phase 4) |
 | Sessions | No library: 32 random bytes in the cookie `aitu_session` (`HttpOnly`, `SameSite=Lax`, 30 days, renewed on use), and only their SHA-256 in the `sessions` table (`auth/sessions.py`). See [08-security.md](08-security.md) |
@@ -49,7 +51,8 @@ section 5), `npm run preview`.
 | Item | Value |
 |------|-------|
 | Runtime | Docker with Compose v2 and the NVIDIA Container Toolkit, on the Ubuntu machine |
-| Backend image | `python:3.12-slim-bookworm`, `uv` 0.11.3, `ffmpeg`, `deno` (for yt-dlp), the three engine extras; the GPU reserved in `compose.yaml` |
+| Backend image | `python:3.12-slim-bookworm`, `uv` 0.11.3, `ffmpeg`, `deno` (for yt-dlp), the three engine extras, `opencode`, and `sfizz_render` (below); the GPU reserved in `compose.yaml` |
+| The `sfizz` build stage | A stage of `aitu-backend/Dockerfile` (`python:3.12-slim-bookworm` with `build-essential cmake ninja-build`) that downloads the **sfizz 1.2.3 source tarball** with `ADD --checksum=sha256:a9339eac...6822` (the build stops if the download differs), configures it with cmake and Ninja with every plugin off and `-DSFIZZ_RENDER=ON`, and builds **only the target `sfizz_render`** (29 s, a 2.7 MB binary that needs only libstdc++, libm, libgcc_s and libc). The final stage copies it to `/usr/local/bin/sfizz_render` after the `uv sync` layer, so a new renderer never rebuilds the Python environment. No source edit was needed on Linux x86-64 with gcc |
 | Frontend image | `node:22-bookworm-slim`, the Vite development server (development mode, decision Q-5). It built `../vexflow-v2` too until implementation 03, Phase 10 |
 | Code | Mounted from the host, not copied: edits reload both services |
 | GPU | NVIDIA RTX 4090, driver 595.58.03; torch reports `cuda` inside the container |
@@ -85,6 +88,14 @@ Locked by the organizer for `context/implementations/01-mvp/01-epics-master-plan
 | Storage | `.database/` (implementation 02, plan section 8): **SQLite** for the records (users, projects, the music library, requests), through **SQLAlchemy 2** models with **Alembic** migrations (`aitu_backend/db/`), and folders beside it for the audio files (stored once, by SHA-256) and the project bundles. On the Ubuntu machine a link to `/mnt/ssd2/aimpromptu/.database`, mounted into the backend container at `/database`. See [07-database.md](07-database.md) |
 | GPU | The RTX 4090 of the Ubuntu machine (`AITU_DEVICE=cuda` in the container); natively the default stays `cpu` |
 | AI (Enhance with AI) | The model of the LLM is the setting **`AITU_LLM_MODEL`** (empty: the default of `aitu_backend/config.py`); every run the user starts without choosing a model uses it. The dialog's **Model** selector offers the models of one table, `aitu_backend/llm_models.py` (label, provider, effort, prices, measured ratios), which the page reads from the backend. The clients are in `sheet_llm.py`: the OpenAI one (the Responses API, the setting `OPENAI_API_KEY`, required) and the Anthropic one (the setting `ANTHROPIC_API_KEY`, optional). Since implementation 04-6 (2026-11-03). The default model and the choices: [ai/README.md](ai/README.md) |
+
+## Licences and credits of the piano sound (implementation 10)
+
+| Part | Licence | What to do |
+|---|---|---|
+| sfizz 1.2.3 (the renderer) | BSD-2-Clause | Built from source into the image; nothing to show |
+| **Accurate-Salamander Grand Piano 6.3** (the samples; from the Salamander Grand Piano V3 by Alexander Holm) | **CC-BY 3.0** (its `README.txt`) | **Credit it.** The Settings page does ("Piano samples: Accurate-Salamander Grand Piano 6.3 (Accurate-Salamander Project, from the Salamander Grand Piano V3 by Alexander Holm), CC-BY 3.0", with links) and so does [backend/piano-sound.md](backend/piano-sound.md). Keep both. The samples are not in git |
+| The 10 reference passages (real fragments of **MAESTRO** recordings) and the 10 **rooms** (impulse responses extracted from the DDSP-Piano v2 checkpoint, trained on MAESTRO) | CC BY-NC-SA 4.0 | Fine in this private, non-commercial app. **Never redistributed, never in git**; the Settings credit says the rooms are non-commercial |
 
 ## Not used (POC)
 

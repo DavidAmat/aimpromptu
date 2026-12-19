@@ -2,7 +2,8 @@
 
 A piece can start from the PDF of a printed piano sheet. The user chooses the pages; the backend reads them and
 writes the notes that sound, the sheet **as printed** (the names, figures, grupos and bar lines of the print; the AI
-never writes it) and a piano sound, because a PDF piece has no recording.
+never writes it) and a piano sound, because a PDF piece has no recording ([piano-sound.md](piano-sound.md): a sampled piano, the pedal at
+every bar line, a tempo the user saves).
 
 - **The reader** is the one of implementation 08 (Phase 3B, "scene-9"): a segmenter cuts each page into líneas;
   one detector per casuística (grupos, silencios, claves, alteraciones, figuras, puntillos, notas de adorno, trinos,

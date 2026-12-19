@@ -15,8 +15,8 @@ Branch: `feat/piano-sound` (the name the hand-off proposes).
 | 0 | Install and prove | Opus 5.5 (orchestrator) | done |
 | 1 | The engine in the backend | Opus 5.5 (orchestrator) | done |
 | 2 | Settings: storage, API and page | Opus 5.5 (orchestrator) | done |
-| 3 | The user's listening gate | Opus 5.5 (orchestrator) | in progress |
-| 4 | Docs and closure | Opus 5.5 (orchestrator) | not started |
+| 3 | The user's listening gate | Opus 5.5 (orchestrator) | done |
+| 4 | Docs and closure | Opus 5.5 (orchestrator) | done |
 | 5 | Transkun in the app (only with the user's yes) | Opus 5.5 (orchestrator) | not started |
 
 Order: 0, then 1, then 2, then 3, then 4; 5 only if the user says yes at the end of 4.
@@ -157,3 +157,4 @@ Only with the user's yes at the end of Phase 4 (HANDOFF section 6). Planned then
 | 2026-12-18 | 1 | Chunked parallel rendering added (`sound/chunks.py`): one process missed the 60 s target (83.5 s for 13.5 min). Format FLAC. |
 | 2026-12-18 | 2 | The reference pairs use the pianist's own pedal and velocities; the setting's pedal and velocity controls apply only to the Chopin excerpts. Excerpts of the master's library are read by every user (second cross-user read, to write in `07-database.md` in Phase 4). |
 | 2026-12-19 | 3 | Phase 3: per-piece tempo, rendered in 10-second segments, at the user's request: the speed field is a tempo that is rendered (never stretched), a preview of the first 10 s until **Save**, then the whole piece in 10-second segments that play while they are made, a loaded band on the bar, all cached. Table `piece_tempos` (revision 0013), a fixed gain of +9.0 dB and the limiter replace the per-piece loudness, `chain-3`. See [`10-implementation-phase-3-tempo.md`](10-implementation-phase-3-tempo.md). |
+| 2026-12-19 | 4 | Docs written: the backend and frontend pages `piano-sound.md`, the code detail in `documentation/`, `07-database.md`, `02-tech-stack.md`, `04-local-development.md`, the README of 10 and its row in `implementations/README.md`. `soundfile` declared in `pyproject.toml`; the credit of Settings got its links. The question about Phase 5 is the orchestrator's. |

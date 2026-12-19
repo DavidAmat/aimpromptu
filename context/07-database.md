@@ -106,6 +106,15 @@ The format: [`paths-and-data.md`](../documentation/services/backend/paths-and-da
 **Every user's projects are under their own folder**, and every query is scoped by owner: a
 request acts as the user of its session (Phase 4, [08-security.md](08-security.md)).
 
+**Three reads of the master user's data by every user** (implementation 10), all of them defaults that its owner chose and none of them a
+write. Each is one function, so the list is complete:
+
+| Read | Where | Why |
+|---|---|---|
+| The master user's **sound setting** (`sound_settings`) | `sound/store.py`: the user's own row, else the master's, else the default of the code | The default sound of the app is the one its owner tuned. **Back to default** deletes the user's row and so falls back to it |
+| The master user's **Chopin excerpts** (`classical_works`, the notes and the bar lines of seven works) | `sound/excerpts.py`: the list and the audio of Settings | The excerpts that Settings plays are works of the master user's Classical library; every user listens to the same ones with their own setting |
+| The master user's **tempo of a piece** (`piece_tempos`) | `sound/tempos.py`: the user's own row, else the master's row for that part, else none | A piece the master user already gave a tempo plays at it for a user with none; with none either it plays a preview of 10 s |
+
 **Saving to the Private Library moves the bundle** from `users/<id>/vault/` to
 `users/<id>/library/` with the same ids (Phase 6), deletes its temporary files (the video, the edit
 sessions, the history of its parts) and files it under a song as a version (`private_versions`). A
@@ -182,6 +191,14 @@ its original's song (`library.metadata.homes`), and `project.json` keeps it too 
 opus and place in the book ([frontend/classical.md](frontend/classical.md)). These rows live only in the table: `make db-reindex` cannot
 make them from the bundles. The real database moved to it on 2026-12-16, after a full copy
 (`/mnt/ssd2/aimpromptu/backups/database-2026-12-16-before-classical/`).
+Revision `0012` (implementation 10, Phase 2) adds `sound_settings`: one row per user that saved a piano sound
+(`user_id`, the setting as JSON, `updated_at`; deleting the user deletes the row). Revision `0013` (implementation 10, Phase 3) adds
+`piece_tempos`: one row per user and piece (`user_id`, `part_id`, `tempo` to three decimals between 0.25 and 4, `updated_at`; deleting
+the user or the part deletes the row). Both only add a table. Like `classical_works`, these rows live only in the table:
+`make db-reindex` cannot make them from the bundles. The real database moved to `0012` on 2026-12-18 (backup
+`/mnt/ssd2/aimpromptu/.database-20261218-124819.tar.zst`) and to `0013` on 2026-12-19, each after `make db-backup`
+([backend/piano-sound.md](backend/piano-sound.md)). The sounds themselves are not stored: they are derived files in the temporary
+folder of the part (`tmp/<userId>/<partId>/pdf/`), safe to delete.
 
 **The running backend migrates the real database as soon as a new revision is in `src/`**: it
 reloads on every change of a file there, and opens the database at the newest revision. Code of an
@@ -210,6 +227,7 @@ Postgres (plan section 8.7).
 - Path by path, table by table: [`../documentation/services/backend/paths-and-data.md`](../documentation/services/backend/paths-and-data.md)
 - The notes file: [backend/piano-matrix-notation.md](backend/piano-matrix-notation.md)
 - Parts, revisions and staleness: [backend/pieces-and-revisions.md](backend/pieces-and-revisions.md)
+- The piano sound, its setting and its cache: [backend/piano-sound.md](backend/piano-sound.md)
 - The old `sheet.json` field by field: [`../documentation/services/backend/rhythm-and-annotations.md`](../documentation/services/backend/rhythm-and-annotations.md)
 - Why so little is stored: [backend/time-model.md](backend/time-model.md)
 - The plan of the storage: [implementations/02-private-web-app/02-plan.md](implementations/02-private-web-app/02-plan.md) section 8
