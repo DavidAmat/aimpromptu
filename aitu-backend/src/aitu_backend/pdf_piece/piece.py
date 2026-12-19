@@ -504,13 +504,18 @@ def write(
         build.forget(part_id)
     if sound_too:
         started = time.monotonic()
-        sound.wav_for(part_id)
-        log.info(
-            "pdf piece %s: %d notes, sound in %.1f s",
-            part_id,
-            len(events),
-            time.monotonic() - started,
-        )
+        try:
+            sound.wav_for(part_id)
+        except Exception as exc:  # noqa: BLE001 - a piano that cannot play never fails a reading
+            # ``GET /audio/{uuid}/file`` tries the sound again when the Sheet tab asks for it.
+            log.warning("pdf piece %s: the sound could not be made: %s", part_id, exc)
+        else:
+            log.info(
+                "pdf piece %s: %d notes, sound in %.1f s",
+                part_id,
+                len(events),
+                time.monotonic() - started,
+            )
     out = Written(
         part_id=part_id,
         pages=list(pages),

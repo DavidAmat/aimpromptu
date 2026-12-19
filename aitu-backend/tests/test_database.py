@@ -88,11 +88,16 @@ def test_the_classical_works_table_goes_away_with_its_downgrade(tmp_path: Path) 
     config = Config()
     config.set_main_option("script_location", str(Path(database.__file__).parent / "migrations"))
     config.set_main_option("sqlalchemy.url", f"sqlite:///{target}")
-    assert database.HEAD_REVISION == "0011"
+    assert database.HEAD_REVISION == "0013"
     command.downgrade(config, "0010")
     with sqlite3.connect(target) as connection:
         tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master")}
-        assert "classical_works" not in tables and "projects" in tables
+        assert (
+            "classical_works" not in tables
+            and "sound_settings" not in tables
+            and "piece_tempos" not in tables
+            and "projects" in tables
+        )
         assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0010"
     command.upgrade(config, "head")
     with sqlite3.connect(target) as connection:
@@ -136,3 +141,36 @@ def test_each_layer_has_its_folder(_temporary_database: Path) -> None:
     assert paths.layer_dir(3, "vault") == paths.users_dir() / "3" / "vault"
     assert paths.layer_dir(3, "private") == paths.users_dir() / "3" / "library"
     assert paths.layer_dir(3, "public") == paths.public_dir()
+
+
+def test_the_sound_settings_table_goes_away_with_its_downgrade(tmp_path: Path) -> None:
+    from alembic import command
+    from alembic.config import Config
+
+    target = tmp_path / "sound.sqlite"
+    database.migrate(target)
+    with sqlite3.connect(target) as connection:
+        columns = {row[1]: row for row in connection.execute("PRAGMA table_info(sound_settings)")}
+        assert (
+            set(columns) == {"user_id", "setting", "updated_at"} and columns["user_id"][5] == 1
+        )  # the primary key
+        assert connection.execute("PRAGMA foreign_key_list(sound_settings)").fetchall()[0][2:7] == (
+            "users",
+            "user_id",
+            "id",
+            "NO ACTION",
+            "CASCADE",
+        )
+    config = Config()
+    config.set_main_option("script_location", str(Path(database.__file__).parent / "migrations"))
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{target}")
+    command.downgrade(config, "0011")
+    with sqlite3.connect(target) as connection:
+        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0011"
+        assert (
+            connection.execute(
+                "SELECT count(*) FROM sqlite_master WHERE name = 'sound_settings'"
+            ).fetchone()[0]
+            == 0
+        )
+    command.upgrade(config, "head")

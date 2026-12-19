@@ -48,6 +48,7 @@ assumes.
 | [backend/editing.md](backend/editing.md) | Paste, Delete these frames, and Recording in Sheet: the length rule, the promotions, the undo |
 | [backend/api.md](backend/api.md) | The HTTP surface: the routers, the session and rights check every route runs, and the shape of a working session |
 | [backend/pdf-reader.md](backend/pdf-reader.md) | **PDF pieces.** The reader of implementation 08 in the app: the PDF job, the GPU or the CPU, the weights, the speed; a whole book made into works (09) |
+| [backend/piano-sound.md](backend/piano-sound.md) | **The piano sound of a PDF piece** (implementation 10): Accurate-Salamander played by `sfizz_render`, the pedal rule, the sound setting, the effects chain, the per-piece tempo and the 10-second segments, the cache, the assets path, licences and credits |
 | [notation-and-parsing.md](../documentation/deprecated/notation-and-parsing.md) | Deprecated: the text-notation MVP path, deleted in implementation 02, Phase 1 |
 
 ## The music library (`context/music-library/`)
@@ -71,6 +72,7 @@ assumes.
 | [frontend/projects.md](frontend/projects.md) | **Projects and the steps of a project**: the four steps from the audio to the piano sheet, the editor's gestures, the timings |
 | [frontend/folders-and-metadata.md](frontend/folders-and-metadata.md) | Folders, the pills, the Filter, the metadata and the info dialog |
 | [frontend/classical.md](frontend/classical.md) | **Classical**: the works read from PDF books, by composer and genre, their first bars, the rules of the titles (implementation 09) |
+| [frontend/piano-sound.md](frontend/piano-sound.md) | **The piano sound in the page**: Settings (`/settings`), `SegmentPlayer` and `SegmentEngine` (Web Audio, score seconds against audio seconds, the loaded band, the preview), the Save tempo button, which pages play what |
 | [frontend/recording-in-sheet.md](frontend/recording-in-sheet.md) | **Recording in Sheet**: the page of a passage, its Current and Proposal, the takes, the speed and the window, Promote |
 | [frontend/playlists.md](frontend/playlists.md) | **From other projects and the playlists**: the page that makes a project of passages, the parts of a project (join, split), songs playlists |
 | [frontend/play-mode.md](frontend/play-mode.md) | **Play mode**: the sheet alone, Close and Next, Play and Pause, the cursor kept in the middle, lyrics by their frames, Notes Falling as a view, how parts and songs playlists play |
@@ -126,6 +128,9 @@ paste (the brief 04-4, sections 1.1 and 1.2).
 
 | File | Description |
 |---|---|
+| [implementations/10-porting-research-implementation-2/README.md](implementations/10-porting-research-implementation-2/README.md) | 10, the real piano sound of a PDF piece (Settings, a tempo of its own, 10-second segments): what it is, and every file |
+| [implementations/10-porting-research-implementation-2/10-plan.md](implementations/10-porting-research-implementation-2/10-plan.md) | **The plan of 10.** The rules, the decisions, six phases |
+| [implementations/10-porting-research-implementation-2/10-checklist.md](implementations/10-porting-research-implementation-2/10-checklist.md) | 10: THE status lookup |
 | [implementations/09-ocr-fast/README.md](implementations/09-ocr-fast/README.md) | 09, the PDF reader made fast, big PDFs split into works, a classical music section: what it is, and every file |
 | [implementations/09-ocr-fast/09-plan.md](implementations/09-ocr-fast/09-plan.md) | **The plan of 09.** The measures, the models, seven phases |
 | [implementations/09-ocr-fast/09-checklist.md](implementations/09-ocr-fast/09-checklist.md) | 09: THE status lookup |
@@ -343,6 +348,7 @@ Reading a piano roll video into the same `events.json` the transcription model w
 | [../documentation/services/backend/endpoints.md](../documentation/services/backend/endpoints.md) | The whole HTTP surface, route by route, and what each obeys |
 | [../documentation/services/backend/time-matrix.md](../documentation/services/backend/time-matrix.md) | What stays of schema 2.0: the frame length, the figure names, the marks an old `sheet.json` holds |
 | [../documentation/services/backend/sheet-f1.md](../documentation/services/backend/sheet-f1.md) | The new sheet: the files of a part, the F1 text, how the algorithm makes it |
+| [../documentation/services/backend/piano-sound.md](../documentation/services/backend/piano-sound.md) | The piano sound in the code: the modules of `sound/`, the renderer command, the routes, the cache files and keys, `AITU_SOUND_DIR`, the image stage, the tests |
 | [../documentation/services/backend/pdf-reader.md](../documentation/services/backend/pdf-reader.md) | The PDF reader in the code: the flow of a PDF piece, the copy of the lab's reader, the weights and their check, the devices, the pool and the 80 % rule, the ingest of a whole book, the tests |
 | [../documentation/services/backend/sheet-drawing.md](../documentation/services/backend/sheet-drawing.md) | How the backend draws the new sheet: the routes, the layout and the lines, the glyphs, the frame marks, the lyrics, the SVG and the pages |
 | [../documentation/services/backend/ai-runs.md](../documentation/services/backend/ai-runs.md) | The code of the AI runs: the model client, the job, the windows and the check, the prompt, the routes |

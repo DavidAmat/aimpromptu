@@ -511,6 +511,8 @@ export interface FramesSheet {
   extraStaff: ExtraStaff | null;
   /** A piece read from a PDF plays a piano sound made from its notes: this names it, and changes with the notes. */
   soundKey: string | null;
+  /** The sound of a PDF piece is made in the background: `"preparing"` until it is `"ready"` (`null`: not a PDF piece). */
+  soundState: "ready" | "preparing" | "failed" | "none" | null;
   timings: Record<string, number>;
 }
 

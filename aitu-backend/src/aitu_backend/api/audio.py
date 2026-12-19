@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from aitu_backend.audio import formats, ingest, piece_audio, store
@@ -578,6 +578,132 @@ def put_cuts(audio_uuid: str, body: CutsRequest) -> CutsResponse:
     return _cuts_response(audio_uuid)
 
 
+@router.get("/{audio_uuid}/sound-state")
+def sound_state(audio_uuid: str) -> dict[str, Any]:
+    """Whether the piano sound of a PDF piece is made: ``{"state": "ready" | "preparing" | "failed", "key"}`` (the
+    Sheet tab asks it while ``GET /audio/{uuid}/file`` answers 202). A missing file starts its render; a failed
+    render is tried again only by ``GET /audio/{uuid}/file``; a ``"failed"`` answer also has an ``error`` (the
+    reason). 404 for a part that does not play this sound, or has no notes."""
+    _found(audio_uuid)
+    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+
+    if not sound.plays(audio_uuid):
+        raise HTTPException(status_code=404, detail="This piece does not play a piano sound.")
+    chosen, key, _ = sound.status_of(audio_uuid)
+    if chosen == sound.NONE:
+        raise HTTPException(status_code=404, detail="This piece has no notes yet.")
+    answer: dict[str, Any] = {"state": chosen, "key": key}
+    if chosen == sound.FAILED:
+        answer["error"] = sound.failure(audio_uuid)
+    return answer
+
+
+def _sound_part(audio_uuid: str) -> Any:
+    """The module of the piano sound of a PDF piece, once the part is known to play it (404 otherwise)."""
+    _found(audio_uuid)
+    from aitu_backend.pdf_piece import sound  # noqa: PLC0415
+
+    if not sound.plays(audio_uuid):
+        raise HTTPException(status_code=404, detail="This piece does not play a piano sound.")
+    return sound
+
+
+class TempoBody(BaseModel):
+    """Body of `PUT /audio/{uuid}/sound-tempo`."""
+
+    tempo: float
+
+
+@router.get("/{audio_uuid}/sound-plan")
+def sound_plan(
+    audio_uuid: str,
+    tempo: Annotated[float | None, Query(ge=0.25, le=4)] = None,
+    retry: bool = False,
+) -> dict[str, Any]:
+    """The piano sound of a PDF piece at a tempo, as a stream of 10-second segments (implementation 10, Phase 3), and its
+    render started.
+
+    ``tempo`` (0.25 to 4: 0.5 is twice as slow, the notes last twice as long and every time of the audio doubles) is the
+    tempo of the stream. Without it, the tempo saved for the piece, or 1, and the whole piece. With a tempo that is not the
+    saved one, a **preview**: only segment 0 (the first 10 s) is rendered. The answer is
+    ``{key, tempo, savedTempo, tempoSource, preview, segmentSeconds, segmentCount, totalSeconds, playableSeconds, ready,
+    state, error}``: ``ready`` lists the segments that can be fetched at ``/{key}/{index}.flac``; ``state`` is ``"ready"``
+    when what plays (segment 0 of a preview, all of a whole piece) is made, ``"preparing"`` or ``"failed"`` (``retry=true``
+    tries again). 404 for a part with no sound or no notes."""
+    sound = _sound_part(audio_uuid)
+    try:
+        answer = sound.plan(audio_uuid, tempo, retry=retry)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if answer is None:
+        raise HTTPException(status_code=404, detail="This piece has no notes yet.")
+    return answer
+
+
+@router.get("/{audio_uuid}/sound-tempo")
+def get_sound_tempo(audio_uuid: str) -> dict[str, Any]:
+    """The tempo saved for a PDF piece that is in force for the user: ``{"tempo", "source"}`` (``"mine"``, or ``"master"``
+    when the master user's is used), both ``null`` when none was saved (the piece plays a preview until one is)."""
+    return _sound_part(audio_uuid).tempo_state(audio_uuid)
+
+
+@router.put("/{audio_uuid}/sound-tempo")
+def put_sound_tempo(audio_uuid: str, body: TempoBody) -> dict[str, Any]:
+    """Save the tempo of a PDF piece as the user's own and start rendering the whole piece at it. The answer is the plan
+    of that tempo (see `GET /audio/{uuid}/sound-plan`). 422 outside 0.25 to 4. It is a setting of the user, not an edit of
+    the piece: a piece that is open read only takes it too."""
+    sound = _sound_part(audio_uuid)
+    try:
+        answer = sound.save_tempo(audio_uuid, body.tempo)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if answer is None:
+        raise HTTPException(status_code=404, detail="This piece has no notes yet.")
+    return answer
+
+
+@router.delete("/{audio_uuid}/sound-tempo")
+def delete_sound_tempo(audio_uuid: str) -> dict[str, Any]:
+    """Forget the user's own tempo for the piece (the master user's is used again, or none: a preview). The answer is
+    `GET /audio/{uuid}/sound-tempo` after it."""
+    return _sound_part(audio_uuid).reset_tempo(audio_uuid)
+
+
+@router.get("/{audio_uuid}/sound/{stream_key}")
+def sound_progress(audio_uuid: str, stream_key: str) -> dict[str, Any]:
+    """Which segments of a stream are made: ``{key, tempo, state, segmentCount, ready, error}`` (cheap: the page asks it every
+    second while the stream is made). 404 when the stream is not there (ask the plan again)."""
+    sound = _sound_part(audio_uuid)
+    try:
+        return sound.progress(audio_uuid, stream_key)
+    except sound.NoSegment as exc:
+        raise HTTPException(status_code=404, detail="No such sound stream: ask for the plan.") from exc
+
+
+@router.get("/{audio_uuid}/sound/{stream_key}/{index}.flac")
+def sound_segment(audio_uuid: str, stream_key: str, index: int) -> Any:
+    """Segment ``index`` of a stream: exactly 10.000 s of audio (the last one shorter) as 16-bit stereo 44.1 kHz FLAC, 200
+    and **immutable** (the key is in the address: the browser keeps it for good). When it is not made yet: 202 with the
+    progress and ``Retry-After: 1``, and its render goes **first** in the line (a jump forward). 404: no such stream or
+    segment (pruned: ask the plan again). 410: the notes, the bar lines or the sound setting changed since the plan."""
+    sound = _sound_part(audio_uuid)
+    try:
+        found = sound.segment(audio_uuid, stream_key, index)
+    except sound.NoSegment as exc:
+        raise HTTPException(status_code=404, detail="No such sound segment: ask for the plan.") from exc
+    except sound.StreamGone as exc:
+        raise HTTPException(
+            status_code=410, detail="The notes or the sound setting changed: ask for the plan again."
+        ) from exc
+    if isinstance(found, dict):
+        return JSONResponse(found, status_code=202, headers={"Retry-After": "1"})
+    return FileResponse(
+        found,
+        media_type=sound.MEDIA_TYPE,
+        headers={"Cache-Control": "private, max-age=31536000, immutable"},
+    )
+
+
 @router.get("/{audio_uuid}/file")
 def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = False) -> Any:
     """Serve the audio of the piece for playback.
@@ -593,17 +719,27 @@ def stream_audio(audio_uuid: str, normalized: bool = False, original: bool = Fal
     The answer is revalidated on each play (`no-cache`), because saving other cuts changes it.
 
     **A piece read from a PDF** (implementation 07, Phase 7) has no recording: it plays a piano sound made from its
-    notes (``pdf_piece.sound``), made again when the notes change.
+    notes (``pdf_piece.sound``), made again when its notes, its bar lines or the user's sound setting change. A render
+    takes seconds: while the file is not made the answer is 202 with ``{"state", "key"}`` and ``Retry-After: 1``
+    (``GET /audio/{uuid}/sound-state`` says when it is ready); a render that failed is tried again by this request.
     """
     _found(audio_uuid)
     from aitu_backend.pdf_piece import sound  # noqa: PLC0415
 
     if sound.plays(audio_uuid):
-        try:
-            path = sound.wav_for(audio_uuid)
-        except FileNotFoundError as exc:
-            raise HTTPException(status_code=404, detail=str(exc)) from exc
-        return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "no-cache"})
+        chosen, key, path = sound.status_of(audio_uuid, retry=True)
+        if chosen == sound.NONE:
+            raise HTTPException(
+                status_code=404,
+                detail="This piece has no notes yet: read the pages of its PDF first.",
+            )
+        if path is None:
+            return JSONResponse(
+                {"state": chosen, "key": key}, status_code=202, headers={"Retry-After": "1"}
+            )
+        return FileResponse(
+            path, media_type=sound.MEDIA_TYPE, headers={"Cache-Control": "no-cache"}
+        )
     if not original:
         try:
             piece = piece_audio.ensure(audio_uuid)

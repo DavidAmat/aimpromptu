@@ -12,6 +12,47 @@ export type AudioSource =
   /** Read from the PDF of a printed sheet (implementation 07): no recording, a piano sound made from its notes. */
   | "pdf";
 
+/**
+ * The piano sound of a PDF piece at a tempo (implementation 10, Phase 3): a stream of 10-second segments.
+ * `GET /audio/{uuid}/sound-plan`.
+ */
+export interface SoundPlan {
+  /** Names the stream: the notes, the setting and the tempo. A segment of a key never changes. */
+  key: string;
+  tempo: number;
+  /** The tempo saved for the piece that is in force for the user (`null`: none, the piece plays a preview). */
+  savedTempo: number | null;
+  tempoSource: "mine" | "master" | null;
+  /** Only the first segment is made and playable: the first 10 s, until the tempo is saved. */
+  preview: boolean;
+  segmentSeconds: number;
+  segmentCount: number;
+  /** The seconds of audio of the whole stream (the tail of the last note included). */
+  totalSeconds: number;
+  /** How much of the audio plays: 10 s of a preview, all of a saved tempo. */
+  playableSeconds: number;
+  /** The segments that can be fetched now. */
+  ready: number[];
+  state: "ready" | "preparing" | "failed";
+  error: string | null;
+}
+
+/** `GET /audio/{uuid}/sound/{key}`: which segments of a stream are made. */
+export interface SoundProgress {
+  key: string;
+  tempo: number;
+  state: "ready" | "preparing" | "failed";
+  segmentCount: number;
+  ready: number[];
+  error: string | null;
+}
+
+/** The tempo saved for a piece: `tempo` is `null` when none (`source`: `"master"` when it is the master user's). */
+export interface SoundTempo {
+  tempo: number | null;
+  source: "mine" | "master" | null;
+}
+
 export interface AudioTimeRange {
   startSeconds: number;
   endSeconds: number;
@@ -218,6 +259,27 @@ export const audioApi = {
   cuts: (uuid: string, signal?: AbortSignal) => request<CutsState>(`/audio/${uuid}/cuts`, { signal }),
 
   /**
+   * The sound of a PDF piece at `tempo` (0.25 to 4) as a stream, and its render started. Without a tempo: the saved one (or
+   * 1) and the whole piece. A tempo that is not the saved one is a preview of the first 10 s.
+   */
+  soundPlan: (uuid: string, tempo?: number, signal?: AbortSignal, retry = false) =>
+    request<SoundPlan>(`/audio/${uuid}/sound-plan`, { query: { tempo, retry: retry ? true : undefined }, signal }),
+
+  /** Which segments of a stream are made (the page asks while it is made). */
+  soundProgress: (uuid: string, key: string, signal?: AbortSignal) =>
+    request<SoundProgress>(`/audio/${uuid}/sound/${key}`, { signal }),
+
+  /** The tempo saved for a PDF piece. */
+  soundTempo: (uuid: string, signal?: AbortSignal) => request<SoundTempo>(`/audio/${uuid}/sound-tempo`, { signal }),
+
+  /** Save the tempo as the user's own and start the whole piece at it. */
+  saveSoundTempo: (uuid: string, tempo: number) =>
+    request<SoundPlan>(`/audio/${uuid}/sound-tempo`, { method: "PUT", body: { tempo } }),
+
+  /** Forget the user's own tempo for the piece. */
+  resetSoundTempo: (uuid: string) => request<SoundTempo>(`/audio/${uuid}/sound-tempo`, { method: "DELETE" }),
+
+  /**
    * Save the cuts. Refused with 409 when `baseRevision` is not the stored one any more, so a page
    * never writes over a selection changed somewhere else.
    */
@@ -254,3 +316,7 @@ export const audioApi = {
   originalFileUrl: (uuid: string, revision?: number) =>
     buildUrl(`/audio/${uuid}/file`, { original: true, ...(revision !== undefined ? { v: revision } : {}) }),
 };
+
+/** The address of a segment of a stream: the key is in it, so the answer never changes and the browser keeps it. */
+export const soundSegmentUrl = (uuid: string, key: string, index: number): string =>
+  buildUrl(`/audio/${uuid}/sound/${key}/${index}.flac`);

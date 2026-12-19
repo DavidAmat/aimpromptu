@@ -86,6 +86,7 @@ import {
 import { AiMark } from "../../../../components/piece/AiMark";
 import { InfoDialog, type InfoTarget } from "../../../../components/folders/InfoDialog";
 import ScorePlayer, { type ScorePlayerControls } from "../../../../components/time/ScorePlayer";
+import SegmentPlayer, { type SegmentStatus } from "../../../../components/time/SegmentPlayer";
 import { useElementSize } from "../../../../hooks/useElementSize";
 import { ROUTES } from "../../../../layout/routes";
 import { said } from "../../../library/shared";
@@ -108,6 +109,7 @@ import type { SheetStep } from "../SheetPage";
 import { besideOnScreen, clearOfRange, firstLineBoxOf, screenBoxOf } from "../toolboxPlacement";
 import { AiHistoryPanel } from "./AiHistoryPanel";
 import { AiRunPanel } from "./AiRunPanel";
+import { useSavedTempo } from "./useSavedTempo";
 import { ENHANCE_PANEL_WIDTH, type BatchPreview } from "./batches";
 import { EnhanceDialog, type EnhanceTab, type StretchHand } from "./EnhanceDialog";
 import { FramesLyricsToolbox } from "./FramesLyricsToolbox";
@@ -121,6 +123,7 @@ import { FramesSheetToolbox, MAX_ZOOM, MIN_ZOOM, type FramesSheetTab } from "./F
 import { msAtPoint, placeAt, steadyColumns } from "./geometry";
 import { frameOf, handForKey, midiOf, onExtraStaff, oneColumn } from "./readingTools";
 import { runChoiceOf, songRunOf } from "./navigation";
+import { SaveTempoButton } from "./SaveTempoButton";
 import { SpeedField } from "./SpeedField";
 import { useFramesLyrics } from "./useFramesLyrics";
 import { useFramesSheet } from "./useFramesSheet";
@@ -235,7 +238,14 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
     useFramesSheet(audioUuid, width, {
     onChanged: step.onChanged,
   });
-  const audioRevision = sheet ? `${sheet.audioRevision}:${sheet.soundKey ?? ""}` : null;
+  // The sound of a PDF piece is a stream of 10-second segments at the piece's tempo, made by the backend while it plays
+  // (implementation 10, Phase 3): `SegmentPlayer` plans and plays it, and says when the first segment is there. A piece that
+  // is a recording plays its audio file as before. `soundKey` names the notes: another one is another sound.
+  const soundKey = sheet ? sheet.soundKey : undefined;
+  const pdfSound = typeof soundKey === "string";
+  const [soundStatus, setSoundStatus] = useState<SegmentStatus | null>(null);
+  const soundWaiting = pdfSound && !(soundStatus?.playable ?? false);
+  const audioRevision = sheet ? `${sheet.audioRevision}:${soundKey ?? ""}` : null;
   if (audioRevision !== null && audioRevision !== audioLoads.revision) {
     // Set while drawing (React's pattern for state that follows a value): the first answer only notes the revision.
     setAudioLoads((now) => ({ revision: audioRevision, loads: now.revision === null ? now.loads : now.loads + 1 }));
@@ -353,7 +363,16 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const player = playView?.playerRef ?? passageView?.playerRef ?? ownPlayer;
   const [seconds, setSeconds] = useState<number | null>(0);
   const [playing, setPlaying] = useState(false);
+  // The speed field: the playback rate of a recording, the tempo of a PDF piece (rendered, never stretched; Save keeps it).
   const [speed, setSpeed] = useState(1);
+  const hasSpeedField = !playMode && !role;
+  const savedTempo = useSavedTempo(audioUuid, pdfSound && hasSpeedField);
+  const [tempoShown, setTempoShown] = useState<string | null>(null);
+  if (pdfSound && hasSpeedField && savedTempo.loaded && tempoShown !== audioUuid) {
+    // Set while drawing (React's pattern for state that follows a value): the field starts at the saved tempo.
+    setTempoShown(audioUuid);
+    if (savedTempo.saved !== null) setSpeed(savedTempo.saved);
+  }
   const [openedAtRevision] = useState(step.audioRevision);
   const onPlayTime = playView?.onTime;
   const reportTime = useCallback(
@@ -390,13 +409,13 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
   const fromMs = playView?.fromMs ?? null;
   const [startedAt, setStartedAt] = useState<string | null>(null);
   useEffect(() => {
-    if (!sheet || fromMs === null || startedAt === `${audioUuid}:${fromMs}`) return;
+    if (!sheet || soundWaiting || fromMs === null || startedAt === `${audioUuid}:${fromMs}`) return;
     const wait = window.setTimeout(() => {
       player.current?.seek(fromMs / 1000);
       setStartedAt(`${audioUuid}:${fromMs}`);
     }, 120);
     return () => window.clearTimeout(wait);
-  }, [sheet, fromMs, startedAt, audioUuid, player]);
+  }, [sheet, soundWaiting, fromMs, startedAt, audioUuid, player]);
 
   // A take just promoted (Record in Sheet): the cursor goes where it went in. Its undo is the last step of the log.
   const promoted = (location.state as { promoted?: { part: string; atMs: number } } | null)?.promoted ?? null;
@@ -1148,10 +1167,22 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
           shortcut="Space"
           icon={playing ? <PauseIcon /> : <PlayArrowIcon />}
           onClick={() => player.current?.toggle()}
+          disabled={soundWaiting}
+          disabledTitle="Preparing the sound…"
           placement={placement}
           data-testid={id("sheet-play")}
         />
         {role ? null : <SpeedField speed={speed} onSpeed={setSpeed} placement={placement} data-testid={id("sheet-speed")} />}
+        {!role && pdfSound ? (
+          <SaveTempoButton
+            tempo={speed}
+            saved={savedTempo.saved}
+            busy={savedTempo.saving}
+            onSave={() => void savedTempo.save(speed)}
+            placement={placement}
+            data-testid={id("sheet-save-tempo")}
+          />
+        ) : null}
         {role === "proposal" ? passageView?.barActions : null}
         {readOnly || role ? null : (
           <>
@@ -1345,11 +1376,30 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             }
           />
         ) : null}
-        {sheet && !empty ? (
+        {sheet && !empty && pdfSound && (!hasSpeedField || (savedTempo.loaded && tempoShown === audioUuid)) ? (
+          <SegmentPlayer
+            compact
+            audioUuid={audioUuid}
+            soundKey={soundKey}
+            tempo={hasSpeedField ? speed : undefined}
+            planVersion={savedTempo.version}
+            scoreSeconds={scoreSeconds}
+            onTime={reportTime}
+            controlsRef={player}
+            onPlaying={reportPlaying}
+            onStatus={setSoundStatus}
+            keys={!playMode && role !== "current" && !soundWaiting}
+            headless={playMode}
+            stopAt={playView?.toMs != null ? playView.toMs / 1000 : null}
+            onEnded={playView?.onEnded}
+            preload={playView?.preload ?? "auto"}
+          />
+        ) : null}
+        {sheet && !empty && soundKey === null ? (
           <ScorePlayer
             compact
             audioUuid={audioUuid}
-            version={`${openedAtRevision ?? 0}.${audioLoads.loads}`}
+            version={`${openedAtRevision ?? 0}.${audioLoads.loads}.`}
             scoreSeconds={scoreSeconds}
             onTime={reportTime}
             controlsRef={player}
@@ -1361,6 +1411,11 @@ export function FramesSheetPage({ step }: { step: SheetStep }) {
             preload={playView?.preload ?? "auto"}
             speed={speed}
           />
+        ) : null}
+        {savedTempo.error ? (
+          <Typography variant="body2" color="error" role="alert" data-testid="tempo-error">
+            {savedTempo.error}
+          </Typography>
         ) : null}
         {/* ⌘ and the wheel scale the drawing from the pointer until it is laid out again (no page scroll sideways). */}
         {/* While Enhance with AI is open at the right, the sheet is laid out beside it: its batches show whole. */}

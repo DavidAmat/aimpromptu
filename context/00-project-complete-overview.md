@@ -27,7 +27,9 @@ How it was built: the MVP (implementations 01 to 09), then implementation 02, th
 inferred popularity, added the same day), then implementation 03, the new sheet (2026-10-23 to 27), then implementation 04, the polish of the sheet page and
 of the AI's sheet (2026-10-27 to 28), with 04-3 (folders and metadata, frame marks, the levels, one
 model for every run) and 04-5 (Strict and Suggested, the history of AI runs, the chords of the song) to
-2026-11-01, then 05, this documentation brought up to date: [implementations/README.md](implementations/README.md).
+2026-11-01, then 05, this documentation brought up to date: [implementations/README.md](implementations/README.md). Later, 08 and 09 made
+the PDF reader, and implementation 10 (2026-12-18 and 19) gave a PDF piece a real sampled piano, a Settings page and a tempo of its own
+([backend/piano-sound.md](backend/piano-sound.md)).
 
 ## Users
 
@@ -193,6 +195,7 @@ section ([backend/api.md](backend/api.md), every route in
 | `/public` | The Public Library: lists, one song or artist, likes, Add to my library |
 | `/requests`, `/admin/requests` | Requests, their conversation, the review |
 | `/shares`, `/shared` | Sharing one's library, and reading the ones shared with you |
+| `/sound` | The piano sound setting and the excerpts of Settings; the sound of a PDF piece is under `/audio/{uuid}` ([backend/piano-sound.md](backend/piano-sound.md)) |
 | `/video`, `/frame-examples` | Reading a Synthesia-style video into a project (implementations 04 and 05) |
 
 Plus `GET /health`. Every route except `/health` and `POST /auth/login` needs a session.

@@ -25,6 +25,27 @@ ADD --checksum=sha256:51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d9
     https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-x64.tar.gz /opencode.tar.gz
 RUN tar -xzf /opencode.tar.gz -C / opencode && chmod 755 /opencode
 
+# sfizz_render, the offline piano renderer (the sound of the piano, implementation 10): sfizz 1.2.3 (BSD-2), built from the
+# release tarball (which carries its own externals) with only the command-line renderer: no JACK, no plugins, no tests. It reads an
+# SFZ sample set (Accurate-Salamander) and a MIDI file and writes a stereo WAV (`sfizz_render --sfz X.sfz --midi Y.mid --wav out.wav
+# -s 44100 -q 2 -b 441`). It is built here, on the same Debian as the final stage, so the libraries it links to are the ones the
+# final stage has; the compilers stay in this stage and only the binary travels. `ADD --checksum` stops the build if the download differs.
+FROM python:3.12-slim-bookworm AS sfizz
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential cmake ninja-build ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ADD --checksum=sha256:a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822 \
+    https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.gz /sfizz.tar.gz
+RUN mkdir /src /out \
+    && tar -xzf /sfizz.tar.gz -C /src --strip-components=1 \
+    && cd /src \
+    && cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DSFIZZ_JACK=OFF -DSFIZZ_VST=OFF -DSFIZZ_LV2=OFF -DSFIZZ_PUREDATA=OFF -DSFIZZ_AU=OFF \
+        -DSFIZZ_RENDER=ON -DSFIZZ_TESTS=OFF -DSFIZZ_DEVTOOLS=OFF -DSFIZZ_BENCHMARKS=OFF -DSFIZZ_DEMOS=OFF \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    && cmake --build build -j 4 --target sfizz_render \
+    && install -m 755 "$(find build -type f -name sfizz_render | head -n 1)" /out/sfizz_render
+
 FROM python:3.12-slim-bookworm
 
 # ffmpeg: the audio normaliser and yt-dlp's mp3 extraction. deno: the JavaScript runtime yt-dlp
@@ -83,6 +104,10 @@ RUN --mount=type=cache,target=/home/app/.cache/uv,uid=${UID},gid=${GID} \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     uv sync --no-install-project \
         --extra transcription --extra transkun --extra muscriptor --extra omr --group dev
+
+# sfizz_render: see its stage above; it links only to libraries the base image already has. It is copied
+# after the environment, so a new renderer never rebuilds the layers above.
+COPY --from=sfizz /out/sfizz_render /usr/local/bin/sfizz_render
 
 # The package itself comes from the mounted `src/` (pytest's `pythonpath` does the same for tests).
 ENV PYTHONPATH=/work/aimpromptu/aitu-backend/src \

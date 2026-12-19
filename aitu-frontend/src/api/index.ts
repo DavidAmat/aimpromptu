@@ -13,7 +13,7 @@ export type { Me } from "./auth";
 export { adminApi } from "./admin";
 export type { AdminUser } from "./admin";
 
-export { audioApi, SUPPORTED_AUDIO_SUFFIXES } from "./audio";
+export { audioApi, soundSegmentUrl, SUPPORTED_AUDIO_SUFFIXES } from "./audio";
 export type {
   AudioItem,
   AudioSource,
@@ -24,6 +24,9 @@ export type {
   CutsState,
   FramePeaks,
   KeptRange,
+  SoundPlan,
+  SoundProgress,
+  SoundTempo,
   WaveformPeaks,
 } from "./audio";
 
@@ -92,6 +95,20 @@ export type {
 } from "./projects";
 export { classicalApi, openingSvgUrl, openingWavUrl } from "./classical";
 export type { ComposerSource, GenreSource, RenameTarget, WorkChanges, WorkRow } from "./classical";
+export { canonicalSetting, MAESTRO_YEARS, oursUrl, realUrl, settingParam, soundApi } from "./sound";
+export type {
+  ChopinExcerpt,
+  ExcerptLists,
+  PedalSetting,
+  ReferenceExcerpt,
+  RoomKind,
+  RoomSetting,
+  SettingAnswer,
+  SettingSource,
+  SoundSetting,
+  SoundSettingState,
+  VelocitySetting,
+} from "./sound";
 export { foldersApi } from "./folders";
 export type { FolderArea, FolderRow } from "./folders";
 export { metadataApi } from "./metadata";

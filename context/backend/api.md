@@ -50,6 +50,7 @@ the master user can follow it.
 | `/shares`, `/shared` | `api/shares.py` | A Private Library shared read only (Phase 14): who the user shares with; the libraries shared with the user, **Add to my library** |
 | `/folders` | `api/folders.py` | The folders of My projects and My Library, and the folders of a project or a song (implementation 04-3, Phase 1; [frontend/folders-and-metadata.md](../frontend/folders-and-metadata.md)) |
 | `/metadata` | `api/metadata.py` | The metadata of a project or a song, the keys to suggest, and what the info button of a sheet shows (implementation 04-3, Phase 1) |
+| `/sound` | `api/sound.py` | The user's piano sound setting (get, save, back to default) and the excerpts the Settings page plays (implementation 10, [piano-sound.md](piano-sound.md)). The sound of a PDF piece itself is under `/audio/{uuid}`: the plan, the 10-second segments, the tempo, the whole file |
 | `/youtube` | `api/youtube.py` | Downloads via yt-dlp, also as a job with progress |
 | `/video`, `/frame-examples` | `api/video.py`, `api/frame_examples.py` | Reading a Synthesia-style video into a piece (implementations 04 and 05). `/frame-examples` is the master user's (Lab) |
 

@@ -1,0 +1,3459 @@
+{
+ "files": [
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v01.flac",
+   "bytes": 2864158,
+   "sha256": "da63c68761689caa32cf0eb13629cfbb20563588542d23d2e6af2fe20324f6ab"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v02.flac",
+   "bytes": 2630928,
+   "sha256": "044ab67d5d09406aa5480d1fb5cf46858529b9323c7a03944143c0552b2596e1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v03.flac",
+   "bytes": 2733949,
+   "sha256": "0d8b4a2cf9adbdce4f9443867005f0553fd5c22702d80e7658910073451a20f5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v04.flac",
+   "bytes": 2958063,
+   "sha256": "47f2f8909fe71cf9e7e8bfb74d627de27ff54eadc2f90bb84beb8d702953c298"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v05.flac",
+   "bytes": 2908728,
+   "sha256": "adc917bb238a457d037c8df6e7ae30df6b0301461f79a48a66b0789e8165f7d0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v06.flac",
+   "bytes": 2850446,
+   "sha256": "d96d9812164e60114d5944a223be92fe671e000eb3e3e98c7750c44a04c82314"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v07.flac",
+   "bytes": 2943541,
+   "sha256": "1e2c8610043f711fef793cb79283f7a35738508c912886bd270a68fe36e0d0c3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v08.flac",
+   "bytes": 2814946,
+   "sha256": "0b27c4032820708d968e48cf19bfec56cc42ab0e74507cd8aef32183f7c77900"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v09.flac",
+   "bytes": 2841712,
+   "sha256": "f34c9d1c6610aad1d69f20d0c0fc6b9825aa166b32449754ecd1d5e0a9bfe4ba"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v10.flac",
+   "bytes": 2877873,
+   "sha256": "7c3fff19a99be8cdb1925cd92477c87b6913d6690c48875492bacd06dcfdc43a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v11.flac",
+   "bytes": 2759229,
+   "sha256": "6e5f3f7a4b639b34cffa78b6964fd2ad6d2a4a9364d362cdffde24e4436ac7bf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v12.flac",
+   "bytes": 2783171,
+   "sha256": "42ea529b96e10bdf42df09ed63b42d722d6daf3603f7ce1132fb373db3b31356"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v13.flac",
+   "bytes": 2750650,
+   "sha256": "e938dd8dfe84a24835e75ddea92723408db016a2acd8e12ee37464f738c39d32"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v14.flac",
+   "bytes": 2663282,
+   "sha256": "1f6f0db620d0259a76eab42e7e78a254193fe9fa7e8211769f892027de5f3751"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v15.flac",
+   "bytes": 2604596,
+   "sha256": "82fc9efc129e2baae9cdea1874c7192292d2052564d8d1b0e79005a2d9960916"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/021_A0v16.flac",
+   "bytes": 2642912,
+   "sha256": "66b8a0afc28283dc021c2d1a7b73de98bca31b03e1b8348b95d3ac6e39fab63f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v01.flac",
+   "bytes": 1040058,
+   "sha256": "16916a282f37a09151823050158d47f92c1c66338031216c713e155117f69a25"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v02.flac",
+   "bytes": 2797150,
+   "sha256": "0701d3bbf319c6239e328ee59ea50092eb6528f460dffa1e9ee60673f3b5e48e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v03.flac",
+   "bytes": 2816005,
+   "sha256": "e9d02d2d32e19ebb255ffb3660d6f6c1a85ecdacbbe5d6fe11a77046c4c6b2f4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v04.flac",
+   "bytes": 2665146,
+   "sha256": "7b512b575f10e3968e606713c5e5be4689582c63dd14b24b7ce21b3add5d1fd6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v05.flac",
+   "bytes": 2661194,
+   "sha256": "46b50a12fe8b72dd59074360090e0465a822bf892d1e64bed97265065167b8fc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v06.flac",
+   "bytes": 2666111,
+   "sha256": "d283234893a466200a5088c77fe2dde54544d5e456cdb4c617779172f7356099"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v07.flac",
+   "bytes": 2656389,
+   "sha256": "d250699f9033b88d778ad74442401472a6b9f88e47b0c352ce3656a945a64ed9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v08.flac",
+   "bytes": 2612569,
+   "sha256": "c98e95d5f9046d9285f3a79d7714e599d247b97a240f25295dc4c5ca88b9d69e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v09.flac",
+   "bytes": 2568477,
+   "sha256": "4c74fa01f38296064c1b5ffc5e0ee2a28a784d8b2d82885337628fd2a9568900"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v10.flac",
+   "bytes": 2593054,
+   "sha256": "a2655fb606df1b49a557dea0020b8f36b2453819bd1f24837e521bb477ea2800"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v11.flac",
+   "bytes": 2570914,
+   "sha256": "f014c2b038b4afeea8b4533f282bb773bad82ebf9796d231a300f09510acfe6b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v12.flac",
+   "bytes": 2523824,
+   "sha256": "47605325cdce63f3964da3ffe1416065465413ed5b54bdc834054b77c1b58fd3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v13.flac",
+   "bytes": 2490728,
+   "sha256": "2583b475507f73c590a28268b07509c524aa7fb2675ff1caa09163518e6ceeb9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v14.flac",
+   "bytes": 2474771,
+   "sha256": "b653846aa91f1a33c78a28d5b65d1c52f71d66ebeb1cb60b93e92aef6ccae965"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v15.flac",
+   "bytes": 2480129,
+   "sha256": "6cbf4584efa66457f1eafeee40737f8e972f4948c63fa51716d955ebbf3f22b3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/024_C1v16.flac",
+   "bytes": 2395731,
+   "sha256": "06add8b6658f7215d0974dfd8b2acbff520188e3d3dbb35b13b6bbea13a2d4c2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v01.flac",
+   "bytes": 976393,
+   "sha256": "d4bd4eeb1bd3f43f1044ae16d293849a6b479a6b1aa2b6f4acef6b97e8e66f9b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v02.flac",
+   "bytes": 2775841,
+   "sha256": "1b82d69f313d7ab62358e60d175bd2a77894bd8fd834698b591c26c5055ebffd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v03.flac",
+   "bytes": 2873518,
+   "sha256": "3e5a51f8ab5aec2de8ede439897cab6a26960657e82f0419860cd2fb2cf75bc4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v04.flac",
+   "bytes": 2846022,
+   "sha256": "adb5b905c794582f475404f99977b7f627547cf9291a6d122a3a516068be5ab4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v05.flac",
+   "bytes": 3040571,
+   "sha256": "db58a301608948f624a1e1d4d7776fb43c4b573bae242715c6238102436ab285"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v06.flac",
+   "bytes": 3055389,
+   "sha256": "21ca6236de1c053f3288a037e0aa57d7330fe80812b88732cf05b1ace0d40938"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v07.flac",
+   "bytes": 2929720,
+   "sha256": "e8a13586387f0e577fa2c2f164c927f92dcf56657f20fca5521b199d1d62d686"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v08.flac",
+   "bytes": 2933283,
+   "sha256": "21cc04d27cd5e8ef94a0feb21df043f55e0a48982694184cc1c541e5a879ff65"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v09.flac",
+   "bytes": 2883423,
+   "sha256": "a015cd06b959ebaf4dd20470dcc90459176cacd763f3bd40f24337651b4c31b7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v10.flac",
+   "bytes": 2840324,
+   "sha256": "05904014f4fe1fb00f9b991f27bafed3a44dcf212d5978f5b453522c28906a97"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v11.flac",
+   "bytes": 2861570,
+   "sha256": "4c91c745cb1335c5d4ef246a1c441e29205f99e310e12ec7ea42766ae5d74a56"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v12.flac",
+   "bytes": 2807765,
+   "sha256": "9cda2dfa9c40e595f73f72c16176efcddb5365c35e783a2bd1a11de8f4376392"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v13.flac",
+   "bytes": 2800848,
+   "sha256": "624a6f302960e9ea384ed3da08707c89835fed4899fcb86bd93c63a6b0477968"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v14.flac",
+   "bytes": 2775034,
+   "sha256": "3c192d3579c3f76e4219d33b1feca2dcd714c8cf0ed447805123b17c41a3b481"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v15.flac",
+   "bytes": 2714310,
+   "sha256": "a2727a57826fcd9fe73f0ea82b545d794e9f552ebd63c00aa4335cd0c7c29933"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/027_D#1v16.flac",
+   "bytes": 2706538,
+   "sha256": "d2c9ccc7d6abcbf8951bace0b767e76e7c3e46ef462e3fe8d506100865e92421"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v01.flac",
+   "bytes": 2799988,
+   "sha256": "6cf423d3189ffdababb37a36038f7231cdd230f9bc0890fd4b8e0d49ea6397d5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v02.flac",
+   "bytes": 2567316,
+   "sha256": "4e7064c65da354f916c0f8e2bc19e6d5e8d541ceb90661471cff0bb7d70843bd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v03.flac",
+   "bytes": 2523482,
+   "sha256": "61b70fd74ad399c63864faa3d15b4ac46fe71fffdcbae4858f42b5cb02e5492f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v04.flac",
+   "bytes": 2425634,
+   "sha256": "c2ea62fb85937ce18aae8f7d2275f98010fd8b89886273210ab3b9204f63fd28"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v05.flac",
+   "bytes": 2565113,
+   "sha256": "45e13328bb13ecc2f7984184eea50177d6d7dfa4d91668ebcf2d6f5ee65d2e7b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v06.flac",
+   "bytes": 2599759,
+   "sha256": "fdac235c0586ecda49ad38242c3d39c1d15e7340270a6deb98b1b22bbd0d646e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v07.flac",
+   "bytes": 2775206,
+   "sha256": "4b27032ee501cdeacaea0669dd25656d7520d5a744dc039f992dae337bcfda14"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v08.flac",
+   "bytes": 2762698,
+   "sha256": "7b43e9e52236aad4df410a5ad742b914fdcdf4b58aea2432953fcaff670a7877"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v09.flac",
+   "bytes": 2756742,
+   "sha256": "a6da261ebd4aa31e99c285d02a12401768ce4341e04f07b29253ecf523fbb702"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v10.flac",
+   "bytes": 2751829,
+   "sha256": "1a4143909922ce23d875edc2df863e80b93eece30fec783e3b3210fdda6a2b31"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v11.flac",
+   "bytes": 2710769,
+   "sha256": "e84dba843b11ba8a71005526d031323ac78b1e54c2564c48b6240a068366b43e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v12.flac",
+   "bytes": 2725967,
+   "sha256": "f15fd718e652a9aeabdbec27d76c348167d4f8dbeac2d77c5406d261b4811dc5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v13.flac",
+   "bytes": 2689158,
+   "sha256": "01d498ded058125148640f3e600ff08ff87c09a59c8b57ba711219baed5e1502"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v14.flac",
+   "bytes": 2665833,
+   "sha256": "ababd2fb6bdc97a48b79a7e10fda8b1926a051bc524913472c0d6b76089eae19"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v15.flac",
+   "bytes": 2612319,
+   "sha256": "c89af9725028eddd74333e1b9d03a0c6b78731cb89ab0efce14bfab2b315725c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/030_F#1v16.flac",
+   "bytes": 2586506,
+   "sha256": "080c4cba710ac0cc6f9db00347e42c67a39e922ea9032da037c95600eae24af0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v01.flac",
+   "bytes": 2813465,
+   "sha256": "2c5d6608fb3833e6d3e7f267e8628ee84f4b7f79f5da0fc736130052c8fb2965"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v02.flac",
+   "bytes": 2583348,
+   "sha256": "99cdde7e880026f4717038e831031743698207d78ca0ffdadc07cb344f596139"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v03.flac",
+   "bytes": 2540480,
+   "sha256": "0c38c477ed12e1708776a93d0a580036f281cc47b856faca9cd7a2d8bda18b78"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v04.flac",
+   "bytes": 2440523,
+   "sha256": "23047eb93a83409a3fd067dd6c1e741b06b3f9740f815bcc15edd2b715e8ee50"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v05.flac",
+   "bytes": 2580915,
+   "sha256": "ee5bc2e172eddcc8a1c33edb40269a87a020c20b125a7b3871de0d0bc065730f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v06.flac",
+   "bytes": 2609960,
+   "sha256": "af2c5af22107763795b79df3a201f018541c5c96f34d6e8517674e9b623d1f53"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v07.flac",
+   "bytes": 2791026,
+   "sha256": "76046bce9cf596ad23570dea40cc9944725960b9be5483640b7ce064dfde1ba2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v08.flac",
+   "bytes": 2778588,
+   "sha256": "ead6fca09521f23a0e02703d13d2e499a30ae7a33ae8eef81fdaff9e729d3a7e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v09.flac",
+   "bytes": 2776085,
+   "sha256": "331af76e1e671e64983d67ae9e22d22f1c93102c7abaf8e9c35d7da760fdab8d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v10.flac",
+   "bytes": 2770534,
+   "sha256": "3b9edd9c5d1e945f9cbf6d5555fcd2ba9c085cd240346feeb967919d10cd5224"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v11.flac",
+   "bytes": 2726792,
+   "sha256": "ab3ff6bbe77362091e29aa38f00e3194e63fc72afef94c7fb75d292c2f5bd3da"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v12.flac",
+   "bytes": 2739009,
+   "sha256": "66f9661ab761303fca6e0a6d3e7a92462d46c9a3c40907d36e6d352ef8474551"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v13.flac",
+   "bytes": 2701651,
+   "sha256": "ae41c0cfee84c1ad3c62a19eb2b4cc49d78b0eaed48dd5b0f8e855a20cbac199"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v14.flac",
+   "bytes": 2684783,
+   "sha256": "cfa849dea7abc43658304d9e9db5fd0e0a76b65bdb573cb9f888ff3af48cc3ed"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v15.flac",
+   "bytes": 2632671,
+   "sha256": "a5e2321eb3b06764ea75472dfbe66d2f452711fd380fd232b8befb409d4a1f61"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/033_A1v16.flac",
+   "bytes": 2601935,
+   "sha256": "c7b2ea648b07a4fda4f09885b009d3284d05a565c4f32ac3c51ec2fae40facf2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v01.flac",
+   "bytes": 2707614,
+   "sha256": "ed91611c205797d18321e3cb37798963aad00f05f11ebb61390d60052a145873"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v02.flac",
+   "bytes": 2528668,
+   "sha256": "3f909bff87ccb0668ed2347cd4033f1709726f39dded48568bd7df848c645908"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v03.flac",
+   "bytes": 2589400,
+   "sha256": "31a6e593a052910a1848d7432f33857e9ee3e5c44d97846ce42aeea74501376a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v04.flac",
+   "bytes": 2487726,
+   "sha256": "72a4ec3a620bead09199a80dfb28539f724a7c150cdb8dd17c4ab78f758d1d42"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v05.flac",
+   "bytes": 2770947,
+   "sha256": "fa2914fed8838a7c4b36a010018a31157a7abd9bfcfae5cf7a400d1d56bf5477"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v06.flac",
+   "bytes": 2761617,
+   "sha256": "111cff98edd5be32ebb84ceefb5650097a11bbb500934973cfa50ceb423b97c5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v07.flac",
+   "bytes": 2731112,
+   "sha256": "3ad595ebb316023fda31ea68e063dbce005b8dfa04ff2fb1b5ae0b9155535890"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v08.flac",
+   "bytes": 2715730,
+   "sha256": "7c93d3e98f463b4d24fbe1bc8b030e3847d3728f80702a6bab6962c7834bbc67"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v09.flac",
+   "bytes": 2691647,
+   "sha256": "42198f78784662ed58bda23cbe3ee8dfed572ec339f598b520c859e1e1f763d1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v10.flac",
+   "bytes": 2662953,
+   "sha256": "e7ba91b102d01e1095742d9afe0eb0a01931023a0292d7ef64584684d5bb5b6c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v11.flac",
+   "bytes": 2644782,
+   "sha256": "fc67333b4b2b50fc2baffa94406d089cca3e5f5e73e5744ee813d297f16d8ce0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v12.flac",
+   "bytes": 2631587,
+   "sha256": "45dc570115995842d39cce4af138aa167c3a08765030db28f93f9ebf7360ac5b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v13.flac",
+   "bytes": 2576803,
+   "sha256": "4484fe1cc2d7890717e0ab97191e64e0709f9e89c5b2973c48a9b569637d92da"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v14.flac",
+   "bytes": 2560290,
+   "sha256": "d883fb9d91d487601ee201f6bd20d4f8a297b259214851596e7f222b0f194b40"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v15.flac",
+   "bytes": 2524621,
+   "sha256": "7007d5f4f3312ff179d809bc5e1f58f05749e8909885ad128b0faca5ad5fba02"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/036_C2v16.flac",
+   "bytes": 2504235,
+   "sha256": "9ed46ae2bd2c631b9d151dc94ffb85ce254a4b75b80fd3613e03c9d0359860b0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v01.flac",
+   "bytes": 916191,
+   "sha256": "3f9a05ad339f187d384c2dacec377e35cb6f0a2f9e08231e92204132f53596be"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v02.flac",
+   "bytes": 2584556,
+   "sha256": "77fa3ee828cd06f3ec9295499f56ad48c0643a7fa0e14b4f526d4bfca6e27ee7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v03.flac",
+   "bytes": 2728187,
+   "sha256": "5ec1a60e75c0aba75ec080640a9ea4443ce854b4ee5c2c2afab6c7e140be862f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v04.flac",
+   "bytes": 2679680,
+   "sha256": "ec4c86ba9738302ce1ddb4a67a23fe54d4e01734a51c0afce50a66e72851732a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v05.flac",
+   "bytes": 2749858,
+   "sha256": "9018b2053e6f7bdc1b34372ff590c2e6ee86b42571ef9291c1d120072846d917"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v06.flac",
+   "bytes": 2732324,
+   "sha256": "494ef4ec1df363a1ad1ed85001f28a0aba2c8a011e12124340fc43a740501f2a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v07.flac",
+   "bytes": 2695416,
+   "sha256": "974587b8f9b328e004086e980a7c2b8ea516434c759e3c67fdd0aa9591b7b7b8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v08.flac",
+   "bytes": 2700537,
+   "sha256": "71e2bfd7453ed618162af95278c3876ec985a796c70e939cc76d4c20269a9c79"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v09.flac",
+   "bytes": 2630943,
+   "sha256": "68049e8b504a457cdf4729cb714864ae90cefaab1947b143abe68753bc80078d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v10.flac",
+   "bytes": 2650669,
+   "sha256": "fb4fda887e6d55b125774b1047ab6d664e08d5151664d04191dad6d67c3db1e1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v11.flac",
+   "bytes": 2597366,
+   "sha256": "2c9a977dbb91f0fb53ff5aaaf30bb0a454ff8c5fe92d541b0858f95fd7bac72c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v12.flac",
+   "bytes": 2571894,
+   "sha256": "08bc9d713e5b84634a0ba12d58de9b7c7b315cb5c2fa51a1896575f760940bcf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v13.flac",
+   "bytes": 2534905,
+   "sha256": "74f1e8ecaa37bcf8efd4529026b5c2bdced1038fc680dacd1d64cdaca6d53f73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v14.flac",
+   "bytes": 2496646,
+   "sha256": "0af46c70fd52133ac84e69ca6a23831f804595ae4725ff20e2e4fcc326efc856"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v15.flac",
+   "bytes": 2514531,
+   "sha256": "2cb95449bdd21b34c67aa3992136503783df9f4d25086410c1bc3998c043c46c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/039_D#2v16.flac",
+   "bytes": 2461316,
+   "sha256": "ff10e8da4434573724e96dfcd6e6d123efa067774f4eb4c943b7fa63954ac953"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v01.flac",
+   "bytes": 855819,
+   "sha256": "f824fb7a0842e82ee393f35bdb985f73623c747ed2ed55d9470167448e39ab1d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v02.flac",
+   "bytes": 2352309,
+   "sha256": "9d594d255088deacac9b8e5a315fd1e51c8f7d2911d0cd781fe058d89264efb0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v03.flac",
+   "bytes": 2575629,
+   "sha256": "6c16ac715bdca74ad3e3a270a2d68b89b1b473288f9815a78a52d75e02344036"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v04.flac",
+   "bytes": 2545609,
+   "sha256": "8f6d1aa42cd6e95fe29b9854765287a5239d71b8133750cd51588d350550ad7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v05.flac",
+   "bytes": 2589768,
+   "sha256": "d1b253c28ab14deca5c76a512f784c4703b5515cdcb56eb781e0a58409532fac"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v06.flac",
+   "bytes": 2535156,
+   "sha256": "34211a490d264eded30678681cab2ffced220ac49de144da39ab5cca4eab9fd8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v07.flac",
+   "bytes": 2538518,
+   "sha256": "de7bf9a9e2b70be388bed5553e0d001c2934f551bb239388066c8752081bb35f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v08.flac",
+   "bytes": 2546185,
+   "sha256": "0c3490c0b427eef33539f504d9f29ce0b40922f5803880582d940975ab813c6f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v09.flac",
+   "bytes": 2446671,
+   "sha256": "392a20c60b7f9d1736141cf37faa7327be4d8788b616d133523bf301093597d1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v10.flac",
+   "bytes": 2473113,
+   "sha256": "a27529581cfd657017dd6422e5bc76dc3f08dc4fe4fffdbffb702bafa6fdb73c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v11.flac",
+   "bytes": 2490458,
+   "sha256": "ad845e295ceb40e74ebc3aaf1a80856a15acd6232e22ed287a5ecd2461c94bf9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v12.flac",
+   "bytes": 2422491,
+   "sha256": "61164f969801ecad00e17c8577e2377c74429d54d955ec87a694e2034a55cef4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v13.flac",
+   "bytes": 2361034,
+   "sha256": "88bbc045cb282e83ec70451e511d47987030b67dd26542f63191656993ef19fe"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v14.flac",
+   "bytes": 2335406,
+   "sha256": "8c722f3d990194cf35ce3fbfe312fa34ab626770801bc11a9cc735c2a006f787"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v15.flac",
+   "bytes": 2358386,
+   "sha256": "d2ce2ea6a912b7a8a8c48041a2b245bc0fa2a475097c31a5e83d27e1aece6402"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/042_F#2v16.flac",
+   "bytes": 2358837,
+   "sha256": "f26021468b29dc5d86256a2033c5eadc8a4bacc70e0f2d6b08cc3e556f31e9b3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v01.flac",
+   "bytes": 2268376,
+   "sha256": "c743e24623842d536b51085154e0071566b3e1bad5576087f55b73a75fb4ad68"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v02.flac",
+   "bytes": 2151297,
+   "sha256": "603f767a8f88443798f1b2e58dad1f99f3b23929bc12f92a063d49401b129693"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v03.flac",
+   "bytes": 2090198,
+   "sha256": "cc014c51742dfaa3be30a3c43f53e850377a4d84ae9b476794259cf481dba9dc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v04.flac",
+   "bytes": 2104701,
+   "sha256": "a1f88599726cfe553d0dd6b0f49edf2e3a35d2ead7a58d83685c223178a7b9f8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v05.flac",
+   "bytes": 2065043,
+   "sha256": "e9733bd25e5e2fdec3ca6d6b1dbadd29bf06c1288e210af6fd0a52ec283587bd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v06.flac",
+   "bytes": 2043982,
+   "sha256": "5ac9a2576cbf556e139c1ae4c773f820c312329cc44498c87bccb777de50a310"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v07.flac",
+   "bytes": 2029961,
+   "sha256": "46cc51edb22e8aa4e74a9556fabf1ece8650a8951a73b84a4aa387b006a91439"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v08.flac",
+   "bytes": 2043145,
+   "sha256": "24d86def172eed8dbf9a68c37e5e4bd0a9244c1604921076312a89011e914ed8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v09.flac",
+   "bytes": 2056788,
+   "sha256": "0ecc3aea032c584b553fdc271d25f46e1e96132158e5f53a8b7412867ebf1271"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v10.flac",
+   "bytes": 1959653,
+   "sha256": "506ee5aad5633dbd39c7294e3410d28b1968150ac9d54329bd042140566c11df"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v11.flac",
+   "bytes": 1992606,
+   "sha256": "b0e80ba0987a263d199f9e115cdb1e17518da86330ddbeadba6844e02d123e95"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v12.flac",
+   "bytes": 2003902,
+   "sha256": "951c7a24b228a8087f2c85ec95c30be61ce5dc4603ab34cb9d3bbbc13fa24ccf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v13.flac",
+   "bytes": 1959643,
+   "sha256": "068647732fdd194e26e937a7f84d9a449a1e9b92aa848de2f7c1bf00705064b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v14.flac",
+   "bytes": 1911252,
+   "sha256": "e207c6f244cd2b84ed24180ccb3ba18b481702435dd0700adf32ad71686c0b7c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v15.flac",
+   "bytes": 1929848,
+   "sha256": "aae6695d798504b2454fbbece9db3776535fd58185f08b7f5a1a149211f10761"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/045_A2v16.flac",
+   "bytes": 1899463,
+   "sha256": "0e97cb753c00ebb4470f04136939329c9e276cd79199a6d08f5dcb158e3424cd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v01.flac",
+   "bytes": 2143316,
+   "sha256": "8d30ea8934ef149358f69b82b005c56db7e95e04623c77b650a80782c0c8c19d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v02.flac",
+   "bytes": 2040258,
+   "sha256": "f4a8c2382c1d4830e1324e0bc286de25457ce50b31f74b03b0b2fbd55c78637e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v03.flac",
+   "bytes": 1990170,
+   "sha256": "2cc4b4099d75596964f4ab0e00488a8821ed1fe21ee7b3472eddb9e207d59ca0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v04.flac",
+   "bytes": 2000673,
+   "sha256": "09e8df5954fa8666ff56e6e763b402eb9a4caebec76d51590f8897f970620975"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v05.flac",
+   "bytes": 1958032,
+   "sha256": "f110d26963c6a5110be1a8c70f81eb41128a449788494b3a7d95a5be49f35414"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v06.flac",
+   "bytes": 1931370,
+   "sha256": "06b2a275cea3ee922fd6619d6d3e0251aa5684635f74bc1d11c81ed71690a654"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v07.flac",
+   "bytes": 1920064,
+   "sha256": "9236cd2697905d16e6e57f08b691b8febe6d3d6645680db3cc93357e36a0349c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v08.flac",
+   "bytes": 1926405,
+   "sha256": "fe2515bbbff9dc2e7de873b1436bdf7d73f8c615effeff9ae696deaddec7ab43"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v09.flac",
+   "bytes": 1942562,
+   "sha256": "33071acf0ced12da7009aa3601d681a286bb2b958f35db3a44ed29c36470aa83"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v10.flac",
+   "bytes": 1857596,
+   "sha256": "c35902712eda1789b058b1da56f18c0daba1b896997d0cfd8fc8816a988a6bf9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v11.flac",
+   "bytes": 1866920,
+   "sha256": "1c5544ab49ee5bd60ace6d6996933cb624e3e4c77cca8417d30fa8a37678cb5b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v12.flac",
+   "bytes": 1901078,
+   "sha256": "871275d542abc19d5db7de688241770537827cd1ccbdaf2fdbd63a65e40ed841"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v13.flac",
+   "bytes": 1853664,
+   "sha256": "410ab92eefed8ef8eb3424bfd5d24e679a0340e6d6c00a9f71c475c22cec4a02"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v14.flac",
+   "bytes": 1820337,
+   "sha256": "91cbe8a939da22c65ed9b011db16b064c9e2f88c6e6e4f765e0185125511e418"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v15.flac",
+   "bytes": 1830268,
+   "sha256": "08e748d70a14535fa10367cb86384b4afecf5bf39d2c1711404bc0bf7c246eb2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/048_C3v16.flac",
+   "bytes": 1805137,
+   "sha256": "b95be2eeb32bbfd978edaabd328edd74a311c5a967e4d20ec322e25ca87e8a66"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v01.flac",
+   "bytes": 659215,
+   "sha256": "2fe200be3b15e94c20ba61a00bc9cead57cf85a047738abeb0a04d8d9ca6afd6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v02.flac",
+   "bytes": 1907735,
+   "sha256": "97c927a84c8a5c340c6aa89be41529bf2b2d2ff1ef0406a51a881704841d651f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v03.flac",
+   "bytes": 1919409,
+   "sha256": "b3add31494261e7f83edd9819488a940dbddede970d192730340509483a5b942"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v04.flac",
+   "bytes": 1862036,
+   "sha256": "146e3ae966492566eaa6744734910b995d0774c44165c21815b6c8a4a6d77f29"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v05.flac",
+   "bytes": 1905893,
+   "sha256": "133782e62d903baf5889f3803a06da770f919a974c60914d60a27a69e32f5300"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v06.flac",
+   "bytes": 1948324,
+   "sha256": "70b02a2b6322e5b36dec3b14c0d5a8568a4b72dda688ed72421a604240e76e8c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v07.flac",
+   "bytes": 1879026,
+   "sha256": "c2f86709b71dd1c4b0a1413b4b748e5ed70cfab4ca10bf2089f184c71611c4a5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v08.flac",
+   "bytes": 1892469,
+   "sha256": "ed00bd3e78732f2e548ccb6eeea07ab6b71d4642b322962e1fbbf00ef3bc8d7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v09.flac",
+   "bytes": 1865323,
+   "sha256": "7a40b2d2ba7d85de42e3531d9f590aecbdebd2b01c030d398398e42fa15e1f32"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v10.flac",
+   "bytes": 1886921,
+   "sha256": "cee171c8e6f17a1403ae643c6d1b814ea5e2fb7d3b259d057093835c5746def8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v11.flac",
+   "bytes": 1890579,
+   "sha256": "15ed1b06a4c6c2c988e72b3fc4248e26b811c0dd6d62531e7db2e99747aec557"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v12.flac",
+   "bytes": 1828993,
+   "sha256": "10febba31cf7d65c7b4eaeb13286a242837e05b40d4b967dc66ed0ef659b955a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v13.flac",
+   "bytes": 1801323,
+   "sha256": "f758bc4c4e1be70f909773386c78c7be07959e5ff7ace58570ab76e2c0c44b37"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v14.flac",
+   "bytes": 1835422,
+   "sha256": "e9bf713975ae26e5bdab6488efbe675aaaed37262d75e22b10952fa0cf338eab"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v15.flac",
+   "bytes": 1813471,
+   "sha256": "7564b4bd7a373f0937c4c59cf4158f606f81051b244075ff7d7f05a2c1eeaf19"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/051_D#3v16.flac",
+   "bytes": 1761846,
+   "sha256": "77831d48c61823a4190018f2f40a6833ba98e398e5dd96b210b8fb1b18e7bfc4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v01.flac",
+   "bytes": 814748,
+   "sha256": "2df7f9ae44dea353c51425f8c5fb8290db596deb1eed79db887ea3ffee90bb95"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v02.flac",
+   "bytes": 1892128,
+   "sha256": "f5191674918fff862465dc310919f9d881c7d6e45d667c5b70ba93657e91f88a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v03.flac",
+   "bytes": 2085102,
+   "sha256": "5792ca90e509b338cdfed57dd6edcc06784c4ac05f8049d52b210b2d003d7980"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v04.flac",
+   "bytes": 2066015,
+   "sha256": "d4210fc9ae52523e26d0d02e1771e251b572dfbc6808056e18489ff2b3c538cf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v05.flac",
+   "bytes": 2093977,
+   "sha256": "af88cb45138719ff1c8546537a0a1fd0686a0a20423e68598958e6487d01096a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v06.flac",
+   "bytes": 2064043,
+   "sha256": "4ce1f944e12a66cd511b7441903a68d76346793a5498032a46ee54ea00410a82"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v07.flac",
+   "bytes": 2046240,
+   "sha256": "9c0352b340bd402860560e2ec51cb96abe8550aa4cde0a821e9cf0d17bfc01a3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v08.flac",
+   "bytes": 2012330,
+   "sha256": "9d26965e60012fd163cdf6ce4c2eb46313190f5e433f2a7609193604fc6c3afc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v09.flac",
+   "bytes": 1991723,
+   "sha256": "597fdfa0226075b02e3978cf86c74c9b9ffaad0af08c03fb725bcbf9372c6654"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v10.flac",
+   "bytes": 1967817,
+   "sha256": "75b6ca3f360db862e3180613177fbaa0a36bf65e0379347f73e345faa7c4b90e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v11.flac",
+   "bytes": 1923973,
+   "sha256": "fb2e8655212897423e208d4e87620a54d0cd55815782796233e055ec7a4b525f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v12.flac",
+   "bytes": 1913695,
+   "sha256": "10155eee450fc5172353a2fe1b2a5894d2828dd36d87cbcffd9d465454cf3d0a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v13.flac",
+   "bytes": 1899193,
+   "sha256": "f73bee239b481d1e25e0b791add6806a047c738712c9963cc0e45424d82677c1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v14.flac",
+   "bytes": 1878351,
+   "sha256": "d304b6f1478f5aad0599370a39effa40c7359e862e56bc235093dee7b8523f48"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v15.flac",
+   "bytes": 1825321,
+   "sha256": "8304040a784de922fce5624c9bb05be08a470300dede8bdf8e09e2b54b4389de"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/054_F#3v16.flac",
+   "bytes": 1842515,
+   "sha256": "a9e405019a0b822eb8b8b46e32c1640af9a00ebc34c1c6ed226186f983535da2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v01.flac",
+   "bytes": 2068961,
+   "sha256": "838af4b43da08687723a2230184152b36d65b4b4ed7bf234e99b498dbc4aa7a3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v02.flac",
+   "bytes": 2059421,
+   "sha256": "4d887b2835fc22d7ea12b24c61534e62bb11b46375e0a76412596ba17b5e44b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v03.flac",
+   "bytes": 2101869,
+   "sha256": "3a43c39f2bf7b08e4cda8d9dca6f7175f43ca71918bfd21a4a8b1ed7236cbd1e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v04.flac",
+   "bytes": 2008410,
+   "sha256": "1352691ed47358e1bea7587efde26f5d365631a23e1fdeef23012e5af64a6be8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v05.flac",
+   "bytes": 2066621,
+   "sha256": "2e269de30c2f0008928fcd5fa1b7bb1408b87ed13bc2f5666b3dd68786793437"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v06.flac",
+   "bytes": 1991506,
+   "sha256": "dc6db92de341aa5b1d0b77528197af89f948da8d94d833d79171eaa23df3864a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v07.flac",
+   "bytes": 1976751,
+   "sha256": "c069dcc6614e03d585f89b45c32aa99b5086d8b06446faf1997dc3faaec97656"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v08.flac",
+   "bytes": 1907580,
+   "sha256": "e2a94764c67007f8c65541c8951574ed9ea6fcdbd45b101fa249d5a883a65e28"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v09.flac",
+   "bytes": 1863848,
+   "sha256": "1ef0157e16d999735c379c4d2ba1ad0ed968e22fcb1498d87285fabb20f3b8bb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v10.flac",
+   "bytes": 1877276,
+   "sha256": "57a3fb123d4aa227435f517af708ad76799d659373a41e7e97eaf150be89a3ff"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v11.flac",
+   "bytes": 1864468,
+   "sha256": "2dbb16fa69b4c79278d9d36474f882b6e103bc5ee964215e847e9f74b585dc43"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v12.flac",
+   "bytes": 1839478,
+   "sha256": "09df8cf73c902663a5dd3d5b0e445ffd5e280759203bcca45ee2e62a199c77af"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v13.flac",
+   "bytes": 1842371,
+   "sha256": "8213f18417cc00845019bb540782d528c2361cc541bb22d622c05238941ac221"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v14.flac",
+   "bytes": 1824515,
+   "sha256": "83d81eefeec65e9cc72812585eb688380756b9e8cbfaec6ec6374ec174f4b047"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v15.flac",
+   "bytes": 1844390,
+   "sha256": "8470f3bc773493c15ec397bc6dd70e14511a7d8333d14455de4b05ad5a5f00b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/057_A3v16.flac",
+   "bytes": 1853890,
+   "sha256": "1a2b438c65c1dcebab4a09e074cddfd53207db183aafe465d17fd3eaa7afb898"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v01.flac",
+   "bytes": 1641359,
+   "sha256": "8f81589482865ff5e441419c00f3b9b7aa6cfa167afebfd87c9789add1232145"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v02.flac",
+   "bytes": 1781547,
+   "sha256": "839f3085a8cf88d96746544c7e35f1e286b7206a6e246a55a797cda509439b09"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v03.flac",
+   "bytes": 1962156,
+   "sha256": "8bd341de32ac01ddc46c5bb52d0f275cc5a578f62360fdaccc4aaa27c2e82b8e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v04.flac",
+   "bytes": 1877147,
+   "sha256": "6eda08b391ff7a23454ebcc25059ef875e80260d7c2120d19c29decaa3cdff3e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v05.flac",
+   "bytes": 1899902,
+   "sha256": "f6a87504af252709d419fec60affe79750641911590798d4cd2ea2eb3e11b526"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v06.flac",
+   "bytes": 1932132,
+   "sha256": "4aedca9ae3b972b27a5cd845b123fa6a151e18cc7c39bb294b49549be8a4a8a9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v07.flac",
+   "bytes": 1879228,
+   "sha256": "93ac1f78d1d4150ee60ef4dc5b79175107a3c1f77eab470f892f9890e2e1505c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v08.flac",
+   "bytes": 1939069,
+   "sha256": "9657d088849a46158817fc9b09783b3e244a6f07db87c2424e4b16432473c1e7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v09.flac",
+   "bytes": 1857048,
+   "sha256": "b74b76de8489a8b134035c647440d92fb7d078b6389c1b0961f8106ea60b7913"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v10.flac",
+   "bytes": 1885894,
+   "sha256": "5f8babccf0e61d43a8fede39de7eb66c32d88510a96db52096cfb7ddc66628ad"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v11.flac",
+   "bytes": 1888661,
+   "sha256": "3fb1078854f77cb2f392717ddf7399b6d572959d6a0aca5fd6973d9076abc008"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v12.flac",
+   "bytes": 1851951,
+   "sha256": "01fde0a688f77318d78571819de469462f35a42b82132af9947c2edf55da9a73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v13.flac",
+   "bytes": 1788603,
+   "sha256": "7f773ffcf46bb5f697c8820376ab17094c9c327737dd7ab2aa48d4c498410721"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v14.flac",
+   "bytes": 1766105,
+   "sha256": "8e1c8c88009950510cbfd5ce4bb7bd63735509ee81d3bfbb5faad9e59980ed32"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v15.flac",
+   "bytes": 1717318,
+   "sha256": "876a757201c59b6f3b9eb3de4bdb553de23580f9c085e12b162da7c4a985659f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/060_C4v16.flac",
+   "bytes": 1737283,
+   "sha256": "9f7796e746a295af34e6d5ad3ae3c69f8a74f06568231ca8b21da9d239782096"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v01.flac",
+   "bytes": 1788348,
+   "sha256": "df539d568f80f95ceae70fc4ca0e4c3181e6e0e08582dcde2d34c716328225f9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v02.flac",
+   "bytes": 1693808,
+   "sha256": "552ea77e16f4af08c04ab4cf0e8d3e071cf3a8190e80563012535ba762f691db"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v03.flac",
+   "bytes": 1686371,
+   "sha256": "c9e2948132ba59cbc5fcc32435338f7c48ac6d71bf5cb7ebaf0294d9bbd163e0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v04.flac",
+   "bytes": 1776840,
+   "sha256": "13cf5261342ac839472db60156148e4c5b19573277aa4d7f988d6de01c0c1b50"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v05.flac",
+   "bytes": 1704698,
+   "sha256": "d3b08dfb431ef21864710b2f2d3097dd9303fdf9df7421acefe021f8bf9fcdeb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v06.flac",
+   "bytes": 1683463,
+   "sha256": "cce430827c26f00b66db6c4c85351ca04953f65c416396fd4e11e471c952455b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v07.flac",
+   "bytes": 1684832,
+   "sha256": "57abf19a6041ac59bbaed1e8f3f8d6d25b68427fe615e90392b95bf867795a4f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v08.flac",
+   "bytes": 1749611,
+   "sha256": "9404470722e1d072efb2fbe99f29fb6ab6770f5bc404b10f07c204182b3b6ff6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v09.flac",
+   "bytes": 1646445,
+   "sha256": "2765cc48c35eda708590bfb3c51dd1bf9a0fea1ba04092f68d357a55a97dbedf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v10.flac",
+   "bytes": 1600189,
+   "sha256": "c68eb34ea3ae61cfae79a3ad46463541b0902b8a19523c873ea3f2096054d1ff"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v11.flac",
+   "bytes": 1627258,
+   "sha256": "a9e53fd0ecbc9c7bd817459fadab0689df22c4fa2cfecf33483950b03c8ad879"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v12.flac",
+   "bytes": 1680393,
+   "sha256": "57a8cc028bc0a9a7683d29ea8f3454353ed9b84a841366a113d1651faee594dd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v13.flac",
+   "bytes": 1681199,
+   "sha256": "e2bbc12824bd645c19353377f9a8646ac47f60a6671ed47c5909c0ba24e567ba"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v14.flac",
+   "bytes": 1649618,
+   "sha256": "2a2b88e8d72f210f5ad0aa5b6e8d6f2368d38a63b88b1db33fb9d8366a396c38"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v15.flac",
+   "bytes": 1545209,
+   "sha256": "7549e7204d2e7db6dda3c9c07bee76783dad50c7aa0fa50d0fb39e50a911a513"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/063_D#4v16.flac",
+   "bytes": 1493973,
+   "sha256": "541b4b03e04a62f8174ca5f445aef50f24260da4575da52c7fc7623b7edbf040"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v01.flac",
+   "bytes": 1665138,
+   "sha256": "4b086d971c2e69e75b740a1f404b505b05d94714971794fe271aa6d877333fb6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v02.flac",
+   "bytes": 1716967,
+   "sha256": "b0459dfc22584c2969ec71b55d83d61400c83b5ab8ea5f57544e16a17b15ac86"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v03.flac",
+   "bytes": 1602835,
+   "sha256": "51d72a6a7557abc33baf9776a6b171ec222a18ed714c6cf71c9b087932b776dc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v04.flac",
+   "bytes": 1512921,
+   "sha256": "769859c013722650d71566d4da8d17390066d5d88a9864ebf32110449145d18d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v05.flac",
+   "bytes": 1593772,
+   "sha256": "6146ad77a9cbb10a53a968ad86cfec0917f4c79d270f4d7ae4458889452d581d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v06.flac",
+   "bytes": 1598308,
+   "sha256": "402ea8db3f9bfe24eed71fa789d88bcc8693beace0dd35fa44c4755a11d3ef0e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v07.flac",
+   "bytes": 1597862,
+   "sha256": "6d7349084a02ac58faaffb13c05c558d4d5da5df42cc377127b7005398e5708f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v08.flac",
+   "bytes": 1581353,
+   "sha256": "faca7ed4cd8b1b217e6ee6eb23942ce89110e935ca6ac943361ab34217ad25e2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v09.flac",
+   "bytes": 1544159,
+   "sha256": "106d6456b69cefa5fc8f861127c522cf9a36149757b722de815cc07b24646d97"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v10.flac",
+   "bytes": 1504578,
+   "sha256": "c75cfce7733c104931e15fb3d4d1ec628667a14b304a3981842d21cb0b16155e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v11.flac",
+   "bytes": 1549217,
+   "sha256": "6ec4d365c03a6f18b3669a873ef7dbba010a6a1880dc72c6919812a40988718e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v12.flac",
+   "bytes": 1449633,
+   "sha256": "ca002ecb78928448f7243bad726d3f4194d66b9ba20de04bccd5468c90acf4e7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v13.flac",
+   "bytes": 1481470,
+   "sha256": "4f914e21ede87dc8b1001bad08e833ce241d9e05d7910b69bf58ddcf09ef6c7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v14.flac",
+   "bytes": 1416463,
+   "sha256": "190926f1bc7eae056aa98ba8c08bccd75999e69a24b4bdc93c7d792dbd76cee1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v15.flac",
+   "bytes": 1357395,
+   "sha256": "948e93334c830490774f3608f98ab46320367164fff8d22f5bb9decbbb2c8d59"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/066_F#4v16.flac",
+   "bytes": 1368074,
+   "sha256": "075af24c33df93aab3e054aa330f888498aa1e4322b1abc6b576eac471c3ddf6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v01.flac",
+   "bytes": 1841681,
+   "sha256": "4c6c3f04bfd4a3857518da1c44cb9acc3486776ac72a89c5fb9759b3686dcd4f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v02.flac",
+   "bytes": 1735471,
+   "sha256": "c8066c636f25d9b1b75730dd959ebd3b598f3921aabe02fc2c5732a24de42006"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v03.flac",
+   "bytes": 1678259,
+   "sha256": "39a48f9b39ebd30bcf2c00188a1e01ef8633f5c8af137109f869652a8b7d7d74"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v04.flac",
+   "bytes": 1716588,
+   "sha256": "a16f4e3566a4ee698b4af90a9da2d28b273761903122f0a9779c350b35f33b33"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v05.flac",
+   "bytes": 1636214,
+   "sha256": "c02b4044d8396358383b19c975546d67a37d725e8b9136986d3c488e32e428b9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v06.flac",
+   "bytes": 1619086,
+   "sha256": "6e40a49dad995a9327f876231be98e12e5af2d1dd893f0731f3a8db1d6815c06"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v07.flac",
+   "bytes": 1584531,
+   "sha256": "d72c62c132feb55562cbfa76479c073242ac5fab304880353d6189a16973b2cf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v08.flac",
+   "bytes": 1559846,
+   "sha256": "94b2f078a2ffe010eb82688e1b6d9742f011f9e44f4e5029ffa2301af30a9195"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v09.flac",
+   "bytes": 1587888,
+   "sha256": "1eb1a61bc1005ef27b9d5100ae1045f94815e85daec546c6dea9bc0bf725c185"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v10.flac",
+   "bytes": 1603128,
+   "sha256": "0a89ba01bf5c38c70875ae144847e450e084dbbb4016ed39360cf1b36b981f28"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v11.flac",
+   "bytes": 1577862,
+   "sha256": "1534690721fe822aa1c32d2e8552f8b9fded0bb5ee3054d08874883649663672"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v12.flac",
+   "bytes": 1550451,
+   "sha256": "c07c305d941e8942418c9450c0a1d00cc106d32c6885780f1e0b9b2171146d41"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v13.flac",
+   "bytes": 1553999,
+   "sha256": "85661e3bfcf5f3e0a1c5fca25ff4ade8c094f4ed0d90b6ab396445c56a377630"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v14.flac",
+   "bytes": 1511910,
+   "sha256": "a5a6591f4e49b8eed474c8538e499a17aa493884a92ed6b90b20f005ee257385"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v15.flac",
+   "bytes": 1525451,
+   "sha256": "501b7c64b3f2cd244e8474b94c7608a38b73d89f460e652f4114ea3e4277bc2e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/069_A4v16.flac",
+   "bytes": 1570738,
+   "sha256": "1ae85779f1ddf8364f5b5099a0d47c9d8a944630e8a3a5c3cc1404a4587e69ed"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v01.flac",
+   "bytes": 872101,
+   "sha256": "365a882ffec34f6e7027a437393f24dc03e0740f7647ae9e7579cc640fa2064f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v02.flac",
+   "bytes": 873609,
+   "sha256": "49178d78b56bbb892599950a22037ff73adad03316ce05226344017de0a241d1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v03.flac",
+   "bytes": 1523930,
+   "sha256": "bd345181f44419349833daf1de33cfddca164213b984e8f60c09a2598b4b9991"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v04.flac",
+   "bytes": 1587910,
+   "sha256": "8376f135cf3c941634544fc282a54398b15ee6a5d174abcb1563b7068769dc29"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v05.flac",
+   "bytes": 1636739,
+   "sha256": "5899b6a096ce12f8616c83f2f61ee391c11545da28e49b6f856993eafa993890"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v06.flac",
+   "bytes": 1668964,
+   "sha256": "a80fb8ae83048fcffcec592013b04cba80addc1156fe28068e13ec6188eb191a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v07.flac",
+   "bytes": 1691628,
+   "sha256": "5cc389b6de64d3b2242818a50e5437fc836a9487126f2c5d6fb3bd7e576a8b8e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v08.flac",
+   "bytes": 1690106,
+   "sha256": "c3a886fb1552fc0ca51a0a4d638e10a573079a52207d442c2eeed9ace22ab3b7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v09.flac",
+   "bytes": 1703568,
+   "sha256": "ba3f3b56537b769f2de050e8f39dd9b393ba216fbb4af7730f92b2683a1029b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v10.flac",
+   "bytes": 1668724,
+   "sha256": "0d2df59520027498673651b6c7101c1efa54af58e1208114b002ef306ffcc4af"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v11.flac",
+   "bytes": 1669685,
+   "sha256": "8104ec32cfe43c3437a88c9a803026d7662c5031e1b06876099ec54a399d5431"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v12.flac",
+   "bytes": 1650156,
+   "sha256": "2dd9a5dd7d822f0ecd7e6bbd4cf994b94ae9123cde0ec40692b9b6c15ece6a5b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v13.flac",
+   "bytes": 1545655,
+   "sha256": "ea9c99086d2b303f7cc3c78311a335e9e8ecbcb6568dcb496b31f155961ec0d6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v14.flac",
+   "bytes": 1597597,
+   "sha256": "8a6dd851793105fc364eb4cb39e7903ea131033de997da47acf4a6774e950bba"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v15.flac",
+   "bytes": 1515274,
+   "sha256": "c43fb8bf0dafca2fe482319c7e7556fa043a1904783241c3cae2ea4d06747e6a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/072_C5v16.flac",
+   "bytes": 1503818,
+   "sha256": "00fd8a9f6c3b5443c7378df1262f4902ebd78f44588515d4199ca67876eac436"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v01.flac",
+   "bytes": 717098,
+   "sha256": "dc18db1837ac9695d4c7cfb7450d3180d8e49c18f4548fb7d1d4e39c022f845e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v02.flac",
+   "bytes": 802086,
+   "sha256": "63125087cd0b5239a250edb850160a75f983f058b113165d2dc9a0b111f44ff9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v03.flac",
+   "bytes": 1317013,
+   "sha256": "09714ad251d666f0b6e002c0a57c48ff1531563b12a545bd782f4414e860c2a7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v04.flac",
+   "bytes": 1378423,
+   "sha256": "28d6b88942cdc975741744248b2056a26d4d8658e45c0800f4cb4850538b1726"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v05.flac",
+   "bytes": 1370368,
+   "sha256": "d81f74c67c40ef11e94e4f88b616980052e5ffcd40359a373dbc87b1f7f13f21"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v06.flac",
+   "bytes": 1341778,
+   "sha256": "ef9627775251029abea6d59a593aa9a3bf8517848230eec147a61992a6378493"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v07.flac",
+   "bytes": 1374180,
+   "sha256": "0b2b345def1540332d570e48c7c811b3653362a52b3404dc20d2aa5f37b7ce42"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v08.flac",
+   "bytes": 1386749,
+   "sha256": "0ff57f7f108b5cc4d5e619b16890595e38ce6789d45a6d9a631edc77c39d2c76"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v09.flac",
+   "bytes": 1347254,
+   "sha256": "2258527480f23d23295d89a2dd2ded4d0fbcca5411f10d219c66b75cc0f7a26c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v10.flac",
+   "bytes": 1371289,
+   "sha256": "eba048487789936bd186a1a21a0b7a138800d7a74062c3be115b91e79fc329f4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v11.flac",
+   "bytes": 1371959,
+   "sha256": "c703f8494ab43333fddf0287930becf868c4de4a970349301349904ff4666263"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v12.flac",
+   "bytes": 1288919,
+   "sha256": "c90e124e08b7b1dc44e9fee000516e6e14348b0f04cd929f29eb215fc9d779fe"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v13.flac",
+   "bytes": 1302343,
+   "sha256": "1b0f11df0c443afccdd4930221a40722a8e9f9e9cce4c2784a04fd272c8f2fe8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v14.flac",
+   "bytes": 1237893,
+   "sha256": "4b248ece0a2d296381ba4560c90853abea4b2edce69dd6c3e99ee4e43541e10c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v15.flac",
+   "bytes": 1254975,
+   "sha256": "3e861a0bece97c461e3f8490316f96ba6c6fe800149bfeb8093615f280643e4e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/075_D#5v16.flac",
+   "bytes": 1273697,
+   "sha256": "5ef004f26e79a431d60a75fed6a458a5887b54483cd5e522cec39dfd6bda170d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v01.flac",
+   "bytes": 1510655,
+   "sha256": "5f8bad2e8de1284c617a68b67db3a3bfe304280c4abc0ab4d5d0db6f1bb966bd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v02.flac",
+   "bytes": 1436241,
+   "sha256": "923b91a6989b7fb71b837f7a153d4b88f0d88954d3d06aedc61b59dc65ca1480"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v03.flac",
+   "bytes": 1383314,
+   "sha256": "d4c2e59c61858c4a1cd8a11f16081400aaab3eec98eebde9c303b2e1a696fcb5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v04.flac",
+   "bytes": 1390371,
+   "sha256": "e19ca24b2b8abf55f30d587cb38c34fcf921f63dffd59a0a4253a91bf09356fd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v05.flac",
+   "bytes": 1404885,
+   "sha256": "80d8b5ce0df13962b1f1132b56e36b3cf3ddfb8c9d92a6efc4aa2ba8a9e91421"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v06.flac",
+   "bytes": 1397135,
+   "sha256": "e04f9d496456b4b7e9b36841be75eeabdb30d05b03d4e138aec604622c9116b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v07.flac",
+   "bytes": 1333051,
+   "sha256": "dcb8c1a9e60689c2250f8ae288365c2cd82bc30ee0c62175b66ba15b8b0f585b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v08.flac",
+   "bytes": 1343047,
+   "sha256": "ca888b1b23fae8cd4209e77e851df4aef9941ecfa31251e6d1ebaf149b54b83c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v09.flac",
+   "bytes": 1277746,
+   "sha256": "f82f4f4ed5f0308ccb5e8bd86db9302319be7b6bb15147d325ccbed75fd5fe92"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v10.flac",
+   "bytes": 1268548,
+   "sha256": "0faa3a4d49a8b2446e9551ec71ef4c8a908d984ff76e1fce7546d53dea243433"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v11.flac",
+   "bytes": 1252162,
+   "sha256": "fa277f1e666953fb8bbc07d5d99086125f972eb02ff1db0458a03753a8304af6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v12.flac",
+   "bytes": 1201834,
+   "sha256": "551ba42c4abf3c6990ac7886668464063ab6cd755149b79aff7b09c56516da56"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v13.flac",
+   "bytes": 1263528,
+   "sha256": "1e5ea2b230b83e75cbc15538a1f97c7c477930dc2e65d06ffa996606873ac375"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v14.flac",
+   "bytes": 1147728,
+   "sha256": "23515c535f15895cc994e60bff966ce439225ed69a37fc502df8bb4d1e5fe717"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v15.flac",
+   "bytes": 1160386,
+   "sha256": "ef58aad151f649be23c149b6c3f9cd15932e652f20e6f960a10dd05ad22c5ca8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/078_F#5v16.flac",
+   "bytes": 1179726,
+   "sha256": "9ebdd84179dbc48d040ebc7278d9dcb172a18c619ef835f550b9d3f8002f28d9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v01.flac",
+   "bytes": 956631,
+   "sha256": "f33a04c220dc0bb49320d1463b22a9294b2e66a9a49cb36a5e2d49fe53c0cecd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v02.flac",
+   "bytes": 917802,
+   "sha256": "295a970b5ce34ac9799e84af9ee1c0d5b1c17d20c25f5e2483187b4dc75291f9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v03.flac",
+   "bytes": 871108,
+   "sha256": "eb6a62c88cbbf2e4517f32dafe288b3eaedcfeae1a996e9f8267b50f0be62b99"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v04.flac",
+   "bytes": 1071910,
+   "sha256": "c7afc6c3152a626c38ac8fd9760176f3bb8ab184f79c9dc6b0320b1f8cf85530"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v05.flac",
+   "bytes": 1199651,
+   "sha256": "5a8c925e50d2fabab12190764e7ae746cbfcca29bcd6e298f74c3983d1ebd4ee"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v06.flac",
+   "bytes": 1126761,
+   "sha256": "6b79bc531b43df114db87cfd896703018031442b480d79765ca0691e9077ef68"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v07.flac",
+   "bytes": 1191171,
+   "sha256": "4b1717b30fd2264171573b0a756973c75405a0363334009435fd7517933aa871"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v08.flac",
+   "bytes": 1176995,
+   "sha256": "03d8f5a9a70fb9044152e3e715a378bcc48f25ef5569e953d1973467d448634e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v09.flac",
+   "bytes": 1141964,
+   "sha256": "aab9b2f2e4d6f72e63941f2feb8f252e8c08727537dcb7fab72c0790c6ad98b5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v10.flac",
+   "bytes": 1069217,
+   "sha256": "bf8642c57638f23f5c095cfea2a764829d6fd5f049e74047732965e95f35d850"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v11.flac",
+   "bytes": 1047022,
+   "sha256": "5d2a9c2cb4f0e0382ed3fa19de0fcc0914004b53257b61ef563b1173183389d9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v12.flac",
+   "bytes": 1067095,
+   "sha256": "9275bf51492f4c308908010f82c6188c0c189a079a639246e965bfe6d36e8494"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v13.flac",
+   "bytes": 1007794,
+   "sha256": "5bd85b22313f2b3ba5ee04c0b336a5bbed505d4c61fdd9e75ef8b78d0f21e3dd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v14.flac",
+   "bytes": 1034174,
+   "sha256": "e43d421dae86e029c81906e51fb30b3b12f6e8d706e8ec4a0ff79a50970a735c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v15.flac",
+   "bytes": 989999,
+   "sha256": "6acf3eefff94cd0994ad4edc1a922646ba5040e9566bc340a31417c387bd0a7d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/081_A5v16.flac",
+   "bytes": 1008131,
+   "sha256": "8814cfe97eed2f51a59462968bffbe95cc31170e8d75d1948e0b5cf86c043719"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v01.flac",
+   "bytes": 796373,
+   "sha256": "ea40f83018049934d86e7434de06d2ffd0ee13c02f29229f04d3501d166cefa2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v02.flac",
+   "bytes": 713040,
+   "sha256": "07430fa9586e22de9a9276b4cccbf92146827e05b8f9fb35c004e391b39aec1e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v03.flac",
+   "bytes": 734296,
+   "sha256": "8287a41c9150e0d73c78e403bbb62eb0490cc8d930b394c53b9d128c21b857c3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v04.flac",
+   "bytes": 807403,
+   "sha256": "c0e8bc20ec4d969f276db39d0124b1d707bb63fce23ebe717cdf0245f2354b4a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v05.flac",
+   "bytes": 876185,
+   "sha256": "15ca9a9673399ce5a2067a41505f236dbedfba9f0f34eab6ac8c1d9f6ebd2eb9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v06.flac",
+   "bytes": 878038,
+   "sha256": "d56cbbddfdb62318a8f5776b407b92b29858fe3ca218f4fab2d413aece9cea7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v07.flac",
+   "bytes": 848019,
+   "sha256": "6da23e4581509a72aed8825686a98a5a4fc3f0823fe5df17d544685430765d53"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v08.flac",
+   "bytes": 896818,
+   "sha256": "03aaef15b4f613a80500ced6bf8856b9ec0cd8346c91ef4b60e44a3d4afb53a3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v09.flac",
+   "bytes": 717831,
+   "sha256": "061378350f3f222c74d4c88804e302edafc61a4754ea5f69c66a84099031fa39"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v10.flac",
+   "bytes": 761626,
+   "sha256": "6628cac49c1fcf6c72bc397304cafc30f66fec83c62a158779cd94a715957ca6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v11.flac",
+   "bytes": 780952,
+   "sha256": "15ea1d947bbcdb1b069cbdebd6141f7ed34a54f855b8b330847cc106a1d9f4d2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v12.flac",
+   "bytes": 744675,
+   "sha256": "2a991c7221a946e7d6a5ff704405254f143792b18e82ebf624861d69ac0b2ae3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v13.flac",
+   "bytes": 717824,
+   "sha256": "a404f5144ca95281fa45fcd433a53df43bacdf33a8ef272969e2baee993d1282"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v14.flac",
+   "bytes": 731955,
+   "sha256": "578a819477efc7e618b829be7032fb261bb2dc0b99d5fbce2a969c7ccd640a13"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v15.flac",
+   "bytes": 728977,
+   "sha256": "057c1ee6b992b7d716cbdfe7cb08b91fb76942d0e826ac591d057f02b68b0d9d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/084_C6v16.flac",
+   "bytes": 730080,
+   "sha256": "c49b9b2021851d47be43f1c655be21766cf58f09ee5df90bdad64e0804fa3641"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v01.flac",
+   "bytes": 982911,
+   "sha256": "30eb7d1d9b629d45e727954f14c350cdc9eda3debe95bab2d3aba87f01c01159"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v02.flac",
+   "bytes": 864149,
+   "sha256": "51ab6c9282687fd7e9a8d691152be56d5928bdec692a90fb8f0cdd3e0c537a9b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v03.flac",
+   "bytes": 896051,
+   "sha256": "b69e6097bfaa153708f98d124a6f3dc1be0abffc9a5641413fb4b72e8da86ad7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v04.flac",
+   "bytes": 854162,
+   "sha256": "a2f8fce091786d866d56ba02cca6c092afc84d3b84d0a78979fc02c06947f6bd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v05.flac",
+   "bytes": 854817,
+   "sha256": "b69893267c2612b0753205257112fd3b4b51ec5e551ca5adde8072695b3035d5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v06.flac",
+   "bytes": 803407,
+   "sha256": "ea2a53c3e6cbddb5a5ffa7405affb211c1feabfe83ce3ae6721e9e98569a69c3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v07.flac",
+   "bytes": 811259,
+   "sha256": "21ab05d85de0280c809c020d52c903d77daab19affa3d8266055e15b2eaa8c32"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v08.flac",
+   "bytes": 803597,
+   "sha256": "432170e439e6edf3851550f17e5dbc6255b8a858c5c6494dfeb2e567ef5f3f53"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v09.flac",
+   "bytes": 795305,
+   "sha256": "53cad503455cdafb52aef7c7c8c49ffb0daa33dfe6fa93bb9ae8e022d3c8892c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v10.flac",
+   "bytes": 804369,
+   "sha256": "6fe9144ec3228eba391f7752b76f3b86e7d7c15c2247fae1eafb9aa9751148c8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v11.flac",
+   "bytes": 810718,
+   "sha256": "33013a7c61aa46a6e6278f5c9e8ac4d4dd4c3f3fed3a76066134bdf462da1217"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v12.flac",
+   "bytes": 818964,
+   "sha256": "82a76fa66deba1ff42d42cf337f9a37302956dcaa3853d32042d100a59603a4a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v13.flac",
+   "bytes": 828205,
+   "sha256": "21c9f9c89b29ae282fda64a11d896abc69ae92180224ab852a12f0517c7fb8b2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v14.flac",
+   "bytes": 837271,
+   "sha256": "8cdaf05b0105730f0942078143608eac1b57aa9bf2540a8a024c4b3176907b47"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v15.flac",
+   "bytes": 843758,
+   "sha256": "21b18670b8bf9a405532c605b86fedafec5a6ffb269bd0b3d5fbcc79ac60e9b1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/087_D#6v16.flac",
+   "bytes": 849265,
+   "sha256": "0ef1b754956f24ef7b9fa59af17808a282cd20507714c0ef70a1f0f31a8019f3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v01.flac",
+   "bytes": 646848,
+   "sha256": "503abf2539cef9963130d5c013da85820843cdb41e7496dc218dd246a8738760"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v02.flac",
+   "bytes": 603682,
+   "sha256": "f3c1915680e2a05609010fa0be369a41c43ca97b0e8483fbc581cb8c1b72d467"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v03.flac",
+   "bytes": 739599,
+   "sha256": "fbf1843760bb0e67e0632b531e54e5c167c332d52954446d000f6fcce5a629aa"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v04.flac",
+   "bytes": 733679,
+   "sha256": "8c7a89b8e81b93f2cad8f14b7c01e0a0457e3c5baa8905236f0fe114a5772aae"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v05.flac",
+   "bytes": 723439,
+   "sha256": "67b8051b258e986037092b7acb2a398362bd901b34d7719b73eba66965fddb4a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v06.flac",
+   "bytes": 762381,
+   "sha256": "8420333e2575534847149e81008a6ee09ba06598302bd33d01f21d0553b98561"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v07.flac",
+   "bytes": 766229,
+   "sha256": "8c83fbbc828b587a0c5c992ba13887ffbf671448d16d23f51bccb9704d89c32f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v08.flac",
+   "bytes": 721032,
+   "sha256": "8b7d77539ec94eaed7142f1646abfd1c3469d887823b6f8887a5ac4b9235020f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v09.flac",
+   "bytes": 710332,
+   "sha256": "eaeae833d3f9db84429af7be29a7df72eb4b4f6ff4b0b5578111c52a428ffdf4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v10.flac",
+   "bytes": 734850,
+   "sha256": "c80b29897a854a42702e5cbb0e73b0163367fd22f2a9b2f25289f87438b0bcbd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v11.flac",
+   "bytes": 700393,
+   "sha256": "09e810103ff6c9cdd39ddc66cf9198ddd999d76d6914cc33bfff1fd7e7287c7a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v12.flac",
+   "bytes": 703378,
+   "sha256": "49ad446454cf947d578d8c6cd1d10e5bb854f1be2fdf3375968f36a84ec594d3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v13.flac",
+   "bytes": 650423,
+   "sha256": "2d45785abec7581032015034546d2c7436778e984c8e0004b27fa99e21fdb9c2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v14.flac",
+   "bytes": 679782,
+   "sha256": "404090a8fc3d8cf46947e2dd2daab3017a65f70197a8cc981bad66b922b9178a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v15.flac",
+   "bytes": 638462,
+   "sha256": "9f71ba41da0fb9e4e2da7cac4b1fd469d0c2d3768f98f42f48eacba6d4548200"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/090_F#6v16.flac",
+   "bytes": 638519,
+   "sha256": "ce0e21d54b6e069f310503d1b7873ff32f34a9d51e84fdbeb62d895b91766c53"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v01.flac",
+   "bytes": 747239,
+   "sha256": "cf58d55d591538736c280b6baf133ba3198d6842e49ea113bba96e9571a8cfaa"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v02.flac",
+   "bytes": 761592,
+   "sha256": "0454d99511655178ed4443c9d821fa8346570357164e3cf9a1ec074785e9566a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v03.flac",
+   "bytes": 735667,
+   "sha256": "3b185cbc15c6144e33b3d3057c9b24ae39d21b90f759a03e5ec0c2f2b4630105"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v04.flac",
+   "bytes": 778104,
+   "sha256": "febdf7234aabae2a8f4c8c24240d387ddbe405cb369a524da5f44ed4b3c0bc92"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v05.flac",
+   "bytes": 808868,
+   "sha256": "2d8d215a7d2297146eb499eb3732cfad7a203aacb4c64a2ff9598cea27717205"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v06.flac",
+   "bytes": 792308,
+   "sha256": "949028e170b011c160e1d1f7ed7351007a88b99f64f150956db36404264c5485"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v07.flac",
+   "bytes": 792507,
+   "sha256": "a85bd9c6be129ac1b4fffe82883abded83a7cb6800924f7b85fb4acd0422f74d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v08.flac",
+   "bytes": 782107,
+   "sha256": "65421a79b99be48dbe50248e9d4e860fdf6870c439e362218d8b2ab2031bcd73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v09.flac",
+   "bytes": 751494,
+   "sha256": "7fdc582a57cfae5f30db209594152fe2aa09e23e8e6365b790be8c33083ccdef"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v10.flac",
+   "bytes": 742278,
+   "sha256": "2940dc998da6f18ef05693b1a6f95dbec76aa1071e540dc201f29e15316f32d9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v11.flac",
+   "bytes": 703547,
+   "sha256": "c3b9f0230a1bdb5705f8fb1654eae2e814048a7299398e00389e994315761998"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v12.flac",
+   "bytes": 700265,
+   "sha256": "6dc7454b1a2fe0b5a0d625c03172407b24894af83e9eb487d42fbeb110289b93"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v13.flac",
+   "bytes": 671148,
+   "sha256": "7fdbf136d7655e5a243e6699a81abdcd9c48c9465c37b21eb20bca1347b67944"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v14.flac",
+   "bytes": 674578,
+   "sha256": "d4d2aab30d0764ea560f01e233154e0de35b8747c90c774236959a1dac8649a4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v15.flac",
+   "bytes": 661452,
+   "sha256": "8b064a86065e41a0416a3627491399b61ca7e8937a8df0060cc975dd170217cd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/093_A6v16.flac",
+   "bytes": 647086,
+   "sha256": "db4141bc874f3c12cbfad525ad76705b12a85d2ffd5ac781fb32d41da3d7563d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v01.flac",
+   "bytes": 586848,
+   "sha256": "0c41a9fd8b6576a4161145d3b9346142b7dad4f3f5e20c712e794f8afbf79862"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v02.flac",
+   "bytes": 582450,
+   "sha256": "9bee90ebb25f22e57ec1c353ae1766a582e61397c0b4437b16099891f259f9e2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v03.flac",
+   "bytes": 595279,
+   "sha256": "2f09f67da046f5a5c306f1068ad962f97c81509ce757b66e4217125f18baf07a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v04.flac",
+   "bytes": 530301,
+   "sha256": "7fbfaf2c400e8f8e730524755eb42d3d84c37e1a9d420ce7420002f4bedca7f8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v05.flac",
+   "bytes": 536580,
+   "sha256": "07a823a5dc40f84b03b4d7caad73a8733feaf430d4419beebec01352646b1c2d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v06.flac",
+   "bytes": 518523,
+   "sha256": "3a3255359d83f58fc518919cee22a081ff148d5703febccde0393e86b548f60f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v07.flac",
+   "bytes": 534134,
+   "sha256": "6f3c5b084451e09139fc08bfdae02e50d16308d0c035746fd6319886411b7b71"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v08.flac",
+   "bytes": 482286,
+   "sha256": "ce8489f63d27f18714898ed7f952474df66b9c90897e29ada69cfd0b3c299b49"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v09.flac",
+   "bytes": 479832,
+   "sha256": "00ad9e51556b31cc8fbd2333238ee0659e014c5bba2cbe76ca7dfd9367f912b6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v10.flac",
+   "bytes": 516940,
+   "sha256": "4330e7212c4c97558b8787130cbdeaf368b8a233a909ff72d324fbf2dfc4db04"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v11.flac",
+   "bytes": 485314,
+   "sha256": "215bcd2b3ffa8e16c80cb4dc25ce32d33e0a9b62cc9203b77502491a09f25678"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v12.flac",
+   "bytes": 492512,
+   "sha256": "77f8d220f11a8cdc82edf8fd941fbbd0b04d8c948ec6e35e99b088fb6763af39"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v13.flac",
+   "bytes": 474440,
+   "sha256": "c0d52ae3af8d583d569080dcf94f72055b47258524924cccd909131b294cae5f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v14.flac",
+   "bytes": 420410,
+   "sha256": "514dd1a7abaae605d8e1067af9d0caab29e78047633692bcfcd4e1d4381c6792"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v15.flac",
+   "bytes": 424319,
+   "sha256": "6abca0c74b4b95775e954397606a031e67a1fde146349cb008b37f24afa140f1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/096_C7v16.flac",
+   "bytes": 428767,
+   "sha256": "729a0b6117a1aa3d5326af5b2930908d811bc95940aba08766436ecda4a6f4f4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v01.flac",
+   "bytes": 757675,
+   "sha256": "aa09d6a8a8b90358befac15bee6564e7ba81ac32a87630f30dbc8d98757377e7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v02.flac",
+   "bytes": 686418,
+   "sha256": "bd38fc9bb0033483c7dc2b92169a17b97df922a48714a9f8dea1c5f1b2a83840"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v03.flac",
+   "bytes": 672138,
+   "sha256": "6a16976d81caf21ad9317d9ab6cbcdb172be0593dd017e98563fa3ef61a94452"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v04.flac",
+   "bytes": 629359,
+   "sha256": "7a10e0115dd7f6098ae34781904a2fbba25e80d4fdcfb551000349bd2fef246e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v05.flac",
+   "bytes": 611086,
+   "sha256": "9ecbba701e8f2a545a22eee54bf5f5ae129bc98d7e930be1692b9e52998fbfc3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v06.flac",
+   "bytes": 581881,
+   "sha256": "e5c02cc4d6a7575dc0a55e6b04cbb05414a10bc8000125609733bdde4485dcbd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v07.flac",
+   "bytes": 570220,
+   "sha256": "668701aa750f97348b3de8a4fcbd3cb34f7ac052041838ca253883ada89fbc34"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v08.flac",
+   "bytes": 558834,
+   "sha256": "34080d0f6fde60d35bac3a0975a0f5521caa207c30e5f173fb60225b63dcce83"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v09.flac",
+   "bytes": 538355,
+   "sha256": "5d103bb791b1e645e2e28ffb8a93800260756ed41315c40a187c0974fa8a9ef8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v10.flac",
+   "bytes": 526360,
+   "sha256": "bec05840ac7730412f434269b4c01a3972818c1ebea52d68673c6faa40f5f0af"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v11.flac",
+   "bytes": 545367,
+   "sha256": "cbc7d957816323bce4f28966b63df062642befa1ed994a4b1cd8f0b2c3844e47"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v12.flac",
+   "bytes": 521154,
+   "sha256": "6d0813a2456cf3822a2a23cd6af17da3fb58953fc622ca061731ccfa6c7f0925"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v13.flac",
+   "bytes": 479373,
+   "sha256": "47194e9dfc164a749ecf61d684e6cc37cae312b4c0db582f4e8369a638897324"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v14.flac",
+   "bytes": 472069,
+   "sha256": "abd0e5a5b1862f27bb152cab73235a979671fdd15d1b586a2fe3b06c959db03d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v15.flac",
+   "bytes": 482841,
+   "sha256": "b8dd46554e415a0af7e9b73f3115d33f2066f3b0fd8c18d74cb16a7967d38914"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/099_D#7v16.flac",
+   "bytes": 468441,
+   "sha256": "bc7450e3b99b99cf2f9e80a469eef2827df421435a9e32e66f1de55729af3d14"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v01.flac",
+   "bytes": 340630,
+   "sha256": "025939c549e5d72021980e71a4c58ec89c220996b2d86f9a20f61eab68c7b1bf"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v02.flac",
+   "bytes": 648484,
+   "sha256": "8fed557ff3db863c014cb799c2802d8988c5aded40515c48a5e0ed65851f02ad"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v03.flac",
+   "bytes": 626877,
+   "sha256": "6e8927971949c0f8ed6c60424fa7aa59bcc7741e6cff43a1588d53d4c33b9908"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v04.flac",
+   "bytes": 637250,
+   "sha256": "55d26ad1a24924faa29c45fb2a7b9f69fcedce11b51aeccd1c4b2b76c6effb09"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v05.flac",
+   "bytes": 599532,
+   "sha256": "bfe75c8792009801c90a0566cb956db19ae4ce01c5d3acf2a0b91752a1238b0b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v06.flac",
+   "bytes": 582905,
+   "sha256": "9f53662a9c8c2cb92fce7c20e7c6598b4e2c33d508375e3dc6038ccbdb1949d9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v07.flac",
+   "bytes": 578675,
+   "sha256": "39156f3729e93bec0d342316bb4c95c3b4f46a3239ccf5dfd28514cb4c833e4d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v08.flac",
+   "bytes": 601051,
+   "sha256": "0134d3a1364ffdd7dd55949592a4cab7c5f037b2318841bfbeac441ec314ef5c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v09.flac",
+   "bytes": 540282,
+   "sha256": "6e5a4921851aa0123fc6374027171bafa30b3c59afc81661249bc5097e126b73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v10.flac",
+   "bytes": 562027,
+   "sha256": "76638c05fd9b009c2e26ba0bda86005e8f134be8826f2486384f1428c1061847"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v11.flac",
+   "bytes": 569090,
+   "sha256": "d1569203b534d8c962dbff5c7213a7bc3320bee040c5ed47a18c212d35c9ad5c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v12.flac",
+   "bytes": 542406,
+   "sha256": "13e58793b867f377e56a02192258812e7025bb3e5eba894c37c7f942e3ef53da"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v13.flac",
+   "bytes": 515427,
+   "sha256": "3040adb9b78835044443e7daa2d6b15740b6b0a8bf1523140a8dcfac474cff6d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v14.flac",
+   "bytes": 518271,
+   "sha256": "3b4f4db5b3f124113700b610dc69dcd1a984bc0d702f6490978baa95b9984339"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v15.flac",
+   "bytes": 495148,
+   "sha256": "f246f07459c5aa31bc655eff95d0c0c01f63eca2a479d4884e597329426bf20d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/102_F#7v16.flac",
+   "bytes": 449994,
+   "sha256": "c266cef84cb9c8e4d81bae883008feaa0811d6ddfa0ccaaa93841f710067494b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v01.flac",
+   "bytes": 498717,
+   "sha256": "1ae2329e3c81d137f26d3fec5d5471fc76b416040e457e78291680a3a52e4af3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v02.flac",
+   "bytes": 527510,
+   "sha256": "aeee8dd13345a89295b84184d444dd1bbdb006c007114dae1b377d8a9c399e70"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v03.flac",
+   "bytes": 490022,
+   "sha256": "9039310273683e272f973b28cfabf50d4ad0ef64dda09fd90ad3c9c061d8d749"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v04.flac",
+   "bytes": 490022,
+   "sha256": "9039310273683e272f973b28cfabf50d4ad0ef64dda09fd90ad3c9c061d8d749"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v05.flac",
+   "bytes": 465921,
+   "sha256": "c9f014cd2a7d04c0073f22b76e64cb6d8c321cc7276084a001181b2159e5fdc1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v06.flac",
+   "bytes": 454799,
+   "sha256": "5a29e6dd23e5ebcdfadb57dc359d501bbbd23a52f0a4bb02487dc443d14413cb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v07.flac",
+   "bytes": 427480,
+   "sha256": "ef4dedda4ec679c0255209016a8a3341660b3107dd52a075639d6162c0ee2ec2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v08.flac",
+   "bytes": 465122,
+   "sha256": "011d3976026550aae981e698f8909b14900669b9ade288400531272590115526"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v09.flac",
+   "bytes": 409972,
+   "sha256": "2f4cd7a0ff455632d19d32be20bef73718093c1dc6de3f93f7359e29d3d959d6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v10.flac",
+   "bytes": 422676,
+   "sha256": "ef64374a590ecbeddbf710bc7af37ff6373ac880d96466c980e65147785bb462"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v11.flac",
+   "bytes": 406731,
+   "sha256": "b4fd5cf306e38a9fd43f15773cab3b6d3ccab47224ce256721ff2254ae578776"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v12.flac",
+   "bytes": 392708,
+   "sha256": "4b1fe310cde48b8cb6cb294a678404edf26c0f9d85a9ef32132fab92ea03bb03"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v13.flac",
+   "bytes": 378464,
+   "sha256": "581b4f20e8b2d2a38f661a607b2583958a829f8f8a1ef320a904df6a8e0ebef3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v14.flac",
+   "bytes": 348525,
+   "sha256": "ab73339e6554254be25868d325c748c12c63bc2b3a234d90c814d46e39594cce"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v15.flac",
+   "bytes": 338692,
+   "sha256": "e696d4306a69f84a3cc24d195520a88718e82932db5f41ef6aba16f2c281383b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/105_A7v16.flac",
+   "bytes": 328005,
+   "sha256": "1942336c99d4adf87b7b4d9e6ea4b172b25d98f74344ad0c5850e90c75807d7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v01.flac",
+   "bytes": 424438,
+   "sha256": "005cd500a4f92312b40d931e3290b9e1d6af3a8f122de796032732ae859de464"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v02.flac",
+   "bytes": 422706,
+   "sha256": "c671c4ae9df3ee8c2c88e8fce334f80c7d51200483aba38ba3a7650e15a94d57"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v03.flac",
+   "bytes": 356527,
+   "sha256": "69eae204319a074139d971958baf739764d7973cd8c65fdf37aeff715c6c3280"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v04.flac",
+   "bytes": 348468,
+   "sha256": "3a7790a4c33dd0e8080d94ad06fdc96921cd26a62966d69661362970784f9dfd"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v05.flac",
+   "bytes": 338753,
+   "sha256": "e9cb62d78e92572fa24f5417d31933b260dd5f30fb825a49220859ccbc305ea2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v06.flac",
+   "bytes": 433975,
+   "sha256": "a9f2bc7a5dfa3cee691821584fa24e2cccb305d34de1f5217f1e1887d6950b62"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v07.flac",
+   "bytes": 416021,
+   "sha256": "9789d54efc34b62606e1adfd53a70f6fb3391bddef9795539226877ce967af8d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v08.flac",
+   "bytes": 443916,
+   "sha256": "33dfb9688cde30f63b1c660d010f24c3bbe5b46282da24dfccbe1a0a392daa90"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v09.flac",
+   "bytes": 430769,
+   "sha256": "f4e1c213184694d630c0f971d5373c3a1a8419b7a480a36a93ccd0b8a19c2e7f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v10.flac",
+   "bytes": 407466,
+   "sha256": "4ddf603f12f9cadb8d982d4ccb466f58db35f1e5a1d2aa38537c81ed180c0315"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v11.flac",
+   "bytes": 415290,
+   "sha256": "31d4011f5f5bdbf0906e7c840eaed38d56ea4ddda848ade4f61ecb53ab4e735f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v12.flac",
+   "bytes": 378010,
+   "sha256": "3e5ae11df6e8633a67af5218658a7dbb25b14a5f7eb44692cb8b7524f34ccb12"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v13.flac",
+   "bytes": 400302,
+   "sha256": "ade57769f699c81eec728e48d8f5c59bdd4fe3d6cfae42971cc04104ab4364e1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v14.flac",
+   "bytes": 392199,
+   "sha256": "d5a487cc278e165f4b128d5747363a8a2770f12c489de3a18d8bf6a6f82f92d2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v15.flac",
+   "bytes": 374510,
+   "sha256": "1733b0266014924044e96dd85f0ae9133f3d8aa7fc34bdaceb33b345e7a6bb73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/108_C8v16.flac",
+   "bytes": 333145,
+   "sha256": "e08e3834854a33f0133328d2514a9d4cd441550e5adbf5daa233ac5ed7632456"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA0.flac",
+   "bytes": 380050,
+   "sha256": "c1652f5514bd6f0aa87e5184c7008f62a67bbfefa261f64189c21003133b57ea"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA1.flac",
+   "bytes": 351849,
+   "sha256": "5ce5eeac18e71612e2b1c8be60bd5f4dd385609e3ecfc9956c9aae5dfa20e8cb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA2.flac",
+   "bytes": 355415,
+   "sha256": "9ee0d4b3ea4216f65d4c0669b3bb7adc6442dad574f8892435a13d2f9036ff14"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA3.flac",
+   "bytes": 278023,
+   "sha256": "510d125aa704fd058d1332b4a8f3d3fe75a15c159a582ba92028b9b920420bf1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA4.flac",
+   "bytes": 375247,
+   "sha256": "44443ab0b4ae81be9e9da016d5713be40169f5322b7f1c295df1eddaa2ee787b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLA5.flac",
+   "bytes": 419848,
+   "sha256": "07a0c80d4de6da5f1ee8f2fe9c0101a31d1462685dc7e0fc2f4257e3bd3d820e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC1.flac",
+   "bytes": 356335,
+   "sha256": "0ec53ea6c49a070cd46d7fa443548f25d53f640f0d39a05df39471c49786d66b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC2.flac",
+   "bytes": 385790,
+   "sha256": "b3fa070e11bcd4571cdedd96af55cdc35e2ca1df8730db595040a21436c0cf13"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC3.flac",
+   "bytes": 228316,
+   "sha256": "fc3abaadcba747f285519347d749ecf694caec012dbe36d81f4ec5709f75b331"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC4.flac",
+   "bytes": 376682,
+   "sha256": "28089028c28086b9dfbd7ca63859743a71f35c68b3bfda87a1e0fed889281bef"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC5.flac",
+   "bytes": 390737,
+   "sha256": "a20e067b4865f43431b4dadf91bcc254b5fb6984ded9e53c5cb1fab2f3f69616"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLC6.flac",
+   "bytes": 405421,
+   "sha256": "60e9f2f02dce47803488217ab3303f81d8cbb794e5879fb3c48e16cab5778d7a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#1.flac",
+   "bytes": 390755,
+   "sha256": "a0c692ae67d1e734e9fb95f64541f11bc26fd3a7f930fff3d44298377fa680f0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#2.flac",
+   "bytes": 391513,
+   "sha256": "0a67376f56826f9f05ce94ffaf31c6b6e2f9d0de2a51be5e2a387acec833f60b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#3.flac",
+   "bytes": 367228,
+   "sha256": "4d1594dd35631f6e0830d74c5534b4db8a0b39740aa653dd9c234c369c8d3c58"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#4.flac",
+   "bytes": 400385,
+   "sha256": "73a109809e68a0462c625ff6d619094940003309af918ed968fc11da2de68478"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#5.flac",
+   "bytes": 352450,
+   "sha256": "83a408def3fc750a3d4de6d75e30293806e0d1897fd8adc0b657768005ffeb07"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLD#6.flac",
+   "bytes": 381221,
+   "sha256": "a05a86cbb021e110aa48e6852b005233c52b8066aff5aa9461151a7fffd8a38b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLF#1.flac",
+   "bytes": 366575,
+   "sha256": "c4889b2368026694f8e515e25ba089a1778686241bb26945282f1975e927be37"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLF#2.flac",
+   "bytes": 258154,
+   "sha256": "f3894bcfd6b9f58426904fa66ce1f965b1e41b9d4adf3dcf3b87288b77a03b04"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLF#3.flac",
+   "bytes": 357108,
+   "sha256": "a97b438ab9149575add013754570b87b32c6c96b9e9e547edf9b8e308f3864b1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLF#4.flac",
+   "bytes": 363559,
+   "sha256": "6f7862a4facfd1af0b6fae4d07ed550a0e2dd188070013118fa420a449d33bdb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmLF#5.flac",
+   "bytes": 385542,
+   "sha256": "b37909cdd7ef131a1aa1fa8af1e8e120ef85720075e531bcf84fcb758c77afb8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA0.flac",
+   "bytes": 251755,
+   "sha256": "d7a082740ab0560db50d1dd94c10a4f50a734ca75b08d8b8a1b99e6ed0f4b315"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA1.flac",
+   "bytes": 312488,
+   "sha256": "e0dc268e03777cf78d5c59ed8145b34f6bc5475597c9f05cc647d5070633e664"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA2.flac",
+   "bytes": 340203,
+   "sha256": "35a2ae488f7131cc31565e6065447210f3bb7421e21577fc992d87b047b00874"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA3.flac",
+   "bytes": 245628,
+   "sha256": "123298f0c3c4147f2a2d6d0869667f0102ce13084b6b56eed49ef60bb3a2d545"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA4.flac",
+   "bytes": 340048,
+   "sha256": "2e97917c29de81df727d65bcd8a2ab0b8264d9cd83ab92089fdc9886e3b95d57"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSA5.flac",
+   "bytes": 408914,
+   "sha256": "9ffe2c4a876d81f6e277da9a297d08a10965cc186f7e370532d454e788041a1a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC1.flac",
+   "bytes": 303392,
+   "sha256": "b1f02bfbcb5a2c5f89ab1ca09b3bd6dd70b32b217a1d86fe5819ab08bca4c0ce"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC2.flac",
+   "bytes": 317703,
+   "sha256": "660154b96b8ae98a8b4b920ded23ebb8931f0895353ea96d6090cef5f8b99f88"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC3.flac",
+   "bytes": 207554,
+   "sha256": "b18ed65a7221f9a5ac9e81bd21ac8c51740c307934d332deaae51f754b8c09c7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC4.flac",
+   "bytes": 340243,
+   "sha256": "390ca4eb345ed28a6e0e8e068b5659616d7aec20ad0c93d1166670840e1e5d4f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC5.flac",
+   "bytes": 364606,
+   "sha256": "5fe617a2cdbb4061d5614a6e082a5051b2d43d2be173ec8b2388f8b52a9bed0c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSC6.flac",
+   "bytes": 386629,
+   "sha256": "c588321ed4d8f4aeb4c95caec380fde99a7f5da5d27e14398b2774c8a3f59d34"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#1.flac",
+   "bytes": 320447,
+   "sha256": "522a01e6bd50eefbdeef088c6b8d1d801edc543bfa0610d5523b702df08d87d2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#2.flac",
+   "bytes": 268745,
+   "sha256": "549aed37bd45fce7b83bef9bd10c0c55ac27b77ed2eab0df205656506a9e5ad8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#3.flac",
+   "bytes": 339960,
+   "sha256": "0d01c58e89965754da620048370e34e3ce7cbd1dc3ef02cbe7644ac4822736d6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#4.flac",
+   "bytes": 375032,
+   "sha256": "6ca2cf0652854159f8cf54f18d7e733a4fcbc64fbf9f02ebf7d72458a8c72d5f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#5.flac",
+   "bytes": 350805,
+   "sha256": "ecf3a1e0368e2006222459634ae9d82959b45875553d7d1463a8ab5fea4e152c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSD#6.flac",
+   "bytes": 376141,
+   "sha256": "bb733a042786b46b65c5d99fa88b739ee494bed29c1af0b08290bfb91930364b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSF#1.flac",
+   "bytes": 276990,
+   "sha256": "0111600ba3c9ee847a364d1981486ab5d9b771afa16de82e6fca6001760c58d5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSF#2.flac",
+   "bytes": 297995,
+   "sha256": "dd1698088a6837faa796bbd440260bd9f4285c1a2d65fd274c57c0ff0fdb52d1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSF#3.flac",
+   "bytes": 323562,
+   "sha256": "62b420f96f487d2b80f471384857b9c44c5b8daa6458722a884e0a5c5b6715a6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSF#4.flac",
+   "bytes": 327952,
+   "sha256": "4f135cb3503528710b531d4ba8bf8c9e51a4ea6436956937d0974a0b12de29db"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmSF#5.flac",
+   "bytes": 366752,
+   "sha256": "7ea9505a6b0b2c0ed73b83615a48cd01a17d6a7ce866e41627001bfa78322948"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A0.flac",
+   "bytes": 335678,
+   "sha256": "365b76034524ec014a6939a1cfa1118d52b919f776c73f972f6f9cd0b5b4dfec"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A1.flac",
+   "bytes": 341299,
+   "sha256": "84b3871b4bd8b55e6d1c9910f5084db16ffd3bc51928dfdca1aa9363d7ed7dd7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A2.flac",
+   "bytes": 341412,
+   "sha256": "2ab33d50fb1bf827aacdd71078916d40a27cd0c489dadab8cbb2b9b7afdd1f02"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A3.flac",
+   "bytes": 327508,
+   "sha256": "2eff07dd94d3ac5f47eb8883678334eed193cb7628aa3448fbd71e81e88ed5e2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A4.flac",
+   "bytes": 308257,
+   "sha256": "21e7bcd345b86ce2adb1de951e158ec9a557a5ccda418b37cc1f1a04b1cf14a2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3A5.flac",
+   "bytes": 331741,
+   "sha256": "a367956b90a689f0474853098d7057ff10c0759dfe436486bfa2bb765675900d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C1.flac",
+   "bytes": 336819,
+   "sha256": "10ef680b96cfcb7d8a5cdc57513960977563536808436bd45ff7a4fa021f4a6e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C2.flac",
+   "bytes": 341725,
+   "sha256": "262a88c8308bcaccdd2cd203c9431da58bddab88c9f72d023bd4c5cf298e4cfb"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C3.flac",
+   "bytes": 327844,
+   "sha256": "5cd468e08fc427830cbe0624f13d46eb0867399e02c4eaa576efc80f4e7fb39f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C4.flac",
+   "bytes": 356556,
+   "sha256": "2b56ed51e1d4ef7dc456fd24d4a98050191a8f6350f704751a4266d33917f83e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C5.flac",
+   "bytes": 328702,
+   "sha256": "c43d01107d8868c97fbd8351c22e3047b61c8451c73e886bbef0b3517de9dfc1"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3C6.flac",
+   "bytes": 336453,
+   "sha256": "d46578124e15d3293f75fa2acdf74cffdc8874db628c0d5201f83436e436891d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#1.flac",
+   "bytes": 334441,
+   "sha256": "7fb1c57dbf9958b9f837aa1361ed4f7b7f7e21e80af229faf19eab8d1b252a2c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#2.flac",
+   "bytes": 330106,
+   "sha256": "d32fbd532a85f70bcaf54c4cf6c351b06c8677d60610176272278d5e26ce6a30"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#3.flac",
+   "bytes": 320280,
+   "sha256": "0f6a10f4bb2cbef520f73b9003a3d7e8e988a5386b6ab5ec277ef853ae96ee20"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#4.flac",
+   "bytes": 350476,
+   "sha256": "db937d42b4546988e6573d4b0de0e766df0cfa1376095c8cbc6bd8db29846c35"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#5.flac",
+   "bytes": 327239,
+   "sha256": "b81154efc23f7c035641eb6a76da70d15e0c1d37bc4c04423762fdc84a29a749"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3D#6.flac",
+   "bytes": 206387,
+   "sha256": "66422e90c2abfbd91e3d7ebd056dd901b8e6955065a660399d9df1a31ed57a42"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3F#1.flac",
+   "bytes": 313720,
+   "sha256": "685147c1de9cef705c95be36c2cf93f9de0ec85902892b5c1c0fbfdebd18acb4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3F#2.flac",
+   "bytes": 318764,
+   "sha256": "203c21c4ddc491d511e6cdfe8c04a901107a3f59e33caf427530807c4d373bbc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3F#3.flac",
+   "bytes": 322063,
+   "sha256": "67f80db691a8a17979851fbd31cd2029bfd4d2818cd460b05db379c3e1a02f17"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3F#4.flac",
+   "bytes": 344131,
+   "sha256": "5510c4844e62b78c0efaf2fd570d4732118977a838739e3278228d2f3e54f800"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/harmV3F#5.flac",
+   "bytes": 306017,
+   "sha256": "e7d4cf0bf187b8f0b83e41fbabf0643cad3d91d2210ef40d4fbba732f2e7aac4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/pedalD1.flac",
+   "bytes": 1053904,
+   "sha256": "7c5f2e6f8251e795b165f1de793270afc1ee15ebca3e3ac321f8f75d0eb2de01"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/pedalD2.flac",
+   "bytes": 1077638,
+   "sha256": "ed0fdc820502efefb02c781089bd42e2c2621ecf2d985f4623ab7d92158189ba"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/pedalU1.flac",
+   "bytes": 120402,
+   "sha256": "29182975ce06c4bd66fbc0bab79b0ec50f3fb0b71b801926a4e7887427cfc316"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/pedalU2.flac",
+   "bytes": 98585,
+   "sha256": "f8d18025dcdabac682f01cb270759addebc8a9a2d1d88d30619b2f9b5a33381f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel1.flac",
+   "bytes": 53050,
+   "sha256": "722b7b6ccb77558a71ae7f4d2e88f27abdde1358b7f4977f8011a08c88eb22cc"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel10.flac",
+   "bytes": 64081,
+   "sha256": "238ba2039b633a493f54192d443af8a2ebe8c38ab611ad8eac261b14143b50f4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel11.flac",
+   "bytes": 61951,
+   "sha256": "22fd51ff8fc2f5f0e9bb8b2fe459336ed35e2716c39b13fca690c13a8a1d4242"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel12.flac",
+   "bytes": 64837,
+   "sha256": "a68ed725dd2dc84a63a3ff27c897a5fc871299446a382a57a60b76a4afc302df"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel13.flac",
+   "bytes": 61711,
+   "sha256": "2b2d5fab071833567a64180e44f84fd6c36d0b040af9d8a7df26fce5aa73f526"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel14.flac",
+   "bytes": 63675,
+   "sha256": "59f531e8f69d5addda576353382936ad78d1c5b303cdba5a60dc87b2678d7ca7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel15.flac",
+   "bytes": 68812,
+   "sha256": "7e4b494472c47086438023fe7ad203b6c442d12ec739a119e7f3db325b52f022"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel16.flac",
+   "bytes": 66684,
+   "sha256": "d855d62c5287e5133bce532929c969ba67946cd7c36fc1984803db333cbbb632"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel17.flac",
+   "bytes": 59396,
+   "sha256": "7a6dc7bee831a665c573c971efbb3f32251462189eb881f2302bf5adbdf0f7a8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel18.flac",
+   "bytes": 71100,
+   "sha256": "3bdb7072dca1d95405008d1b968b117c90dad55d0feda706dec67c6e4d53b5f5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel19.flac",
+   "bytes": 63457,
+   "sha256": "744d5cd66ea18e3b863b3c0b2a34094e990138b3f7ac40fde54179e08141002c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel2.flac",
+   "bytes": 70689,
+   "sha256": "c26b01729cb8c26bfa3faab1b369260277afaa86f16f96a60265335bb4bbea71"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel20.flac",
+   "bytes": 58982,
+   "sha256": "2da6c65dbf2fa634398aa556bc8f0aee656236dbd4d3f8b5b3736ef3f4a17aac"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel21.flac",
+   "bytes": 54450,
+   "sha256": "0943d487ca372b91d00e50bc15c44bf4e1174b340041a3e36f92955ca89199e7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel22.flac",
+   "bytes": 60355,
+   "sha256": "1f5e4dffbf42735e18d4fef165b21e1a8c577573d0622e3f8883f74636ed8768"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel23.flac",
+   "bytes": 62658,
+   "sha256": "be49cc70f8ced589c88257684474e4f9c26fbf43cafe056025c669755061bc61"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel24.flac",
+   "bytes": 53101,
+   "sha256": "7ec03835c8a67ce2c71434e4ba236da1732568b266fd1259ebfc69e196906d33"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel25.flac",
+   "bytes": 63792,
+   "sha256": "3ea625feee54d5b7f89675f8c5eadcecf3339a548877c5976ee40d455435059a"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel26.flac",
+   "bytes": 69962,
+   "sha256": "de73d099919a3069ae20d964c25278919fb5c453589bc490185c94d04e0f4aa8"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel27.flac",
+   "bytes": 58750,
+   "sha256": "8c9ef4a61c6467a883a05aa812fe5078512e03aa12e2018b39e038e47393b77d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel28.flac",
+   "bytes": 57941,
+   "sha256": "5b45aa78412f8d2a0a70f01117ccb691a06c5e00016a131f2224930dce5d5f03"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel29.flac",
+   "bytes": 65635,
+   "sha256": "bd2dfffe0d00e8901e36d862812b853390cef1a08408fd44613d054a11ecc3ef"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel3.flac",
+   "bytes": 65715,
+   "sha256": "5b73e1feb4fc5ddc2a917bb4c17bd62f2539297013510fa3a02ac4f85ae8e602"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel30.flac",
+   "bytes": 61237,
+   "sha256": "2e136fb0401a01b720f83df92151aa2ec21e39862da5c5ed93942e67ccd62139"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel31.flac",
+   "bytes": 67834,
+   "sha256": "8dab0bfe9e8ecba4622f0e3bab7ea235d00044d6d41b9b4c3962ae562461ae2f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel32.flac",
+   "bytes": 63939,
+   "sha256": "5da6bbab184a4cd4f3fb0ffb7303b85fdaaee3c55bd620bfcbf6ee11618630ee"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel33.flac",
+   "bytes": 68875,
+   "sha256": "c1d4e5e0c9498988bd6a85284e536650a7baa53f42b99cd5a816116d321a7569"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel34.flac",
+   "bytes": 67995,
+   "sha256": "ef663a4a6ff66ca37aa3a3c819cef19ef214194b1a8593bb145183b474d55574"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel35.flac",
+   "bytes": 63890,
+   "sha256": "479f68413e26aed556ee8b7a53de07792e27b6a34ec858e264d59a048f50c29b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel36.flac",
+   "bytes": 62588,
+   "sha256": "393d9e889badec48db3cb3745993f461e7470d831c00b0ab649e7256201460ff"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel37.flac",
+   "bytes": 66159,
+   "sha256": "35d1f4eeffc3e7cec7ce16c8d43cbb8d0ee7181ad8c391e819af6dc228d84bca"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel38.flac",
+   "bytes": 66809,
+   "sha256": "004bb9e838be47af58f3b508ece4e553475d9faa5334b655479f45cb8abe1f49"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel39.flac",
+   "bytes": 70513,
+   "sha256": "16c9a6619813d244e059394bd2fb9ff6bf8bc096957342974c41efd61b81f772"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel4.flac",
+   "bytes": 68315,
+   "sha256": "6c9d6129dee91f2e2d8cd0cc9bb8e2193ba509328ceb1e3214dceef37c3be63d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel40.flac",
+   "bytes": 66622,
+   "sha256": "26b7574aaae9e50a68fbb691eedf5e686ef81e7f46a28f9af2801f718cdfe146"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel41.flac",
+   "bytes": 69122,
+   "sha256": "a88059ca6d7914bea7ec785b3085c3296a875e3655de794ec1d3eeaf615561b7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel42.flac",
+   "bytes": 66143,
+   "sha256": "451cf8d6a8e5d014f909b73d39da55e64fac3fa73a13870073ed5f126c3b452d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel43.flac",
+   "bytes": 61438,
+   "sha256": "c2c9dc216469e221386b86ba1339d1a16ca77ca4bc3af5f9edd4879133c04118"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel44.flac",
+   "bytes": 62826,
+   "sha256": "bd6b368f03ad4441b4e74c788ebbc6663a3c30cd162bb5b10d4ba79d69117dd4"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel45.flac",
+   "bytes": 69175,
+   "sha256": "b16038f53fc6db6874e8928b58c65f4c69795275de803dbe4ec56df612e2cb1f"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel46.flac",
+   "bytes": 59015,
+   "sha256": "f6b396df57976cbada32e2cbb20c06d43048c58c9ea306f73a9e51e6e9433a73"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel47.flac",
+   "bytes": 64248,
+   "sha256": "f43cad8f32b3b0f00cd4dd128e54eb04c8d391fcda8c40ea41b1c2f96073ad80"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel48.flac",
+   "bytes": 64708,
+   "sha256": "c7ba9ecdbb888ca5cedb8dfa130c884849301cc4c715e74597cb5672ebb0f83c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel49.flac",
+   "bytes": 71201,
+   "sha256": "a34b30e4381c64366e2c097fb71542a7b696401d8426c0497205333436ab9812"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel5.flac",
+   "bytes": 69640,
+   "sha256": "15ecf1dd8dc8310f2c06ccfc327fd094f732b34cfa3b8d8b236b1a86044b4ff5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel50.flac",
+   "bytes": 68866,
+   "sha256": "13b71ca59233b7092c6a1ced4c132dbd3d8af765d5f53bfdf966aa04fd2139b7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel51.flac",
+   "bytes": 61707,
+   "sha256": "a204f47f43fef135aac905854775393d338306f693ff7efbf1c21b16f95aac78"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel52.flac",
+   "bytes": 67321,
+   "sha256": "2e777d1362a98c4d17b3748b4619324ca6084d9275c9c68a9d26fa4271f705c9"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel53.flac",
+   "bytes": 70725,
+   "sha256": "9d0f8090f769ab9a46aa46328defee0e4d67a6dcb47e364c3df00e7c04047bc7"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel54.flac",
+   "bytes": 65418,
+   "sha256": "3cb1915bb52e49f26aba75a2d1ca7e008ff56720221966b1b1ef28fb429b6e4b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel55.flac",
+   "bytes": 59270,
+   "sha256": "72d946e1ad9512849b4bf89de9dfa785e644df6d67f84322f31d2b35acd13f75"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel56.flac",
+   "bytes": 63561,
+   "sha256": "fdfc4bc317cf6d6366d208845199e952ac5531fd4ed9614c30c4724377bcca9b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel57.flac",
+   "bytes": 69740,
+   "sha256": "2e698dd0426e7bcfb3c98921d1e401a262109e8e5264bd76017a930eff2bdcad"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel58.flac",
+   "bytes": 57863,
+   "sha256": "1d4273ffa9730ae233c91b8e21e5c49694f773de9bab36473787b8c748587e20"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel59.flac",
+   "bytes": 63575,
+   "sha256": "b04c3fb6162c22e377033939d0b43c59747c83595bbef7f134e91fb1fa184308"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel6.flac",
+   "bytes": 66848,
+   "sha256": "5422d5e2fcbf7919d26957f31ce5ff58dad0157d688e72be7100af2b43ec024d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel60.flac",
+   "bytes": 67906,
+   "sha256": "1f0dadc1da23c49fba8f8fe2c3bd3a6fc31336c2857c02c987070573143f7f5c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel61.flac",
+   "bytes": 60379,
+   "sha256": "29d1344363bb40973f1fb6d3c74177da9133d61c2efb75c0b3d84d417fd3b0de"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel62.flac",
+   "bytes": 61849,
+   "sha256": "e7aaf41401be08923e2efec9dc2a2fa7eaf4b2af0562a2b902e8ed17c113f9b2"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel63.flac",
+   "bytes": 67086,
+   "sha256": "0fbfde4521188eb1de658a4962cf72da507eac009652b41521c9a21fde4c28af"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel64.flac",
+   "bytes": 62979,
+   "sha256": "4a29d2fd942d631e323f634d1a80862b603b268f3d1425e82539deef248f4498"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel65.flac",
+   "bytes": 62551,
+   "sha256": "fc2cadad3dcde5e663cfa53aed601b843e4f246000c5b5ede51abb3d057f242d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel66.flac",
+   "bytes": 67835,
+   "sha256": "f391d8eee52805c5b63bae2ffddbeeab38c0b757be673d62281145c61b972d87"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel67.flac",
+   "bytes": 65995,
+   "sha256": "a2c1039757963eed2cfdbca1ee5274d4d0d82139b08173378d6888b9cf2e63b5"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel68.flac",
+   "bytes": 68229,
+   "sha256": "c79473d961cbe6e23549b02b3924971f53aae5a357a02b60cf190209b0a06f17"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel69.flac",
+   "bytes": 68296,
+   "sha256": "da89e45f425d36b71e1443559c5ac1791deb4169475ae5abc961e8904d61118b"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel7.flac",
+   "bytes": 62832,
+   "sha256": "b13be1c7f09b5704a532ac32c859d1ad7613c7d855d9128daa165a349f771df6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel70.flac",
+   "bytes": 63040,
+   "sha256": "4c1ba8bed9801283313c66c6cce105be4d2215436024c44bccea2808679fe90d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel71.flac",
+   "bytes": 62951,
+   "sha256": "f7507b7656af6332115d83a3ff8fb8d5a8427c373d4d34bbc7f3e33c77bee225"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel72.flac",
+   "bytes": 61509,
+   "sha256": "0f0b0e1916546103bf6189d64f02ba7806cc8f8ef70554ac005a805e32281e14"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel73.flac",
+   "bytes": 67066,
+   "sha256": "b9c52aaf21cdb273120d0bbd4630334e8efb162a849874dcef76aeb92cc8165e"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel74.flac",
+   "bytes": 68157,
+   "sha256": "35e2caec48755b5e6907b4f9a835f6005d83b9cc00a9ccd5e6467b4071d6add3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel75.flac",
+   "bytes": 62006,
+   "sha256": "7f6ed825aeb414f938e5ac44572f5eb633b7ddfb8af96d0c0e4c0b4122a27989"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel76.flac",
+   "bytes": 60866,
+   "sha256": "512ed9b6b3979e3fc48c9642213b25579ebead4b009c059927f1e4f847590285"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel77.flac",
+   "bytes": 71336,
+   "sha256": "35716091a2ff6ba39b491f3c6732245c8925ff79184196652f18b6c492f43077"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel78.flac",
+   "bytes": 69133,
+   "sha256": "346cf14be01d88d6172b2537a24acd89399b0e99c2b3d9ca64831211867ab88c"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel79.flac",
+   "bytes": 67206,
+   "sha256": "6d801f71c0fcfc3eba4f0a4eedea2db89b500022d1c5bbad14f0a9646addb159"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel8.flac",
+   "bytes": 63413,
+   "sha256": "8db911b7bc5876abd459eb9c04c005c688d5e6abc35f9ccdd37cf4364728c839"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel80.flac",
+   "bytes": 73767,
+   "sha256": "010a1fdc436cc20608c2fc53e40342631c8afbf903a09830300dcc59495d6a43"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel81.flac",
+   "bytes": 55645,
+   "sha256": "60f2dd275b4f1c35a61ad4f188583619a96c0057a44870678812ba8e929c7845"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel82.flac",
+   "bytes": 62702,
+   "sha256": "8015ccea543671c3f359ef7aaa60f63a45249f45c1e9f0451e1be6b2634ba9a3"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel83.flac",
+   "bytes": 63049,
+   "sha256": "ae0c09d95a70d06b50e6a3886e46de649e06e0220b7286c9df4f4b19d2555c69"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel84.flac",
+   "bytes": 70614,
+   "sha256": "e5faaea649a73cff3ab0d40eaf7c881882a3f55031cd748c355cecf033c05b10"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel85.flac",
+   "bytes": 70443,
+   "sha256": "c3d89505176b8a323725638152b16ae70ffc2e34e4ed5063faa50558ee0a1cff"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel86.flac",
+   "bytes": 71626,
+   "sha256": "12825586d5f943064cc486ce8495d2975be2163f65e210fa5735ec14a320d21d"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel87.flac",
+   "bytes": 72007,
+   "sha256": "e4adc76506a5b2f1c0b857efdd3dfb4c2b16617aa24ac4693ee899758c2f5db6"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel88.flac",
+   "bytes": 46681,
+   "sha256": "b6e9622480f59ea48925cb4abdd75a4df0d34044bee6af428da4557e105e2ae0"
+  },
+  {
+   "path": "accurate-salamander-6.3/48khz24bit/rel9.flac",
+   "bytes": 61653,
+   "sha256": "43dd103ea441df0a38ad401167d1079d461b03494b384728365b01af26e51467"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_bass1.0db.sfz",
+   "bytes": 223288,
+   "sha256": "0d38d9e98b70bf9ac9bafb87ee45525668c008b659416e0235143f467e3959d9"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_bass1.5db.sfz",
+   "bytes": 223288,
+   "sha256": "f5204de7138a1f00731eb8816c8c05c70f3e6b4407801ae35523f4fd835ad102"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_flat.Recommended.sfz",
+   "bytes": 223288,
+   "sha256": "040588d95d28fb153b90e9b66a93c5a22042db4d57a711f6e65caddec4589844"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_treble0.5db.sfz",
+   "bytes": 223288,
+   "sha256": "094f6a51a91a9a62f955e2ad7825d87bcd2469c336a28ecdf417dee40bd1237e"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_treble1.0db.sfz",
+   "bytes": 223288,
+   "sha256": "fb059ceaf2161eb7bcd27ab30a352dbfc651bf8457128e22212e34bece5a3856"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_treble1.5db.sfz",
+   "bytes": 223288,
+   "sha256": "8f3b103ea5cab40225ed3b8f7cf8fac46be600035dcb5a155a1a1630aad072c8"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_treble2.0db.sfz",
+   "bytes": 223288,
+   "sha256": "b860473367cd95ae8ecee3807031aa179fc3a9a72e9899f1531aec78ea5ab8b4"
+  },
+  {
+   "path": "accurate-salamander-6.3/sfz_live/Accurate-SalamanderGrandPiano_treble2.5db.sfz",
+   "bytes": 223288,
+   "sha256": "f09337a342791d4c550fae214296526db6014195a945a25252ceff4de3c87a05"
+  },
+  {
+   "path": "rooms/maestro-2004.wav",
+   "bytes": 192080,
+   "sha256": "3e6718adda3e7c0f4aa4655b2b1aa8f5b3efbfac203f4e2a3f3c6350aee1746b"
+  },
+  {
+   "path": "rooms/maestro-2006.wav",
+   "bytes": 192080,
+   "sha256": "7759a4c519469195c05440d1ae8447834459a419bd49369b3653a0ece6ef94ec"
+  },
+  {
+   "path": "rooms/maestro-2008.wav",
+   "bytes": 192080,
+   "sha256": "b160fa87dc89a32a3556bd1c4a57dade50d53cd831d92b7c7fb322e16c3ed6ac"
+  },
+  {
+   "path": "rooms/maestro-2009.wav",
+   "bytes": 192080,
+   "sha256": "1fc919a995b7e9ce5f0eb1020a9209425a2abbe8e9441f3b49170af56cfad63d"
+  },
+  {
+   "path": "rooms/maestro-2011.wav",
+   "bytes": 192080,
+   "sha256": "5473f4b62e2966ec5d6ff505cbfc286a6e862531d3886085ee894f841df1187b"
+  },
+  {
+   "path": "rooms/maestro-2013.wav",
+   "bytes": 192080,
+   "sha256": "4618b6761c492f0e5bbae4b272dc78bf73c83d14eb3c1672b5d99fb425101e7e"
+  },
+  {
+   "path": "rooms/maestro-2014.wav",
+   "bytes": 192080,
+   "sha256": "b481e1b2c73425fd19574d31e5fc27b07140da4dc74147888b3caaee7714f904"
+  },
+  {
+   "path": "rooms/maestro-2015.wav",
+   "bytes": 192080,
+   "sha256": "663582268979caf8673f58bee90f97dc395cb0ce4c54952a1af456b4a2385006"
+  },
+  {
+   "path": "rooms/maestro-2017.wav",
+   "bytes": 192080,
+   "sha256": "3d35cc7fc0a0c2274560c6f020148047a95bc87b98ae891da229af7417b3b6d2"
+  },
+  {
+   "path": "rooms/maestro-2018.wav",
+   "bytes": 192080,
+   "sha256": "1e0e4a9768900c62d75896c6403644103ab2d241780f453f901dd85a5694ba41"
+  },
+  {
+   "path": "rooms/rooms.json",
+   "bytes": 1615,
+   "sha256": "506500252307c9f66431874ac6ce8df105fee5f4af16ff9bef34f4c3d4cc9a97"
+  },
+  {
+   "path": "reference-passages/index.json",
+   "bytes": 2221,
+   "sha256": "4e149f8139886d6cb46650f233141d11a7c74035f8886bdafccda1ed212f5ca6"
+  },
+  {
+   "path": "reference-passages/ref01-chopin-op023-performance.json",
+   "bytes": 15523,
+   "sha256": "e4bd2bb70a7bed4ba94efa22e2706742f6202e6d4b4e5e60cde9b6277b8a7da0"
+  },
+  {
+   "path": "reference-passages/ref01-chopin-op023-performance.mid",
+   "bytes": 1339,
+   "sha256": "544418d55142934218cae5e9f37ed0e7b0a43f51b5df742a89aba043c90ae101"
+  },
+  {
+   "path": "reference-passages/ref01-chopin-op023-real.flac",
+   "bytes": 391556,
+   "sha256": "1d52e2d32ccbb25f1fdaac236a2563556f67c4066fa6c14b1ab1b7ca61400ad2"
+  },
+  {
+   "path": "reference-passages/ref02-chopin-op023-performance.json",
+   "bytes": 11905,
+   "sha256": "1529b439f76c70f9d3fc5a5fa4432f31179d3f9fc13650e099f7b519a68bdf5b"
+  },
+  {
+   "path": "reference-passages/ref02-chopin-op023-performance.mid",
+   "bytes": 1481,
+   "sha256": "c4f9b745bee1a66e009ce4fe3a1bf0103b076d76f4e8ff20b2f1f99dad121248"
+  },
+  {
+   "path": "reference-passages/ref02-chopin-op023-real.flac",
+   "bytes": 495624,
+   "sha256": "3be98e61686170647f50d9d397d83a0dd554e83cff1589ebd8de8203d6bf886f"
+  },
+  {
+   "path": "reference-passages/ref03-chopin-op032-02-performance.json",
+   "bytes": 20280,
+   "sha256": "9195abd44ce4ba3594e96fcdd532aaa05ceb5a81f632122a88b3a6c866fdf56b"
+  },
+  {
+   "path": "reference-passages/ref03-chopin-op032-02-performance.mid",
+   "bytes": 2690,
+   "sha256": "a5ad0bb4f00efc0e082a7b9416b0203c6e44c479827b7575f151968484255a6b"
+  },
+  {
+   "path": "reference-passages/ref03-chopin-op032-02-real.flac",
+   "bytes": 600668,
+   "sha256": "af0b0acb0fa7da33c9640e79d7bc330b8ebc0798e7f0a5cd253e586c4b20f40f"
+  },
+  {
+   "path": "reference-passages/ref04-chopin-op032-02-performance.json",
+   "bytes": 24203,
+   "sha256": "298430d58e61e9c0d99a9da07881a9b248e18a46e624a886f53c164345c53e73"
+  },
+  {
+   "path": "reference-passages/ref04-chopin-op032-02-performance.mid",
+   "bytes": 2377,
+   "sha256": "9e9e11b2220a4ee50678b60632d15f55946f535bd9806bd641c11ff5b7d2149c"
+  },
+  {
+   "path": "reference-passages/ref04-chopin-op032-02-real.flac",
+   "bytes": 602515,
+   "sha256": "51f2dfc0aee7931e20dfc56a453b53b5c7d06648610e4082205c779fdfa0a45b"
+  },
+  {
+   "path": "reference-passages/ref05-chopin-op052-performance.json",
+   "bytes": 28191,
+   "sha256": "753eeb42ca669ca5a174584b5473d32d355252edf6d98c061907613e3f8af68e"
+  },
+  {
+   "path": "reference-passages/ref05-chopin-op052-performance.mid",
+   "bytes": 2462,
+   "sha256": "7936bf53e668aa6888fe552bbb8c7619c00027e695a84f53051d507d33c28446"
+  },
+  {
+   "path": "reference-passages/ref05-chopin-op052-real.flac",
+   "bytes": 430502,
+   "sha256": "6e2917d9b0a948871d20c2da4b33cf6f6e37c5e75dbd022c48d3ceeada0ad666"
+  },
+  {
+   "path": "reference-passages/ref06-chopin-op057-performance.json",
+   "bytes": 11291,
+   "sha256": "4de2664971b80c6fb9b9ce20beebd3df699d20fe3cc909935f00d283f5ba928d"
+  },
+  {
+   "path": "reference-passages/ref06-chopin-op057-performance.mid",
+   "bytes": 1327,
+   "sha256": "f6b7c38fcf38ed06696458432ec35ffea42b4f561c34559388597ea66992c874"
+  },
+  {
+   "path": "reference-passages/ref06-chopin-op057-real.flac",
+   "bytes": 545537,
+   "sha256": "6b49e316db943e08c863e5649659e9d3afc37027fdcfde6d02c3f378e3ac0976"
+  },
+  {
+   "path": "reference-passages/ref07-chopin-op057-performance.json",
+   "bytes": 14426,
+   "sha256": "ffb3e7f9389fce8e659e8a414cd49216b40578db62bad4a9eac8399b6b42be61"
+  },
+  {
+   "path": "reference-passages/ref07-chopin-op057-performance.mid",
+   "bytes": 1417,
+   "sha256": "a786ab74795ddccc894f9123c379f3f172ce4839c46d32309dc736d9f8a02629"
+  },
+  {
+   "path": "reference-passages/ref07-chopin-op057-real.flac",
+   "bytes": 447512,
+   "sha256": "b8a4e59f42ce0c9e646cbf10ca1ddddedf43ace1ce031eace63c031f926eeee4"
+  },
+  {
+   "path": "reference-passages/ref08-chopin-op058-performance.json",
+   "bytes": 10727,
+   "sha256": "b6b871da8940b29ba6866bfc2f78bb95b175d3452e804db50c222b7655028122"
+  },
+  {
+   "path": "reference-passages/ref08-chopin-op058-performance.mid",
+   "bytes": 1023,
+   "sha256": "cd9e01e78fb531d1478b27bb446db23462e0cebd333737567cf3804671247a70"
+  },
+  {
+   "path": "reference-passages/ref08-chopin-op058-real.flac",
+   "bytes": 543674,
+   "sha256": "68f8f2f78d17e6246dd982ae1bbb9d6e4c3d103ea0c82ec0f62bd18136b9fc47"
+  },
+  {
+   "path": "reference-passages/ref09-chopin-op060-performance.json",
+   "bytes": 23815,
+   "sha256": "0fef3cc204862e2ca4e1174090715901536c8eb6df2628aed48157d354e35568"
+  },
+  {
+   "path": "reference-passages/ref09-chopin-op060-performance.mid",
+   "bytes": 3107,
+   "sha256": "354d202e9da193166d4a9d3d46899076580ed6e01a765f1f99d849e18e46c899"
+  },
+  {
+   "path": "reference-passages/ref09-chopin-op060-real.flac",
+   "bytes": 469772,
+   "sha256": "e0f5aa5ab02ed2c12aad2f234ec32bb7f3588340e813f0a0eb5de02209cc61b2"
+  },
+  {
+   "path": "reference-passages/ref10-chopin-op060-performance.json",
+   "bytes": 22416,
+   "sha256": "0c8961b822a95016e150f5992f7a5817a7b38bf25c57c90043e277eb749bdeb5"
+  },
+  {
+   "path": "reference-passages/ref10-chopin-op060-performance.mid",
+   "bytes": 1896,
+   "sha256": "d893cc55f535e47387159524950239dda422c37e4b822b5ec14ccaef35e35573"
+  },
+  {
+   "path": "reference-passages/ref10-chopin-op060-real.flac",
+   "bytes": 524481,
+   "sha256": "8f64152870223db223db57f24ce1d54301740c4600b6622dde65457731ba6636"
+  }
+ ]
+}

@@ -14,6 +14,8 @@ to it and ``/shares`` and ``/shared`` the shared libraries (Phase 14). ``/folder
 are the folders and the metadata of My projects and My Library (implementation 04-3, Phase 1).
 ``/auth`` signs in and ``/admin`` is the master user's (Phase 4; the review of requests, Phase 14).
 
+``/sound`` is the piano sound setting of the user and the excerpts of the Settings page (implementation 10, Phase 2).
+
 ``/pdf`` makes a piece from the PDF of a printed sheet (implementation 07, Phase 7).
 
 ``/classical`` is the classical music section: composer, genre and the works filed from sheet-music PDFs (implementation 09,
@@ -52,6 +54,7 @@ from aitu_backend.api.public import router as public_router
 from aitu_backend.api.requests import router as requests_router
 from aitu_backend.api.shares import router as shares_router
 from aitu_backend.api.sheet import router as sheet_router
+from aitu_backend.api.sound import router as sound_router
 from aitu_backend.api.video import router as video_router
 from aitu_backend.api.youtube import router as youtube_router
 
@@ -74,6 +77,7 @@ USER_ROUTERS = [
     requests_router,
     shares_router,
     sheet_router,
+    sound_router,
     youtube_router,
     video_router,
 ]
@@ -106,6 +110,7 @@ __all__ = [
     "requests_router",
     "shares_router",
     "sheet_router",
+    "sound_router",
     "video_router",
     "youtube_router",
 ]

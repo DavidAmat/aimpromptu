@@ -11,6 +11,7 @@ Code-level detail per service. Overviews in [context/backend/](../../context/bac
 | [time-matrix.md](backend/time-matrix.md) | What stays of schema 2.0 (`schemas/time_matrix.py`): the frame length, the figure names, the marks an old `sheet.json` holds |
 | [sheet-f1.md](backend/sheet-f1.md) | The new sheet: the files of a part, the F1 text, how the algorithm makes it |
 | [pdf-reader.md](backend/pdf-reader.md) | The PDF sheet reader: the upload and the job, the reader of implementation 08 (segmenter, detectors, reader, second pass), the copy of the lab, the weights, devices and speed |
+| [piano-sound.md](backend/piano-sound.md) | The piano sound of a PDF piece: the modules of `sound/`, the renderer command, the routes of `/sound` and the segments of `/audio/{uuid}`, the cache files and keys, `AITU_SOUND_DIR` and `AITU_SFIZZ_RENDER`, the image stage, the tests |
 | [sheet-drawing.md](backend/sheet-drawing.md) | How the backend draws the sheet: the routes, the layout and the lines, the glyphs, the frame marks, the lyrics, the SVG and the pages |
 | [ai-runs.md](backend/ai-runs.md) | The code of the AI runs: the model client, the job, the windows and the check, the prompt, the routes |
 | [ai-levels.md](backend/ai-levels.md) | The code of the levels: the catalog of patterns, the grid, the harmony, the hands, the chords of the song, the level copy, the level run, the history of runs (the log) |

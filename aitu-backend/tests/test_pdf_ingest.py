@@ -170,7 +170,7 @@ def test_two_works_sharing_a_page_go_through_the_whole_job(chain: Path) -> None:
     ]
     assert one["read"]["lineas"] == len(W1) and two["read"]["lineas"] == len(W2)
     # no sound was made (the sound is made on demand), the filing hook was called, the segments are gone
-    assert list(paths.pdf_dir(first).glob("sound-*.wav")) == []
+    assert list(paths.pdf_dir(first).glob("sound-*")) == []
     states = state.JobDir(job_id).work_states()
     assert [s["filing"]["status"] for s in states] == ["filed", "filed"]
     rep = ingest.report(job_id)
@@ -194,7 +194,7 @@ def test_two_works_sharing_a_page_go_through_the_whole_job(chain: Path) -> None:
 def test_sound_is_optional(chain: Path) -> None:
     job_id = make(chain, sound=True)
     ingest.run_job(job_id)
-    assert len(list(paths.pdf_dir(part_of(job_id, 1)).glob("sound-*.wav"))) == 1
+    assert len(list(paths.pdf_dir(part_of(job_id, 1)).glob("sound-*.flac"))) == 1
 
 
 def test_a_failed_page_and_a_failed_linea_are_in_the_report(

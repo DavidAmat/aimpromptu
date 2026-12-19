@@ -1,0 +1,13 @@
+{
+  "_comment": "The Chopin excerpts of the Settings page (implementation 10, Phase 2.2): each work is found in the master user's classical works by composer, genre, opus and number; the excerpt is the notes and bar lines before end_ms (a bar line), played to end_ms plus a short tail.",
+  "composer": "Chopin",
+  "chopin": [
+    {"id": "nocturne-op9-no2", "genre": "Nocturnes", "opus": "Op. 9", "number": "No. 2", "end_ms": 25240},
+    {"id": "nocturne-op27-no2", "genre": "Nocturnes", "opus": "Op. 27", "number": "No. 2", "end_ms": 24480},
+    {"id": "ballade-op38", "genre": "Ballades", "opus": "Op. 38", "number": null, "end_ms": 25000},
+    {"id": "etude-op10-no3", "genre": "Études", "opus": "Op. 10", "number": "No. 3", "end_ms": 24800},
+    {"id": "prelude-op28-no4", "genre": "Préludes", "opus": "Op. 28", "number": "No. 4", "end_ms": 25000},
+    {"id": "waltz-op64-no2", "genre": "Waltzes", "opus": "Op. 64", "number": "No. 2", "end_ms": 24120},
+    {"id": "mazurka-op7-no1", "genre": "Mazurkas", "opus": "Op. 7", "number": "No. 1", "end_ms": 24960}
+  ]
+}
